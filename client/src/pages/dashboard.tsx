@@ -409,60 +409,105 @@ export default function Dashboard() {
             </div>
           )}
 
-          {/* ========== KPI'S & MEASURES SECTION ========== */}
+          {/* ========== VALUE TRACKING SECTION ========== */}
           {activeSection === 'kpis' && (
             <div className="space-y-6">
-              {/* Main KPI Chart */}
-              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
-                  <h3 className="text-sm font-semibold text-white tracking-wide">KPI Performance Matrix</h3>
-                </div>
-                <CardContent className="p-6">
-                  <div className="aspect-square md:aspect-[4/3] bg-background/80 rounded border border-white/10 relative overflow-hidden flex flex-col">
-                    {/* Axis lines */}
-                    <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-white/20 z-0"></div>
-                    <div className="absolute top-0 bottom-0 left-1/2 w-[1px] bg-white/20 z-0"></div>
-                    
-                    {/* Labels */}
-                    <span className="absolute top-3 left-3 text-xs text-white/60 font-mono z-10">Revenue Growth</span>
-                    <span className="absolute top-3 right-3 text-xs text-white/60 font-mono z-10">Market Share</span>
-                    <span className="absolute bottom-3 left-3 text-xs text-white/60 font-mono z-10">Cost Efficiency</span>
-                    <span className="absolute bottom-3 right-3 text-xs text-white/60 font-mono z-10">Customer Satisfaction</span>
-                    
-                    {/* Quadrants */}
-                    <div className="flex-1 grid grid-cols-2 grid-rows-2 z-10">
-                      <div className="flex items-center justify-center">
-                         <ArrowDown className="w-12 h-12 text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.8)]" strokeWidth={2.5} />
-                      </div>
-                      <div className="flex items-center justify-center">
-                         <ArrowUp className="w-12 h-12 text-emerald-500 drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]" strokeWidth={2.5} />
-                      </div>
-                      <div className="flex items-center justify-center">
-                         <ArrowUp className="w-12 h-12 text-emerald-500 drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]" strokeWidth={2.5} />
-                      </div>
-                      <div className="flex items-center justify-center">
-                         <ArrowDownRight className="w-12 h-12 text-amber-500 drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]" strokeWidth={2.5} />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-4 p-3 bg-background/50 rounded text-sm text-white/70">
-                    <p className="font-medium mb-1">Matrix Legend:</p>
-                    <p className="text-xs">Upper-Left: Needs Attention • Upper-Right: Strong Growth • Lower-Left: Improvement Needed • Lower-Right: Stable</p>
-                  </div>
+              {/* Question/Insight Request */}
+              <Card className="bg-gradient-to-r from-primary/20 to-blue-500/20 backdrop-blur-sm border border-primary/30 shadow-lg">
+                <CardContent className="p-4">
+                  <label className="block text-sm font-semibold text-white mb-2">What business challenge are you facing?</label>
+                  <textarea 
+                    placeholder="e.g., I need to reduce the cost of my factory operations in Eastern Europe. Identify opportunities for me to look at..."
+                    className="w-full px-4 py-3 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+                    rows={3}
+                    data-testid="textarea-value-question"
+                  />
+                  <Button className="mt-3 text-sm bg-primary hover:bg-primary/90 text-white font-semibold px-6" data-testid="button-analyze-challenge">
+                    Analyze Challenge
+                  </Button>
                 </CardContent>
               </Card>
 
-              {/* Navigation Buttons */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <Button className="min-h-14 text-sm bg-zinc-300 hover:bg-zinc-200 text-zinc-900 shadow-lg font-semibold rounded-md transition-all">
-                  View Trends
-                </Button>
-                <Button className="min-h-14 text-sm bg-zinc-300 hover:bg-zinc-200 text-zinc-900 shadow-lg font-semibold rounded-md transition-all">
-                  Roadmap & Initiatives
-                </Button>
-                <Button className="min-h-14 text-sm bg-zinc-300 hover:bg-zinc-200 text-zinc-900 shadow-lg font-semibold rounded-md transition-all">
-                  Industry Benchmarks
-                </Button>
+              {/* Critical KPI's Row */}
+              <div>
+                <h3 className="text-lg font-semibold text-white mb-4">Critical KPI's</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[
+                    { label: "Total Cost Savings", value: "$2.4M", trend: "+18%", trendUp: true },
+                    { label: "Process Efficiency", value: "87%", trend: "+12%", trendUp: true },
+                    { label: "Implementation Timeline", value: "On Track", trend: "-5%", trendUp: false },
+                    { label: "ROI Achievement", value: "156%", trend: "+24%", trendUp: true },
+                  ].map((kpi, idx) => (
+                    <Card key={idx} className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden hover:shadow-xl hover:shadow-primary/20 transition-shadow">
+                      <CardContent className="p-4">
+                        <p className="text-xs font-medium text-white/60 uppercase tracking-wider mb-2">{kpi.label}</p>
+                        <div className="flex items-baseline justify-between gap-2 mb-3">
+                          <div className="text-2xl font-bold text-white">{kpi.value}</div>
+                          <span className={`text-xs font-semibold flex items-center gap-1 ${kpi.trendUp ? 'text-emerald-400' : 'text-amber-400'}`}>
+                            {kpi.trendUp ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
+                            {kpi.trend}
+                          </span>
+                        </div>
+                        <div className="h-1.5 bg-background rounded-full overflow-hidden">
+                          <div className={`h-full w-3/4 rounded-full ${kpi.trendUp ? 'bg-gradient-to-r from-emerald-500 to-emerald-400' : 'bg-gradient-to-r from-amber-500 to-amber-400'}`}></div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+
+              {/* Roadmap & Initiatives */}
+              <div>
+                <h3 className="text-lg font-semibold text-white mb-4">Roadmap & Initiatives</h3>
+                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                    <h4 className="text-sm font-semibold text-white tracking-wide">Customer Value Initiatives</h4>
+                  </div>
+                  <CardContent className="p-4 space-y-3">
+                    {[
+                      { name: "Advanced Analytics Implementation", status: "In Progress", size: "XL", progress: 65 },
+                      { name: "Cost Optimization Program", status: "Planned", size: "L", progress: 0 },
+                      { name: "Process Automation Phase 1", status: "In Progress", size: "M", progress: 40 },
+                      { name: "Supply Chain Visibility", status: "Planned", size: "M", progress: 0 },
+                      { name: "Data Integration", status: "Completed", size: "S", progress: 100 },
+                    ].map((initiative, idx) => (
+                      <div key={idx} className="p-4 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors">
+                        <div className="flex items-start justify-between mb-2">
+                          <div className="flex-1">
+                            <p className="text-sm font-semibold text-white">{initiative.name}</p>
+                            <div className="flex items-center gap-2 mt-1">
+                              <span className={`text-[10px] font-semibold px-2 py-1 rounded ${
+                                initiative.status === 'Completed' ? 'bg-emerald-500/30 text-emerald-300' :
+                                initiative.status === 'In Progress' ? 'bg-primary/30 text-primary' :
+                                'bg-amber-500/30 text-amber-300'
+                              }`}>
+                                {initiative.status}
+                              </span>
+                              <span className="text-[10px] font-bold text-white/60 bg-background/60 px-2 py-1 rounded">
+                                {initiative.size}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        {initiative.progress > 0 && (
+                          <div className="mt-3">
+                            <div className="flex justify-between items-center mb-1">
+                              <span className="text-[10px] text-white/60">Progress</span>
+                              <span className="text-[10px] font-semibold text-white">{initiative.progress}%</span>
+                            </div>
+                            <div className="h-1.5 bg-background rounded-full overflow-hidden">
+                              <div 
+                                className="h-full bg-gradient-to-r from-primary to-blue-500 rounded-full" 
+                                style={{ width: `${initiative.progress}%` }}
+                              ></div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
               </div>
             </div>
           )}
