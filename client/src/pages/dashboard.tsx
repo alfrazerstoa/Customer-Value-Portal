@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from "recharts";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -43,6 +44,54 @@ export default function Dashboard() {
   const [challengeAnalysisOpen, setChallengeAnalysisOpen] = useState(false);
   const [exploreOpportunitiesOpen, setExploreOpportunitiesOpen] = useState(false);
   const [challengeText, setChallengeText] = useState("");
+  const [selectedKpi, setSelectedKpi] = useState<string | null>(null);
+
+  const kpiHistoricalData: Record<string, { month: string; value: number; target: number }[]> = useMemo(() => ({
+    "Total Cost Savings": [
+      { month: "Jul '25", value: 820, target: 1000 },
+      { month: "Aug '25", value: 950, target: 1100 },
+      { month: "Sep '25", value: 1100, target: 1200 },
+      { month: "Oct '25", value: 1340, target: 1400 },
+      { month: "Nov '25", value: 1560, target: 1600 },
+      { month: "Dec '25", value: 1780, target: 1800 },
+      { month: "Jan '26", value: 1950, target: 2000 },
+      { month: "Feb '26", value: 2180, target: 2200 },
+      { month: "Mar '26", value: 2400, target: 2400 },
+    ],
+    "Process Efficiency": [
+      { month: "Jul '25", value: 68, target: 80 },
+      { month: "Aug '25", value: 71, target: 80 },
+      { month: "Sep '25", value: 74, target: 82 },
+      { month: "Oct '25", value: 76, target: 83 },
+      { month: "Nov '25", value: 79, target: 84 },
+      { month: "Dec '25", value: 81, target: 85 },
+      { month: "Jan '26", value: 83, target: 86 },
+      { month: "Feb '26", value: 85, target: 87 },
+      { month: "Mar '26", value: 87, target: 88 },
+    ],
+    "Implementation Timeline": [
+      { month: "Jul '25", value: 95, target: 100 },
+      { month: "Aug '25", value: 92, target: 100 },
+      { month: "Sep '25", value: 88, target: 100 },
+      { month: "Oct '25", value: 85, target: 100 },
+      { month: "Nov '25", value: 90, target: 100 },
+      { month: "Dec '25", value: 93, target: 100 },
+      { month: "Jan '26", value: 91, target: 100 },
+      { month: "Feb '26", value: 94, target: 100 },
+      { month: "Mar '26", value: 95, target: 100 },
+    ],
+    "ROI Achievement": [
+      { month: "Jul '25", value: 85, target: 100 },
+      { month: "Aug '25", value: 92, target: 100 },
+      { month: "Sep '25", value: 98, target: 105 },
+      { month: "Oct '25", value: 108, target: 110 },
+      { month: "Nov '25", value: 118, target: 115 },
+      { month: "Dec '25", value: 128, target: 120 },
+      { month: "Jan '26", value: 138, target: 130 },
+      { month: "Feb '26", value: 148, target: 140 },
+      { month: "Mar '26", value: 156, target: 150 },
+    ],
+  }), []);
   const [currentMode, setCurrentMode] = useState("Implementation");
   const [selectedActivity, setSelectedActivity] = useState<string | null>(null);
   const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
@@ -655,9 +704,14 @@ export default function Dashboard() {
                     { label: "Implementation Timeline", value: "On Track", trend: "-5%", trendUp: false },
                     { label: "ROI Achievement", value: "156%", trend: "+24%", trendUp: true },
                   ].map((kpi, idx) => (
-                    <Card key={idx} className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden hover:shadow-xl hover:shadow-primary/20 transition-shadow">
+                    <Card 
+                      key={idx} 
+                      className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden hover:shadow-xl hover:shadow-primary/20 transition-all cursor-pointer hover:border-blue-500/30 group"
+                      onClick={() => setSelectedKpi(kpi.label)}
+                      data-testid={`kpi-card-${idx}`}
+                    >
                       <CardContent className="p-4">
-                        <p className="text-xs font-medium text-white/60 uppercase tracking-wider mb-2">{kpi.label}</p>
+                        <p className="text-xs font-medium text-white/60 uppercase tracking-wider mb-2 group-hover:text-blue-400 transition-colors">{kpi.label}</p>
                         <div className="flex items-baseline justify-between gap-2 mb-3">
                           <div className="text-2xl font-bold text-white">{kpi.value}</div>
                           <span className={`text-xs font-semibold flex items-center gap-1 ${kpi.trendUp ? 'text-emerald-400' : 'text-amber-400'}`}>
@@ -668,6 +722,7 @@ export default function Dashboard() {
                         <div className="h-1.5 bg-background rounded-full overflow-hidden">
                           <div className={`h-full w-3/4 rounded-full ${kpi.trendUp ? 'bg-gradient-to-r from-emerald-500 to-emerald-400' : 'bg-gradient-to-r from-amber-500 to-amber-400'}`}></div>
                         </div>
+                        <p className="text-[9px] text-white/30 mt-2 group-hover:text-blue-400/60 transition-colors text-right">Click for trend →</p>
                       </CardContent>
                     </Card>
                   ))}
@@ -1266,6 +1321,110 @@ export default function Dashboard() {
                   </button>
                 </div>
               </div>
+            );
+          })()}
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== KPI TREND DIALOG ========== */}
+      <Dialog open={!!selectedKpi} onOpenChange={(open) => !open && setSelectedKpi(null)}>
+        <DialogContent className="bg-card border-white/10 max-w-2xl max-h-[85vh] overflow-y-auto">
+          {selectedKpi && (() => {
+            const data = kpiHistoricalData[selectedKpi] || [];
+            const kpiInfo: Record<string, { value: string; trend: string; trendUp: boolean; unit: string; description: string }> = {
+              "Total Cost Savings": { value: "$2.4M", trend: "+18%", trendUp: true, unit: "$K", description: "Cumulative cost savings achieved through process improvements, automation, and operational efficiency gains." },
+              "Process Efficiency": { value: "87%", trend: "+12%", trendUp: true, unit: "%", description: "Overall process efficiency score measuring throughput, cycle time reduction, and resource utilisation." },
+              "Implementation Timeline": { value: "On Track", trend: "-5%", trendUp: false, unit: "% on-time", description: "Percentage of implementation milestones delivered on or ahead of schedule." },
+              "ROI Achievement": { value: "156%", trend: "+24%", trendUp: true, unit: "%", description: "Return on investment compared to business case projections and contracted targets." },
+            };
+            const info = kpiInfo[selectedKpi] || { value: "", trend: "", trendUp: true, unit: "", description: "" };
+            const latestValue = data[data.length - 1]?.value || 0;
+            const previousValue = data[data.length - 2]?.value || 0;
+            const monthChange = latestValue - previousValue;
+            const latestTarget = data[data.length - 1]?.target || 0;
+            const gapToTarget = latestValue - latestTarget;
+
+            return (
+              <>
+                <DialogHeader>
+                  <DialogTitle className="text-white flex items-center gap-3">
+                    {selectedKpi}
+                    <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${info.trendUp ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}`}>
+                      {info.trend}
+                    </span>
+                  </DialogTitle>
+                  <DialogDescription className="text-white/60">
+                    {info.description}
+                  </DialogDescription>
+                </DialogHeader>
+
+                <div className="grid grid-cols-3 gap-3 mt-4">
+                  <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
+                    <p className="text-[10px] font-bold text-white/50 uppercase">Current</p>
+                    <p className="text-lg font-bold text-white mt-1">{info.value}</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-background/40 border border-white/10">
+                    <p className="text-[10px] font-bold text-white/50 uppercase">Month Change</p>
+                    <p className={`text-lg font-bold mt-1 ${monthChange >= 0 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                      {monthChange >= 0 ? '+' : ''}{monthChange}{info.unit === '$K' ? 'K' : info.unit === '%' ? 'pp' : ''}
+                    </p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-background/40 border border-white/10">
+                    <p className="text-[10px] font-bold text-white/50 uppercase">vs Target</p>
+                    <p className={`text-lg font-bold mt-1 ${gapToTarget >= 0 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                      {gapToTarget >= 0 ? '+' : ''}{gapToTarget}{info.unit === '$K' ? 'K' : info.unit === '%' || info.unit === '% on-time' ? 'pp' : ''}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-4">
+                  <p className="text-xs font-semibold text-white/60 mb-3 uppercase tracking-wider">9-Month Historical Trend</p>
+                  <div className="bg-background/30 rounded-lg p-4 border border-white/10">
+                    <ResponsiveContainer width="100%" height={260}>
+                      <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                        <defs>
+                          <linearGradient id="kpiGradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
+                            <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.02} />
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                        <XAxis dataKey="month" tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 11 }} axisLine={{ stroke: 'rgba(255,255,255,0.1)' }} tickLine={false} />
+                        <YAxis tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 11 }} axisLine={{ stroke: 'rgba(255,255,255,0.1)' }} tickLine={false} width={45} />
+                        <Tooltip
+                          contentStyle={{ backgroundColor: 'hsl(270 30% 12%)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
+                          labelStyle={{ color: 'rgba(255,255,255,0.7)', fontWeight: 600 }}
+                          formatter={(value: number, name: string) => [
+                            `${info.unit === '$K' ? '$' + value + 'K' : value + (info.unit === '%' || info.unit === '% on-time' ? '%' : '')}`,
+                            name === 'value' ? 'Actual' : 'Target'
+                          ]}
+                        />
+                        <Area type="monotone" dataKey="value" stroke="#3b82f6" strokeWidth={2.5} fill="url(#kpiGradient)" dot={{ fill: '#3b82f6', strokeWidth: 0, r: 3 }} activeDot={{ r: 5, fill: '#3b82f6', stroke: '#fff', strokeWidth: 2 }} />
+                        <Line type="monotone" dataKey="target" stroke="#6b7280" strokeWidth={1.5} strokeDasharray="6 3" dot={false} />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <div className="flex items-center gap-6 mt-3 justify-center">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-0.5 bg-blue-500 rounded"></div>
+                      <span className="text-[10px] text-white/50">Actual</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-0.5 bg-gray-500 rounded" style={{ borderTop: '1.5px dashed #6b7280' }}></div>
+                      <span className="text-[10px] text-white/50">Target</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex gap-3 pt-4 border-t border-white/10 mt-2">
+                  <button
+                    onClick={() => setSelectedKpi(null)}
+                    className="flex-1 px-4 py-2 rounded-lg bg-background/60 hover:bg-background/80 text-white font-semibold transition-colors"
+                  >
+                    Close
+                  </button>
+                </div>
+              </>
             );
           })()}
         </DialogContent>
