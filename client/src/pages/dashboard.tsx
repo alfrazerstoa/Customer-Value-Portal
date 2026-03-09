@@ -32,7 +32,7 @@ const kpiMetrics = [
 
 const sections = [
   { id: "overview", label: "Overview", icon: BarChart3 },
-  { id: "kpis", label: "KPI's & Measures", icon: TrendingUp },
+  { id: "kpis", label: "Value Tracking", icon: TrendingUp },
   { id: "solutions", label: "Your Solution", icon: Zap },
   { id: "health", label: "Solution Health", icon: Target },
 ];
