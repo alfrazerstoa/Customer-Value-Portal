@@ -651,9 +651,14 @@ export default function Dashboard() {
                       ].map((service, idx) => (
                         <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors flex items-center justify-between">
                           <p className="text-sm font-semibold text-white">{service.name}</p>
-                          <button className="px-3 py-1.5 bg-primary hover:bg-primary/90 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap ml-3" data-testid={`button-launch-agent-${idx}`}>
-                            Launch Agent
-                          </button>
+                          <div className="flex gap-2">
+                            <button className="px-3 py-1.5 bg-primary hover:bg-primary/90 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap" data-testid={`button-launch-agent-${idx}`}>
+                              Launch Agent
+                            </button>
+                            <button className="px-3 py-1.5 bg-background/50 hover:bg-background/70 text-white font-semibold text-xs rounded-lg border border-white/10 transition-colors whitespace-nowrap" data-testid={`button-request-support-${idx}`}>
+                              Request Support
+                            </button>
+                          </div>
                         </div>
                       ))}
                     </CardContent>
