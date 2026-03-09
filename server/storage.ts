@@ -109,6 +109,10 @@ export class DatabaseStorage implements IStorage {
     return updated;
   }
 
+  async deleteAllProducts(): Promise<void> {
+    await db.delete(products);
+  }
+
   async getProducts(): Promise<Product[]> {
     return db.select().from(products);
   }

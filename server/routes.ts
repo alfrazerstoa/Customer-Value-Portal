@@ -112,8 +112,21 @@ export async function registerRoutes(
       storage.getProducts(),
       storage.getQuarterlyMetrics(),
     ]);
-    if (existingKpis.length > 0 && existingRecs.length > 0 && existingInits.length > 0 && existingProds.length > 0 && existingQm.length > 0) {
-      return res.json({ message: "Data already seeded" });
+    if (existingKpis.length > 0 && existingRecs.length > 0 && existingInits.length > 0 && existingQm.length > 0) {
+      if (existingProds.length > 0) {
+        await storage.deleteAllProducts();
+        const prods = [
+          { name: "Field Service Management", description: "End-to-end field service operations with scheduling, dispatch, and mobile workforce enablement", matched: "96%" },
+          { name: "Agentic Worker", description: "AI-driven autonomous agents that handle complex workflows and decision-making", matched: "91%" },
+          { name: "Connected Worker", description: "Real-time collaboration and connectivity for frontline teams with IoT integration", matched: "89%" },
+          { name: "Nexus Black", description: "Enterprise intelligence platform for predictive insights and strategic planning", matched: "93%" },
+          { name: "Copperleaf", description: "Asset investment planning and decision analytics for capital-intensive industries", matched: "87%" },
+          { name: "Embedded AI", description: "Native AI capabilities built into workflows for automation and smart recommendations", matched: "94%" },
+          { name: "Softeon", description: "Warehouse management and fulfilment optimisation with advanced logistics", matched: "85%" },
+        ];
+        for (const prod of prods) await storage.createProduct(prod);
+      }
+      return res.json({ message: "Data already seeded, products updated" });
     }
 
     const kpis = [
@@ -142,11 +155,15 @@ export async function registerRoutes(
     ];
     for (const init of inits) await storage.createInitiative(init);
 
+    await storage.deleteAllProducts();
     const prods = [
-      { name: "IFS Financials", description: "Advanced financial management & planning", matched: "95%" },
-      { name: "IFS Supply Chain", description: "Optimize procurement & inventory", matched: "88%" },
-      { name: "IFS Maintenance", description: "Predictive maintenance & asset mgmt", matched: "92%" },
-      { name: "IFS Planning", description: "Production & resource planning", matched: "85%" },
+      { name: "Field Service Management", description: "End-to-end field service operations with scheduling, dispatch, and mobile workforce enablement", matched: "96%" },
+      { name: "Agentic Worker", description: "AI-driven autonomous agents that handle complex workflows and decision-making", matched: "91%" },
+      { name: "Connected Worker", description: "Real-time collaboration and connectivity for frontline teams with IoT integration", matched: "89%" },
+      { name: "Nexus Black", description: "Enterprise intelligence platform for predictive insights and strategic planning", matched: "93%" },
+      { name: "Copperleaf", description: "Asset investment planning and decision analytics for capital-intensive industries", matched: "87%" },
+      { name: "Embedded AI", description: "Native AI capabilities built into workflows for automation and smart recommendations", matched: "94%" },
+      { name: "Softeon", description: "Warehouse management and fulfilment optimisation with advanced logistics", matched: "85%" },
     ];
     for (const prod of prods) await storage.createProduct(prod);
 
