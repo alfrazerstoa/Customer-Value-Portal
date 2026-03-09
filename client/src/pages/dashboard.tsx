@@ -42,6 +42,7 @@ export default function Dashboard() {
   const [outputType, setOutputType] = useState("memo");
   const [challengeAnalysisOpen, setChallengeAnalysisOpen] = useState(false);
   const [exploreOpportunitiesOpen, setExploreOpportunitiesOpen] = useState(false);
+  const [challengeText, setChallengeText] = useState("");
   const [currentMode, setCurrentMode] = useState("Implementation");
   const [selectedActivity, setSelectedActivity] = useState<string | null>(null);
   const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
@@ -118,6 +119,127 @@ export default function Dashboard() {
       case 'Rejected': case 'error': return <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" /></svg>;
       default: return null;
     }
+  };
+
+  const getChallengeAnalysis = (text: string) => {
+    const lower = text.toLowerCase();
+    const hasKeyword = (keywords: string[]) => keywords.some(k => lower.includes(k));
+
+    const costRelated = hasKeyword(["cost", "expense", "spend", "budget", "saving", "reduce", "cheaper", "price", "margin"]);
+    const operationsRelated = hasKeyword(["factory", "manufacturing", "production", "warehouse", "operations", "plant", "facility"]);
+    const supplyChainRelated = hasKeyword(["supply chain", "supplier", "procurement", "logistics", "inventory", "shipping", "delivery"]);
+    const efficiencyRelated = hasKeyword(["efficiency", "productivity", "performance", "slow", "bottleneck", "throughput", "capacity", "time"]);
+    const maintenanceRelated = hasKeyword(["maintenance", "downtime", "equipment", "asset", "breakdown", "repair"]);
+    const digitalRelated = hasKeyword(["digital", "automat", "ai", "analytics", "data", "report", "insight", "technology"]);
+    const qualityRelated = hasKeyword(["quality", "defect", "error", "compliance", "standard", "waste", "scrap"]);
+
+    const metrics: { metric: string; current: string; benchmark: string; gap: string }[] = [];
+    const hypotheses: { title: string; description: string; confidence: string }[] = [];
+    const nextSteps: { action: string; owner: string; timeline: string; impact: string }[] = [];
+
+    if (costRelated || operationsRelated) {
+      metrics.push(
+        { metric: "Operating Cost per Unit", current: "$12.40", benchmark: "$9.80 (industry avg)", gap: "26.5% above benchmark" },
+        { metric: "Labour Cost Ratio", current: "34%", benchmark: "28% (best-in-class)", gap: "6pp overhead" },
+        { metric: "Energy Cost per sqft", current: "$4.80", benchmark: "$3.60 (comparable sites)", gap: "33% above peers" },
+      );
+      hypotheses.push(
+        { title: "Manual processes driving labour cost overhead", description: "Data shows 67% of warehouse operations remain manual vs 35% industry average. Automating pick-pack-ship and invoice processing could reduce labour costs by 15-20%.", confidence: "High" },
+        { title: "Energy inefficiency from legacy equipment", description: "Facilities running equipment older than 8 years show 33% higher energy consumption. Targeted upgrades on top-10 energy consumers could yield significant savings.", confidence: "Medium" },
+      );
+      nextSteps.push(
+        { action: "Run Process Automation Assessment on warehouse operations", owner: "Operations Lead", timeline: "2 weeks", impact: "Identifies $180-240K annual savings potential" },
+        { action: "Commission Energy Audit for top 3 facilities", owner: "Facilities Manager", timeline: "4 weeks", impact: "Quantifies $90-120K energy reduction" },
+        { action: "Review supplier contracts due for renewal in next 90 days", owner: "Procurement", timeline: "1 week", impact: "Renegotiation window for 12% of spend" },
+      );
+    }
+
+    if (supplyChainRelated) {
+      metrics.push(
+        { metric: "Supplier On-time Delivery", current: "78%", benchmark: "92% (top quartile)", gap: "14pp below target" },
+        { metric: "Inventory Carrying Cost", current: "$2.1M/yr", benchmark: "$1.4M (optimised)", gap: "$700K excess" },
+        { metric: "Order Consolidation Rate", current: "23%", benchmark: "65% (best practice)", gap: "42pp improvement potential" },
+      );
+      hypotheses.push(
+        { title: "Fragmented ordering creating excess logistics costs", description: "23% of purchase orders go to the same suppliers within 48 hours. Consolidation rules could reduce freight costs by 12-18% and improve supplier terms.", confidence: "High" },
+        { title: "Safety stock levels not calibrated to demand variability", description: "Static safety stock settings across all SKUs suggest over-stocking of stable items and under-stocking of volatile ones. Demand-driven MRP could free $300-500K in working capital.", confidence: "Medium" },
+      );
+      nextSteps.push(
+        { action: "Activate order consolidation rules in IFS Supply Chain", owner: "Procurement Lead", timeline: "1 week", impact: "12-18% freight cost reduction" },
+        { action: "Implement demand-driven safety stock model for A-class items", owner: "Supply Chain Analyst", timeline: "3 weeks", impact: "$300-500K working capital freed" },
+        { action: "Set up supplier scorecard with automated KPI tracking", owner: "Vendor Manager", timeline: "2 weeks", impact: "Visibility to drive OTD from 78% to 90%+" },
+      );
+    }
+
+    if (efficiencyRelated || digitalRelated) {
+      metrics.push(
+        { metric: "Process Cycle Time (avg)", current: "4.2 days", benchmark: "2.1 days (top quartile)", gap: "100% slower" },
+        { metric: "Automation Coverage", current: "34%", benchmark: "72% (digitally mature)", gap: "38pp gap" },
+        { metric: "Report Generation Time", current: "24 hours (batch)", benchmark: "Real-time", gap: "No live visibility" },
+      );
+      hypotheses.push(
+        { title: "Batch reporting masking actionable trends", description: "System generates 15K+ data points daily but only batch reports are configured. Real-time dashboards would surface anomalies 24 hours earlier, enabling faster corrective action.", confidence: "High" },
+        { title: "Approval bottlenecks extending cycle times", description: "Average approval cycle is 3.2 days with 78% of approvers not using mobile access. Enabling mobile approvals could cut cycle time to under 1 day.", confidence: "High" },
+      );
+      nextSteps.push(
+        { action: "Enable real-time streaming connectors for top 5 KPIs", owner: "IT / Analytics", timeline: "1 week", impact: "24-hour faster anomaly detection" },
+        { action: "Deploy mobile approval workflows for management team", owner: "IT Admin", timeline: "3 days", impact: "Reduce approval cycle from 3.2 days to <1 day" },
+        { action: "Schedule automation opportunity mapping workshop", owner: "Process Owner", timeline: "2 weeks", impact: "Identify 15-20 automatable workflows" },
+      );
+    }
+
+    if (maintenanceRelated) {
+      metrics.push(
+        { metric: "Unplanned Downtime", current: "8.2%", benchmark: "3.5% (world-class)", gap: "4.7pp excess" },
+        { metric: "MTBF (Mean Time Between Failures)", current: "340 hrs", benchmark: "720 hrs (target)", gap: "53% below target" },
+        { metric: "Maintenance Cost per Asset", current: "$18,400/yr", benchmark: "$12,200 (benchmark)", gap: "51% premium" },
+      );
+      hypotheses.push(
+        { title: "Reactive maintenance culture driving excess costs", description: "62% of work orders are reactive (break-fix). Shifting to condition-based maintenance using existing IoT sensor data could prevent 40% of unplanned failures.", confidence: "High" },
+        { title: "Critical spares inventory misaligned with failure patterns", description: "Top-10 failure modes account for 68% of downtime but spare parts availability for these items is only 45%. Targeted stocking would improve MTTR significantly.", confidence: "Medium" },
+      );
+      nextSteps.push(
+        { action: "Connect IoT sensor feeds to IFS Maintenance predictive module", owner: "Maintenance Engineer", timeline: "2 weeks", impact: "40% reduction in unplanned downtime" },
+        { action: "Realign critical spares inventory to top-10 failure modes", owner: "Maintenance Planner", timeline: "1 week", impact: "Improve MTTR by 35%" },
+        { action: "Set up automated work order generation for predicted failures", owner: "IT / Maintenance", timeline: "3 weeks", impact: "Shift from 62% reactive to 70% planned" },
+      );
+    }
+
+    if (qualityRelated) {
+      metrics.push(
+        { metric: "First Pass Yield", current: "91.2%", benchmark: "97.5% (six sigma)", gap: "6.3pp defect rate" },
+        { metric: "Cost of Quality", current: "4.8% of revenue", benchmark: "2.5% (benchmark)", gap: "2.3pp excess" },
+        { metric: "Customer Returns Rate", current: "3.1%", benchmark: "1.2% (industry avg)", gap: "2.6x higher" },
+      );
+      hypotheses.push(
+        { title: "Inspection gaps at process transition points", description: "Defect analysis shows 72% of quality escapes occur at hand-off between production stages. Inline automated checks at transition points could catch issues 3x faster.", confidence: "High" },
+        { title: "Supplier quality variability not being caught upstream", description: "Incoming material rejection rate varies 8-35% across suppliers but only 40% of incoming lots receive inspection. Risk-based inspection strategy needed.", confidence: "Medium" },
+      );
+      nextSteps.push(
+        { action: "Implement inline quality checks at top-3 process transition points", owner: "Quality Manager", timeline: "3 weeks", impact: "Reduce escapes by 50-60%" },
+        { action: "Deploy risk-based supplier inspection using quality history data", owner: "Quality Engineer", timeline: "2 weeks", impact: "Catch 80% of incoming defects" },
+        { action: "Set up automated non-conformance trending and alerts", owner: "Quality Analyst", timeline: "1 week", impact: "Early warning on emerging quality issues" },
+      );
+    }
+
+    if (metrics.length === 0) {
+      metrics.push(
+        { metric: "Overall Health Score", current: "87%", benchmark: "95% (target)", gap: "8pp below target" },
+        { metric: "Feature Adoption Rate", current: "72%", benchmark: "90% (best-in-class)", gap: "18pp underutilised" },
+        { metric: "Active Users Engagement", current: "2,847", benchmark: "3,500 (licenced)", gap: "19% not engaged" },
+      );
+      hypotheses.push(
+        { title: "Underutilised platform features limiting ROI", description: "Only 72% adoption suggests key modules are not being used to their full potential. A targeted enablement programme for low-adoption features could drive significant incremental value.", confidence: "High" },
+        { title: "User engagement drop-off after initial onboarding", description: "Engagement data suggests a 19% user base is inactive. Re-engagement campaigns and role-specific training could reactivate dormant users and increase value realisation.", confidence: "Medium" },
+      );
+      nextSteps.push(
+        { action: "Run feature adoption gap analysis across all modules", owner: "Customer Success", timeline: "1 week", impact: "Identify top-5 underused features with highest value" },
+        { action: "Design targeted training programme for low-adoption areas", owner: "Enablement Lead", timeline: "2 weeks", impact: "Drive adoption from 72% to 85%+" },
+        { action: "Schedule strategic business review with stakeholders", owner: "Account Manager", timeline: "1 week", impact: "Align platform usage with business priorities" },
+      );
+    }
+
+    return { metrics, hypotheses, nextSteps };
   };
 
   const recStatusToLegacy = (status: string) => {
@@ -465,6 +587,8 @@ export default function Dashboard() {
                   <label className="block text-sm font-semibold text-white mb-2">What business challenge are you facing?</label>
                   <textarea 
                     placeholder="e.g., I need to reduce the cost of my factory operations in Eastern Europe. Identify opportunities for me to look at..."
+                    value={challengeText}
+                    onChange={(e) => setChallengeText(e.target.value)}
                     className="w-full px-4 py-3 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
                     rows={3}
                     data-testid="textarea-value-question"
@@ -992,131 +1116,124 @@ export default function Dashboard() {
 
       {/* ========== CHALLENGE ANALYSIS DIALOG ========== */}
       <Dialog open={challengeAnalysisOpen} onOpenChange={setChallengeAnalysisOpen}>
-        <DialogContent className="bg-card border-white/10 max-w-2xl max-h-[80vh] overflow-y-auto">
+        <DialogContent className="bg-card border-white/10 max-w-3xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-white">Challenge Analysis & Recommendations</DialogTitle>
+            <DialogTitle className="text-white">Challenge Analysis</DialogTitle>
             <DialogDescription className="text-white/60">
-              Based on your data and industry best practices, here are the recommended solutions and actions
+              {challengeText ? (
+                <span>Analysing: <em className="text-blue-400">"{challengeText.length > 120 ? challengeText.slice(0, 120) + '...' : challengeText}"</em></span>
+              ) : (
+                "Based on your system data and industry best practices"
+              )}
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-6 mt-4">
-            <div>
-              <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-primary"></div>
-                Your System Data Insights
-              </h4>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {[
-                  { title: "Cost Variance in Eastern Region", insight: "23% higher operating costs vs. baseline", action: "Investigate supply chain" },
-                  { title: "Workforce Productivity Gap", insight: "15% below industry benchmark", action: "Process optimization" },
-                  { title: "Equipment Downtime", insight: "8.2% utilization loss annually", action: "Maintenance planning" },
-                  { title: "Energy Consumption", insight: "12% above comparable facilities", action: "Efficiency audit" },
-                ].map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-lg bg-primary/10 border border-primary/30">
-                    <p className="text-xs font-semibold text-white mb-1">{item.title}</p>
-                    <p className="text-[10px] text-primary mb-2">{item.insight}</p>
-                    <p className="text-[10px] text-white/60">→ {item.action}</p>
+          {(() => {
+            const analysis = getChallengeAnalysis(challengeText);
+            return (
+              <div className="space-y-6 mt-4">
+                <div>
+                  <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-blue-500"></div>
+                    Relevant Metrics From Your System
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    {analysis.metrics.map((m, idx) => (
+                      <div key={idx} className="p-3 rounded-lg bg-blue-500/5 border border-blue-500/20">
+                        <p className="text-[10px] font-bold text-white/50 uppercase mb-1">{m.metric}</p>
+                        <div className="flex items-baseline gap-2 mb-2">
+                          <p className="text-lg font-bold text-white">{m.current}</p>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-1.5">
+                            <div className="w-1.5 h-1.5 rounded-full bg-white/30"></div>
+                            <p className="text-[10px] text-white/50">Benchmark: {m.benchmark}</p>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <div className="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                            <p className="text-[10px] text-amber-400 font-semibold">{m.gap}</p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
+                </div>
 
-            <div>
-              <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-                Industry Best Practice Solutions
-              </h4>
-              <div className="space-y-2">
-                {[
-                  { 
-                    title: "Lean Manufacturing & Process Optimization", 
-                    description: "Reduce waste by 25-35% through systematic process review and automation",
-                    impact: "Est. 18-25% cost reduction",
-                    timeline: "3-6 months"
-                  },
-                  { 
-                    title: "Predictive Maintenance Program", 
-                    description: "Deploy IoT sensors and AI-driven maintenance scheduling to reduce downtime",
-                    impact: "Est. 10-15% availability improvement",
-                    timeline: "4-8 weeks implementation"
-                  },
-                  { 
-                    title: "Supply Chain Network Optimization", 
-                    description: "Restructure supplier relationships and logistics routes for regional facilities",
-                    impact: "Est. 12-18% logistics cost savings",
-                    timeline: "6-12 months"
-                  },
-                  { 
-                    title: "Energy Efficiency & Sustainability", 
-                    description: "LED upgrades, HVAC optimization, and renewable energy integration",
-                    impact: "Est. 15-20% energy cost reduction",
-                    timeline: "3-9 months"
-                  },
-                ].map((solution, idx) => (
-                  <div key={idx} className="p-4 rounded-lg bg-background/40 border border-white/10 hover:border-emerald-500/30 transition-colors">
-                    <div className="flex items-start justify-between mb-2">
-                      <div>
-                        <p className="text-sm font-semibold text-white">{solution.title}</p>
-                        <p className="text-xs text-white/60 mt-1">{solution.description}</p>
+                <div>
+                  <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
+                    Hypotheses Based on Industry Best Practice
+                  </h4>
+                  <div className="space-y-3">
+                    {analysis.hypotheses.map((h, idx) => (
+                      <div key={idx} className="p-4 rounded-lg bg-emerald-500/5 border border-emerald-500/20 hover:border-emerald-500/40 transition-colors">
+                        <div className="flex items-start justify-between mb-2">
+                          <p className="text-sm font-semibold text-white flex-1">{h.title}</p>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ml-2 whitespace-nowrap ${
+                            h.confidence === 'High' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'
+                          }`}>
+                            {h.confidence} confidence
+                          </span>
+                        </div>
+                        <p className="text-xs text-white/70 leading-relaxed">{h.description}</p>
                       </div>
-                    </div>
-                    <div className="flex flex-wrap gap-3 mt-3 pt-3 border-t border-white/10">
-                      <div>
-                        <p className="text-[10px] text-white/50 uppercase font-bold">Impact</p>
-                        <p className="text-xs text-emerald-400 font-semibold">{solution.impact}</p>
-                      </div>
-                      <div>
-                        <p className="text-[10px] text-white/50 uppercase font-bold">Timeline</p>
-                        <p className="text-xs text-white/80 font-semibold">{solution.timeline}</p>
-                      </div>
-                    </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
+                </div>
 
-            <div>
-              <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-blue-500"></div>
-                Next Steps
-              </h4>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <button className="p-3 rounded-lg bg-blue-500/20 border border-blue-500/40 hover:border-blue-500/60 transition-colors text-left" data-testid="action-schedule-workshop">
-                  <p className="text-sm font-semibold text-white mb-1">Schedule Workshop</p>
-                  <p className="text-[10px] text-white/60">Deep-dive session with our specialists</p>
-                </button>
-                <button className="p-3 rounded-lg bg-primary/20 border border-primary/40 hover:border-primary/60 transition-colors text-left" data-testid="action-create-roadmap">
-                  <p className="text-sm font-semibold text-white mb-1">Create Custom Roadmap</p>
-                  <p className="text-[10px] text-white/60">Tailored implementation plan for your challenges</p>
-                </button>
-                <button className="p-3 rounded-lg bg-emerald-500/20 border border-emerald-500/40 hover:border-emerald-500/60 transition-colors text-left" data-testid="action-detailed-analysis">
-                  <p className="text-sm font-semibold text-white mb-1">Detailed Analysis Report</p>
-                  <p className="text-[10px] text-white/60">Full financial and operational impact analysis</p>
-                </button>
-                <button className="p-3 rounded-lg bg-amber-500/20 border border-amber-500/40 hover:border-amber-500/60 transition-colors text-left" data-testid="action-request-specialist">
-                  <p className="text-sm font-semibold text-white mb-1">Request Specialist Review</p>
-                  <p className="text-[10px] text-white/60">Connect with industry experts in your domain</p>
-                </button>
-              </div>
-            </div>
+                <div>
+                  <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-blue-500"></div>
+                    Proposed Next Steps
+                  </h4>
+                  <div className="space-y-2">
+                    {analysis.nextSteps.map((step, idx) => (
+                      <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-blue-500/30 transition-colors">
+                        <div className="flex items-start gap-3">
+                          <div className="w-6 h-6 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="text-[10px] font-bold text-white">{idx + 1}</span>
+                          </div>
+                          <div className="flex-1">
+                            <p className="text-sm font-semibold text-white mb-1">{step.action}</p>
+                            <div className="flex flex-wrap gap-x-4 gap-y-1">
+                              <div>
+                                <span className="text-[10px] text-white/40 font-bold">OWNER: </span>
+                                <span className="text-[10px] text-white/70">{step.owner}</span>
+                              </div>
+                              <div>
+                                <span className="text-[10px] text-white/40 font-bold">TIMELINE: </span>
+                                <span className="text-[10px] text-white/70">{step.timeline}</span>
+                              </div>
+                              <div>
+                                <span className="text-[10px] text-white/40 font-bold">IMPACT: </span>
+                                <span className="text-[10px] text-emerald-400 font-semibold">{step.impact}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
 
-            <div className="flex gap-3 pt-4 border-t border-white/10">
-              <button
-                onClick={() => setChallengeAnalysisOpen(false)}
-                className="flex-1 px-4 py-2 rounded-lg bg-background/60 hover:bg-background/80 text-white font-semibold transition-colors"
-              >
-                Close
-              </button>
-              <button
-                onClick={() => setChallengeAnalysisOpen(false)}
-                className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-colors shadow-lg"
-                data-testid="button-contact-support"
-              >
-                Contact Support
-              </button>
-            </div>
-          </div>
+                <div className="flex gap-3 pt-4 border-t border-white/10">
+                  <button
+                    onClick={() => setChallengeAnalysisOpen(false)}
+                    className="flex-1 px-4 py-2 rounded-lg bg-background/60 hover:bg-background/80 text-white font-semibold transition-colors"
+                  >
+                    Close
+                  </button>
+                  <button
+                    onClick={() => setChallengeAnalysisOpen(false)}
+                    className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-colors shadow-lg"
+                    data-testid="button-request-specialist-review"
+                  >
+                    Request Specialist Review
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
         </DialogContent>
       </Dialog>
 
