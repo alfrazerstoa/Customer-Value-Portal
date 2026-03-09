@@ -61,6 +61,7 @@ export default function Dashboard() {
   const [challengeAnalysisOpen, setChallengeAnalysisOpen] = useState(false);
   const [currentMode, setCurrentMode] = useState("Implementation");
   const [selectedActivity, setSelectedActivity] = useState(null);
+  const [selectedRecommendation, setSelectedRecommendation] = useState(null);
 
   const getStatusColor = (status: string) => {
     switch(status) {
@@ -567,123 +568,222 @@ export default function Dashboard() {
 
           {/* ========== YOUR SOLUTION SECTION ========== */}
           {activeSection === 'solutions' && (
-            <div className="space-y-6">
-              {/* Current Mode Toggle */}
-              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
-                  <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
-                </div>
-                <CardContent className="p-6">
-                  <div className="flex gap-3 mb-6">
-                    {["Implementation", "Upgrade", "Optimisation"].map((mode) => (
-                      <button
-                        key={mode}
-                        onClick={() => setCurrentMode(mode)}
-                        className={`flex-1 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all ${
-                          currentMode === mode
-                            ? 'bg-primary text-white shadow-lg'
-                            : 'bg-background/50 text-white/70 border border-white/10 hover:border-white/20'
-                        }`}
-                        data-testid={`button-mode-${mode.toLowerCase()}`}
-                      >
-                        {mode}
-                      </button>
-                    ))}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* LEFT COLUMN - Current Mode & Activities */}
+              <div className="lg:col-span-1 space-y-6">
+                {/* Current Mode Toggle */}
+                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
                   </div>
-
-                  <div className="space-y-4">
-                    <div>
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="text-sm font-medium text-white">Progress</span>
-                        <span className="text-xs font-semibold text-primary">40% Complete</span>
-                      </div>
-                      <div className="relative h-8 bg-background rounded-full overflow-hidden">
-                        <div className="h-full w-[40%] bg-gradient-to-r from-primary to-blue-500 rounded-r-full shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)]"></div>
-                      </div>
+                  <CardContent className="p-6">
+                    <div className="flex gap-3 mb-6">
+                      {["Implementation", "Upgrade", "Optimisation"].map((mode) => (
+                        <button
+                          key={mode}
+                          onClick={() => setCurrentMode(mode)}
+                          className={`flex-1 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all ${
+                            currentMode === mode
+                              ? 'bg-primary text-white shadow-lg'
+                              : 'bg-background/50 text-white/70 border border-white/10 hover:border-white/20'
+                          }`}
+                          data-testid={`button-mode-${mode.toLowerCase()}`}
+                        >
+                          {mode}
+                        </button>
+                      ))}
                     </div>
 
-                    <div className="pt-4 border-t border-white/10">
-                      <p className="text-xs font-semibold text-white/80 uppercase mb-3">Stage</p>
-                      <div className="p-3 bg-primary/20 border border-primary/30 rounded">
-                        <p className="text-sm font-medium text-white">Discovery & Analysis</p>
+                    <div className="space-y-4">
+                      <div>
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-sm font-medium text-white">Progress</span>
+                          <span className="text-xs font-semibold text-primary">40% Complete</span>
+                        </div>
+                        <div className="relative h-8 bg-background rounded-full overflow-hidden">
+                          <div className="h-full w-[40%] bg-gradient-to-r from-primary to-blue-500 rounded-r-full shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)]"></div>
+                        </div>
+                      </div>
+
+                      <div className="pt-4 border-t border-white/10">
+                        <p className="text-xs font-semibold text-white/80 uppercase mb-3">Stage</p>
+                        <div className="p-3 bg-primary/20 border border-primary/30 rounded">
+                          <p className="text-sm font-medium text-white">Discovery & Analysis</p>
+                        </div>
+                      </div>
+
+                      <div className="pt-4 border-t border-white/10">
+                        <p className="text-xs font-semibold text-white/80 uppercase mb-3">Ongoing Activities</p>
+                        <div className="space-y-2">
+                          {["Define Prototype", "Define Migration Approach", "Business Specifications"].map((activity) => (
+                            <button
+                              key={activity}
+                              onClick={() => setSelectedActivity(selectedActivity === activity ? null : activity)}
+                              className={`w-full text-left p-3 rounded-lg transition-all ${
+                                selectedActivity === activity
+                                  ? 'bg-primary/30 border border-primary/60'
+                                  : 'bg-background/50 border border-white/10 hover:border-primary/30'
+                              }`}
+                              data-testid={`button-activity-${activity.toLowerCase().replace(' ', '-')}`}
+                            >
+                              <p className="text-sm font-medium text-white">{activity}</p>
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     </div>
+                  </CardContent>
+                </Card>
 
-                    <div className="pt-4 border-t border-white/10">
-                      <p className="text-xs font-semibold text-white/80 uppercase mb-3">Ongoing Activities</p>
-                      <div className="space-y-2">
-                        {["Define Prototype", "Define Migration Approach", "Business Specifications"].map((activity) => (
+                {/* Recommended Services - Shows when activity is selected */}
+                {selectedActivity && (
+                  <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                    <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                      <h3 className="text-sm font-semibold text-white tracking-wide">Recommended Services & Agents</h3>
+                    </div>
+                    <CardContent className="p-4 space-y-3">
+                      {[
+                        { name: "Solutions Architect", role: "Design system architecture", availability: "Available" },
+                        { name: "Implementation Specialist", role: "Guide implementation process", availability: "Available" },
+                        { name: "Process Optimization Service", role: "Streamline workflows", availability: "This week" },
+                        { name: "Training & Enablement", role: "Prepare team for go-live", availability: "Scheduled" },
+                      ].map((service, idx) => (
+                        <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors">
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <p className="text-sm font-semibold text-white">{service.name}</p>
+                              <p className="text-xs text-white/60 mt-1">{service.role}</p>
+                            </div>
+                            <span className="text-[10px] font-semibold text-emerald-400">{service.availability}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* Explore Our Products */}
+                <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
+                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
+                  </div>
+                  <CardContent className="p-4">
+                    <p className="text-xs text-white/60 mb-4">Based on your business needs and current system data, we recommend:</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {[
+                        { name: "IFS Financials", description: "Advanced financial management & planning", matched: "95%" },
+                        { name: "IFS Supply Chain", description: "Optimize procurement & inventory", matched: "88%" },
+                        { name: "IFS Maintenance", description: "Predictive maintenance & asset mgmt", matched: "92%" },
+                        { name: "IFS Planning", description: "Production & resource planning", matched: "85%" },
+                      ].map((product, idx) => (
+                        <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-blue-400/50 transition-colors">
+                          <div className="flex items-start justify-between mb-2">
+                            <p className="text-sm font-semibold text-white">{product.name}</p>
+                            <span className="text-[10px] font-bold text-blue-400">{product.matched}</span>
+                          </div>
+                          <p className="text-xs text-white/60">{product.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* RIGHT COLUMN - Recommendations Tracker */}
+              <div className="lg:col-span-2">
+                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg h-full">
+                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Recommendations Tracker</h3>
+                  </div>
+                  <CardContent className="p-4">
+                    {selectedRecommendation ? (
+                      <div>
+                        <button
+                          onClick={() => setSelectedRecommendation(null)}
+                          className="mb-4 text-primary hover:text-primary/80 font-semibold text-sm transition-colors"
+                          data-testid="button-back-recommendations"
+                        >
+                          ← Back to List
+                        </button>
+                        <div className="space-y-4">
+                          <div>
+                            <h4 className="text-lg font-semibold text-white mb-2">{selectedRecommendation.title}</h4>
+                            <div className="flex items-center gap-2 mb-4">
+                              <div className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                                selectedRecommendation.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-400' :
+                                selectedRecommendation.status === 'In review' ? 'bg-amber-500/20 text-amber-400' :
+                                'bg-red-500/20 text-red-400'
+                              }`}>
+                                {selectedRecommendation.status}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3 pt-4 border-t border-white/10">
+                            <div>
+                              <p className="text-xs font-semibold text-white/60 uppercase mb-2">Description</p>
+                              <p className="text-sm text-white/80">{selectedRecommendation.description}</p>
+                            </div>
+                            <div>
+                              <p className="text-xs font-semibold text-white/60 uppercase mb-2">Impact</p>
+                              <p className="text-sm text-emerald-400 font-semibold">{selectedRecommendation.impact}</p>
+                            </div>
+                            <div>
+                              <p className="text-xs font-semibold text-white/60 uppercase mb-2">Timeline</p>
+                              <p className="text-sm text-white/80">{selectedRecommendation.timeline}</p>
+                            </div>
+                            <div>
+                              <p className="text-xs font-semibold text-white/60 uppercase mb-2">Owner</p>
+                              <p className="text-sm text-white/80">{selectedRecommendation.owner}</p>
+                            </div>
+                          </div>
+
+                          <div className="pt-4 border-t border-white/10 space-y-2">
+                            <button className="w-full px-4 py-2.5 bg-primary hover:bg-primary/90 text-white font-semibold rounded-lg transition-colors" data-testid="button-approve-recommendation">
+                              Approve Recommendation
+                            </button>
+                            <button className="w-full px-4 py-2.5 bg-background/50 hover:bg-background/60 text-white font-semibold rounded-lg border border-white/10 transition-colors" data-testid="button-request-changes">
+                              Request Changes
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-3 max-h-[600px] overflow-y-auto">
+                        {[
+                          { id: 1, title: "Process Automation Initiative", status: "In review", stage: "Planned", description: "Automate warehouse operations", impact: "20% efficiency gain", timeline: "Q2 2026", owner: "Jane Smith" },
+                          { id: 2, title: "Cloud Infrastructure Migration", status: "Accepted", stage: "In Progress", description: "Move to cloud-native architecture", impact: "30% cost reduction", timeline: "Q1-Q3 2026", owner: "David Lee" },
+                          { id: 3, title: "Real-time Analytics Platform", status: "In review", stage: "Planned", description: "Implement advanced analytics", impact: "Better insights", timeline: "Q3 2026", owner: "Sarah Johnson" },
+                          { id: 4, title: "Supply Chain Optimization", status: "Accepted", stage: "In Progress", description: "Optimize supplier network", impact: "15% cost reduction", timeline: "Q2-Q4 2026", owner: "Michael Brown" },
+                          { id: 5, title: "Customer Portal Redesign", status: "Rejected", stage: "Planned", description: "Modern UI/UX overhaul", impact: "Better UX", timeline: "Postponed", owner: "Emily Davis" },
+                        ].map((rec) => (
                           <button
-                            key={activity}
-                            onClick={() => setSelectedActivity(selectedActivity === activity ? null : activity)}
-                            className={`w-full text-left p-3 rounded-lg transition-all ${
-                              selectedActivity === activity
-                                ? 'bg-primary/30 border border-primary/60'
-                                : 'bg-background/50 border border-white/10 hover:border-primary/30'
-                            }`}
-                            data-testid={`button-activity-${activity.toLowerCase().replace(' ', '-')}`}
+                            key={rec.id}
+                            onClick={() => setSelectedRecommendation(rec)}
+                            className="w-full p-3 rounded-lg bg-background/50 border border-white/10 hover:border-primary/50 transition-all text-left hover:bg-background/70"
+                            data-testid={`card-recommendation-tracker-${rec.id}`}
                           >
-                            <p className="text-sm font-medium text-white">{activity}</p>
+                            <div className="flex items-start justify-between mb-2">
+                              <div className="flex-1">
+                                <p className="text-sm font-semibold text-white">{rec.title}</p>
+                                <p className="text-xs text-white/60 mt-1">{rec.stage}</p>
+                              </div>
+                              <div className={`px-2 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap ml-2 ${
+                                rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-400' :
+                                rec.status === 'In review' ? 'bg-amber-500/20 text-amber-400' :
+                                'bg-red-500/20 text-red-400'
+                              }`}>
+                                {rec.status}
+                              </div>
+                            </div>
+                            <p className="text-[10px] text-primary hover:text-primary/80 transition-colors">View Details →</p>
                           </button>
                         ))}
                       </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Recommended Services - Shows when activity is selected */}
-              {selectedActivity && (
-                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
-                    <h3 className="text-sm font-semibold text-white tracking-wide">Recommended Services & Agents</h3>
-                  </div>
-                  <CardContent className="p-4 space-y-3">
-                    {[
-                      { name: "Solutions Architect", role: "Design system architecture", availability: "Available" },
-                      { name: "Implementation Specialist", role: "Guide implementation process", availability: "Available" },
-                      { name: "Process Optimization Service", role: "Streamline workflows", availability: "This week" },
-                      { name: "Training & Enablement", role: "Prepare team for go-live", availability: "Scheduled" },
-                    ].map((service, idx) => (
-                      <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors">
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <p className="text-sm font-semibold text-white">{service.name}</p>
-                            <p className="text-xs text-white/60 mt-1">{service.role}</p>
-                          </div>
-                          <span className="text-[10px] font-semibold text-emerald-400">{service.availability}</span>
-                        </div>
-                      </div>
-                    ))}
+                    )}
                   </CardContent>
                 </Card>
-              )}
-
-              {/* Explore Our Products */}
-              <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
-                <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
-                  <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
-                </div>
-                <CardContent className="p-4">
-                  <p className="text-xs text-white/60 mb-4">Based on your business needs and current system data, we recommend:</p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {[
-                      { name: "IFS Financials", description: "Advanced financial management & planning", matched: "95%" },
-                      { name: "IFS Supply Chain", description: "Optimize procurement & inventory", matched: "88%" },
-                      { name: "IFS Maintenance", description: "Predictive maintenance & asset mgmt", matched: "92%" },
-                      { name: "IFS Planning", description: "Production & resource planning", matched: "85%" },
-                    ].map((product, idx) => (
-                      <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-blue-400/50 transition-colors">
-                        <div className="flex items-start justify-between mb-2">
-                          <p className="text-sm font-semibold text-white">{product.name}</p>
-                          <span className="text-[10px] font-bold text-blue-400">{product.matched}</span>
-                        </div>
-                        <p className="text-xs text-white/60">{product.description}</p>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+              </div>
             </div>
           )}
 
