@@ -63,6 +63,7 @@ export default function Dashboard() {
   const [selectedActivity, setSelectedActivity] = useState(null);
   const [selectedRecommendation, setSelectedRecommendation] = useState(null);
   const [recommendationSearch, setRecommendationSearch] = useState("");
+  const [supportSearch, setSupportSearch] = useState("");
 
   const getStatusColor = (status: string) => {
     switch(status) {
@@ -570,6 +571,16 @@ export default function Dashboard() {
           {/* ========== YOUR SOLUTION SECTION ========== */}
           {activeSection === 'solutions' && (
             <div className="space-y-6">
+            {/* Support Search Bar */}
+            <input
+              type="text"
+              placeholder="How would you like support?"
+              value={supportSearch}
+              onChange={(e) => setSupportSearch(e.target.value)}
+              className="w-full px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
+              data-testid="input-support-search"
+            />
+
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* LEFT COLUMN - Current Mode & Activities */}
               <div className="space-y-6">
@@ -822,31 +833,6 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Explore Our Products - Full Width */}
-            <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg mt-6">
-              <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
-                <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
-              </div>
-              <CardContent className="p-4">
-                <p className="text-xs text-white/60 mb-4">Based on your business needs and current system data, we recommend:</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {[
-                    { name: "IFS Financials", description: "Advanced financial management & planning", matched: "95%" },
-                    { name: "IFS Supply Chain", description: "Optimize procurement & inventory", matched: "88%" },
-                    { name: "IFS Maintenance", description: "Predictive maintenance & asset mgmt", matched: "92%" },
-                    { name: "IFS Planning", description: "Production & resource planning", matched: "85%" },
-                  ].map((product, idx) => (
-                    <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-blue-400/50 transition-colors">
-                      <div className="flex items-start justify-between mb-2">
-                        <p className="text-sm font-semibold text-white">{product.name}</p>
-                        <span className="text-[10px] font-bold text-blue-400">{product.matched}</span>
-                      </div>
-                      <p className="text-xs text-white/60">{product.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
             </div>
           )}
 
@@ -914,6 +900,32 @@ export default function Dashboard() {
                 </CardContent>
               </Card>
             </div>
+
+            {/* Explore Our Products - Full Width */}
+            <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg mt-6">
+              <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
+              </div>
+              <CardContent className="p-4">
+                <p className="text-xs text-white/60 mb-4">Based on your business needs and current system data, we recommend:</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {[
+                    { name: "IFS Financials", description: "Advanced financial management & planning", matched: "95%" },
+                    { name: "IFS Supply Chain", description: "Optimize procurement & inventory", matched: "88%" },
+                    { name: "IFS Maintenance", description: "Predictive maintenance & asset mgmt", matched: "92%" },
+                    { name: "IFS Planning", description: "Production & resource planning", matched: "85%" },
+                  ].map((product, idx) => (
+                    <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-blue-400/50 transition-colors">
+                      <div className="flex items-start justify-between mb-2">
+                        <p className="text-sm font-semibold text-white">{product.name}</p>
+                        <span className="text-[10px] font-bold text-blue-400">{product.matched}</span>
+                      </div>
+                      <p className="text-xs text-white/60">{product.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
           )}
 
         </div>
