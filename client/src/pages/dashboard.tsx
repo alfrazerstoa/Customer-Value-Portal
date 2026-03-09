@@ -569,6 +569,7 @@ export default function Dashboard() {
 
           {/* ========== YOUR SOLUTION SECTION ========== */}
           {activeSection === 'solutions' && (
+            <div className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* LEFT COLUMN - Current Mode & Activities */}
               <div className="space-y-6">
@@ -773,7 +774,7 @@ export default function Dashboard() {
             </div>
 
             {/* Explore Our Products - Full Width */}
-            <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
+            <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg mt-6">
               <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                 <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
               </div>
@@ -797,6 +798,7 @@ export default function Dashboard() {
                 </div>
               </CardContent>
             </Card>
+            </div>
           )}
 
           {/* ========== SOLUTION HEALTH SECTION ========== */}
