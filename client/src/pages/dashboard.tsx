@@ -62,6 +62,7 @@ export default function Dashboard() {
   const [currentMode, setCurrentMode] = useState("Implementation");
   const [selectedActivity, setSelectedActivity] = useState(null);
   const [selectedRecommendation, setSelectedRecommendation] = useState(null);
+  const [recommendationSearch, setRecommendationSearch] = useState("");
 
   const getStatusColor = (status: string) => {
     switch(status) {
@@ -662,31 +663,6 @@ export default function Dashboard() {
                   </Card>
                 )}
 
-                {/* Explore Our Products */}
-                <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
-                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
-                    <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
-                  </div>
-                  <CardContent className="p-4">
-                    <p className="text-xs text-white/60 mb-4">Based on your business needs and current system data, we recommend:</p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {[
-                        { name: "IFS Financials", description: "Advanced financial management & planning", matched: "95%" },
-                        { name: "IFS Supply Chain", description: "Optimize procurement & inventory", matched: "88%" },
-                        { name: "IFS Maintenance", description: "Predictive maintenance & asset mgmt", matched: "92%" },
-                        { name: "IFS Planning", description: "Production & resource planning", matched: "85%" },
-                      ].map((product, idx) => (
-                        <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-blue-400/50 transition-colors">
-                          <div className="flex items-start justify-between mb-2">
-                            <p className="text-sm font-semibold text-white">{product.name}</p>
-                            <span className="text-[10px] font-bold text-blue-400">{product.matched}</span>
-                          </div>
-                          <p className="text-xs text-white/60">{product.description}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
               </div>
 
               {/* RIGHT COLUMN - Recommendations Tracker */}
@@ -695,16 +671,25 @@ export default function Dashboard() {
                   <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Recommendations Tracker</h3>
                   </div>
-                  <CardContent className="p-4">
-                    {selectedRecommendation ? (
-                      <div>
-                        <button
-                          onClick={() => setSelectedRecommendation(null)}
-                          className="mb-4 text-primary hover:text-primary/80 font-semibold text-sm transition-colors"
-                          data-testid="button-back-recommendations"
-                        >
-                          ← Back to List
-                        </button>
+                  <CardContent className="p-4 space-y-4">
+                    <input
+                      type="text"
+                      placeholder="Search recommendations..."
+                      value={recommendationSearch}
+                      onChange={(e) => setRecommendationSearch(e.target.value)}
+                      className="w-full px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
+                      data-testid="input-recommendation-search"
+                    />
+                    <div>
+                      {selectedRecommendation ? (
+                        <div>
+                          <button
+                            onClick={() => setSelectedRecommendation(null)}
+                            className="mb-4 text-primary hover:text-primary/80 font-semibold text-sm transition-colors"
+                            data-testid="button-back-recommendations"
+                          >
+                            ← Back to List
+                          </button>
                         <div className="space-y-4">
                           <div>
                             <h4 className="text-lg font-semibold text-white mb-2">{selectedRecommendation.title}</h4>
@@ -781,10 +766,37 @@ export default function Dashboard() {
                         ))}
                       </div>
                     )}
+                    </div>
                   </CardContent>
                 </Card>
               </div>
             </div>
+
+            {/* Explore Our Products - Full Width */}
+            <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
+              <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
+              </div>
+              <CardContent className="p-4">
+                <p className="text-xs text-white/60 mb-4">Based on your business needs and current system data, we recommend:</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {[
+                    { name: "IFS Financials", description: "Advanced financial management & planning", matched: "95%" },
+                    { name: "IFS Supply Chain", description: "Optimize procurement & inventory", matched: "88%" },
+                    { name: "IFS Maintenance", description: "Predictive maintenance & asset mgmt", matched: "92%" },
+                    { name: "IFS Planning", description: "Production & resource planning", matched: "85%" },
+                  ].map((product, idx) => (
+                    <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-blue-400/50 transition-colors">
+                      <div className="flex items-start justify-between mb-2">
+                        <p className="text-sm font-semibold text-white">{product.name}</p>
+                        <span className="text-[10px] font-bold text-blue-400">{product.matched}</span>
+                      </div>
+                      <p className="text-xs text-white/60">{product.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
           )}
 
           {/* ========== SOLUTION HEALTH SECTION ========== */}
