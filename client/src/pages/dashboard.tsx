@@ -58,6 +58,7 @@ export default function Dashboard() {
   const [timeframe, setTimeframe] = useState("last-quarter");
   const [focusAreas, setFocusAreas] = useState(["adoption", "performance"]);
   const [outputType, setOutputType] = useState("memo");
+  const [challengeAnalysisOpen, setChallengeAnalysisOpen] = useState(false);
 
   const getStatusColor = (status: string) => {
     switch(status) {
@@ -422,7 +423,11 @@ export default function Dashboard() {
                     rows={3}
                     data-testid="textarea-value-question"
                   />
-                  <Button className="mt-3 text-sm bg-primary hover:bg-primary/90 text-white font-semibold px-6" data-testid="button-analyze-challenge">
+                  <Button 
+                    onClick={() => setChallengeAnalysisOpen(true)}
+                    className="mt-3 text-sm bg-primary hover:bg-primary/90 text-white font-semibold px-6" 
+                    data-testid="button-analyze-challenge"
+                  >
                     Analyze Challenge
                   </Button>
                 </CardContent>
@@ -690,6 +695,140 @@ export default function Dashboard() {
           onClick={() => setSidebarOpen(false)}
         />
       )}
+
+      {/* ========== CHALLENGE ANALYSIS DIALOG ========== */}
+      <Dialog open={challengeAnalysisOpen} onOpenChange={setChallengeAnalysisOpen}>
+        <DialogContent className="bg-card border-white/10 max-w-2xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-white">Challenge Analysis & Recommendations</DialogTitle>
+            <DialogDescription className="text-white/60">
+              Based on your data and industry best practices, here are the recommended solutions and actions
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-4">
+            {/* Data-Driven Insights Section */}
+            <div>
+              <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-primary"></div>
+                Your System Data Insights
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {[
+                  { title: "Cost Variance in Eastern Region", insight: "23% higher operating costs vs. baseline", action: "Investigate supply chain" },
+                  { title: "Workforce Productivity Gap", insight: "15% below industry benchmark", action: "Process optimization" },
+                  { title: "Equipment Downtime", insight: "8.2% utilization loss annually", action: "Maintenance planning" },
+                  { title: "Energy Consumption", insight: "12% above comparable facilities", action: "Efficiency audit" },
+                ].map((item, idx) => (
+                  <div key={idx} className="p-3 rounded-lg bg-primary/10 border border-primary/30">
+                    <p className="text-xs font-semibold text-white mb-1">{item.title}</p>
+                    <p className="text-[10px] text-primary mb-2">{item.insight}</p>
+                    <p className="text-[10px] text-white/60">→ {item.action}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Industry Best Practice Solutions */}
+            <div>
+              <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
+                Industry Best Practice Solutions
+              </h4>
+              <div className="space-y-2">
+                {[
+                  { 
+                    title: "Lean Manufacturing & Process Optimization", 
+                    description: "Reduce waste by 25-35% through systematic process review and automation",
+                    impact: "Est. 18-25% cost reduction",
+                    timeline: "3-6 months"
+                  },
+                  { 
+                    title: "Predictive Maintenance Program", 
+                    description: "Deploy IoT sensors and AI-driven maintenance scheduling to reduce downtime",
+                    impact: "Est. 10-15% availability improvement",
+                    timeline: "4-8 weeks implementation"
+                  },
+                  { 
+                    title: "Supply Chain Network Optimization", 
+                    description: "Restructure supplier relationships and logistics routes for regional facilities",
+                    impact: "Est. 12-18% logistics cost savings",
+                    timeline: "6-12 months"
+                  },
+                  { 
+                    title: "Energy Efficiency & Sustainability", 
+                    description: "LED upgrades, HVAC optimization, and renewable energy integration",
+                    impact: "Est. 15-20% energy cost reduction",
+                    timeline: "3-9 months"
+                  },
+                ].map((solution, idx) => (
+                  <div key={idx} className="p-4 rounded-lg bg-background/40 border border-white/10 hover:border-emerald-500/30 transition-colors">
+                    <div className="flex items-start justify-between mb-2">
+                      <div>
+                        <p className="text-sm font-semibold text-white">{solution.title}</p>
+                        <p className="text-xs text-white/60 mt-1">{solution.description}</p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-3 mt-3 pt-3 border-t border-white/10">
+                      <div>
+                        <p className="text-[10px] text-white/50 uppercase font-bold">Impact</p>
+                        <p className="text-xs text-emerald-400 font-semibold">{solution.impact}</p>
+                      </div>
+                      <div>
+                        <p className="text-[10px] text-white/50 uppercase font-bold">Timeline</p>
+                        <p className="text-xs text-white/80 font-semibold">{solution.timeline}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div>
+              <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-blue-500"></div>
+                Next Steps
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <button className="p-3 rounded-lg bg-blue-500/20 border border-blue-500/40 hover:border-blue-500/60 transition-colors text-left" data-testid="action-schedule-workshop">
+                  <p className="text-sm font-semibold text-white mb-1">Schedule Workshop</p>
+                  <p className="text-[10px] text-white/60">Deep-dive session with our specialists</p>
+                </button>
+                <button className="p-3 rounded-lg bg-primary/20 border border-primary/40 hover:border-primary/60 transition-colors text-left" data-testid="action-create-roadmap">
+                  <p className="text-sm font-semibold text-white mb-1">Create Custom Roadmap</p>
+                  <p className="text-[10px] text-white/60">Tailored implementation plan for your challenges</p>
+                </button>
+                <button className="p-3 rounded-lg bg-emerald-500/20 border border-emerald-500/40 hover:border-emerald-500/60 transition-colors text-left" data-testid="action-detailed-analysis">
+                  <p className="text-sm font-semibold text-white mb-1">Detailed Analysis Report</p>
+                  <p className="text-[10px] text-white/60">Full financial and operational impact analysis</p>
+                </button>
+                <button className="p-3 rounded-lg bg-amber-500/20 border border-amber-500/40 hover:border-amber-500/60 transition-colors text-left" data-testid="action-request-specialist">
+                  <p className="text-sm font-semibold text-white mb-1">Request Specialist Review</p>
+                  <p className="text-[10px] text-white/60">Connect with industry experts in your domain</p>
+                </button>
+              </div>
+            </div>
+
+            {/* Close Button */}
+            <div className="flex gap-3 pt-4 border-t border-white/10">
+              <button
+                onClick={() => setChallengeAnalysisOpen(false)}
+                className="flex-1 px-4 py-2 rounded-lg bg-background/60 hover:bg-background/80 text-white font-semibold transition-colors"
+              >
+                Close
+              </button>
+              <button
+                onClick={() => setChallengeAnalysisOpen(false)}
+                className="flex-1 px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white font-semibold transition-colors"
+                data-testid="button-contact-support"
+              >
+                Contact Support
+              </button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* ========== EXEC SUMMARY DIALOG ========== */}
       <Dialog open={execSummaryOpen} onOpenChange={setExecSummaryOpen}>
