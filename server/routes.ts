@@ -178,5 +178,22 @@ export async function registerRoutes(
     res.json({ message: "Database seeded successfully" });
   });
 
+  const correctProducts = [
+    { name: "Field Service Management", description: "End-to-end field service operations with scheduling, dispatch, and mobile workforce enablement", matched: "96%" },
+    { name: "Agentic Worker", description: "AI-driven autonomous agents that handle complex workflows and decision-making", matched: "91%" },
+    { name: "Connected Worker", description: "Real-time collaboration and connectivity for frontline teams with IoT integration", matched: "89%" },
+    { name: "Nexus Black", description: "Enterprise intelligence platform for predictive insights and strategic planning", matched: "93%" },
+    { name: "Copperleaf", description: "Asset investment planning and decision analytics for capital-intensive industries", matched: "87%" },
+    { name: "Embedded AI", description: "Native AI capabilities built into workflows for automation and smart recommendations", matched: "94%" },
+    { name: "Softeon", description: "Warehouse management and fulfilment optimisation with advanced logistics", matched: "85%" },
+  ];
+  const existingProds = await storage.getProducts();
+  const hasOldProducts = existingProds.some(p => p.name === "IFS Financials" || p.name === "IFS Supply Chain" || p.name === "IFS Maintenance" || p.name === "IFS Planning");
+  const missingNewProducts = !existingProds.some(p => p.name === "Field Service Management");
+  if (hasOldProducts || missingNewProducts) {
+    await storage.deleteAllProducts();
+    for (const prod of correctProducts) await storage.createProduct(prod);
+  }
+
   return httpServer;
 }
