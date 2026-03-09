@@ -1099,7 +1099,7 @@ export default function Dashboard() {
                       <div className="pt-4 border-t border-white/10">
                         <p className="text-xs font-semibold text-white/80 uppercase mb-3">Stage</p>
                         <div className="p-3 bg-primary/20 border border-primary/30 rounded">
-                          <p className="text-sm font-medium text-white">Discovery & Analysis</p>
+                          <p className="text-sm font-medium text-white">Confirm Prototype</p>
                         </div>
                       </div>
 
