@@ -39,8 +39,9 @@ All tables use UUID primary keys via `gen_random_uuid()`.
 - Gantt chart for roadmap/initiatives
 - Recommendations tracker with search, status filtering, approve/reject actions
 - Executive Summary dialog with timeframe/focus area configuration
-- Challenge Analysis popup with data insights
+- AI-powered Challenge Analysis: smart NLP engine detects 10 business domains (cost/ops, supply chain, efficiency/digital, maintenance, quality, workforce, sustainability, customer experience), generates contextual metrics with severity ratings, evidence-based hypotheses with confidence levels and savings potential, priority-ranked recommendations (P1/P2/P3), cross-domain synergy detection, and AI-style analysis summaries
 - Explore Opportunities popup with data-driven opportunities (cost reduction, efficiency, feature adoption) and clear next steps
+- Clickable KPI cards with 9-month historical trend charts (Recharts AreaChart) showing actual vs target with tooltips
 - "Your Solution" tab with mode toggle, activities, and recommended services
 - Products grid on Solution Health page
 - Quarterly planned/delivered/contracted chart
