@@ -626,7 +626,12 @@ export default function Dashboard() {
                       </div>
 
                       <div className="pt-4 border-t border-white/10">
-                        <p className="text-xs font-semibold text-white/80 uppercase mb-3">Ongoing Activities</p>
+                        <div className="flex items-center justify-between mb-3">
+                          <p className="text-xs font-semibold text-white/80 uppercase">Ongoing Activities</p>
+                          <button className="px-3 py-1.5 bg-primary/20 hover:bg-primary/30 text-primary font-semibold text-[10px] rounded-lg border border-primary/30 transition-colors whitespace-nowrap" data-testid="button-explore-best-practices">
+                            Explore Best Practices
+                          </button>
+                        </div>
                         <div className="space-y-2">
                           {["Define Prototype", "Define Migration Approach", "Business Specifications"].map((activity) => (
                             <button
