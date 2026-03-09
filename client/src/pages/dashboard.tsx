@@ -1334,41 +1334,63 @@ export default function Dashboard() {
           {activeSection === 'health' && (
             <div className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                  <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
-                </div>
-                <CardContent className="p-6">
-                  <div className="bg-white rounded-lg p-4 shadow-inner">
-                    <div className="grid grid-cols-4 gap-[4px] aspect-[4/3] mb-4">
-                      <div className="col-span-2 bg-amber-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                      <div className="bg-orange-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                      <div className="row-span-2 bg-amber-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                      
-                      <div className="row-span-2 bg-amber-600 rounded-sm flex items-end justify-center p-2 hover:ring-2 ring-white/50 transition-all cursor-pointer">
-                        <div className="w-6 h-6 rounded-full bg-black/40 flex items-center justify-center">
-                           <Target className="w-3.5 h-3.5 text-white" />
-                        </div>
-                      </div>
-                      <div className="col-span-2 bg-amber-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                      
-                      <div className="bg-orange-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                      <div className="bg-amber-300 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                      <div className="bg-green-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer relative">
-                        <div className="absolute inset-[2px] grid grid-cols-3 grid-rows-2 gap-[1px]">
-                          {[...Array(6)].map((_, i) => <div key={i} className="bg-green-400 rounded-sm"></div>)}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-4 gap-2 text-center text-xs font-medium text-black/60">
-                      <div>Low</div>
-                      <div>Medium</div>
-                      <div>High</div>
-                      <div>Optimal</div>
-                    </div>
+              <div className="space-y-6">
+                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
                   </div>
-                </CardContent>
-              </Card>
+                  <CardContent className="p-6">
+                    <div className="bg-white rounded-lg p-4 shadow-inner">
+                      <div className="grid grid-cols-4 gap-[4px] aspect-[4/3] mb-4">
+                        <div className="col-span-2 bg-amber-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                        <div className="bg-orange-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                        <div className="row-span-2 bg-amber-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                        
+                        <div className="row-span-2 bg-amber-600 rounded-sm flex items-end justify-center p-2 hover:ring-2 ring-white/50 transition-all cursor-pointer">
+                          <div className="w-6 h-6 rounded-full bg-black/40 flex items-center justify-center">
+                             <Target className="w-3.5 h-3.5 text-white" />
+                          </div>
+                        </div>
+                        <div className="col-span-2 bg-amber-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                        
+                        <div className="bg-orange-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                        <div className="bg-amber-300 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                        <div className="bg-green-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer relative">
+                          <div className="absolute inset-[2px] grid grid-cols-3 grid-rows-2 gap-[1px]">
+                            {[...Array(6)].map((_, i) => <div key={i} className="bg-green-400 rounded-sm"></div>)}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-4 gap-2 text-center text-xs font-medium text-black/60">
+                        <div>Low</div>
+                        <div>Medium</div>
+                        <div>High</div>
+                        <div>Optimal</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
+                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
+                  </div>
+                  <CardContent className="p-4">
+                    <p className="text-xs text-white/60 mb-4">Based on your business needs and current system data, we recommend:</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {products.map((product) => (
+                        <div key={product.id} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-blue-400/50 transition-colors">
+                          <div className="flex items-start justify-between mb-2">
+                            <p className="text-sm font-semibold text-white">{product.name}</p>
+                            <span className="text-[10px] font-bold text-blue-400">{product.matched}</span>
+                          </div>
+                          <p className="text-xs text-white/60">{product.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
 
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                 <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
@@ -1449,25 +1471,6 @@ export default function Dashboard() {
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
-              <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
-              </div>
-              <CardContent className="p-4">
-                <p className="text-xs text-white/60 mb-4">Based on your business needs and current system data, we recommend:</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {products.map((product) => (
-                    <div key={product.id} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-blue-400/50 transition-colors">
-                      <div className="flex items-start justify-between mb-2">
-                        <p className="text-sm font-semibold text-white">{product.name}</p>
-                        <span className="text-[10px] font-bold text-blue-400">{product.matched}</span>
-                      </div>
-                      <p className="text-xs text-white/60">{product.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
             </div>
           )}
 
