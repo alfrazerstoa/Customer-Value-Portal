@@ -569,19 +569,43 @@ export default function Dashboard() {
                 <CardContent className="p-0">
                   <div className="px-6 py-4">
                     <label className="block text-sm font-semibold text-white mb-3">What would you like to do?</label>
-                    <input 
-                      type="text" 
-                      placeholder="Search or ask a question..." 
-                      className="w-full px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all mb-3"
-                      data-testid="input-search-query"
-                    />
-                    <Button 
-                      onClick={() => setExecSummaryOpen(true)}
-                      className="w-full text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg"
-                      data-testid="button-exec-summary"
-                    >
-                      Exec Summary
-                    </Button>
+                    <div className="flex gap-2 items-center">
+                      <input 
+                        type="text" 
+                        placeholder="Search or ask a question..." 
+                        className="flex-1 px-4 py-2 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
+                        data-testid="input-search-query"
+                      />
+                      <Button 
+                        onClick={() => setExecSummaryOpen(true)}
+                        className="text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg px-4 h-9 shrink-0"
+                        data-testid="button-exec-summary"
+                      >
+                        Generate Summary
+                      </Button>
+                    </div>
+                    <div className="flex flex-wrap gap-2 mt-3">
+                      {[
+                        "Show cost savings this quarter",
+                        "What are my top risks?",
+                        "Adoption rate trends",
+                        "Upcoming milestones",
+                        "Compare KPIs vs targets",
+                        "Recommend next actions",
+                      ].map((topic, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => {
+                            const input = document.querySelector('[data-testid="input-search-query"]') as HTMLInputElement;
+                            if (input) { input.value = topic; input.focus(); }
+                          }}
+                          className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-white/70 hover:bg-primary/20 hover:border-primary/30 hover:text-white transition-all"
+                          data-testid={`suggested-topic-${idx}`}
+                        >
+                          {topic}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </CardContent>
               </Card>
