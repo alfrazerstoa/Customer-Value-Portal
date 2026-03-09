@@ -188,7 +188,7 @@ export default function Dashboard() {
                   <CardContent className="p-4 space-y-3">
                     {recommendations.slice(0, 3).map((rec) => (
                       <div key={rec.id} className="p-3 rounded-lg bg-background/50 hover:bg-background/70 transition-colors border border-white/5 hover:border-primary/30">
-                        <div className="flex items-start gap-3">
+                        <div className="flex items-start gap-3 mb-2">
                           <div className="w-6 h-6 rounded flex justify-center items-center shrink-0 mt-0.5" style={{ backgroundColor: getStatusColor(rec.status) }}>
                             {getStatusIcon(rec.status)}
                           </div>
@@ -197,6 +197,13 @@ export default function Dashboard() {
                             <p className="text-[10px] text-white/50 mt-1 capitalize">{rec.action}</p>
                           </div>
                         </div>
+                        <Button 
+                          size="sm"
+                          className="w-full text-[10px] bg-primary hover:bg-primary/90 text-white h-6 font-semibold rounded px-2 py-0"
+                          data-testid={`button-view-report-${rec.id}`}
+                        >
+                          View Detailed Report
+                        </Button>
                       </div>
                     ))}
                     <Button 
@@ -270,25 +277,95 @@ export default function Dashboard() {
 
               </div>
 
-              {/* Quick Actions */}
-              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
-                  <h3 className="text-sm font-semibold text-white tracking-wide">Quick Actions</h3>
+              {/* Your Solution */}
+              <div>
+                <h3 className="text-lg font-semibold text-white mb-4">Your Solution</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  
+                  {/* Current Mode */}
+                  <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                    <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                      <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
+                    </div>
+                    <CardContent className="p-6">
+                      <div className="space-y-4">
+                        <div>
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-sm font-medium text-white">Implementation</span>
+                            <span className="text-xs font-semibold text-primary">40% Complete</span>
+                          </div>
+                          <div className="relative h-8 bg-background rounded-full overflow-hidden">
+                            <div className="h-full w-[40%] bg-gradient-to-r from-primary to-blue-500 rounded-r-full shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)]"></div>
+                          </div>
+                        </div>
+                        <div className="pt-4 border-t border-white/10">
+                          <p className="text-xs font-semibold text-white/80 uppercase mb-3">Current Phase</p>
+                          <div className="space-y-2">
+                            <div className="p-3 bg-primary/20 border border-primary/30 rounded">
+                              <p className="text-sm font-medium text-white">Discovery & Definition</p>
+                            </div>
+                            <div className="p-3 bg-background/50 rounded text-white/60 text-xs">Next: Stakeholder approval</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Adoption Heatmap */}
+                  <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                    <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                      <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
+                    </div>
+                    <CardContent className="p-4">
+                      <div className="bg-white rounded-lg p-3 shadow-inner">
+                        <div className="grid grid-cols-4 gap-[2px] aspect-square mb-3">
+                          <div className="col-span-2 bg-amber-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                          <div className="bg-orange-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                          <div className="row-span-2 bg-amber-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                          
+                          <div className="row-span-2 bg-amber-600 rounded-sm flex items-end justify-center p-1 hover:ring-2 ring-white/50 transition-all cursor-pointer">
+                            <div className="w-4 h-4 rounded-full bg-black/40 flex items-center justify-center">
+                               <Target className="w-2.5 h-2.5 text-white" />
+                            </div>
+                          </div>
+                          <div className="col-span-2 bg-amber-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                          
+                          <div className="bg-orange-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                          <div className="bg-amber-300 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                          <div className="bg-green-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                        </div>
+                        <div className="grid grid-cols-4 gap-1 text-center text-[9px] font-medium text-black/60">
+                          <div>Low</div>
+                          <div>Med</div>
+                          <div>High</div>
+                          <div>Opt</div>
+                        </div>
+                      </div>
+                      <p className="text-xs text-white/60 mt-3">72% of users actively engaged</p>
+                    </CardContent>
+                  </Card>
+
+                  {/* Enablement & Training */}
+                  <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                    <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                      <h3 className="text-sm font-semibold text-white tracking-wide">Enablement & Training</h3>
+                    </div>
+                    <CardContent className="p-4 space-y-3">
+                      <div className="p-3 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
+                        <h4 className="font-semibold text-white text-xs mb-1">Onboarding</h4>
+                        <p className="text-[10px] text-white/60 mb-2">Initial training and setup</p>
+                        <Button size="sm" className="w-full text-[10px] bg-primary hover:bg-primary/90 h-6 px-2 py-0">Learn More</Button>
+                      </div>
+                      <div className="p-3 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
+                        <h4 className="font-semibold text-white text-xs mb-1">Training Academy</h4>
+                        <p className="text-[10px] text-white/60 mb-2">Advanced courses available</p>
+                        <Button size="sm" className="w-full text-[10px] bg-primary hover:bg-primary/90 h-6 px-2 py-0">Learn More</Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+
                 </div>
-                <CardContent className="p-4">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <Button className="min-h-12 bg-primary hover:bg-primary/90 text-white shadow-lg font-semibold rounded-md transition-all" data-testid="button-view-report">
-                      View Detailed Report
-                    </Button>
-                    <Button className="min-h-12 bg-primary hover:bg-primary/90 text-white shadow-lg font-semibold rounded-md transition-all" data-testid="button-export-data">
-                      Export Data
-                    </Button>
-                    <Button className="min-h-12 bg-primary hover:bg-primary/90 text-white shadow-lg font-semibold rounded-md transition-all" data-testid="button-schedule-review">
-                      Schedule Review
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+              </div>
             </div>
           )}
 
