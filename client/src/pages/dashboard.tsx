@@ -50,6 +50,42 @@ export default function Dashboard() {
   const [newInit, setNewInit] = useState({ name: "", description: "", status: "Planned", size: "M", startQ: 0, duration: 1 });
   const [implementOpen, setImplementOpen] = useState(false);
   const [implementRec, setImplementRec] = useState<string | null>(null);
+  const [productInquiryOpen, setProductInquiryOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
+  const [selectedUseCases, setSelectedUseCases] = useState<string[]>([]);
+  const [inquiryType, setInquiryType] = useState<"info" | "call">("info");
+  const [inquiryMessage, setInquiryMessage] = useState("");
+
+  const productUseCases: Record<string, { useCases: string[]; contact: { name: string; email: string } }> = {
+    "Field Service Management": {
+      useCases: ["Scheduling & Dispatch Optimisation", "Mobile Workforce Enablement", "SLA Management & Compliance", "Parts & Inventory Management", "Customer Self-Service Portal"],
+      contact: { name: "Laura Bennett", email: "l.bennett@ifs.com" },
+    },
+    "Agentic Worker": {
+      useCases: ["Autonomous Task Execution", "Intelligent Decision Support", "Process Orchestration", "Exception Handling Automation", "Adaptive Workflow Management"],
+      contact: { name: "Tom Richards", email: "t.richards@ifs.com" },
+    },
+    "Connected Worker": {
+      useCases: ["Real-Time Field Collaboration", "IoT Device Integration", "Safety & Compliance Monitoring", "Remote Expert Assistance", "Digital Work Instructions"],
+      contact: { name: "Rachel Simmons", email: "r.simmons@ifs.com" },
+    },
+    "Nexus Black": {
+      useCases: ["Predictive Business Intelligence", "Strategic Scenario Planning", "Cross-Functional Analytics", "Executive Dashboard & Insights", "Anomaly Detection & Alerting"],
+      contact: { name: "David Chen", email: "d.chen@ifs.com" },
+    },
+    "Copperleaf": {
+      useCases: ["Asset Investment Planning", "Risk-Based Decision Analytics", "Capital Portfolio Optimisation", "Regulatory Compliance Planning", "Long-Term Asset Strategy"],
+      contact: { name: "Maria Lopez", email: "m.lopez@ifs.com" },
+    },
+    "Embedded AI": {
+      useCases: ["Predictive Maintenance Triggers", "Demand Forecasting", "Intelligent Document Processing", "Natural Language Querying", "Automated Quality Inspection"],
+      contact: { name: "Alex Turner", email: "a.turner@ifs.com" },
+    },
+    "Softeon": {
+      useCases: ["Warehouse Management Optimisation", "Order Fulfilment Automation", "Inventory Visibility & Control", "Labour Planning & Management", "Returns & Reverse Logistics"],
+      contact: { name: "Priya Sharma", email: "p.sharma@ifs.com" },
+    },
+  };
 
   const kpiHistoricalData: Record<string, { month: string; value: number; target: number }[]> = useMemo(() => ({
     "Total Cost Savings": [
@@ -1385,13 +1421,18 @@ export default function Dashboard() {
                     <p className="text-xs text-white/60 mb-4">Based on your business needs and current system data, we recommend:</p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {products.map((product) => (
-                        <div key={product.id} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-blue-400/50 transition-colors">
+                        <button
+                          key={product.id}
+                          onClick={() => { setSelectedProduct(product.name); setSelectedUseCases([]); setInquiryType("info"); setInquiryMessage(""); setProductInquiryOpen(true); }}
+                          className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-blue-400/50 transition-colors text-left cursor-pointer"
+                          data-testid={`product-card-${product.id}`}
+                        >
                           <div className="flex items-start justify-between mb-2">
                             <p className="text-sm font-semibold text-white">{product.name}</p>
                             <span className="text-[10px] font-bold text-blue-400">{product.matched}</span>
                           </div>
                           <p className="text-xs text-white/60">{product.description}</p>
-                        </div>
+                        </button>
                       ))}
                     </div>
                   </CardContent>
@@ -2222,6 +2263,110 @@ export default function Dashboard() {
               </button>
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== PRODUCT INQUIRY DIALOG ========== */}
+      <Dialog open={productInquiryOpen} onOpenChange={setProductInquiryOpen}>
+        <DialogContent className="bg-card border-white/10 text-white max-w-lg max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-white">{selectedProduct}</DialogTitle>
+            <DialogDescription className="text-white/60">
+              Select the use cases most relevant to you and request more information or a call.
+            </DialogDescription>
+          </DialogHeader>
+
+          {selectedProduct && productUseCases[selectedProduct] && (
+            <div className="space-y-5 mt-4">
+              <div>
+                <p className="text-xs font-semibold text-white/70 uppercase tracking-wider mb-3">Select Relevant Use Cases</p>
+                <div className="space-y-2">
+                  {productUseCases[selectedProduct].useCases.map((uc, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setSelectedUseCases(prev => prev.includes(uc) ? prev.filter(u => u !== uc) : [...prev, uc])}
+                      className={`w-full text-left p-3 rounded-lg transition-all flex items-center gap-3 ${
+                        selectedUseCases.includes(uc)
+                          ? "bg-primary/20 border border-primary/50"
+                          : "bg-background/50 border border-white/10 hover:border-white/20"
+                      }`}
+                      data-testid={`usecase-${idx}`}
+                    >
+                      <div className={`w-4 h-4 rounded border-2 shrink-0 flex items-center justify-center ${
+                        selectedUseCases.includes(uc) ? "border-primary bg-primary" : "border-white/30"
+                      }`}>
+                        {selectedUseCases.includes(uc) && <span className="text-white text-[10px]">✓</span>}
+                      </div>
+                      <span className="text-sm text-white">{uc}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs font-semibold text-white/70 uppercase tracking-wider mb-3">What would you like?</p>
+                <div className="flex gap-3">
+                  <button
+                    onClick={() => setInquiryType("info")}
+                    className={`flex-1 p-3 rounded-lg text-sm font-semibold transition-all ${
+                      inquiryType === "info" ? "bg-primary/20 border border-primary/50 text-white" : "bg-background/50 border border-white/10 text-white/60 hover:border-white/20"
+                    }`}
+                    data-testid="inquiry-type-info"
+                  >
+                    More Information
+                  </button>
+                  <button
+                    onClick={() => setInquiryType("call")}
+                    className={`flex-1 p-3 rounded-lg text-sm font-semibold transition-all ${
+                      inquiryType === "call" ? "bg-primary/20 border border-primary/50 text-white" : "bg-background/50 border border-white/10 text-white/60 hover:border-white/20"
+                    }`}
+                    data-testid="inquiry-type-call"
+                  >
+                    Schedule a Call
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs font-semibold text-white/70 uppercase tracking-wider mb-2">Additional Message (Optional)</p>
+                <textarea
+                  value={inquiryMessage}
+                  onChange={(e) => setInquiryMessage(e.target.value)}
+                  placeholder="Add any specific questions or context..."
+                  rows={3}
+                  className="w-full px-3 py-2 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/30 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+                  data-testid="inquiry-message"
+                />
+              </div>
+
+              <div className="p-3 rounded-lg bg-background/50 border border-white/10">
+                <p className="text-[10px] text-white/50 uppercase tracking-wider mb-2">This request will be sent to</p>
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2">
+                    <div className="w-5 h-5 rounded-full bg-blue-500/30 flex items-center justify-center text-[8px] text-blue-400 font-bold">AE</div>
+                    <span className="text-xs text-white/70">Account Executive — Mark Davidson</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-5 h-5 rounded-full bg-purple-500/30 flex items-center justify-center text-[8px] text-purple-400 font-bold">CS</div>
+                    <span className="text-xs text-white/70">Customer Success Manager — Sarah Mitchell</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-5 h-5 rounded-full bg-emerald-500/30 flex items-center justify-center text-[8px] text-emerald-400 font-bold">PR</div>
+                    <span className="text-xs text-white/70">Product Contact — {productUseCases[selectedProduct].contact.name}</span>
+                  </div>
+                </div>
+              </div>
+
+              <Button
+                onClick={() => setProductInquiryOpen(false)}
+                disabled={selectedUseCases.length === 0}
+                className="w-full text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                data-testid="button-send-product-inquiry"
+              >
+                {inquiryType === "call" ? "Request a Call" : "Request More Information"}
+              </Button>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
 
