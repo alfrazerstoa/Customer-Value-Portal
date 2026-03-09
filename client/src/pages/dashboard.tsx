@@ -645,19 +645,15 @@ export default function Dashboard() {
                     </div>
                     <CardContent className="p-4 space-y-3">
                       {[
-                        { name: "Solutions Architect", role: "Design system architecture", availability: "Available" },
-                        { name: "Implementation Specialist", role: "Guide implementation process", availability: "Available" },
-                        { name: "Process Optimization Service", role: "Streamline workflows", availability: "This week" },
-                        { name: "Training & Enablement", role: "Prepare team for go-live", availability: "Scheduled" },
+                        { name: "Define and Review Business Specifications" },
+                        { name: "Code Quality Check" },
+                        { name: "Business Process Modelling Support" },
                       ].map((service, idx) => (
-                        <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors">
-                          <div className="flex items-start justify-between">
-                            <div>
-                              <p className="text-sm font-semibold text-white">{service.name}</p>
-                              <p className="text-xs text-white/60 mt-1">{service.role}</p>
-                            </div>
-                            <span className="text-[10px] font-semibold text-emerald-400">{service.availability}</span>
-                          </div>
+                        <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors flex items-center justify-between">
+                          <p className="text-sm font-semibold text-white">{service.name}</p>
+                          <button className="px-3 py-1.5 bg-primary hover:bg-primary/90 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap ml-3" data-testid={`button-launch-agent-${idx}`}>
+                            Launch Agent
+                          </button>
                         </div>
                       ))}
                     </CardContent>
