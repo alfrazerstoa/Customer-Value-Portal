@@ -695,9 +695,22 @@ export default function Dashboard() {
                     >
                       Schedule Consultation
                     </Button>
-                    <div className="mt-3 p-3 bg-background/50 rounded text-xs text-white/60 border border-white/10">
-                      <p className="font-medium text-white/80 mb-1">Available 24/7</p>
-                      <p>Expert team ready to support your implementation</p>
+                    <div className="mt-3 space-y-2">
+                      {[
+                        { role: "Customer Success Manager", name: "Sarah Mitchell", email: "s.mitchell@company.com", initials: "SM" },
+                        { role: "Service Delivery Manager", name: "James Carter", email: "j.carter@company.com", initials: "JC" },
+                      ].map((person, idx) => (
+                        <div key={idx} className="p-3 bg-background/50 rounded-lg border border-white/10 flex items-center gap-3" data-testid={`team-profile-${idx}`}>
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-xs font-bold shrink-0">
+                            {person.initials}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-[10px] text-white/50 uppercase tracking-wider">{person.role}</p>
+                            <p className="text-xs font-semibold text-white truncate">{person.name}</p>
+                            <a href={`mailto:${person.email}`} className="text-[10px] text-blue-400 hover:text-blue-300 transition-colors truncate block" data-testid={`email-${idx}`}>{person.email}</a>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </CardContent>
                 </Card>
