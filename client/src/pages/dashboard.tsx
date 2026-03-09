@@ -1,17 +1,35 @@
+import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { 
   CheckCircle2, 
-  HelpCircle, 
-  XCircle, 
-  ArrowDownRight, 
-  ArrowUp, 
+  BarChart3,
+  Zap,
+  TrendingUp,
+  Target,
   ArrowDown,
-  Target
+  ArrowUp,
+  ArrowDownRight,
+  ChevronRight,
+  Menu,
+  X
 } from "lucide-react";
 
 // Mock Data
+const kpiMetrics = [
+  { label: "Health Score", value: "87%", change: "+5%", trend: "up" },
+  { label: "Adoption Rate", value: "72%", change: "+12%", trend: "up" },
+  { label: "Active Users", value: "2,847", change: "-3%", trend: "down" },
+  { label: "Revenue Impact", value: "$456K", change: "+28%", trend: "up" },
+];
+
+const sections = [
+  { id: "overview", label: "Overview", icon: BarChart3 },
+  { id: "kpis", label: "KPI's & Measures", icon: TrendingUp },
+  { id: "solutions", label: "Your Solution", icon: Zap },
+  { id: "health", label: "Solution Health", icon: Target },
+];
+
 const recommendations = [
   { id: 1, title: 'Recommendation Title', status: 'success', action: 'Implement' },
   { id: 2, title: 'Recommendation Title', status: 'success', action: 'Implement' },
@@ -27,308 +45,350 @@ const plannedServices = [
 ];
 
 export default function Dashboard() {
+  const [activeSection, setActiveSection] = useState("overview");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const getStatusColor = (status: string) => {
+    switch(status) {
+      case 'success': return '#10b981';
+      case 'warning': return '#6b7280';
+      case 'error': return '#ef4444';
+      default: return '#6b7280';
+    }
+  };
+
+  const getStatusIcon = (status: string) => {
+    switch(status) {
+      case 'success': return <CheckCircle2 className="w-5 h-5 text-white drop-shadow-md" />;
+      case 'warning': return <span className="text-white font-bold text-lg drop-shadow-md">?</span>;
+      case 'error': return <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" /></svg>;
+      default: return null;
+    }
+  };
+
   return (
-    <div className="min-h-screen p-4 md:p-8 selection:bg-primary/30 max-w-[1600px] mx-auto">
-      {/* Header */}
-      <header className="mb-6 border-b border-white/10 pb-4">
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-1">Customer Value Portal</h1>
-        <h2 className="text-xl text-sky-400 font-medium tracking-wide">Wireframe</h2>
-      </header>
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 flex">
+      
+      {/* ========== MOBILE MENU BUTTON ========== */}
+      <button
+        onClick={() => setSidebarOpen(!sidebarOpen)}
+        className="fixed top-4 left-4 z-50 md:hidden p-2 hover:bg-card rounded transition-colors"
+        data-testid="button-toggle-sidebar"
+      >
+        {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+      </button>
 
-      {/* Top Banner */}
-      <div className="bg-card/40 backdrop-blur-md rounded border border-white/10 p-3 mb-6 text-center shadow-lg">
-        <h3 className="text-lg font-medium text-white/90">What would you like to do?</h3>
-      </div>
-
-      {/* Main Grid - 3 Columns */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        
-        {/* ================= LEFT COLUMN ================= */}
-        <div className="lg:col-span-5 flex flex-col gap-5">
-          
-          {/* KPI's and Measures */}
-          <Card className="bg-card/60 backdrop-blur-sm border-none shadow-2xl overflow-hidden rounded">
-            <div className="bg-primary px-4 py-1.5 border-b border-primary-foreground/10 shadow-[0_0_15px_rgba(139,92,246,0.5)] z-10 relative">
-              <h2 className="text-sm font-semibold text-white tracking-wide">KPI's and Measures</h2>
-            </div>
-            <CardContent className="p-4">
-              <div className="flex flex-col sm:flex-row gap-4">
-                
-                {/* Quadrant Chart Mockup */}
-                <div className="flex-1 aspect-square sm:aspect-auto sm:h-[220px] bg-background/80 rounded border border-white/10 relative overflow-hidden flex flex-col">
-                  {/* Axis lines */}
-                  <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-white/20 z-0"></div>
-                  <div className="absolute top-0 bottom-0 left-1/2 w-[1px] bg-white/20 z-0"></div>
-                  
-                  {/* Labels */}
-                  <span className="absolute top-3 left-3 text-xs text-white/60 font-mono z-10">KPI One...</span>
-                  <span className="absolute top-3 right-3 text-xs text-white/60 font-mono z-10">KPI Two....</span>
-                  <span className="absolute bottom-3 left-3 text-xs text-white/60 font-mono z-10">KPI Three....</span>
-                  <span className="absolute bottom-3 right-3 text-xs text-white/60 font-mono z-10">KPI Four....</span>
-                  
-                  {/* Quadrants */}
-                  <div className="flex-1 grid grid-cols-2 grid-rows-2 z-10">
-                    <div className="flex items-center justify-center">
-                       <ArrowDown className="w-10 h-10 text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.8)]" strokeWidth={3} />
-                    </div>
-                    <div className="flex items-center justify-center">
-                       <ArrowUp className="w-10 h-10 text-emerald-500 drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]" strokeWidth={3} />
-                    </div>
-                    <div className="flex items-center justify-center">
-                       <ArrowUp className="w-10 h-10 text-emerald-500 drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]" strokeWidth={3} />
-                    </div>
-                    <div className="flex items-center justify-center">
-                       <ArrowDownRight className="w-10 h-10 text-amber-500 drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]" strokeWidth={3} />
-                    </div>
-                  </div>
-                </div>
-
-                {/* KPI Buttons */}
-                <div className="flex flex-col justify-between gap-3 w-full sm:w-[140px]">
-                  <Button variant="secondary" className="w-full flex-1 min-h-12 text-xs bg-zinc-300 hover:bg-zinc-200 text-zinc-900 shadow-[inset_0_-3px_0_rgba(0,0,0,0.2)] rounded-sm font-semibold transition-all">
-                    Trends
-                  </Button>
-                  <Button variant="secondary" className="w-full flex-1 min-h-12 text-xs bg-zinc-300 hover:bg-zinc-200 text-zinc-900 shadow-[inset_0_-3px_0_rgba(0,0,0,0.2)] rounded-sm font-semibold transition-all">
-                    Roadmap & Initiatives
-                  </Button>
-                  <Button variant="secondary" className="w-full flex-1 min-h-12 text-xs bg-zinc-300 hover:bg-zinc-200 text-zinc-900 shadow-[inset_0_-3px_0_rgba(0,0,0,0.2)] rounded-sm font-semibold transition-all whitespace-normal h-auto py-2">
-                    Industry Benchmarks
-                  </Button>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Your Recommendations */}
-          <Card className="bg-card/60 backdrop-blur-sm border-none shadow-2xl overflow-hidden rounded flex-1">
-            <div className="bg-primary px-4 py-1.5 shadow-[0_0_15px_rgba(139,92,246,0.5)] z-10 relative">
-              <h2 className="text-sm font-semibold text-white tracking-wide">Your Recommendations</h2>
-            </div>
-            <CardContent className="p-4 space-y-2.5">
-              {recommendations.map((rec) => (
-                <div key={rec.id} className="flex items-center gap-2">
-                  <div className="w-5 text-center text-xs text-white/50 bg-black/40 rounded py-1">#</div>
-                  <div className="flex-1 bg-zinc-300 rounded-sm flex items-center justify-between px-3 py-1.5 shadow-[inset_0_-2px_0_rgba(0,0,0,0.1)]">
-                    <span className="text-xs font-semibold text-zinc-800 truncate">{rec.title}</span>
-                    <Button size="sm" variant="outline" className="h-6 text-[10px] bg-zinc-100 hover:bg-white text-zinc-800 border-zinc-400 px-2 py-0">Review</Button>
-                  </div>
-                  
-                  {/* Status Box */}
-                  <div className="w-10 h-8 flex justify-center items-center rounded-sm shrink-0" 
-                    style={{
-                      backgroundColor: rec.status === 'success' ? '#10b981' : rec.status === 'warning' ? '#6b7280' : '#ef4444'
-                    }}>
-                    {rec.status === 'success' && <CheckCircle2 className="w-5 h-5 text-white drop-shadow-md" />}
-                    {rec.status === 'warning' && <span className="text-white font-bold text-lg drop-shadow-md">?</span>}
-                    {rec.status === 'error' && <XCircle className="w-5 h-5 text-white drop-shadow-md" />}
-                  </div>
-
-                  <Button size="sm" className="w-[100px] h-8 text-xs bg-zinc-300 hover:bg-zinc-200 text-zinc-900 shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)] rounded-sm font-semibold shrink-0">
-                    {rec.action}
-                  </Button>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+      {/* ========== SIDEBAR NAVIGATION ========== */}
+      <aside className={`
+        fixed md:relative inset-0 md:inset-auto
+        w-64 md:w-56 bg-card/80 backdrop-blur-sm border-r border-white/10 
+        flex flex-col pt-16 md:pt-0 z-40
+        transition-transform duration-300 ease-out
+        ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+      `}>
+        {/* Logo/Title */}
+        <div className="px-4 py-4 border-b border-white/10">
+          <h1 className="text-xl font-bold tracking-tight text-white mb-1">Customer Value Portal</h1>
+          <p className="text-xs text-primary font-medium tracking-wide">Dashboard</p>
         </div>
 
-        {/* ================= MIDDLE COLUMN ================= */}
-        <div className="lg:col-span-4 flex flex-col gap-5">
-          
-          {/* Your solution */}
-          <Card className="bg-card/60 backdrop-blur-sm border-none shadow-2xl overflow-hidden rounded">
-            <div className="bg-primary px-4 py-1.5 shadow-[0_0_15px_rgba(139,92,246,0.5)] z-10 relative">
-              <h2 className="text-sm font-semibold text-white tracking-wide">Your solution</h2>
-            </div>
-            <CardContent className="p-4">
-              <div className="grid grid-cols-2 gap-3 mb-4">
-                
-                {/* Current Mode */}
-                <div className="bg-zinc-300 p-3 rounded-sm shadow-[inset_0_-2px_0_rgba(0,0,0,0.1)] flex flex-col">
-                  <div className="text-center mb-3">
-                     <span className="text-[10px] text-zinc-600 font-bold uppercase tracking-wider block mb-1">Current Mode</span>
-                     <span className="text-sm font-bold text-zinc-900">Implementation</span>
-                  </div>
-                  
-                  <div className="relative mb-4">
-                    {/* Fake progress bar styling matching the image */}
-                    <div className="flex overflow-hidden bg-zinc-400 h-6 rounded-r-full relative">
-                       <div className="w-[40%] bg-primary shadow-[inset_0_-3px_0_rgba(0,0,0,0.2)] z-10 relative">
-                          {/* Arrow tip shape */}
-                          <div className="absolute right-[-10px] top-0 bottom-0 w-5 bg-primary transform rotate-45 origin-top-left z-20"></div>
-                       </div>
-                    </div>
-                  </div>
+        {/* Navigation Menu */}
+        <nav className="flex-1 px-3 py-4 space-y-1">
+          {sections.map((section) => {
+            const Icon = section.icon;
+            const isActive = activeSection === section.id;
+            return (
+              <button
+                key={section.id}
+                onClick={() => {
+                  setActiveSection(section.id);
+                  setSidebarOpen(false);
+                }}
+                className={`
+                  w-full px-3 py-2.5 rounded-md transition-all duration-200
+                  flex items-center gap-3 text-sm font-medium
+                  ${isActive 
+                    ? 'bg-primary/20 border border-primary/50 text-white shadow-[inset_0_0_10px_rgba(139,92,246,0.2)]' 
+                    : 'text-white/70 hover:text-white hover:bg-white/5 border border-transparent'
+                  }
+                `}
+                data-testid={`nav-${section.id}`}
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                <span className="flex-1 text-left">{section.label}</span>
+                {isActive && <ChevronRight className="w-4 h-4 shrink-0" />}
+              </button>
+            );
+          })}
+        </nav>
 
-                  <div className="text-center mt-auto">
-                    <span className="text-[10px] text-zinc-600 font-bold uppercase tracking-wider block mb-1">Discovery</span>
-                    <div className="bg-primary text-white text-[10px] font-bold py-1.5 px-2 rounded-sm shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)] mb-1">
-                      Define Prototype
-                    </div>
-                    <div className="bg-white/80 h-5 rounded-sm mb-1"></div>
-                    <div className="bg-white/80 h-5 rounded-sm"></div>
-                  </div>
-                </div>
-                
-                {/* Scenario Planner */}
-                <div className="bg-zinc-300 p-3 rounded-sm shadow-[inset_0_-2px_0_rgba(0,0,0,0.1)] flex flex-col gap-2">
-                  <div className="text-center mb-1">
-                     <span className="text-[10px] text-zinc-600 font-bold uppercase tracking-wider">Scenario Planner</span>
-                  </div>
-                  <Button className="w-full flex-1 h-auto py-2 text-[10px] sm:text-xs bg-primary hover:bg-primary/90 text-white shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)] rounded-sm font-semibold whitespace-normal">
-                    Business Process Best Practice
-                  </Button>
-                  <Button className="w-full flex-1 h-auto py-2 text-[10px] sm:text-xs bg-primary hover:bg-primary/90 text-white shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)] rounded-sm font-semibold whitespace-normal">
-                    Solution Architecture Review
-                  </Button>
-                  <Button className="w-full flex-1 h-auto py-2 text-[10px] sm:text-xs bg-primary hover:bg-primary/90 text-white shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)] rounded-sm font-semibold whitespace-normal">
-                    Data Migration Strategy
-                  </Button>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Button className="flex-1 min-h-[70px] h-auto py-3 text-xs bg-primary hover:bg-primary/90 text-white shadow-[inset_0_-4px_0_rgba(0,0,0,0.2),0_0_15px_rgba(139,92,246,0.4)] rounded-xl font-bold whitespace-normal">
-                  Deploy Activator & Agent
-                </Button>
-                <Button className="flex-1 min-h-[70px] h-auto py-3 text-xs bg-primary hover:bg-primary/90 text-white shadow-[inset_0_-4px_0_rgba(0,0,0,0.2),0_0_15px_rgba(139,92,246,0.4)] rounded-xl font-bold whitespace-normal">
-                  Explore Best Practices
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Planned & Used Services */}
-          <Card className="bg-card/60 backdrop-blur-sm border-none shadow-2xl overflow-hidden rounded flex-1">
-            <div className="bg-primary px-4 py-1.5 shadow-[0_0_15px_rgba(139,92,246,0.5)] z-10 relative">
-              <h2 className="text-sm font-semibold text-white tracking-wide">Planned & Used Services</h2>
-            </div>
-            <CardContent className="p-4 flex flex-col gap-2.5">
-              {plannedServices.map((service, idx) => (
-                <div key={idx} className="flex flex-wrap sm:flex-nowrap items-center gap-2">
-                  <div className="w-5 text-center text-xs text-white/50 bg-black/40 rounded py-1 shrink-0">#</div>
-                  <div className="flex-1 min-w-[150px] bg-primary rounded-sm flex items-center justify-between px-3 py-1.5 shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)]">
-                    <span className="text-xs font-semibold text-white truncate mr-2">{service.title}</span>
-                    <Button size="sm" variant="secondary" className="h-6 text-[10px] bg-zinc-200 hover:bg-white text-zinc-900 px-2 py-0 shrink-0 shadow-sm">Update</Button>
-                  </div>
-                  <div className="w-full sm:w-[140px] bg-primary rounded-sm py-1.5 px-2 text-center shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)] shrink-0">
-                    <span className="text-xs font-semibold text-white truncate block">{service.date}</span>
-                  </div>
-                </div>
-              ))}
-              
-              <div className="flex flex-wrap sm:flex-nowrap gap-2 mt-2 pt-2 border-t border-white/5">
-                <Button className="flex-1 min-h-16 h-auto py-2 text-[10px] sm:text-xs bg-primary hover:bg-primary/90 text-white shadow-[inset_0_-3px_0_rgba(0,0,0,0.2)] rounded-xl font-bold whitespace-normal">
-                  Request Implementation Support
-                </Button>
-                <Button className="flex-1 min-h-16 h-auto py-2 text-[10px] sm:text-xs bg-primary hover:bg-primary/90 text-white shadow-[inset_0_-3px_0_rgba(0,0,0,0.2)] rounded-xl font-bold whitespace-normal">
-                  Review Service Usage
-                </Button>
-                <Button className="w-full sm:w-16 min-h-16 h-auto py-2 text-xs bg-primary hover:bg-primary/90 text-white shadow-[inset_0_-3px_0_rgba(0,0,0,0.2)] rounded-xl font-bold flex items-center justify-center">
-                  <div className="flex gap-1">
-                    <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
-                    <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
-                    <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
-                  </div>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+        {/* Footer Info */}
+        <div className="px-4 py-4 border-t border-white/10 text-xs text-white/50">
+          <p className="mb-2">Last updated</p>
+          <p className="font-mono text-[10px]">Mar 9, 2026</p>
         </div>
+      </aside>
 
-        {/* ================= RIGHT COLUMN ================= */}
-        <div className="lg:col-span-3 flex flex-col gap-5">
+      {/* ========== MAIN CONTENT ========== */}
+      <main className="flex-1 overflow-auto">
+        <div className="p-4 md:p-8 max-w-[1600px]">
           
-          {/* Solution Health */}
-          <Card className="bg-card/60 backdrop-blur-sm border-none shadow-2xl overflow-hidden rounded">
-            <div className="bg-primary px-4 py-1.5 shadow-[0_0_15px_rgba(139,92,246,0.5)] z-10 relative">
-              <h2 className="text-sm font-semibold text-white tracking-wide">Solution Health</h2>
+          {/* ========== BREADCRUMB / SECTION HEADER ========== */}
+          <div className="mb-8">
+            <div className="flex items-center gap-2 mb-2 text-sm text-white/60">
+              <span>Dashboard</span>
+              <ChevronRight className="w-4 h-4" />
+              <span className="text-primary font-medium capitalize">{activeSection}</span>
             </div>
-            <CardContent className="p-4">
-              <h4 className="text-xs font-semibold mb-2 text-white/80 tracking-wide">Adoption Heatmap</h4>
-              <div className="bg-white rounded-sm p-1 shadow-inner">
-                {/* Heatmap Layout matching wireframe */}
-                <div className="grid grid-cols-4 gap-[2px] aspect-[4/3]">
-                  {/* Top row */}
-                  <div className="col-span-2 row-span-1 bg-amber-500"></div>
-                  <div className="col-span-1 row-span-1 bg-orange-400"></div>
-                  <div className="col-span-1 row-span-2 bg-amber-500"></div>
-                  
-                  {/* Second row */}
-                  <div className="col-span-1 row-span-2 bg-amber-600 flex items-end p-1">
-                    <div className="w-5 h-5 rounded-full bg-black/60 flex items-center justify-center">
-                       <Target className="w-3 h-3 text-white" />
+            <div className="border-b border-white/10 pb-4">
+              <h2 className="text-2xl md:text-3xl font-bold text-white mb-1">
+                {sections.find(s => s.id === activeSection)?.label}
+              </h2>
+              <p className="text-sm text-white/60">
+                {activeSection === 'overview' && 'Monitor your key performance indicators and business metrics'}
+                {activeSection === 'kpis' && 'Track KPI trends, roadmaps, and industry benchmarks'}
+                {activeSection === 'solutions' && 'Review current implementation status and planned services'}
+                {activeSection === 'health' && 'Monitor solution adoption and health metrics'}
+              </p>
+            </div>
+          </div>
+
+          {/* ========== OVERVIEW SECTION ========== */}
+          {activeSection === 'overview' && (
+            <div className="space-y-6">
+              {/* KPI Metrics Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {kpiMetrics.map((metric, idx) => (
+                  <Card key={idx} className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden hover:shadow-xl hover:shadow-primary/20 transition-shadow">
+                    <CardContent className="p-4">
+                      <p className="text-xs font-medium text-white/60 uppercase tracking-wider mb-2">{metric.label}</p>
+                      <div className="flex items-baseline justify-between gap-2 mb-2">
+                        <div className="text-3xl font-bold text-white">{metric.value}</div>
+                        <span className={`text-xs font-semibold flex items-center gap-1 ${metric.trend === 'up' ? 'text-emerald-400' : 'text-red-400'}`}>
+                          {metric.trend === 'up' ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
+                          {metric.change}
+                        </span>
+                      </div>
+                      <div className="h-1.5 bg-background rounded-full overflow-hidden">
+                        <div className="h-full w-3/4 bg-gradient-to-r from-primary to-blue-500 rounded-full"></div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              {/* Quick Actions */}
+              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Quick Actions</h3>
+                </div>
+                <CardContent className="p-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <Button className="min-h-12 bg-primary hover:bg-primary/90 text-white shadow-lg font-semibold rounded-md transition-all">
+                      View Detailed Report
+                    </Button>
+                    <Button className="min-h-12 bg-primary hover:bg-primary/90 text-white shadow-lg font-semibold rounded-md transition-all">
+                      Export Data
+                    </Button>
+                    <Button className="min-h-12 bg-primary hover:bg-primary/90 text-white shadow-lg font-semibold rounded-md transition-all">
+                      Schedule Review
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {/* ========== KPI'S & MEASURES SECTION ========== */}
+          {activeSection === 'kpis' && (
+            <div className="space-y-6">
+              {/* Main KPI Chart */}
+              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">KPI Performance Matrix</h3>
+                </div>
+                <CardContent className="p-6">
+                  <div className="aspect-square md:aspect-[4/3] bg-background/80 rounded border border-white/10 relative overflow-hidden flex flex-col">
+                    {/* Axis lines */}
+                    <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-white/20 z-0"></div>
+                    <div className="absolute top-0 bottom-0 left-1/2 w-[1px] bg-white/20 z-0"></div>
+                    
+                    {/* Labels */}
+                    <span className="absolute top-3 left-3 text-xs text-white/60 font-mono z-10">Revenue Growth</span>
+                    <span className="absolute top-3 right-3 text-xs text-white/60 font-mono z-10">Market Share</span>
+                    <span className="absolute bottom-3 left-3 text-xs text-white/60 font-mono z-10">Cost Efficiency</span>
+                    <span className="absolute bottom-3 right-3 text-xs text-white/60 font-mono z-10">Customer Satisfaction</span>
+                    
+                    {/* Quadrants */}
+                    <div className="flex-1 grid grid-cols-2 grid-rows-2 z-10">
+                      <div className="flex items-center justify-center">
+                         <ArrowDown className="w-12 h-12 text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.8)]" strokeWidth={2.5} />
+                      </div>
+                      <div className="flex items-center justify-center">
+                         <ArrowUp className="w-12 h-12 text-emerald-500 drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]" strokeWidth={2.5} />
+                      </div>
+                      <div className="flex items-center justify-center">
+                         <ArrowUp className="w-12 h-12 text-emerald-500 drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]" strokeWidth={2.5} />
+                      </div>
+                      <div className="flex items-center justify-center">
+                         <ArrowDownRight className="w-12 h-12 text-amber-500 drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]" strokeWidth={2.5} />
+                      </div>
                     </div>
                   </div>
-                  <div className="col-span-2 row-span-1 bg-amber-400"></div>
-                  
-                  {/* Third row */}
-                  <div className="col-span-1 row-span-1 bg-orange-400"></div>
-                  <div className="col-span-1 row-span-1 bg-amber-300"></div>
-                  <div className="col-span-1 row-span-1 bg-green-500 relative">
-                     {/* Mini grid inside the green one */}
-                     <div className="absolute inset-[2px] grid grid-cols-3 grid-rows-2 gap-[1px]">
-                        <div className="bg-green-400"></div><div className="bg-green-400"></div><div className="bg-green-400"></div>
-                        <div className="bg-green-400"></div><div className="bg-green-400"></div><div className="bg-green-400"></div>
-                     </div>
+                  <div className="mt-4 p-3 bg-background/50 rounded text-sm text-white/70">
+                    <p className="font-medium mb-1">Matrix Legend:</p>
+                    <p className="text-xs">Upper-Left: Needs Attention • Upper-Right: Strong Growth • Lower-Left: Improvement Needed • Lower-Right: Stable</p>
                   </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+                </CardContent>
+              </Card>
 
-          {/* Enablement */}
-          <Card className="bg-card/60 backdrop-blur-sm border-none shadow-2xl overflow-hidden rounded bg-transparent">
-            <div className="mb-2">
-              <h2 className="text-sm font-semibold text-white tracking-wide">Enablement</h2>
-            </div>
-            <div className="flex gap-3">
-              <Button className="flex-1 min-h-[90px] h-auto py-4 bg-primary hover:bg-primary/90 text-sm font-bold shadow-[inset_0_-4px_0_rgba(0,0,0,0.2),0_0_15px_rgba(139,92,246,0.3)] rounded-xl">
-                Onboarding
-              </Button>
-              <Button className="flex-1 min-h-[90px] h-auto py-4 bg-primary hover:bg-primary/90 text-sm font-bold shadow-[inset_0_-4px_0_rgba(0,0,0,0.2),0_0_15px_rgba(139,92,246,0.3)] rounded-xl whitespace-normal text-center">
-                Training and IFS Academy
-              </Button>
-            </div>
-          </Card>
-
-          {/* Insights Studio */}
-          <Card className="bg-card/60 backdrop-blur-sm border-none shadow-2xl overflow-hidden rounded flex-1">
-            <div className="bg-primary px-4 py-1.5 shadow-[0_0_15px_rgba(139,92,246,0.5)] z-10 relative">
-              <h2 className="text-sm font-semibold text-white tracking-wide">Insights Studio</h2>
-            </div>
-            <CardContent className="p-4 h-full">
-              <div className="bg-white rounded-sm h-[140px] p-2 flex flex-col shadow-inner">
-                {/* Mockup of a chart interface */}
-                <div className="h-4 border-b border-black/10 flex justify-between px-1 mb-2">
-                   <div className="w-8 h-1.5 bg-black/10 rounded-full"></div>
-                   <div className="w-12 h-1.5 bg-black/10 rounded-full"></div>
-                </div>
-                <div className="flex-1 flex gap-4 items-center px-4">
-                  {/* Mock Donut */}
-                  <div className="w-16 h-16 rounded-full border-[6px] border-primary border-t-amber-400 border-r-blue-400 relative">
-                     <div className="absolute inset-2 bg-white rounded-full"></div>
-                  </div>
-                  {/* Mock Bars */}
-                  <div className="flex-1 flex gap-2 items-end h-16 border-b border-black/10 pb-1">
-                     <div className="w-full bg-blue-400/80 rounded-t-sm h-[60%]"></div>
-                     <div className="w-full bg-primary/80 rounded-t-sm h-[90%]"></div>
-                     <div className="w-full bg-amber-400/80 rounded-t-sm h-[40%]"></div>
-                  </div>
-                </div>
-                <div className="mt-2 h-4 flex gap-1 items-end">
-                   {/* Mini line chart mock */}
-                   <svg viewBox="0 0 100 20" className="w-full h-full preserve-aspect-ratio-none">
-                     <path d="M0,15 L20,10 L40,18 L60,5 L80,12 L100,2" fill="none" stroke="rgba(139,92,246,0.5)" strokeWidth="2" />
-                   </svg>
-                </div>
+              {/* Navigation Buttons */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <Button className="min-h-14 text-sm bg-zinc-300 hover:bg-zinc-200 text-zinc-900 shadow-lg font-semibold rounded-md transition-all">
+                  View Trends
+                </Button>
+                <Button className="min-h-14 text-sm bg-zinc-300 hover:bg-zinc-200 text-zinc-900 shadow-lg font-semibold rounded-md transition-all">
+                  Roadmap & Initiatives
+                </Button>
+                <Button className="min-h-14 text-sm bg-zinc-300 hover:bg-zinc-200 text-zinc-900 shadow-lg font-semibold rounded-md transition-all">
+                  Industry Benchmarks
+                </Button>
               </div>
-            </CardContent>
-          </Card>
-          
+            </div>
+          )}
+
+          {/* ========== YOUR SOLUTION SECTION ========== */}
+          {activeSection === 'solutions' && (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Current Implementation Status */}
+              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Implementation Status</h3>
+                </div>
+                <CardContent className="p-6">
+                  <div className="space-y-4">
+                    <div>
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-sm font-medium text-white">Current Mode</span>
+                        <span className="text-xs font-semibold text-primary">40% Complete</span>
+                      </div>
+                      <div className="relative h-8 bg-background rounded-full overflow-hidden">
+                        <div className="h-full w-[40%] bg-gradient-to-r from-primary to-blue-500 rounded-r-full shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)]"></div>
+                      </div>
+                    </div>
+                    <div className="pt-4 border-t border-white/10">
+                      <p className="text-xs font-semibold text-white/80 uppercase mb-3">Next Steps</p>
+                      <div className="space-y-2">
+                        <div className="p-3 bg-primary/20 border border-primary/30 rounded">
+                          <p className="text-sm font-medium text-white">Define Prototype</p>
+                        </div>
+                        <div className="p-3 bg-background/50 rounded text-white/60 text-sm">Awaiting stakeholder approval</div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Recommended Actions */}
+              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Your Recommendations</h3>
+                </div>
+                <CardContent className="p-4 space-y-2.5 max-h-96 overflow-y-auto">
+                  {recommendations.map((rec) => (
+                    <div key={rec.id} className="flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors" data-testid={`card-recommendation-${rec.id}`}>
+                      <div className="w-8 h-8 rounded flex justify-center items-center shrink-0" style={{ backgroundColor: getStatusColor(rec.status) }}>
+                        {getStatusIcon(rec.status)}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-white truncate">{rec.title}</p>
+                      </div>
+                      <Button size="sm" className="text-xs bg-primary hover:bg-primary/90 text-white h-7 px-2 shrink-0">
+                        {rec.action}
+                      </Button>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {/* ========== SOLUTION HEALTH SECTION ========== */}
+          {activeSection === 'health' && (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Adoption Heatmap */}
+              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
+                </div>
+                <CardContent className="p-6">
+                  <div className="bg-white rounded-lg p-4 shadow-inner">
+                    <div className="grid grid-cols-4 gap-[4px] aspect-[4/3] mb-4">
+                      <div className="col-span-2 bg-amber-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                      <div className="bg-orange-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                      <div className="row-span-2 bg-amber-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                      
+                      <div className="row-span-2 bg-amber-600 rounded-sm flex items-end justify-center p-2 hover:ring-2 ring-white/50 transition-all cursor-pointer">
+                        <div className="w-6 h-6 rounded-full bg-black/40 flex items-center justify-center">
+                           <Target className="w-3.5 h-3.5 text-white" />
+                        </div>
+                      </div>
+                      <div className="col-span-2 bg-amber-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                      
+                      <div className="bg-orange-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                      <div className="bg-amber-300 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                      <div className="bg-green-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer relative">
+                        <div className="absolute inset-[2px] grid grid-cols-3 grid-rows-2 gap-[1px]">
+                          {[...Array(6)].map((_, i) => <div key={i} className="bg-green-400 rounded-sm"></div>)}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-4 gap-2 text-center text-xs font-medium text-black/60">
+                      <div>Low</div>
+                      <div>Medium</div>
+                      <div>High</div>
+                      <div>Optimal</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Enablement Programs */}
+              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Enablement Programs</h3>
+                </div>
+                <CardContent className="p-6 space-y-4">
+                  <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
+                    <h4 className="font-semibold text-white mb-2">Onboarding</h4>
+                    <p className="text-sm text-white/60 mb-3">Complete user onboarding and initial training</p>
+                    <Button className="w-full text-xs bg-primary hover:bg-primary/90">Learn More</Button>
+                  </div>
+                  <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
+                    <h4 className="font-semibold text-white mb-2">Training & Academy</h4>
+                    <p className="text-sm text-white/60 mb-3">Access advanced training materials and courses</p>
+                    <Button className="w-full text-xs bg-primary hover:bg-primary/90">Learn More</Button>
+                  </div>
+                  <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
+                    <h4 className="font-semibold text-white mb-2">Insights Studio</h4>
+                    <p className="text-sm text-white/60 mb-3">Analyze performance metrics and insights</p>
+                    <Button className="w-full text-xs bg-primary hover:bg-primary/90">View Dashboard</Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
         </div>
+      </main>
 
-      </div>
+      {/* ========== MOBILE OVERLAY ========== */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-30 md:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
     </div>
   );
 }
