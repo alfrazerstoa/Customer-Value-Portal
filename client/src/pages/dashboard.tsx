@@ -568,9 +568,9 @@ export default function Dashboard() {
 
           {/* ========== YOUR SOLUTION SECTION ========== */}
           {activeSection === 'solutions' && (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* LEFT COLUMN - Current Mode & Activities */}
-              <div className="lg:col-span-1 space-y-6">
+              <div className="space-y-6">
                 {/* Current Mode Toggle */}
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                   <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
@@ -690,7 +690,7 @@ export default function Dashboard() {
               </div>
 
               {/* RIGHT COLUMN - Recommendations Tracker */}
-              <div className="lg:col-span-2">
+              <div>
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg h-full">
                   <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Recommendations Tracker</h3>
