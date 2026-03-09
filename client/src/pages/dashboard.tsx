@@ -48,6 +48,8 @@ export default function Dashboard() {
   const [sixBoxOpen, setSixBoxOpen] = useState(false);
   const [newInitiativeOpen, setNewInitiativeOpen] = useState(false);
   const [newInit, setNewInit] = useState({ name: "", description: "", status: "Planned", size: "M", startQ: 0, duration: 1 });
+  const [implementOpen, setImplementOpen] = useState(false);
+  const [implementRec, setImplementRec] = useState<string | null>(null);
 
   const kpiHistoricalData: Record<string, { month: string; value: number; target: number }[]> = useMemo(() => ({
     "Total Cost Savings": [
@@ -1273,11 +1275,11 @@ export default function Dashboard() {
                               <p className="text-[10px] text-primary hover:text-primary/80 transition-colors">View Details →</p>
                             </button>
                             <button
-                              onClick={(e) => { e.stopPropagation(); }}
+                              onClick={(e) => { e.stopPropagation(); setImplementRec(rec.title); setImplementOpen(true); }}
                               className="px-3 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shadow-lg"
-                              data-testid={`button-implementation-request-${rec.id}`}
+                              data-testid={`button-implement-${rec.id}`}
                             >
-                              Implementation Request
+                              Implement
                             </button>
                           </div>
                         ))}
@@ -2219,6 +2221,69 @@ export default function Dashboard() {
                 Export Opportunities Report
               </button>
             </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== IMPLEMENT DIALOG ========== */}
+      <Dialog open={implementOpen} onOpenChange={setImplementOpen}>
+        <DialogContent className="bg-card border-white/10 text-white max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="text-white">Implementation Estimate</DialogTitle>
+            <DialogDescription className="text-white/60">
+              {implementRec ? `Estimated scope for: ${implementRec}` : "Review the estimated effort to implement this recommendation."}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 mt-4">
+            <div className="grid grid-cols-3 gap-3">
+              <div className="p-4 rounded-lg bg-background/50 border border-white/10 text-center">
+                <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Complexity</p>
+                <p className="text-lg font-bold text-amber-400">Medium</p>
+                <p className="text-[10px] text-white/40 mt-1">Cross-functional coordination required</p>
+              </div>
+              <div className="p-4 rounded-lg bg-background/50 border border-white/10 text-center">
+                <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Estimated Cost</p>
+                <p className="text-lg font-bold text-emerald-400">£45–65K</p>
+                <p className="text-[10px] text-white/40 mt-1">Based on scope and resource needs</p>
+              </div>
+              <div className="p-4 rounded-lg bg-background/50 border border-white/10 text-center">
+                <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Timeline</p>
+                <p className="text-lg font-bold text-blue-400">8–12 Wks</p>
+                <p className="text-[10px] text-white/40 mt-1">Discovery through to go-live</p>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-lg bg-background/50 border border-white/10">
+              <p className="text-xs font-semibold text-white mb-2">Scope Breakdown</p>
+              <div className="space-y-2">
+                {[
+                  { phase: "Discovery & Planning", duration: "2 weeks", detail: "Requirements gathering, stakeholder alignment, solution design" },
+                  { phase: "Configuration & Build", duration: "3–5 weeks", detail: "System configuration, integration setup, custom development" },
+                  { phase: "Testing & Validation", duration: "2–3 weeks", detail: "UAT, performance testing, data validation" },
+                  { phase: "Go-Live & Handover", duration: "1–2 weeks", detail: "Deployment, training, documentation, hypercare support" },
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-3">
+                    <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0"></div>
+                    <div className="flex-1">
+                      <div className="flex justify-between items-center">
+                        <p className="text-xs font-medium text-white">{item.phase}</p>
+                        <span className="text-[10px] text-white/50">{item.duration}</span>
+                      </div>
+                      <p className="text-[10px] text-white/40">{item.detail}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <Button
+              onClick={() => setImplementOpen(false)}
+              className="w-full text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg"
+              data-testid="button-request-sow"
+            >
+              Request Consulting SoW
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
