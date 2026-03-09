@@ -42,6 +42,8 @@ All tables use UUID primary keys via `gen_random_uuid()`.
 - AI-powered Challenge Analysis: smart NLP engine detects 10 business domains (cost/ops, supply chain, efficiency/digital, maintenance, quality, workforce, sustainability, customer experience), generates contextual metrics with severity ratings, evidence-based hypotheses with confidence levels and savings potential, priority-ranked recommendations (P1/P2/P3), cross-domain synergy detection, and AI-style analysis summaries
 - Explore Opportunities popup with data-driven opportunities (cost reduction, efficiency, feature adoption) and clear next steps
 - Clickable KPI cards with 9-month historical trend charts (Recharts AreaChart) showing actual vs target with tooltips
+- Six Box Assessment: digital business value assessment across 6 strategic dimensions (Strategic Alignment, Process Maturity, Data & Analytics, People & Capability, Operational Excellence, Value Realisation) with scores, findings, and recommendations
+- New Initiative form: popup form to create initiatives with name, status, size, start quarter, and duration — automatically adds to the roadmap Timeline View via POST /api/initiatives
 - "Your Solution" tab with mode toggle, activities, and recommended services
 - Products grid on Solution Health page
 - Quarterly planned/delivered/contracted chart

@@ -45,6 +45,9 @@ export default function Dashboard() {
   const [exploreOpportunitiesOpen, setExploreOpportunitiesOpen] = useState(false);
   const [challengeText, setChallengeText] = useState("");
   const [selectedKpi, setSelectedKpi] = useState<string | null>(null);
+  const [sixBoxOpen, setSixBoxOpen] = useState(false);
+  const [newInitiativeOpen, setNewInitiativeOpen] = useState(false);
+  const [newInit, setNewInit] = useState({ name: "", status: "Planned", size: "M", startQ: 0, duration: 1 });
 
   const kpiHistoricalData: Record<string, { month: string; value: number; target: number }[]> = useMemo(() => ({
     "Total Cost Savings": [
@@ -126,6 +129,16 @@ export default function Dashboard() {
       queryClient.invalidateQueries({ queryKey: ["/api/initiatives"] });
       queryClient.invalidateQueries({ queryKey: ["/api/products"] });
       queryClient.invalidateQueries({ queryKey: ["/api/quarterly-metrics"] });
+    },
+  });
+
+  const createInitiativeMutation = useMutation({
+    mutationFn: (data: { name: string; status: string; size: string; startQ: number; duration: number }) =>
+      apiRequest("POST", "/api/initiatives", data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/initiatives"] });
+      setNewInitiativeOpen(false);
+      setNewInit({ name: "", status: "Planned", size: "M", startQ: 0, duration: 1 });
     },
   });
 
@@ -797,13 +810,27 @@ export default function Dashboard() {
                       rows={3}
                       data-testid="textarea-value-question"
                     />
-                    <div className="flex gap-3 mt-3">
+                    <div className="flex flex-wrap gap-3 mt-3">
                       <Button 
                         onClick={() => setChallengeAnalysisOpen(true)}
                         className="text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-6 shadow-lg" 
                         data-testid="button-analyze-challenge"
                       >
                         Analyze
+                      </Button>
+                      <Button 
+                        onClick={() => setSixBoxOpen(true)}
+                        className="text-sm bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold px-6 shadow-lg" 
+                        data-testid="button-run-six-box"
+                      >
+                        Run Six Box
+                      </Button>
+                      <Button 
+                        onClick={() => setNewInitiativeOpen(true)}
+                        className="text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold px-6 shadow-lg" 
+                        data-testid="button-new-initiative"
+                      >
+                        New Initiative
                       </Button>
                     </div>
                   </CardContent>
@@ -1632,6 +1659,281 @@ export default function Dashboard() {
               </>
             );
           })()}
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== SIX BOX ASSESSMENT DIALOG ========== */}
+      <Dialog open={sixBoxOpen} onOpenChange={setSixBoxOpen}>
+        <DialogContent className="bg-card border-white/10 max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-white">Business Value Assessment — Six Box Model</DialogTitle>
+            <DialogDescription className="text-white/60">
+              Evaluate your organisation across six strategic dimensions to identify value gaps and prioritise improvements
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[
+                {
+                  title: "1. Strategic Alignment",
+                  question: "How well does your technology investment align with business strategy?",
+                  score: 72,
+                  status: "Moderate",
+                  findings: ["Technology roadmap partially aligned with 3-year business plan", "2 of 5 strategic priorities lack dedicated system support", "No formal alignment review cadence established"],
+                  recommendation: "Establish quarterly strategic alignment reviews between IT and business leadership",
+                  color: "blue"
+                },
+                {
+                  title: "2. Process Maturity",
+                  question: "How optimised and standardised are your core business processes?",
+                  score: 58,
+                  status: "Needs Improvement",
+                  findings: ["34% automation coverage vs 72% benchmark", "Process documentation exists for only 45% of workflows", "No continuous improvement programme in place"],
+                  recommendation: "Launch process mapping initiative for top-10 revenue-impacting workflows",
+                  color: "amber"
+                },
+                {
+                  title: "3. Data & Analytics",
+                  question: "How effectively do you leverage data for decision-making?",
+                  score: 45,
+                  status: "At Risk",
+                  findings: ["Batch reporting with 24-hour lag on key metrics", "Data silos between finance, operations, and supply chain", "No predictive or prescriptive analytics capability"],
+                  recommendation: "Deploy real-time dashboards and establish a cross-functional data governance team",
+                  color: "red"
+                },
+                {
+                  title: "4. People & Capability",
+                  question: "Does your workforce have the skills and tools to maximise value?",
+                  score: 65,
+                  status: "Moderate",
+                  findings: ["72% feature adoption — 28% of capability untapped", "14-week average time to competency for new users", "Skills gap in analytics and advanced planning modules"],
+                  recommendation: "Implement role-based training paths and reduce time-to-competency to 8 weeks",
+                  color: "amber"
+                },
+                {
+                  title: "5. Operational Excellence",
+                  question: "How well do your operations perform against industry benchmarks?",
+                  score: 71,
+                  status: "Moderate",
+                  findings: ["Operating cost 26.5% above industry benchmark", "Equipment downtime at 8.2% vs 3.5% world-class target", "Supply chain OTD at 78% vs 92% top quartile"],
+                  recommendation: "Focus on maintenance optimisation and supply chain consolidation for quick wins",
+                  color: "blue"
+                },
+                {
+                  title: "6. Value Realisation",
+                  question: "Are you achieving the expected ROI from your technology investments?",
+                  score: 82,
+                  status: "Good",
+                  findings: ["ROI at 156% of business case projections", "Cost savings of $2.4M achieved year-to-date", "3 of 5 value drivers on track or ahead of plan"],
+                  recommendation: "Expand value tracking to cover unrealised opportunities in process and people dimensions",
+                  color: "emerald"
+                },
+              ].map((box, idx) => {
+                const colorMap: Record<string, { bg: string; border: string; bar: string; text: string }> = {
+                  blue: { bg: "bg-blue-500/5", border: "border-blue-500/20", bar: "bg-blue-500", text: "text-blue-400" },
+                  amber: { bg: "bg-amber-500/5", border: "border-amber-500/20", bar: "bg-amber-500", text: "text-amber-400" },
+                  red: { bg: "bg-red-500/5", border: "border-red-500/20", bar: "bg-red-500", text: "text-red-400" },
+                  emerald: { bg: "bg-emerald-500/5", border: "border-emerald-500/20", bar: "bg-emerald-500", text: "text-emerald-400" },
+                };
+                const c = colorMap[box.color] || colorMap.blue;
+                return (
+                  <div key={idx} className={`p-4 rounded-lg ${c.bg} border ${c.border} hover:border-opacity-60 transition-colors`} data-testid={`six-box-${idx}`}>
+                    <div className="flex items-start justify-between mb-2">
+                      <p className="text-xs font-bold text-white">{box.title}</p>
+                      <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full ${c.bg} ${c.text} border ${c.border}`}>
+                        {box.status}
+                      </span>
+                    </div>
+                    <p className="text-[10px] text-white/50 italic mb-3">{box.question}</p>
+
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="flex-1 h-2 bg-background/60 rounded-full overflow-hidden">
+                        <div className={`h-full rounded-full ${c.bar}`} style={{ width: `${box.score}%` }}></div>
+                      </div>
+                      <span className={`text-xs font-bold ${c.text}`}>{box.score}%</span>
+                    </div>
+
+                    <div className="space-y-1 mb-3">
+                      {box.findings.map((f, fi) => (
+                        <div key={fi} className="flex items-start gap-1.5">
+                          <span className="text-white/30 text-[10px] mt-0.5">•</span>
+                          <p className="text-[10px] text-white/60 leading-relaxed">{f}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="pt-2 border-t border-white/5">
+                      <p className="text-[10px] text-white/40 font-bold uppercase mb-1">Recommendation</p>
+                      <p className={`text-[10px] ${c.text} font-semibold leading-relaxed`}>{box.recommendation}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="p-4 rounded-lg bg-gradient-to-r from-blue-500/10 to-primary/10 border border-blue-500/20">
+              <p className="text-xs font-bold text-white mb-2">Overall Assessment Summary</p>
+              <p className="text-xs text-white/70 leading-relaxed mb-3">
+                Your organisation scores an average of 66% across the six dimensions. Strongest performance is in Value Realisation (82%) and Strategic Alignment (72%). 
+                The most critical gap is in Data & Analytics (45%), which acts as a constraint on improvements in all other areas. 
+                Addressing the Data & Analytics dimension first will unlock compound improvements across Process Maturity, Operational Excellence, and People & Capability.
+              </p>
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
+                  <span className="text-[10px] text-white/50">Good (75%+)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-blue-500"></div>
+                  <span className="text-[10px] text-white/50">Moderate (60-74%)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-amber-500"></div>
+                  <span className="text-[10px] text-white/50">Needs Improvement (45-59%)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                  <span className="text-[10px] text-white/50">At Risk (&lt;45%)</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex gap-3 pt-4 border-t border-white/10">
+              <button
+                onClick={() => setSixBoxOpen(false)}
+                className="flex-1 px-4 py-2 rounded-lg bg-background/60 hover:bg-background/80 text-white font-semibold transition-colors"
+              >
+                Close
+              </button>
+              <button
+                onClick={() => setSixBoxOpen(false)}
+                className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-colors shadow-lg"
+                data-testid="button-export-six-box"
+              >
+                Export Assessment
+              </button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== NEW INITIATIVE DIALOG ========== */}
+      <Dialog open={newInitiativeOpen} onOpenChange={setNewInitiativeOpen}>
+        <DialogContent className="bg-card border-white/10 max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="text-white">Add New Initiative</DialogTitle>
+            <DialogDescription className="text-white/60">
+              Define a new initiative to add to your roadmap timeline
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 mt-4">
+            <div>
+              <label className="block text-xs font-semibold text-white/70 mb-1.5">Initiative Name</label>
+              <input
+                type="text"
+                value={newInit.name}
+                onChange={(e) => setNewInit({ ...newInit, name: e.target.value })}
+                placeholder="e.g., Predictive Maintenance Rollout"
+                className="w-full px-3 py-2 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/30 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all"
+                data-testid="input-init-name"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-white/70 mb-1.5">Status</label>
+                <select
+                  value={newInit.status}
+                  onChange={(e) => setNewInit({ ...newInit, status: e.target.value })}
+                  className="w-full px-3 py-2 bg-background/60 border border-white/20 rounded-lg text-white text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all"
+                  data-testid="select-init-status"
+                >
+                  <option value="Planned">Planned</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-white/70 mb-1.5">Size</label>
+                <select
+                  value={newInit.size}
+                  onChange={(e) => setNewInit({ ...newInit, size: e.target.value })}
+                  className="w-full px-3 py-2 bg-background/60 border border-white/20 rounded-lg text-white text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all"
+                  data-testid="select-init-size"
+                >
+                  <option value="S">Small (S)</option>
+                  <option value="M">Medium (M)</option>
+                  <option value="L">Large (L)</option>
+                  <option value="XL">Extra Large (XL)</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-white/70 mb-1.5">Start Quarter</label>
+                <select
+                  value={newInit.startQ}
+                  onChange={(e) => setNewInit({ ...newInit, startQ: parseInt(e.target.value) })}
+                  className="w-full px-3 py-2 bg-background/60 border border-white/20 rounded-lg text-white text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all"
+                  data-testid="select-init-start"
+                >
+                  <option value={0}>Q1 2026</option>
+                  <option value={1}>Q2 2026</option>
+                  <option value={2}>Q3 2026</option>
+                  <option value={3}>Q4 2026</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-white/70 mb-1.5">Duration (Quarters)</label>
+                <select
+                  value={newInit.duration}
+                  onChange={(e) => setNewInit({ ...newInit, duration: parseInt(e.target.value) })}
+                  className="w-full px-3 py-2 bg-background/60 border border-white/20 rounded-lg text-white text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all"
+                  data-testid="select-init-duration"
+                >
+                  <option value={1}>1 Quarter</option>
+                  <option value={2}>2 Quarters</option>
+                  <option value={3}>3 Quarters</option>
+                  <option value={4}>4 Quarters</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="p-3 rounded-lg bg-background/40 border border-white/10">
+              <p className="text-[10px] font-bold text-white/50 uppercase mb-2">Preview</p>
+              <div className="flex items-center gap-3">
+                <div className={`w-3 h-3 rounded-full ${
+                  newInit.status === 'Completed' ? 'bg-emerald-500' : newInit.status === 'In Progress' ? 'bg-blue-500' : 'bg-white/30'
+                }`}></div>
+                <div>
+                  <p className="text-xs font-semibold text-white">{newInit.name || "Untitled Initiative"}</p>
+                  <p className="text-[10px] text-white/50">
+                    {newInit.status} · Size {newInit.size} · Starts Q{newInit.startQ + 1} 2026 · {newInit.duration} quarter{newInit.duration > 1 ? 's' : ''}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex gap-3 pt-4 border-t border-white/10">
+              <button
+                onClick={() => { setNewInitiativeOpen(false); setNewInit({ name: "", status: "Planned", size: "M", startQ: 0, duration: 1 }); }}
+                className="flex-1 px-4 py-2 rounded-lg bg-background/60 hover:bg-background/80 text-white font-semibold transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => { if (newInit.name.trim()) createInitiativeMutation.mutate(newInit); }}
+                disabled={!newInit.name.trim() || createInitiativeMutation.isPending}
+                className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                data-testid="button-confirm-initiative"
+              >
+                {createInitiativeMutation.isPending ? "Adding..." : "Add to Roadmap"}
+              </button>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
 
