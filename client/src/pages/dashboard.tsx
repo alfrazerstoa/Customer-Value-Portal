@@ -784,34 +784,38 @@ export default function Dashboard() {
 
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                     <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                      <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
+                      <h3 className="text-sm font-semibold text-white tracking-wide">Feature Analysis</h3>
                     </div>
-                    <CardContent className="p-4">
-                      <div className="bg-white rounded-lg p-3 shadow-inner">
-                        <div className="grid grid-cols-4 gap-[2px] aspect-square mb-3">
-                          <div className="col-span-2 bg-amber-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                          <div className="bg-orange-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                          <div className="row-span-2 bg-amber-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                          
-                          <div className="row-span-2 bg-amber-600 rounded-sm flex items-end justify-center p-1 hover:ring-2 ring-white/50 transition-all cursor-pointer">
-                            <div className="w-4 h-4 rounded-full bg-black/40 flex items-center justify-center">
-                               <Target className="w-2.5 h-2.5 text-white" />
-                            </div>
+                    <CardContent className="p-4 space-y-2">
+                      {[
+                        { module: "Core Reporting", usage: 92, status: "High" },
+                        { module: "Workflow Automation", usage: 85, status: "High" },
+                        { module: "Compliance & Audit", usage: 88, status: "High" },
+                        { module: "Document Mgmt", usage: 64, status: "Medium" },
+                        { module: "Predictive Analytics", usage: 58, status: "Medium" },
+                        { module: "API Integrations", usage: 51, status: "Medium" },
+                        { module: "Mobile Access", usage: 28, status: "Low" },
+                        { module: "Customer Portal", usage: 22, status: "Low" },
+                        { module: "Adv. Scheduling", usage: 15, status: "Low" },
+                      ].map((item, idx) => (
+                        <div key={idx} className="flex items-center gap-2" data-testid={`overview-feature-${idx}`}>
+                          <span className="text-[10px] text-white/70 w-[100px] truncate shrink-0">{item.module}</span>
+                          <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div
+                              className={`h-full rounded-full ${
+                                item.status === "High" ? "bg-emerald-500" :
+                                item.status === "Medium" ? "bg-amber-500" : "bg-red-500"
+                              }`}
+                              style={{ width: `${item.usage}%` }}
+                            />
                           </div>
-                          <div className="col-span-2 bg-amber-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                          
-                          <div className="bg-orange-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                          <div className="bg-amber-300 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                          <div className="bg-green-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
+                          <span className={`text-[9px] font-bold w-8 text-right ${
+                            item.status === "High" ? "text-emerald-400" :
+                            item.status === "Medium" ? "text-amber-400" : "text-red-400"
+                          }`}>{item.usage}%</span>
                         </div>
-                        <div className="grid grid-cols-4 gap-1 text-center text-[9px] font-medium text-black/60">
-                          <div>Low</div>
-                          <div>Med</div>
-                          <div>High</div>
-                          <div>Opt</div>
-                        </div>
-                      </div>
-                      <p className="text-xs text-white/60 mt-3">72% of users actively engaged</p>
+                      ))}
+                      <p className="text-[10px] text-white/40 pt-1">3 high · 3 medium · 3 underutilised</p>
                     </CardContent>
                   </Card>
 
