@@ -1111,7 +1111,7 @@ export default function Dashboard() {
                           </button>
                         </div>
                         <div className="space-y-2">
-                          {["Define Prototype", "Define Migration Approach", "Business Specifications"].map((activity) => (
+                          {["Train in Standard IFS Software", "Define Business Rules and Processes", "Confirm Solution Scope / Design", "Specify Interfaces & Modifications (Identify CRIMs)", "Define Data Scope & Migration Approach"].map((activity) => (
                             <button
                               key={activity}
                               onClick={() => setSelectedActivity(selectedActivity === activity ? null : activity)}
