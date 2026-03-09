@@ -772,7 +772,7 @@ export default function Dashboard() {
                           <p className="text-xs font-semibold text-white/80 uppercase mb-3">Current Phase</p>
                           <div className="space-y-2">
                             <div className="p-3 bg-primary/20 border border-primary/30 rounded">
-                              <p className="text-sm font-medium text-white">Discovery & Definition</p>
+                              <p className="text-sm font-medium text-white">Confirm Prototype</p>
                             </div>
                             <div className="p-3 bg-background/50 rounded text-white/60 text-xs">Next: Stakeholder approval</div>
                             <Button className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-7 font-semibold rounded-md shadow-lg" data-testid="button-explore-best-practices">
