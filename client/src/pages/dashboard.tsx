@@ -582,35 +582,69 @@ export default function Dashboard() {
           {/* ========== VALUE TRACKING SECTION ========== */}
           {activeSection === 'kpis' && (
             <div className="space-y-6">
-              <Card className="bg-gradient-to-r from-primary/20 to-blue-500/20 backdrop-blur-sm border border-primary/30 shadow-lg">
-                <CardContent className="p-4">
-                  <label className="block text-sm font-semibold text-white mb-2">What business challenge are you facing?</label>
-                  <textarea 
-                    placeholder="e.g., I need to reduce the cost of my factory operations in Eastern Europe. Identify opportunities for me to look at..."
-                    value={challengeText}
-                    onChange={(e) => setChallengeText(e.target.value)}
-                    className="w-full px-4 py-3 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
-                    rows={3}
-                    data-testid="textarea-value-question"
-                  />
-                  <div className="flex gap-3 mt-3">
-                    <Button 
-                      onClick={() => setChallengeAnalysisOpen(true)}
-                      className="text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-6 shadow-lg" 
-                      data-testid="button-analyze-challenge"
-                    >
-                      Analyze
-                    </Button>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <Card className="bg-gradient-to-r from-primary/20 to-blue-500/20 backdrop-blur-sm border border-primary/30 shadow-lg">
+                  <CardContent className="p-4">
+                    <p className="text-sm font-semibold text-white mb-2">What business challenge are you facing?</p>
+                    <textarea 
+                      placeholder="e.g., I need to reduce the cost of my factory operations in Eastern Europe. Identify opportunities for me to look at..."
+                      value={challengeText}
+                      onChange={(e) => setChallengeText(e.target.value)}
+                      className="w-full px-4 py-3 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+                      rows={3}
+                      data-testid="textarea-value-question"
+                    />
+                    <div className="flex gap-3 mt-3">
+                      <Button 
+                        onClick={() => setChallengeAnalysisOpen(true)}
+                        className="text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-6 shadow-lg" 
+                        data-testid="button-analyze-challenge"
+                      >
+                        Analyze
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gradient-to-r from-emerald-500/10 to-emerald-600/5 backdrop-blur-sm border border-emerald-500/20 shadow-lg">
+                  <CardContent className="p-4">
+                    <p className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                      Explore Your Data
+                    </p>
+                    <div className="grid grid-cols-1 gap-2">
+                      {[
+                        { label: "Cost Optimisation", detail: "3 areas with savings potential identified", keywords: "cost reduction, procurement efficiency, energy usage" },
+                        { label: "Efficiency Gaps", detail: "Process cycle times 2x above benchmark", keywords: "automation coverage, approval bottlenecks, batch reporting" },
+                        { label: "Feature Adoption", detail: `${kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'} adoption — untapped modules available`, keywords: "underutilised features, training opportunities, user engagement" },
+                      ].map((item, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => setExploreOpportunitiesOpen(true)}
+                          className="p-3 rounded-lg bg-background/30 border border-emerald-500/15 hover:border-emerald-500/40 hover:bg-emerald-500/5 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none transition-all text-left group"
+                          data-testid={`explore-tile-${idx}`}
+                        >
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <p className="text-xs font-semibold text-white group-hover:text-emerald-400 transition-colors">{item.label}</p>
+                              <p className="text-[10px] text-white/50 mt-0.5">{item.detail}</p>
+                            </div>
+                            <span className="text-white/30 group-hover:text-emerald-400 transition-colors text-xs mt-0.5">→</span>
+                          </div>
+                          <p className="text-[9px] text-emerald-500/60 mt-1.5 leading-relaxed">{item.keywords}</p>
+                        </button>
+                      ))}
+                    </div>
                     <Button 
                       onClick={() => setExploreOpportunitiesOpen(true)}
-                      className="text-sm bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold px-6 shadow-lg" 
+                      className="w-full mt-3 text-sm bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold shadow-lg" 
                       data-testid="button-explore-opportunities"
                     >
-                      Explore
+                      Explore All Opportunities
                     </Button>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </div>
 
               <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Critical KPI's</h3>
