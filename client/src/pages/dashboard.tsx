@@ -810,27 +810,13 @@ export default function Dashboard() {
                       rows={3}
                       data-testid="textarea-value-question"
                     />
-                    <div className="flex flex-wrap gap-3 mt-3">
+                    <div className="flex gap-3 mt-3">
                       <Button 
                         onClick={() => setChallengeAnalysisOpen(true)}
                         className="text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-6 shadow-lg" 
                         data-testid="button-analyze-challenge"
                       >
                         Analyze
-                      </Button>
-                      <Button 
-                        onClick={() => setSixBoxOpen(true)}
-                        className="text-sm bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold px-6 shadow-lg" 
-                        data-testid="button-run-six-box"
-                      >
-                        Run Six Box
-                      </Button>
-                      <Button 
-                        onClick={() => setNewInitiativeOpen(true)}
-                        className="text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold px-6 shadow-lg" 
-                        data-testid="button-new-initiative"
-                      >
-                        New Initiative
                       </Button>
                     </div>
                   </CardContent>
@@ -874,6 +860,23 @@ export default function Dashboard() {
                     </Button>
                   </CardContent>
                 </Card>
+              </div>
+
+              <div className="flex gap-3">
+                <Button 
+                  onClick={() => setSixBoxOpen(true)}
+                  className="text-sm bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold px-6 shadow-lg" 
+                  data-testid="button-run-six-box"
+                >
+                  Run Six Box
+                </Button>
+                <Button 
+                  onClick={() => setNewInitiativeOpen(true)}
+                  className="text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold px-6 shadow-lg" 
+                  data-testid="button-new-initiative"
+                >
+                  New Initiative
+                </Button>
               </div>
 
               <div>
