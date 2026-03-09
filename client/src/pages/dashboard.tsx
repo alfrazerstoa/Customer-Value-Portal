@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { 
   CheckCircle2, 
   BarChart3,
@@ -47,6 +54,10 @@ const plannedServices = [
 export default function Dashboard() {
   const [activeSection, setActiveSection] = useState("overview");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [execSummaryOpen, setExecSummaryOpen] = useState(false);
+  const [timeframe, setTimeframe] = useState("last-quarter");
+  const [focusAreas, setFocusAreas] = useState(["adoption", "performance"]);
+  const [outputType, setOutputType] = useState("memo");
 
   const getStatusColor = (status: string) => {
     switch(status) {
@@ -162,37 +173,22 @@ export default function Dashboard() {
                   <div className="px-6 py-4">
                     <label className="block text-sm font-semibold text-white mb-3">What would you like to do?</label>
                     
-                    {/* Search and Exec Summary Row */}
-                    <div className="flex gap-3 mb-4">
-                      <input 
-                        type="text" 
-                        placeholder="Search or ask a question..." 
-                        className="flex-1 px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
-                        data-testid="input-search-query"
-                      />
-                      <Button 
-                        className="text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-4 whitespace-nowrap shadow-lg"
-                        data-testid="button-exec-summary"
-                      >
-                        Exec Summary
-                      </Button>
-                    </div>
-
-                    {/* Quick Action Cards */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                      <button className="text-left p-3 rounded-lg bg-background/40 hover:bg-background/60 border border-white/10 hover:border-primary/50 transition-all group" data-testid="action-view-analytics">
-                        <p className="text-xs font-semibold text-white group-hover:text-primary transition-colors">View Analytics</p>
-                        <p className="text-[10px] text-white/60 mt-1">See detailed performance metrics</p>
-                      </button>
-                      <button className="text-left p-3 rounded-lg bg-background/40 hover:bg-background/60 border border-white/10 hover:border-primary/50 transition-all group" data-testid="action-request-support">
-                        <p className="text-xs font-semibold text-white group-hover:text-primary transition-colors">Request Support</p>
-                        <p className="text-[10px] text-white/60 mt-1">Connect with an implementation expert</p>
-                      </button>
-                      <button className="text-left p-3 rounded-lg bg-background/40 hover:bg-background/60 border border-white/10 hover:border-primary/50 transition-all group" data-testid="action-review-roadmap">
-                        <p className="text-xs font-semibold text-white group-hover:text-primary transition-colors">Review Roadmap</p>
-                        <p className="text-[10px] text-white/60 mt-1">See upcoming features and initiatives</p>
-                      </button>
-                    </div>
+                    {/* Search Input */}
+                    <input 
+                      type="text" 
+                      placeholder="Search or ask a question..." 
+                      className="w-full px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all mb-3"
+                      data-testid="input-search-query"
+                    />
+                    
+                    {/* Exec Summary Button */}
+                    <Button 
+                      onClick={() => setExecSummaryOpen(true)}
+                      className="w-full text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg"
+                      data-testid="button-exec-summary"
+                    >
+                      Exec Summary
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -603,6 +599,113 @@ export default function Dashboard() {
           onClick={() => setSidebarOpen(false)}
         />
       )}
+
+      {/* ========== EXEC SUMMARY DIALOG ========== */}
+      <Dialog open={execSummaryOpen} onOpenChange={setExecSummaryOpen}>
+        <DialogContent className="bg-card border-white/10 max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-white">Executive Summary Generator</DialogTitle>
+            <DialogDescription className="text-white/60">
+              Create a comprehensive summary of your key metrics and insights
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Timeframe Selection */}
+            <div>
+              <label className="block text-sm font-semibold text-white mb-3">Timeframe</label>
+              <div className="space-y-2">
+                {[
+                  { value: "last-month", label: "Last Month" },
+                  { value: "last-quarter", label: "Last Quarter" },
+                  { value: "last-year", label: "Last Year" },
+                  { value: "custom", label: "Custom Range" },
+                ].map((opt) => (
+                  <label key={opt.value} className="flex items-center gap-3 p-2 rounded hover:bg-background/40 cursor-pointer transition-colors">
+                    <input
+                      type="radio"
+                      name="timeframe"
+                      value={opt.value}
+                      checked={timeframe === opt.value}
+                      onChange={(e) => setTimeframe(e.target.value)}
+                      className="w-4 h-4"
+                    />
+                    <span className="text-sm text-white">{opt.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Focus Areas Selection */}
+            <div>
+              <label className="block text-sm font-semibold text-white mb-3">Focus Areas</label>
+              <div className="space-y-2">
+                {[
+                  { id: "adoption", label: "Adoption Metrics" },
+                  { id: "performance", label: "Performance Trends" },
+                  { id: "recommendations", label: "Recommendations" },
+                  { id: "risk", label: "Risk Assessment" },
+                ].map((area) => (
+                  <label key={area.id} className="flex items-center gap-3 p-2 rounded hover:bg-background/40 cursor-pointer transition-colors">
+                    <input
+                      type="checkbox"
+                      checked={focusAreas.includes(area.id)}
+                      onChange={(e) => {
+                        if (e.target.checked) {
+                          setFocusAreas([...focusAreas, area.id]);
+                        } else {
+                          setFocusAreas(focusAreas.filter(f => f !== area.id));
+                        }
+                      }}
+                      className="w-4 h-4"
+                    />
+                    <span className="text-sm text-white">{area.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Output Type Selection */}
+            <div>
+              <label className="block text-sm font-semibold text-white mb-3">Output Type</label>
+              <div className="space-y-2">
+                {[
+                  { value: "memo", label: "Memo" },
+                  { value: "qbr", label: "QBR Deck" },
+                ].map((opt) => (
+                  <label key={opt.value} className="flex items-center gap-3 p-2 rounded hover:bg-background/40 cursor-pointer transition-colors">
+                    <input
+                      type="radio"
+                      name="outputType"
+                      value={opt.value}
+                      checked={outputType === opt.value}
+                      onChange={(e) => setOutputType(e.target.value)}
+                      className="w-4 h-4"
+                    />
+                    <span className="text-sm text-white">{opt.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-4 border-t border-white/10">
+              <Button
+                onClick={() => setExecSummaryOpen(false)}
+                className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20"
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={() => setExecSummaryOpen(false)}
+                className="flex-1 bg-primary hover:bg-primary/90 text-white"
+              >
+                Generate
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
