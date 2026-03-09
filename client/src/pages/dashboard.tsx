@@ -1372,10 +1372,61 @@ export default function Dashboard() {
 
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                 <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                  <h3 className="text-sm font-semibold text-white tracking-wide">Enablement Programs</h3>
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Feature Analysis</h3>
                 </div>
+                <CardContent className="p-6">
+                  <p className="text-xs text-white/50 mb-4">Usage summary across solution modules — highlighting active components and underutilised areas.</p>
+                  <div className="space-y-2">
+                    {[
+                      { module: "Core Reporting", status: "High", usage: 92, users: 148, detail: "Dashboards, scheduled reports, and data exports used daily across all teams" },
+                      { module: "Workflow Automation", status: "High", usage: 85, users: 112, detail: "Approval chains, task routing, and automated alerts actively configured" },
+                      { module: "Predictive Analytics", status: "Medium", usage: 58, users: 43, detail: "Forecasting models in use but advanced scenario planning remains untapped" },
+                      { module: "API Integrations", status: "Medium", usage: 51, users: 37, detail: "ERP and CRM connectors active; IoT and third-party feeds not yet configured" },
+                      { module: "Mobile Access", status: "Low", usage: 28, users: 22, detail: "Field teams have limited adoption — push notifications and offline mode unused" },
+                      { module: "Advanced Scheduling", status: "Low", usage: 15, users: 9, detail: "Resource planner and capacity modelling available but not yet rolled out" },
+                      { module: "Document Management", status: "Medium", usage: 64, users: 68, detail: "Version control and collaboration tools used; template library underutilised" },
+                      { module: "Customer Portal", status: "Low", usage: 22, users: 14, detail: "Self-service portal configured but not promoted to end customers" },
+                      { module: "Compliance & Audit", status: "High", usage: 88, users: 95, detail: "Audit trails and compliance checks running; automated risk flagging active" },
+                    ].map((item, idx) => (
+                      <div key={idx} className="p-3 rounded-lg bg-background/50 border border-white/10 hover:border-primary/30 transition-colors" data-testid={`feature-module-${idx}`}>
+                        <div className="flex items-center justify-between mb-1.5">
+                          <h4 className="text-xs font-semibold text-white">{item.module}</h4>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            item.status === "High" ? "bg-emerald-500/20 text-emerald-400" :
+                            item.status === "Medium" ? "bg-amber-500/20 text-amber-400" :
+                            "bg-red-500/20 text-red-400"
+                          }`}>{item.status}</span>
+                        </div>
+                        <div className="mb-1.5">
+                          <div className="flex justify-between text-[10px] text-white/50 mb-1">
+                            <span>{item.usage}%</span>
+                            <span>{item.users} users</span>
+                          </div>
+                          <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div 
+                              className={`h-full rounded-full transition-all ${
+                                item.status === "High" ? "bg-emerald-500" :
+                                item.status === "Medium" ? "bg-amber-500" :
+                                "bg-red-500"
+                              }`}
+                              style={{ width: `${item.usage}%` }}
+                            />
+                          </div>
+                        </div>
+                        <p className="text-[10px] text-white/40 leading-relaxed">{item.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
 
-                <CardContent className="p-6 space-y-4">
+            <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+              <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                <h3 className="text-sm font-semibold text-white tracking-wide">Enablement Programs</h3>
+              </div>
+              <CardContent className="p-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Onboarding</h4>
                     <p className="text-sm text-white/60 mb-3">Complete user onboarding and initial training</p>
@@ -1394,56 +1445,6 @@ export default function Dashboard() {
                     <p className="text-sm text-white/60 mb-3">Analyze performance metrics and insights</p>
                     <Button className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700">View Dashboard</Button>
                   </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-              <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                <h3 className="text-sm font-semibold text-white tracking-wide">Feature Analysis</h3>
-              </div>
-              <CardContent className="p-6">
-                <p className="text-xs text-white/50 mb-4">Usage summary across solution modules — highlighting active components and underutilised areas.</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {[
-                    { module: "Core Reporting", status: "High", usage: 92, users: 148, detail: "Dashboards, scheduled reports, and data exports used daily across all teams" },
-                    { module: "Workflow Automation", status: "High", usage: 85, users: 112, detail: "Approval chains, task routing, and automated alerts actively configured" },
-                    { module: "Predictive Analytics", status: "Medium", usage: 58, users: 43, detail: "Forecasting models in use but advanced scenario planning remains untapped" },
-                    { module: "API Integrations", status: "Medium", usage: 51, users: 37, detail: "ERP and CRM connectors active; IoT and third-party feeds not yet configured" },
-                    { module: "Mobile Access", status: "Low", usage: 28, users: 22, detail: "Field teams have limited adoption — push notifications and offline mode unused" },
-                    { module: "Advanced Scheduling", status: "Low", usage: 15, users: 9, detail: "Resource planner and capacity modelling available but not yet rolled out" },
-                    { module: "Document Management", status: "Medium", usage: 64, users: 68, detail: "Version control and collaboration tools used; template library underutilised" },
-                    { module: "Customer Portal", status: "Low", usage: 22, users: 14, detail: "Self-service portal configured but not promoted to end customers" },
-                    { module: "Compliance & Audit", status: "High", usage: 88, users: 95, detail: "Audit trails and compliance checks running; automated risk flagging active" },
-                  ].map((item, idx) => (
-                    <div key={idx} className="p-4 rounded-lg bg-background/50 border border-white/10 hover:border-primary/30 transition-colors" data-testid={`feature-module-${idx}`}>
-                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="text-sm font-semibold text-white">{item.module}</h4>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                          item.status === "High" ? "bg-emerald-500/20 text-emerald-400" :
-                          item.status === "Medium" ? "bg-amber-500/20 text-amber-400" :
-                          "bg-red-500/20 text-red-400"
-                        }`}>{item.status}</span>
-                      </div>
-                      <div className="mb-2">
-                        <div className="flex justify-between text-[10px] text-white/50 mb-1">
-                          <span>{item.usage}% utilisation</span>
-                          <span>{item.users} active users</span>
-                        </div>
-                        <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                          <div 
-                            className={`h-full rounded-full transition-all ${
-                              item.status === "High" ? "bg-emerald-500" :
-                              item.status === "Medium" ? "bg-amber-500" :
-                              "bg-red-500"
-                            }`}
-                            style={{ width: `${item.usage}%` }}
-                          />
-                        </div>
-                      </div>
-                      <p className="text-[11px] text-white/50 leading-relaxed">{item.detail}</p>
-                    </div>
-                  ))}
                 </div>
               </CardContent>
             </Card>
