@@ -177,6 +177,99 @@ export default function Dashboard() {
                 ))}
               </div>
 
+              {/* Three Column Grid: Recent Recommendations, Roadmap, Request Services */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                {/* Recent Recommendations */}
+                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
+                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Recent Recommendations</h3>
+                  </div>
+                  <CardContent className="p-4 space-y-3">
+                    {recommendations.slice(0, 3).map((rec) => (
+                      <div key={rec.id} className="p-3 rounded-lg bg-background/50 hover:bg-background/70 transition-colors border border-white/5 hover:border-primary/30">
+                        <div className="flex items-start gap-3">
+                          <div className="w-6 h-6 rounded flex justify-center items-center shrink-0 mt-0.5" style={{ backgroundColor: getStatusColor(rec.status) }}>
+                            {getStatusIcon(rec.status)}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-xs font-medium text-white truncate">{rec.title}</p>
+                            <p className="text-[10px] text-white/50 mt-1 capitalize">{rec.action}</p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                    <Button 
+                      onClick={() => setActiveSection('solutions')}
+                      className="w-full mt-2 text-xs bg-primary hover:bg-primary/90 text-white h-8 font-semibold rounded-md"
+                      data-testid="button-view-all-recommendations"
+                    >
+                      View All Recommendations
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Roadmap & Initiatives */}
+                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
+                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Roadmap & Initiatives</h3>
+                  </div>
+                  <CardContent className="p-4 space-y-3">
+                    <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/30 hover:border-blue-500/50 transition-colors">
+                      <p className="text-xs font-semibold text-white mb-1">Q2 2026 Rollout</p>
+                      <p className="text-[10px] text-white/60">Advanced Analytics & Reporting</p>
+                    </div>
+                    <div className="p-3 rounded-lg bg-green-500/10 border border-green-500/30 hover:border-green-500/50 transition-colors">
+                      <p className="text-xs font-semibold text-white mb-1">Q3 2026 Launch</p>
+                      <p className="text-[10px] text-white/60">Mobile App & Offline Mode</p>
+                    </div>
+                    <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 hover:border-amber-500/50 transition-colors">
+                      <p className="text-xs font-semibold text-white mb-1">In Progress</p>
+                      <p className="text-[10px] text-white/60">AI-Powered Insights</p>
+                    </div>
+                    <Button 
+                      onClick={() => setActiveSection('kpis')}
+                      className="w-full mt-2 text-xs bg-primary hover:bg-primary/90 text-white h-8 font-semibold rounded-md"
+                      data-testid="button-view-roadmap"
+                    >
+                      Detailed Roadmap
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Request Services */}
+                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
+                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Get Support</h3>
+                  </div>
+                  <CardContent className="p-4 space-y-3">
+                    <Button 
+                      className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-lg font-semibold rounded-md h-9 transition-all"
+                      data-testid="button-request-agent"
+                    >
+                      Request Implementation Agent
+                    </Button>
+                    <Button 
+                      className="w-full text-xs bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg font-semibold rounded-md h-9 transition-all"
+                      data-testid="button-request-service"
+                    >
+                      Request Service Support
+                    </Button>
+                    <Button 
+                      className="w-full text-xs bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white shadow-lg font-semibold rounded-md h-9 transition-all"
+                      data-testid="button-schedule-consultation"
+                    >
+                      Schedule Consultation
+                    </Button>
+                    <div className="mt-3 p-3 bg-background/50 rounded text-xs text-white/60 border border-white/10">
+                      <p className="font-medium text-white/80 mb-1">Available 24/7</p>
+                      <p>Expert team ready to support your implementation</p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+              </div>
+
               {/* Quick Actions */}
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                 <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
@@ -184,13 +277,13 @@ export default function Dashboard() {
                 </div>
                 <CardContent className="p-4">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <Button className="min-h-12 bg-primary hover:bg-primary/90 text-white shadow-lg font-semibold rounded-md transition-all">
+                    <Button className="min-h-12 bg-primary hover:bg-primary/90 text-white shadow-lg font-semibold rounded-md transition-all" data-testid="button-view-report">
                       View Detailed Report
                     </Button>
-                    <Button className="min-h-12 bg-primary hover:bg-primary/90 text-white shadow-lg font-semibold rounded-md transition-all">
+                    <Button className="min-h-12 bg-primary hover:bg-primary/90 text-white shadow-lg font-semibold rounded-md transition-all" data-testid="button-export-data">
                       Export Data
                     </Button>
-                    <Button className="min-h-12 bg-primary hover:bg-primary/90 text-white shadow-lg font-semibold rounded-md transition-all">
+                    <Button className="min-h-12 bg-primary hover:bg-primary/90 text-white shadow-lg font-semibold rounded-md transition-all" data-testid="button-schedule-review">
                       Schedule Review
                     </Button>
                   </div>
