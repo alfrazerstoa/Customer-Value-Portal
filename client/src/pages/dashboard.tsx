@@ -760,27 +760,38 @@ export default function Dashboard() {
                           { id: 4, title: "Supply Chain Optimization", status: "Accepted", stage: "In Progress", description: "Optimize supplier network", impact: "15% cost reduction", timeline: "Q2-Q4 2026", owner: "Michael Brown" },
                           { id: 5, title: "Customer Portal Redesign", status: "Rejected", stage: "Planned", description: "Modern UI/UX overhaul", impact: "Better UX", timeline: "Postponed", owner: "Emily Davis" },
                         ].map((rec) => (
-                          <button
+                          <div
                             key={rec.id}
-                            onClick={() => setSelectedRecommendation(rec)}
-                            className="w-full p-3 rounded-lg bg-background/50 border border-white/10 hover:border-primary/50 transition-all text-left hover:bg-background/70"
+                            className="p-3 rounded-lg bg-background/50 border border-white/10 hover:border-primary/50 transition-all flex items-center justify-between gap-3"
                             data-testid={`card-recommendation-tracker-${rec.id}`}
                           >
-                            <div className="flex items-start justify-between mb-2">
-                              <div className="flex-1">
-                                <p className="text-sm font-semibold text-white">{rec.title}</p>
-                                <p className="text-xs text-white/60 mt-1">{rec.stage}</p>
+                            <button
+                              onClick={() => setSelectedRecommendation(rec)}
+                              className="flex-1 text-left"
+                            >
+                              <div className="flex items-start justify-between mb-2">
+                                <div className="flex-1">
+                                  <p className="text-sm font-semibold text-white">{rec.title}</p>
+                                  <p className="text-xs text-white/60 mt-1">{rec.stage}</p>
+                                </div>
+                                <div className={`px-2 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap ml-2 ${
+                                  rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-400' :
+                                  rec.status === 'In review' ? 'bg-amber-500/20 text-amber-400' :
+                                  'bg-red-500/20 text-red-400'
+                                }`}>
+                                  {rec.status}
+                                </div>
                               </div>
-                              <div className={`px-2 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap ml-2 ${
-                                rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-400' :
-                                rec.status === 'In review' ? 'bg-amber-500/20 text-amber-400' :
-                                'bg-red-500/20 text-red-400'
-                              }`}>
-                                {rec.status}
-                              </div>
-                            </div>
-                            <p className="text-[10px] text-primary hover:text-primary/80 transition-colors">View Details →</p>
-                          </button>
+                              <p className="text-[10px] text-primary hover:text-primary/80 transition-colors">View Details →</p>
+                            </button>
+                            <button
+                              onClick={(e) => { e.stopPropagation(); }}
+                              className="px-3 py-2 bg-primary hover:bg-primary/90 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap"
+                              data-testid={`button-implementation-request-${rec.id}`}
+                            >
+                              Implementation Request
+                            </button>
+                          </div>
                         ))}
                       </div>
                     )}
