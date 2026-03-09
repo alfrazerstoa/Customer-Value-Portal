@@ -769,6 +769,54 @@ export default function Dashboard() {
                       </div>
                     )}
                     </div>
+
+                    {/* Services vs Contracted Chart */}
+                    <div className="mt-6 pt-6 border-t border-white/10">
+                      <p className="text-sm font-semibold text-white mb-4">Planned & Delivered vs Contracted (Quarterly)</p>
+                      <div className="space-y-3">
+                        {[
+                          { quarter: "Q1 2026", planned: 60, delivered: 40, contracted: 80 },
+                          { quarter: "Q2 2026", planned: 75, delivered: 65, contracted: 85 },
+                          { quarter: "Q3 2026", planned: 85, delivered: 70, contracted: 90 },
+                          { quarter: "Q4 2026", planned: 70, delivered: 45, contracted: 80 },
+                        ].map((data, idx) => (
+                          <div key={idx}>
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-xs font-semibold text-white/60">{data.quarter}</span>
+                              <span className="text-[10px] text-white/50">{data.delivered} / {data.planned} delivered</span>
+                            </div>
+                            <div className="flex gap-1 h-6">
+                              <div className="flex-1 bg-primary/30 rounded relative overflow-hidden group">
+                                <div className="absolute inset-0 bg-primary" style={{ width: `${data.planned}%` }}></div>
+                                <div className="absolute inset-0 flex items-center justify-center text-[8px] font-bold text-white/60 opacity-0 group-hover:opacity-100 transition-opacity">Planned</div>
+                              </div>
+                              <div className="flex-1 bg-emerald-500/30 rounded relative overflow-hidden group">
+                                <div className="absolute inset-0 bg-emerald-500" style={{ width: `${data.delivered}%` }}></div>
+                                <div className="absolute inset-0 flex items-center justify-center text-[8px] font-bold text-white/60 opacity-0 group-hover:opacity-100 transition-opacity">Delivered</div>
+                              </div>
+                              <div className="flex-1 bg-amber-500/30 rounded relative overflow-hidden group">
+                                <div className="absolute inset-0 bg-amber-500" style={{ width: `${data.contracted}%` }}></div>
+                                <div className="absolute inset-0 flex items-center justify-center text-[8px] font-bold text-white/60 opacity-0 group-hover:opacity-100 transition-opacity">Contracted</div>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="flex gap-4 mt-4 text-xs">
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 rounded bg-primary"></div>
+                          <span className="text-white/60">Planned</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 rounded bg-emerald-500"></div>
+                          <span className="text-white/60">Delivered</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 rounded bg-amber-500"></div>
+                          <span className="text-white/60">Contracted</span>
+                        </div>
+                      </div>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
