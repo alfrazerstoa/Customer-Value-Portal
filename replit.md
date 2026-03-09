@@ -1,0 +1,51 @@
+# Customer Value Portal
+
+## Overview
+A data-driven enterprise dashboard with a "Dark Future" deep purple aesthetic. Built as a full-stack application with Express backend and PostgreSQL database.
+
+## Architecture
+- **Frontend**: React + TypeScript, Tailwind CSS v4, Shadcn UI components, TanStack Query
+- **Backend**: Express.js, Drizzle ORM, PostgreSQL (Neon serverless driver)
+- **Routing**: wouter (frontend), Express routes prefixed with `/api` (backend)
+- **Fonts**: Plus Jakarta Sans (UI), Orbitron (display) via Google Fonts
+
+## Design System
+- Primary: deep purple (270 85% 55%)
+- Background: dark (260 50% 6%)
+- Card: (260 50% 12%)
+- CSS variables in H S% L% format (no hsl() wrapper in @theme)
+
+## Database Schema (shared/schema.ts)
+- `users` - Basic auth (id, username, password)
+- `kpi_metrics` - Dashboard KPI cards (label, value, change, trend)
+- `recommendations` - Tracker items (title, status, stage, description, impact, timeline, owner)
+- `initiatives` - Gantt chart data (name, status, size, startQ, duration)
+- `products` - Product recommendations (name, description, matched)
+- `quarterly_metrics` - Quarterly chart data (quarter, planned, delivered, contracted)
+
+All tables use UUID primary keys via `gen_random_uuid()`.
+
+## Key Files
+- `client/src/pages/dashboard.tsx` - Main dashboard with 4 sections (Overview, Value Tracking, Your Solution, Solution Health)
+- `server/routes.ts` - API endpoints including `/api/seed` for initial data
+- `server/storage.ts` - Database storage layer using Drizzle ORM
+- `shared/schema.ts` - Drizzle schema definitions and Zod validation
+- `client/src/lib/queryClient.ts` - TanStack Query setup with API helpers
+
+## Features
+- 4 navigable dashboard sections via sidebar
+- KPI cards with trend indicators
+- Gantt chart for roadmap/initiatives
+- Recommendations tracker with search, status filtering, approve/reject actions
+- Executive Summary dialog with timeframe/focus area configuration
+- Challenge Analysis popup with data insights
+- "Your Solution" tab with mode toggle, activities, and recommended services
+- Products grid on Solution Health page
+- Quarterly planned/delivered/contracted chart
+- Auto-seeds database on first load if empty
+- Mobile responsive with collapsible sidebar
+
+## Important Notes
+- CRITICAL BUG PATTERN: When adding JSX siblings within conditional rendering `{condition && (...)}`, always wrap in a container div
+- All interactive elements have `data-testid` attributes
+- Recommendation status values: "In review", "Accepted", "Rejected"

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,36 +20,17 @@ import {
   ArrowDownRight,
   ChevronRight,
   Menu,
-  X
+  X,
+  Loader2
 } from "lucide-react";
-
-// Mock Data
-const kpiMetrics = [
-  { label: "Health Score", value: "87%", change: "+5%", trend: "up" },
-  { label: "Adoption Rate", value: "72%", change: "+12%", trend: "up" },
-  { label: "Active Users", value: "2,847", change: "-3%", trend: "down" },
-  { label: "Revenue Impact", value: "$456K", change: "+28%", trend: "up" },
-];
+import { apiRequest, queryClient, getQueryFn } from "@/lib/queryClient";
+import type { KpiMetric, Recommendation, Initiative, Product, QuarterlyMetric } from "@shared/schema";
 
 const sections = [
   { id: "overview", label: "Overview", icon: BarChart3 },
   { id: "kpis", label: "Value Tracking", icon: TrendingUp },
   { id: "solutions", label: "Your Solution", icon: Zap },
   { id: "health", label: "Solution Health", icon: Target },
-];
-
-const recommendations = [
-  { id: 1, title: 'Recommendation Title', status: 'success', action: 'Implement' },
-  { id: 2, title: 'Recommendation Title', status: 'success', action: 'Implement' },
-  { id: 3, title: 'Recommendation Title', status: 'warning', action: 'Follow Up' },
-  { id: 4, title: 'Recommendation Title', status: 'warning', action: 'Follow Up' },
-  { id: 5, title: 'Recommendation Title', status: 'error', action: 'Rework' },
-];
-
-const plannedServices = [
-  { id: 1, title: 'Business Process Best Practice', date: 'Scheduled - Date' },
-  { id: 2, title: 'Title', date: 'Planned - Date' },
-  { id: 3, title: 'Title', date: 'Confirmed' },
 ];
 
 export default function Dashboard() {
@@ -60,28 +42,102 @@ export default function Dashboard() {
   const [outputType, setOutputType] = useState("memo");
   const [challengeAnalysisOpen, setChallengeAnalysisOpen] = useState(false);
   const [currentMode, setCurrentMode] = useState("Implementation");
-  const [selectedActivity, setSelectedActivity] = useState(null);
-  const [selectedRecommendation, setSelectedRecommendation] = useState(null);
+  const [selectedActivity, setSelectedActivity] = useState<string | null>(null);
+  const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
   const [recommendationSearch, setRecommendationSearch] = useState("");
   const [supportSearch, setSupportSearch] = useState("");
 
+  const { data: kpiMetrics = [], isLoading: kpiLoading } = useQuery<KpiMetric[]>({
+    queryKey: ["/api/kpi-metrics"],
+  });
+
+  const { data: recommendations = [], isLoading: recsLoading } = useQuery<Recommendation[]>({
+    queryKey: ["/api/recommendations"],
+  });
+
+  const { data: initiatives = [], isLoading: initsLoading } = useQuery<Initiative[]>({
+    queryKey: ["/api/initiatives"],
+  });
+
+  const { data: products = [], isLoading: productsLoading } = useQuery<Product[]>({
+    queryKey: ["/api/products"],
+  });
+
+  const { data: quarterlyMetrics = [], isLoading: qmLoading } = useQuery<QuarterlyMetric[]>({
+    queryKey: ["/api/quarterly-metrics"],
+  });
+
+  const seedMutation = useMutation({
+    mutationFn: () => apiRequest("POST", "/api/seed"),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/kpi-metrics"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/recommendations"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/initiatives"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/products"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/quarterly-metrics"] });
+    },
+  });
+
+  const updateRecommendationMutation = useMutation({
+    mutationFn: ({ id, data }: { id: string; data: Partial<Recommendation> }) =>
+      apiRequest("PATCH", `/api/recommendations/${id}`, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/recommendations"] });
+    },
+  });
+
+  const allDataLoaded = !kpiLoading && !recsLoading && !initsLoading && !productsLoading && !qmLoading;
+  const needsSeed = allDataLoaded && (
+    kpiMetrics.length === 0 || recommendations.length === 0 || initiatives.length === 0 || products.length === 0 || quarterlyMetrics.length === 0
+  );
+
+  useEffect(() => {
+    if (needsSeed && !seedMutation.isPending) {
+      seedMutation.mutate();
+    }
+  }, [needsSeed]);
+
+  const filteredRecommendations = recommendations.filter((rec) =>
+    rec.title.toLowerCase().includes(recommendationSearch.toLowerCase())
+  );
+
   const getStatusColor = (status: string) => {
     switch(status) {
-      case 'success': return '#10b981';
-      case 'warning': return '#6b7280';
-      case 'error': return '#ef4444';
+      case 'Accepted': case 'success': return '#10b981';
+      case 'In review': case 'warning': return '#6b7280';
+      case 'Rejected': case 'error': return '#ef4444';
       default: return '#6b7280';
     }
   };
 
   const getStatusIcon = (status: string) => {
     switch(status) {
-      case 'success': return <CheckCircle2 className="w-5 h-5 text-white drop-shadow-md" />;
-      case 'warning': return <span className="text-white font-bold text-lg drop-shadow-md">?</span>;
-      case 'error': return <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" /></svg>;
+      case 'Accepted': case 'success': return <CheckCircle2 className="w-5 h-5 text-white drop-shadow-md" />;
+      case 'In review': case 'warning': return <span className="text-white font-bold text-lg drop-shadow-md">?</span>;
+      case 'Rejected': case 'error': return <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" /></svg>;
       default: return null;
     }
   };
+
+  const recStatusToLegacy = (status: string) => {
+    if (status === 'Accepted') return 'success';
+    if (status === 'In review') return 'warning';
+    if (status === 'Rejected') return 'error';
+    return 'warning';
+  };
+
+  const isLoading = kpiLoading || recsLoading || initsLoading || productsLoading || qmLoading;
+
+  if (isLoading && kpiMetrics.length === 0) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <Loader2 className="w-8 h-8 text-primary animate-spin mx-auto" />
+          <p className="text-white/60 text-sm">Loading dashboard data...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 flex">
@@ -103,13 +159,11 @@ export default function Dashboard() {
         transition-transform duration-300 ease-out
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
       `}>
-        {/* Logo/Title */}
         <div className="px-4 py-4 border-b border-white/10">
           <h1 className="text-xl font-bold tracking-tight text-white mb-1">Customer Value Portal</h1>
           <p className="text-xs text-primary font-medium tracking-wide">Dashboard</p>
         </div>
 
-        {/* Navigation Menu */}
         <nav className="flex-1 px-3 py-4 space-y-1">
           {sections.map((section) => {
             const Icon = section.icon;
@@ -139,7 +193,6 @@ export default function Dashboard() {
           })}
         </nav>
 
-        {/* Footer Info */}
         <div className="px-4 py-4 border-t border-white/10 text-xs text-white/50">
           <p className="mb-2">Last updated</p>
           <p className="font-mono text-[10px]">Mar 9, 2026</p>
@@ -173,21 +226,16 @@ export default function Dashboard() {
           {/* ========== OVERVIEW SECTION ========== */}
           {activeSection === 'overview' && (
             <div className="space-y-6">
-              {/* What would you like to do? Widget */}
               <Card className="bg-gradient-to-r from-primary/30 to-blue-500/30 backdrop-blur-sm border border-primary/30 shadow-lg overflow-hidden">
                 <CardContent className="p-0">
                   <div className="px-6 py-4">
                     <label className="block text-sm font-semibold text-white mb-3">What would you like to do?</label>
-                    
-                    {/* Search Input */}
                     <input 
                       type="text" 
                       placeholder="Search or ask a question..." 
                       className="w-full px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all mb-3"
                       data-testid="input-search-query"
                     />
-                    
-                    {/* Exec Summary Button */}
                     <Button 
                       onClick={() => setExecSummaryOpen(true)}
                       className="w-full text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg"
@@ -199,10 +247,9 @@ export default function Dashboard() {
                 </CardContent>
               </Card>
 
-              {/* KPI Metrics Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {kpiMetrics.map((metric, idx) => (
-                  <Card key={idx} className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden hover:shadow-xl hover:shadow-primary/20 transition-shadow">
+                  <Card key={metric.id} className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden hover:shadow-xl hover:shadow-primary/20 transition-shadow">
                     <CardContent className="p-4">
                       <p className="text-xs font-medium text-white/60 uppercase tracking-wider mb-2">{metric.label}</p>
                       <div className="flex items-baseline justify-between gap-2 mb-2">
@@ -220,10 +267,8 @@ export default function Dashboard() {
                 ))}
               </div>
 
-              {/* Three Column Grid: Recent Recommendations, Roadmap, Request Services */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
-                {/* Recent Recommendations */}
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
                   <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Recent Recommendations</h3>
@@ -237,7 +282,7 @@ export default function Dashboard() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-xs font-medium text-white truncate">{rec.title}</p>
-                            <p className="text-[10px] text-white/50 mt-1 capitalize">{rec.action}</p>
+                            <p className="text-[10px] text-white/50 mt-1 capitalize">{rec.stage}</p>
                           </div>
                           <Button 
                             size="sm"
@@ -259,24 +304,25 @@ export default function Dashboard() {
                   </CardContent>
                 </Card>
 
-                {/* Roadmap & Initiatives */}
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
                   <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Roadmap & Initiatives</h3>
                   </div>
                   <CardContent className="p-4 space-y-3">
-                    <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/30 hover:border-blue-500/50 transition-colors">
-                      <p className="text-xs font-semibold text-white mb-1">Q2 2026 Rollout</p>
-                      <p className="text-[10px] text-white/60">Advanced Analytics & Reporting</p>
-                    </div>
-                    <div className="p-3 rounded-lg bg-green-500/10 border border-green-500/30 hover:border-green-500/50 transition-colors">
-                      <p className="text-xs font-semibold text-white mb-1">Q3 2026 Launch</p>
-                      <p className="text-[10px] text-white/60">Mobile App & Offline Mode</p>
-                    </div>
-                    <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 hover:border-amber-500/50 transition-colors">
-                      <p className="text-xs font-semibold text-white mb-1">In Progress</p>
-                      <p className="text-[10px] text-white/60">AI-Powered Insights</p>
-                    </div>
+                    {initiatives.slice(0, 3).map((init, idx) => {
+                      const colors = [
+                        { bg: 'bg-blue-500/10', border: 'border-blue-500/30', hover: 'hover:border-blue-500/50' },
+                        { bg: 'bg-green-500/10', border: 'border-green-500/30', hover: 'hover:border-green-500/50' },
+                        { bg: 'bg-amber-500/10', border: 'border-amber-500/30', hover: 'hover:border-amber-500/50' },
+                      ];
+                      const color = colors[idx % 3];
+                      return (
+                        <div key={init.id} className={`p-3 rounded-lg ${color.bg} border ${color.border} ${color.hover} transition-colors`}>
+                          <p className="text-xs font-semibold text-white mb-1">{init.status}</p>
+                          <p className="text-[10px] text-white/60">{init.name}</p>
+                        </div>
+                      );
+                    })}
                     <Button 
                       onClick={() => setActiveSection('kpis')}
                       className="w-full mt-2 text-xs bg-primary hover:bg-primary/90 text-white h-8 font-semibold rounded-md"
@@ -287,7 +333,6 @@ export default function Dashboard() {
                   </CardContent>
                 </Card>
 
-                {/* Request Services */}
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
                   <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Get Support</h3>
@@ -320,12 +365,10 @@ export default function Dashboard() {
 
               </div>
 
-              {/* Your Solution */}
               <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Your Solution</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   
-                  {/* Current Mode */}
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                     <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
@@ -357,7 +400,6 @@ export default function Dashboard() {
                     </CardContent>
                   </Card>
 
-                  {/* Adoption Heatmap */}
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                     <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
@@ -391,7 +433,6 @@ export default function Dashboard() {
                     </CardContent>
                   </Card>
 
-                  {/* Enablement & Training */}
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                     <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Enablement & Training</h3>
@@ -418,7 +459,6 @@ export default function Dashboard() {
           {/* ========== VALUE TRACKING SECTION ========== */}
           {activeSection === 'kpis' && (
             <div className="space-y-6">
-              {/* Question/Insight Request */}
               <Card className="bg-gradient-to-r from-primary/20 to-blue-500/20 backdrop-blur-sm border border-primary/30 shadow-lg">
                 <CardContent className="p-4">
                   <label className="block text-sm font-semibold text-white mb-2">What business challenge are you facing?</label>
@@ -438,7 +478,6 @@ export default function Dashboard() {
                 </CardContent>
               </Card>
 
-              {/* Critical KPI's Row */}
               <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Critical KPI's</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -467,7 +506,6 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              {/* Roadmap & Initiatives Timeline */}
               <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Roadmap & Initiatives</h3>
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden">
@@ -475,9 +513,7 @@ export default function Dashboard() {
                     <h4 className="text-sm font-semibold text-white tracking-wide">Timeline View</h4>
                   </div>
                   <CardContent className="p-6 overflow-x-auto">
-                    {/* Gantt Chart */}
                     <div className="min-w-full">
-                      {/* Quarter Headers */}
                       <div className="flex mb-4">
                         <div className="w-48 shrink-0"></div>
                         <div className="flex flex-1 gap-1">
@@ -495,9 +531,7 @@ export default function Dashboard() {
                         </div>
                       </div>
 
-                      {/* Grid Background & Initiatives */}
                       <div className="relative">
-                        {/* Grid dividers */}
                         <div className="absolute inset-0 flex pointer-events-none">
                           <div className="w-48 shrink-0"></div>
                           <div className="flex-1 flex gap-1">
@@ -507,15 +541,8 @@ export default function Dashboard() {
                           </div>
                         </div>
 
-                        {/* Initiatives */}
                         <div className="relative space-y-2">
-                          {[
-                            { name: "Data Integration", status: "Completed", size: "S", startQ: 0, duration: 1 },
-                            { name: "Advanced Analytics Implementation", status: "In Progress", size: "XL", startQ: 0, duration: 2 },
-                            { name: "Process Automation Phase 1", status: "In Progress", size: "M", startQ: 1, duration: 1 },
-                            { name: "Cost Optimization Program", status: "Planned", size: "L", startQ: 1, duration: 2 },
-                            { name: "Supply Chain Visibility", status: "Planned", size: "M", startQ: 2, duration: 2 },
-                          ].map((initiative, idx) => {
+                          {initiatives.map((initiative, idx) => {
                             const statusColor = initiative.status === 'Completed' ? 'bg-emerald-500/70' : 
                                                 initiative.status === 'In Progress' ? 'bg-primary/70' : 
                                                 'bg-amber-500/60';
@@ -523,8 +550,7 @@ export default function Dashboard() {
                             const barLeft = (initiative.startQ * 100) / 4;
                             
                             return (
-                              <div key={idx} className="flex gap-2">
-                                {/* Initiative Info */}
+                              <div key={initiative.id} className="flex gap-2">
                                 <div className="w-48 shrink-0 pr-2">
                                   <p className="text-sm font-semibold text-white truncate">{initiative.name}</p>
                                   <div className="flex items-center gap-2 mt-1">
@@ -541,7 +567,6 @@ export default function Dashboard() {
                                   </div>
                                 </div>
 
-                                {/* Gantt Bar */}
                                 <div className="flex-1 relative h-10 bg-background/30 rounded-lg border border-white/10 overflow-hidden">
                                   <div 
                                     className={`absolute top-1 bottom-1 left-1 ${statusColor} rounded-md border border-white/20 shadow-lg hover:shadow-xl transition-all cursor-pointer`}
@@ -571,7 +596,6 @@ export default function Dashboard() {
           {/* ========== YOUR SOLUTION SECTION ========== */}
           {activeSection === 'solutions' && (
             <div className="space-y-6">
-            {/* Support Search Bar */}
             <input
               type="text"
               placeholder="How would you like support?"
@@ -582,9 +606,7 @@ export default function Dashboard() {
             />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* LEFT COLUMN - Current Mode & Activities */}
               <div className="space-y-6">
-                {/* Current Mode Toggle */}
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                   <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
@@ -653,7 +675,6 @@ export default function Dashboard() {
                   </CardContent>
                 </Card>
 
-                {/* Recommended Services - Shows when activity is selected */}
                 {selectedActivity && (
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                     <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
@@ -683,7 +704,6 @@ export default function Dashboard() {
 
               </div>
 
-              {/* RIGHT COLUMN - Recommendations Tracker */}
               <div>
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg h-full">
                   <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
@@ -742,10 +762,30 @@ export default function Dashboard() {
                           </div>
 
                           <div className="pt-4 border-t border-white/10 space-y-2">
-                            <button className="w-full px-4 py-2.5 bg-primary hover:bg-primary/90 text-white font-semibold rounded-lg transition-colors" data-testid="button-approve-recommendation">
+                            <button
+                              onClick={() => {
+                                updateRecommendationMutation.mutate({
+                                  id: selectedRecommendation.id,
+                                  data: { status: "Accepted" },
+                                });
+                                setSelectedRecommendation({ ...selectedRecommendation, status: "Accepted" });
+                              }}
+                              className="w-full px-4 py-2.5 bg-primary hover:bg-primary/90 text-white font-semibold rounded-lg transition-colors"
+                              data-testid="button-approve-recommendation"
+                            >
                               Approve Recommendation
                             </button>
-                            <button className="w-full px-4 py-2.5 bg-background/50 hover:bg-background/60 text-white font-semibold rounded-lg border border-white/10 transition-colors" data-testid="button-request-changes">
+                            <button
+                              onClick={() => {
+                                updateRecommendationMutation.mutate({
+                                  id: selectedRecommendation.id,
+                                  data: { status: "Rejected" },
+                                });
+                                setSelectedRecommendation({ ...selectedRecommendation, status: "Rejected" });
+                              }}
+                              className="w-full px-4 py-2.5 bg-background/50 hover:bg-background/60 text-white font-semibold rounded-lg border border-white/10 transition-colors"
+                              data-testid="button-request-changes"
+                            >
                               Request Changes
                             </button>
                           </div>
@@ -753,13 +793,7 @@ export default function Dashboard() {
                       </div>
                     ) : (
                       <div className="space-y-3 max-h-[600px] overflow-y-auto">
-                        {[
-                          { id: 1, title: "Process Automation Initiative", status: "In review", stage: "Planned", description: "Automate warehouse operations", impact: "20% efficiency gain", timeline: "Q2 2026", owner: "Jane Smith" },
-                          { id: 2, title: "Cloud Infrastructure Migration", status: "Accepted", stage: "In Progress", description: "Move to cloud-native architecture", impact: "30% cost reduction", timeline: "Q1-Q3 2026", owner: "David Lee" },
-                          { id: 3, title: "Real-time Analytics Platform", status: "In review", stage: "Planned", description: "Implement advanced analytics", impact: "Better insights", timeline: "Q3 2026", owner: "Sarah Johnson" },
-                          { id: 4, title: "Supply Chain Optimization", status: "Accepted", stage: "In Progress", description: "Optimize supplier network", impact: "15% cost reduction", timeline: "Q2-Q4 2026", owner: "Michael Brown" },
-                          { id: 5, title: "Customer Portal Redesign", status: "Rejected", stage: "Planned", description: "Modern UI/UX overhaul", impact: "Better UX", timeline: "Postponed", owner: "Emily Davis" },
-                        ].map((rec) => (
+                        {filteredRecommendations.map((rec) => (
                           <div
                             key={rec.id}
                             className="p-3 rounded-lg bg-background/50 border border-white/10 hover:border-primary/50 transition-all flex items-center justify-between gap-3"
@@ -797,17 +831,11 @@ export default function Dashboard() {
                     )}
                     </div>
 
-                    {/* Services vs Contracted Chart */}
                     <div className="mt-6 pt-6 border-t border-white/10">
                       <p className="text-sm font-semibold text-white mb-4">Planned & Delivered vs Contracted (Quarterly)</p>
                       <div className="space-y-3">
-                        {[
-                          { quarter: "Q1 2026", planned: 60, delivered: 40, contracted: 80 },
-                          { quarter: "Q2 2026", planned: 75, delivered: 65, contracted: 85 },
-                          { quarter: "Q3 2026", planned: 85, delivered: 70, contracted: 90 },
-                          { quarter: "Q4 2026", planned: 70, delivered: 45, contracted: 80 },
-                        ].map((data, idx) => (
-                          <div key={idx}>
+                        {quarterlyMetrics.map((data, idx) => (
+                          <div key={data.id}>
                             <div className="flex items-center justify-between mb-2">
                               <span className="text-xs font-semibold text-white/60">{data.quarter}</span>
                               <span className="text-[10px] text-white/50">{data.delivered} / {data.planned} delivered</span>
@@ -856,7 +884,6 @@ export default function Dashboard() {
           {activeSection === 'health' && (
             <div className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Adoption Heatmap */}
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                 <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                   <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
@@ -893,7 +920,6 @@ export default function Dashboard() {
                 </CardContent>
               </Card>
 
-              {/* Enablement Programs */}
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                 <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                   <h3 className="text-sm font-semibold text-white tracking-wide">Enablement Programs</h3>
@@ -921,7 +947,6 @@ export default function Dashboard() {
               </Card>
             </div>
 
-            {/* Explore Our Products - Full Width */}
             <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
               <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                 <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
@@ -929,13 +954,8 @@ export default function Dashboard() {
               <CardContent className="p-4">
                 <p className="text-xs text-white/60 mb-4">Based on your business needs and current system data, we recommend:</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {[
-                    { name: "IFS Financials", description: "Advanced financial management & planning", matched: "95%" },
-                    { name: "IFS Supply Chain", description: "Optimize procurement & inventory", matched: "88%" },
-                    { name: "IFS Maintenance", description: "Predictive maintenance & asset mgmt", matched: "92%" },
-                    { name: "IFS Planning", description: "Production & resource planning", matched: "85%" },
-                  ].map((product, idx) => (
-                    <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-blue-400/50 transition-colors">
+                  {products.map((product) => (
+                    <div key={product.id} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-blue-400/50 transition-colors">
                       <div className="flex items-start justify-between mb-2">
                         <p className="text-sm font-semibold text-white">{product.name}</p>
                         <span className="text-[10px] font-bold text-blue-400">{product.matched}</span>
@@ -971,7 +991,6 @@ export default function Dashboard() {
           </DialogHeader>
 
           <div className="space-y-6 mt-4">
-            {/* Data-Driven Insights Section */}
             <div>
               <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-primary"></div>
@@ -993,7 +1012,6 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Industry Best Practice Solutions */}
             <div>
               <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
@@ -1048,7 +1066,6 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Action Buttons */}
             <div>
               <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-blue-500"></div>
@@ -1074,7 +1091,6 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Close Button */}
             <div className="flex gap-3 pt-4 border-t border-white/10">
               <button
                 onClick={() => setChallengeAnalysisOpen(false)}
@@ -1105,7 +1121,6 @@ export default function Dashboard() {
           </DialogHeader>
 
           <div className="space-y-6">
-            {/* Timeframe Selection */}
             <div>
               <label className="block text-sm font-semibold text-white mb-3">Timeframe</label>
               <div className="space-y-2">
@@ -1130,7 +1145,6 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Focus Areas Selection */}
             <div>
               <label className="block text-sm font-semibold text-white mb-3">Focus Areas</label>
               <div className="space-y-2">
@@ -1159,7 +1173,6 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Output Type Selection */}
             <div>
               <label className="block text-sm font-semibold text-white mb-3">Output Type</label>
               <div className="space-y-2">
@@ -1182,7 +1195,6 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Action Buttons */}
             <div className="flex gap-3 pt-4 border-t border-white/10">
               <Button
                 onClick={() => setExecSummaryOpen(false)}
