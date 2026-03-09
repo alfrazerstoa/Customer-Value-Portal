@@ -10,8 +10,7 @@ A data-driven enterprise dashboard with a "Dark Future" deep purple aesthetic. B
 - **Fonts**: Plus Jakarta Sans (UI), Orbitron (display) via Google Fonts
 
 ## Design System
-- Primary accent: blue-500/blue-600 gradient (used for headings, buttons, interactive elements)
-- CSS primary token: deep purple (270 85% 55%) — defined in CSS but NOT used in dashboard UI (replaced with blue for accessibility)
+- Primary: deep purple (270 85% 55%)
 - Background: dark (260 50% 6%)
 - Card: (260 50% 12%)
 - CSS variables in H S% L% format (no hsl() wrapper in @theme)
