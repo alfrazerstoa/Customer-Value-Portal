@@ -464,73 +464,92 @@ export default function Dashboard() {
                   <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                     <h4 className="text-sm font-semibold text-white tracking-wide">Timeline View</h4>
                   </div>
-                  <CardContent className="p-6">
-                    {/* Timeline */}
-                    <div className="relative">
-                      {/* Timeline Phases */}
-                      <div className="mb-8">
-                        <div className="flex justify-between items-center mb-4">
-                          <div className="text-center flex-1">
-                            <p className="text-xs font-bold text-white/80">Q1 2026</p>
-                            <p className="text-[10px] text-white/50">Jan - Mar</p>
-                          </div>
-                          <div className="text-center flex-1">
-                            <p className="text-xs font-bold text-white/80">Q2 2026</p>
-                            <p className="text-[10px] text-white/50">Apr - Jun</p>
-                          </div>
-                          <div className="text-center flex-1">
-                            <p className="text-xs font-bold text-white/80">Q3 2026</p>
-                            <p className="text-[10px] text-white/50">Jul - Sep</p>
-                          </div>
-                          <div className="text-center flex-1">
-                            <p className="text-xs font-bold text-white/80">Q4 2026</p>
-                            <p className="text-[10px] text-white/50">Oct - Dec</p>
-                          </div>
-                        </div>
-
-                        {/* Timeline bar */}
-                        <div className="relative h-1 bg-white/10 rounded-full mb-8">
-                          <div className="absolute top-1/2 left-0 h-3 w-3 -mt-1 -ml-1.5 bg-emerald-500 rounded-full shadow-lg"></div>
-                          <div className="absolute top-1/2 left-1/4 h-3 w-3 -mt-1 -ml-1.5 bg-primary rounded-full shadow-lg"></div>
-                          <div className="absolute top-1/2 left-1/2 h-3 w-3 -mt-1 -ml-1.5 bg-amber-500 rounded-full shadow-lg"></div>
-                          <div className="absolute top-1/2 right-0 h-3 w-3 -mt-1 -mr-1.5 bg-blue-500 rounded-full shadow-lg"></div>
+                  <CardContent className="p-6 overflow-x-auto">
+                    {/* Gantt Chart */}
+                    <div className="min-w-full">
+                      {/* Quarter Headers */}
+                      <div className="flex mb-4">
+                        <div className="w-48 shrink-0"></div>
+                        <div className="flex flex-1 gap-1">
+                          {[
+                            { label: "Q1 2026", dates: "Jan-Mar" },
+                            { label: "Q2 2026", dates: "Apr-Jun" },
+                            { label: "Q3 2026", dates: "Jul-Sep" },
+                            { label: "Q4 2026", dates: "Oct-Dec" },
+                          ].map((quarter, idx) => (
+                            <div key={idx} className="flex-1 min-w-0">
+                              <p className="text-xs font-bold text-white/80 text-center">{quarter.label}</p>
+                              <p className="text-[10px] text-white/50 text-center">{quarter.dates}</p>
+                            </div>
+                          ))}
                         </div>
                       </div>
 
-                      {/* Initiatives on Timeline */}
-                      <div className="space-y-4">
-                        {[
-                          { name: "Data Integration", status: "Completed", size: "S", phase: "Q1", position: "0%" },
-                          { name: "Advanced Analytics Implementation", status: "In Progress", size: "XL", phase: "Q1-Q2", position: "12.5%" },
-                          { name: "Process Automation Phase 1", status: "In Progress", size: "M", phase: "Q2", position: "25%" },
-                          { name: "Cost Optimization Program", status: "Planned", size: "L", phase: "Q2-Q3", position: "37.5%" },
-                          { name: "Supply Chain Visibility", status: "Planned", size: "M", phase: "Q3-Q4", position: "62.5%" },
-                        ].map((initiative, idx) => (
-                          <div key={idx} className="relative ml-4 pb-4 border-l-2 border-white/10 last:border-l-0 last:pb-0">
-                            <div className="absolute -left-3 top-0 w-4 h-4 rounded-full bg-background border-2 border-primary"></div>
+                      {/* Grid Background & Initiatives */}
+                      <div className="relative">
+                        {/* Grid dividers */}
+                        <div className="absolute inset-0 flex pointer-events-none">
+                          <div className="w-48 shrink-0"></div>
+                          <div className="flex-1 flex gap-1">
+                            {[...Array(4)].map((_, idx) => (
+                              <div key={idx} className="flex-1 border-r border-white/5 last:border-r-0"></div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Initiatives */}
+                        <div className="relative space-y-2">
+                          {[
+                            { name: "Data Integration", status: "Completed", size: "S", startQ: 0, duration: 1 },
+                            { name: "Advanced Analytics Implementation", status: "In Progress", size: "XL", startQ: 0, duration: 2 },
+                            { name: "Process Automation Phase 1", status: "In Progress", size: "M", startQ: 1, duration: 1 },
+                            { name: "Cost Optimization Program", status: "Planned", size: "L", startQ: 1, duration: 2 },
+                            { name: "Supply Chain Visibility", status: "Planned", size: "M", startQ: 2, duration: 2 },
+                          ].map((initiative, idx) => {
+                            const statusColor = initiative.status === 'Completed' ? 'bg-emerald-500/70' : 
+                                                initiative.status === 'In Progress' ? 'bg-primary/70' : 
+                                                'bg-amber-500/60';
+                            const barWidth = (initiative.duration * 100) / 4;
+                            const barLeft = (initiative.startQ * 100) / 4;
                             
-                            <div className="ml-6 p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-all">
-                              <div className="flex items-start justify-between">
-                                <div className="flex-1">
-                                  <p className="text-sm font-semibold text-white">{initiative.name}</p>
-                                  <p className="text-[10px] text-white/50 mt-0.5">{initiative.phase}</p>
+                            return (
+                              <div key={idx} className="flex gap-2">
+                                {/* Initiative Info */}
+                                <div className="w-48 shrink-0 pr-2">
+                                  <p className="text-sm font-semibold text-white truncate">{initiative.name}</p>
+                                  <div className="flex items-center gap-2 mt-1">
+                                    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
+                                      initiative.status === 'Completed' ? 'bg-emerald-500/30 text-emerald-300' :
+                                      initiative.status === 'In Progress' ? 'bg-primary/30 text-primary' :
+                                      'bg-amber-500/30 text-amber-300'
+                                    }`}>
+                                      {initiative.status}
+                                    </span>
+                                    <span className="text-[10px] font-bold text-white/60 bg-background/60 px-1.5 py-0.5 rounded">
+                                      {initiative.size}
+                                    </span>
+                                  </div>
                                 </div>
-                                <div className="flex items-center gap-2 ml-2">
-                                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded whitespace-nowrap ${
-                                    initiative.status === 'Completed' ? 'bg-emerald-500/30 text-emerald-300' :
-                                    initiative.status === 'In Progress' ? 'bg-primary/30 text-primary' :
-                                    'bg-amber-500/30 text-amber-300'
-                                  }`}>
-                                    {initiative.status}
-                                  </span>
-                                  <span className="text-[10px] font-bold text-white/60 bg-background/80 px-2 py-0.5 rounded">
-                                    {initiative.size}
-                                  </span>
+
+                                {/* Gantt Bar */}
+                                <div className="flex-1 relative h-10 bg-background/30 rounded-lg border border-white/10 overflow-hidden">
+                                  <div 
+                                    className={`absolute top-1 bottom-1 left-1 ${statusColor} rounded-md border border-white/20 shadow-lg hover:shadow-xl transition-all cursor-pointer`}
+                                    style={{
+                                      width: `calc(${barWidth}% - 8px)`,
+                                      left: `calc(${barLeft}% + 4px)`,
+                                      minWidth: '40px'
+                                    }}
+                                  >
+                                    <div className="h-full flex items-center justify-center text-[10px] font-bold text-white truncate px-1">
+                                      {initiative.duration === 1 ? `Q${initiative.startQ + 1}` : `Q${initiative.startQ + 1}-Q${initiative.startQ + initiative.duration}`}
+                                    </div>
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          </div>
-                        ))}
+                            );
+                          })}
+                        </div>
                       </div>
                     </div>
                   </CardContent>
