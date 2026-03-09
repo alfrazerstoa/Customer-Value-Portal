@@ -907,7 +907,10 @@ export default function Dashboard() {
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Training & Academy</h4>
                     <p className="text-sm text-white/60 mb-3">Access advanced training materials and courses</p>
-                    <Button className="w-full text-xs bg-primary hover:bg-primary/90">Learn More</Button>
+                    <div className="flex gap-2">
+                      <Button className="flex-1 text-xs bg-primary hover:bg-primary/90" data-testid="button-access-academy">Access Academy</Button>
+                      <Button className="flex-1 text-xs bg-background/50 hover:bg-background/70 border border-white/10 text-white" data-testid="button-bespoke-training">Bespoke Training</Button>
+                    </div>
                   </div>
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Insights Studio</h4>
