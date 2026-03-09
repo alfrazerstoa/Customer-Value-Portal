@@ -838,6 +838,7 @@ export default function Dashboard() {
 
           {/* ========== SOLUTION HEALTH SECTION ========== */}
           {activeSection === 'health' && (
+            <div className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Adoption Heatmap */}
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
@@ -902,7 +903,7 @@ export default function Dashboard() {
             </div>
 
             {/* Explore Our Products - Full Width */}
-            <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg mt-6">
+            <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
               <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
                 <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
               </div>
@@ -926,6 +927,7 @@ export default function Dashboard() {
                 </div>
               </CardContent>
             </Card>
+            </div>
           )}
 
         </div>
