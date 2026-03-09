@@ -577,11 +577,10 @@ export default function Dashboard() {
                         data-testid="input-search-query"
                       />
                       <Button 
-                        onClick={() => setExecSummaryOpen(true)}
                         className="text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg px-4 h-9 shrink-0"
-                        data-testid="button-exec-summary"
+                        data-testid="button-search"
                       >
-                        Generate Summary
+                        Search
                       </Button>
                     </div>
                     <div className="flex flex-wrap gap-2 mt-3">
@@ -606,6 +605,13 @@ export default function Dashboard() {
                         </button>
                       ))}
                     </div>
+                    <Button 
+                      onClick={() => setExecSummaryOpen(true)}
+                      className="mt-3 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg px-4 h-9"
+                      data-testid="button-exec-summary"
+                    >
+                      Generate Summary
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
