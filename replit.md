@@ -10,7 +10,8 @@ A data-driven enterprise dashboard with a "Dark Future" deep purple aesthetic. B
 - **Fonts**: Plus Jakarta Sans (UI), Orbitron (display) via Google Fonts
 
 ## Design System
-- Primary: deep purple (270 85% 55%)
+- Primary accent: deep purple (270 85% 55%) — used for subtle accents, active states, decorative elements
+- Action color: blue gradient (from-blue-500 to-blue-600) — used on all card headers, buttons, and CTAs for accessibility
 - Background: dark (260 50% 6%)
 - Card: (260 50% 12%)
 - CSS variables in H S% L% format (no hsl() wrapper in @theme)
@@ -39,6 +40,7 @@ All tables use UUID primary keys via `gen_random_uuid()`.
 - Recommendations tracker with search, status filtering, approve/reject actions
 - Executive Summary dialog with timeframe/focus area configuration
 - Challenge Analysis popup with data insights
+- Explore Opportunities popup with data-driven opportunities (cost reduction, efficiency, feature adoption) and clear next steps
 - "Your Solution" tab with mode toggle, activities, and recommended services
 - Products grid on Solution Health page
 - Quarterly planned/delivered/contracted chart

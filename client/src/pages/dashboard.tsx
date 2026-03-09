@@ -41,6 +41,7 @@ export default function Dashboard() {
   const [focusAreas, setFocusAreas] = useState(["adoption", "performance"]);
   const [outputType, setOutputType] = useState("memo");
   const [challengeAnalysisOpen, setChallengeAnalysisOpen] = useState(false);
+  const [exploreOpportunitiesOpen, setExploreOpportunitiesOpen] = useState(false);
   const [currentMode, setCurrentMode] = useState("Implementation");
   const [selectedActivity, setSelectedActivity] = useState<string | null>(null);
   const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
@@ -161,7 +162,7 @@ export default function Dashboard() {
       `}>
         <div className="px-4 py-4 border-b border-white/10">
           <h1 className="text-xl font-bold tracking-tight text-white mb-1">Customer Value Portal</h1>
-          <p className="text-xs text-primary font-medium tracking-wide">Dashboard</p>
+          <p className="text-xs text-blue-400 font-medium tracking-wide">Dashboard</p>
         </div>
 
         <nav className="flex-1 px-3 py-4 space-y-1">
@@ -270,7 +271,7 @@ export default function Dashboard() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
-                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Recent Recommendations</h3>
                   </div>
                   <CardContent className="p-4 space-y-3">
@@ -286,7 +287,7 @@ export default function Dashboard() {
                           </div>
                           <Button 
                             size="sm"
-                            className="text-[10px] bg-primary hover:bg-primary/90 text-white h-6 font-semibold rounded px-2 py-0 shrink-0 whitespace-nowrap"
+                            className="text-[10px] bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-6 font-semibold rounded px-2 py-0 shrink-0 whitespace-nowrap"
                             data-testid={`button-view-report-${rec.id}`}
                           >
                             View
@@ -296,7 +297,7 @@ export default function Dashboard() {
                     ))}
                     <Button 
                       onClick={() => setActiveSection('solutions')}
-                      className="w-full mt-2 text-xs bg-primary hover:bg-primary/90 text-white h-8 font-semibold rounded-md"
+                      className="w-full mt-2 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-8 font-semibold rounded-md shadow-lg"
                       data-testid="button-view-all-recommendations"
                     >
                       View All Recommendations
@@ -305,7 +306,7 @@ export default function Dashboard() {
                 </Card>
 
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
-                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Roadmap & Initiatives</h3>
                   </div>
                   <CardContent className="p-4 space-y-3">
@@ -325,7 +326,7 @@ export default function Dashboard() {
                     })}
                     <Button 
                       onClick={() => setActiveSection('kpis')}
-                      className="w-full mt-2 text-xs bg-primary hover:bg-primary/90 text-white h-8 font-semibold rounded-md"
+                      className="w-full mt-2 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-8 font-semibold rounded-md shadow-lg"
                       data-testid="button-view-roadmap"
                     >
                       Detailed Roadmap
@@ -334,7 +335,7 @@ export default function Dashboard() {
                 </Card>
 
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
-                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Get Support</h3>
                   </div>
                   <CardContent className="p-4 space-y-3">
@@ -370,7 +371,7 @@ export default function Dashboard() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                    <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                    <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
                     </div>
                     <CardContent className="p-6">
@@ -391,7 +392,7 @@ export default function Dashboard() {
                               <p className="text-sm font-medium text-white">Discovery & Definition</p>
                             </div>
                             <div className="p-3 bg-background/50 rounded text-white/60 text-xs">Next: Stakeholder approval</div>
-                            <Button className="w-full text-xs bg-primary hover:bg-primary/90 text-white h-7 font-semibold rounded-md" data-testid="button-explore-best-practices">
+                            <Button className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-7 font-semibold rounded-md shadow-lg" data-testid="button-explore-best-practices">
                               Explore Best Practices
                             </Button>
                           </div>
@@ -401,7 +402,7 @@ export default function Dashboard() {
                   </Card>
 
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                    <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                    <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
                     </div>
                     <CardContent className="p-4">
@@ -434,19 +435,19 @@ export default function Dashboard() {
                   </Card>
 
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                    <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                    <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Enablement & Training</h3>
                     </div>
                     <CardContent className="p-4 space-y-3">
                       <div className="p-3 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                         <h4 className="font-semibold text-white text-xs mb-1">Onboarding</h4>
                         <p className="text-[10px] text-white/60 mb-2">Initial training and setup</p>
-                        <Button size="sm" className="w-full text-[10px] bg-primary hover:bg-primary/90 h-6 px-2 py-0">Learn More</Button>
+                        <Button size="sm" className="w-full text-[10px] bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 h-6 px-2 py-0">Learn More</Button>
                       </div>
                       <div className="p-3 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                         <h4 className="font-semibold text-white text-xs mb-1">Training Academy</h4>
                         <p className="text-[10px] text-white/60 mb-2">Advanced courses available</p>
-                        <Button size="sm" className="w-full text-[10px] bg-primary hover:bg-primary/90 h-6 px-2 py-0">Learn More</Button>
+                        <Button size="sm" className="w-full text-[10px] bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 h-6 px-2 py-0">Learn More</Button>
                       </div>
                     </CardContent>
                   </Card>
@@ -468,13 +469,22 @@ export default function Dashboard() {
                     rows={3}
                     data-testid="textarea-value-question"
                   />
-                  <Button 
-                    onClick={() => setChallengeAnalysisOpen(true)}
-                    className="mt-3 text-sm bg-primary hover:bg-primary/90 text-white font-semibold px-6" 
-                    data-testid="button-analyze-challenge"
-                  >
-                    Analyze Challenge
-                  </Button>
+                  <div className="flex gap-3 mt-3">
+                    <Button 
+                      onClick={() => setChallengeAnalysisOpen(true)}
+                      className="text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-6 shadow-lg" 
+                      data-testid="button-analyze-challenge"
+                    >
+                      Analyze
+                    </Button>
+                    <Button 
+                      onClick={() => setExploreOpportunitiesOpen(true)}
+                      className="text-sm bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold px-6 shadow-lg" 
+                      data-testid="button-explore-opportunities"
+                    >
+                      Explore
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
 
@@ -509,7 +519,7 @@ export default function Dashboard() {
               <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Roadmap & Initiatives</h3>
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden">
-                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                     <h4 className="text-sm font-semibold text-white tracking-wide">Timeline View</h4>
                   </div>
                   <CardContent className="p-6 overflow-x-auto">
@@ -608,7 +618,7 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="space-y-6">
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
                   </div>
                   <CardContent className="p-6">
@@ -677,7 +687,7 @@ export default function Dashboard() {
 
                 {selectedActivity && (
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                    <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                    <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Recommended Services & Agents</h3>
                     </div>
                     <CardContent className="p-4 space-y-3">
@@ -689,7 +699,7 @@ export default function Dashboard() {
                         <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors flex items-center justify-between">
                           <p className="text-sm font-semibold text-white">{service.name}</p>
                           <div className="flex gap-2">
-                            <button className="px-3 py-1.5 bg-primary hover:bg-primary/90 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap" data-testid={`button-launch-agent-${idx}`}>
+                            <button className="px-3 py-1.5 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap" data-testid={`button-launch-agent-${idx}`}>
                               Launch Agent
                             </button>
                             <button className="px-3 py-1.5 bg-background/50 hover:bg-background/70 text-white font-semibold text-xs rounded-lg border border-white/10 transition-colors whitespace-nowrap" data-testid={`button-request-support-${idx}`}>
@@ -706,7 +716,7 @@ export default function Dashboard() {
 
               <div>
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg h-full">
-                  <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Recommendations Tracker</h3>
                   </div>
                   <CardContent className="p-4 space-y-4">
@@ -770,7 +780,7 @@ export default function Dashboard() {
                                 });
                                 setSelectedRecommendation({ ...selectedRecommendation, status: "Accepted" });
                               }}
-                              className="w-full px-4 py-2.5 bg-primary hover:bg-primary/90 text-white font-semibold rounded-lg transition-colors"
+                              className="w-full px-4 py-2.5 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg transition-colors shadow-lg"
                               data-testid="button-approve-recommendation"
                             >
                               Approve Recommendation
@@ -820,7 +830,7 @@ export default function Dashboard() {
                             </button>
                             <button
                               onClick={(e) => { e.stopPropagation(); }}
-                              className="px-3 py-2 bg-primary hover:bg-primary/90 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap"
+                              className="px-3 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shadow-lg"
                               data-testid={`button-implementation-request-${rec.id}`}
                             >
                               Implementation Request
@@ -885,7 +895,7 @@ export default function Dashboard() {
             <div className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                   <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
                 </div>
                 <CardContent className="p-6">
@@ -921,34 +931,34 @@ export default function Dashboard() {
               </Card>
 
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                   <h3 className="text-sm font-semibold text-white tracking-wide">Enablement Programs</h3>
                 </div>
                 <CardContent className="p-6 space-y-4">
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Onboarding</h4>
                     <p className="text-sm text-white/60 mb-3">Complete user onboarding and initial training</p>
-                    <Button className="w-full text-xs bg-primary hover:bg-primary/90">Learn More</Button>
+                    <Button className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700">Learn More</Button>
                   </div>
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Training & Academy</h4>
                     <p className="text-sm text-white/60 mb-3">Access advanced training materials and courses</p>
                     <div className="flex gap-2">
-                      <Button className="flex-1 text-xs bg-primary hover:bg-primary/90" data-testid="button-access-academy">Access Academy</Button>
+                      <Button className="flex-1 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700" data-testid="button-access-academy">Access Academy</Button>
                       <Button className="flex-1 text-xs bg-background/50 hover:bg-background/70 border border-white/10 text-white" data-testid="button-bespoke-training">Bespoke Training</Button>
                     </div>
                   </div>
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Insights Studio</h4>
                     <p className="text-sm text-white/60 mb-3">Analyze performance metrics and insights</p>
-                    <Button className="w-full text-xs bg-primary hover:bg-primary/90">View Dashboard</Button>
+                    <Button className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700">View Dashboard</Button>
                   </div>
                 </CardContent>
               </Card>
             </div>
 
             <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
-              <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+              <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                 <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
               </div>
               <CardContent className="p-4">
@@ -1100,10 +1110,179 @@ export default function Dashboard() {
               </button>
               <button
                 onClick={() => setChallengeAnalysisOpen(false)}
-                className="flex-1 px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white font-semibold transition-colors"
+                className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-colors shadow-lg"
                 data-testid="button-contact-support"
               >
                 Contact Support
+              </button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== EXPLORE OPPORTUNITIES DIALOG ========== */}
+      <Dialog open={exploreOpportunitiesOpen} onOpenChange={setExploreOpportunitiesOpen}>
+        <DialogContent className="bg-card border-white/10 max-w-3xl max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-white">Opportunities Identified From Your Data</DialogTitle>
+            <DialogDescription className="text-white/60">
+              Based on your current system performance, usage patterns, and available features, we've identified these specific opportunities to drive value
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 mt-4">
+            {[
+              {
+                category: "Cost Reduction",
+                categoryColor: "emerald",
+                items: [
+                  {
+                    title: "Automate Invoice Reconciliation",
+                    source: "Your accounts payable processes show 2,847 active users but only 34% using automated matching",
+                    benefit: "Estimated $180K annual savings through reduced manual processing",
+                    nextSteps: [
+                      "Enable auto-match rules in IFS Financials settings",
+                      "Schedule 2-hour training session for AP team",
+                      "Set up exception-only workflow for unmatched items"
+                    ]
+                  },
+                  {
+                    title: "Consolidate Supplier Orders via Planning Module",
+                    source: "Analysis shows 23% of purchase orders are placed to the same suppliers within 48 hours",
+                    benefit: "Estimated 12-15% reduction in procurement costs through order consolidation",
+                    nextSteps: [
+                      "Activate order consolidation rules in IFS Supply Chain",
+                      "Define consolidation windows per supplier category",
+                      "Review and approve suggested consolidation groups"
+                    ]
+                  }
+                ]
+              },
+              {
+                category: "Efficiency Gains",
+                categoryColor: "blue",
+                items: [
+                  {
+                    title: "Enable Predictive Maintenance Scheduling",
+                    source: "Equipment downtime data shows 8.2% utilization loss — 62% of failures had early warning indicators",
+                    benefit: "Projected 40% reduction in unplanned downtime, improving OEE by 5-7%",
+                    nextSteps: [
+                      "Connect IoT sensor data feeds to IFS Maintenance module",
+                      "Configure failure prediction thresholds for critical assets",
+                      "Set up automated work order generation for predicted failures"
+                    ]
+                  },
+                  {
+                    title: "Streamline Warehouse Pick Paths",
+                    source: "Current pick-to-ship time averages 4.2 hours — top-quartile benchmark is 2.1 hours",
+                    benefit: "Estimated 35% improvement in warehouse throughput",
+                    nextSteps: [
+                      "Enable zone-based picking optimization in warehouse module",
+                      "Reconfigure bin locations based on ABC velocity analysis",
+                      "Deploy mobile picking app for real-time route guidance"
+                    ]
+                  }
+                ]
+              },
+              {
+                category: "New Feature Adoption",
+                categoryColor: "amber",
+                items: [
+                  {
+                    title: "Activate Real-Time Analytics Dashboard",
+                    source: "Your system generates 15K+ data points daily but only batch reporting is configured — 72% adoption rate could reach 90%+",
+                    benefit: "Real-time visibility for decision-making, reducing reporting lag from 24 hours to instant",
+                    nextSteps: [
+                      "Enable streaming data connectors for your top 5 KPIs",
+                      "Configure role-based dashboard views for executives and managers",
+                      "Schedule demo session with analytics team for advanced features"
+                    ]
+                  },
+                  {
+                    title: "Deploy Mobile Approval Workflows",
+                    source: "Average approval cycle time is 3.2 days — 78% of approvers do not use mobile access",
+                    benefit: "Reduce approval cycle to under 1 day with mobile push notifications",
+                    nextSteps: [
+                      "Enable mobile approval module (included in current licence)",
+                      "Configure push notification rules for pending approvals",
+                      "Roll out to management team with guided onboarding"
+                    ]
+                  }
+                ]
+              }
+            ].map((group, gIdx) => (
+              <div key={gIdx}>
+                <div className="flex items-center gap-2 mb-3">
+                  <div className={`w-2 h-2 rounded-full ${
+                    group.categoryColor === 'emerald' ? 'bg-emerald-500' :
+                    group.categoryColor === 'blue' ? 'bg-blue-500' : 'bg-amber-500'
+                  }`}></div>
+                  <h4 className="text-sm font-semibold text-white">{group.category}</h4>
+                </div>
+                <div className="space-y-3">
+                  {group.items.map((item, iIdx) => (
+                    <div key={iIdx} className={`p-4 rounded-lg border transition-colors ${
+                      group.categoryColor === 'emerald' ? 'bg-emerald-500/5 border-emerald-500/20 hover:border-emerald-500/40' :
+                      group.categoryColor === 'blue' ? 'bg-blue-500/5 border-blue-500/20 hover:border-blue-500/40' :
+                      'bg-amber-500/5 border-amber-500/20 hover:border-amber-500/40'
+                    }`}>
+                      <p className="text-sm font-semibold text-white mb-2">{item.title}</p>
+                      <div className="mb-3 p-2.5 rounded bg-background/40 border border-white/5">
+                        <p className="text-[10px] font-bold text-white/50 uppercase mb-1">Data Insight</p>
+                        <p className="text-xs text-white/70">{item.source}</p>
+                      </div>
+                      <div className="mb-3">
+                        <p className="text-[10px] font-bold text-white/50 uppercase mb-1">Expected Benefit</p>
+                        <p className={`text-xs font-semibold ${
+                          group.categoryColor === 'emerald' ? 'text-emerald-400' :
+                          group.categoryColor === 'blue' ? 'text-blue-400' : 'text-amber-400'
+                        }`}>{item.benefit}</p>
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-bold text-white/50 uppercase mb-2">Next Steps to Realise</p>
+                        <div className="space-y-1.5">
+                          {item.nextSteps.map((step, sIdx) => (
+                            <div key={sIdx} className="flex items-start gap-2">
+                              <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold text-white ${
+                                group.categoryColor === 'emerald' ? 'bg-emerald-500/30' :
+                                group.categoryColor === 'blue' ? 'bg-blue-500/30' : 'bg-amber-500/30'
+                              }`}>{sIdx + 1}</div>
+                              <p className="text-xs text-white/80">{step}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="flex gap-2 mt-4 pt-3 border-t border-white/10">
+                        <button className={`flex-1 px-3 py-2 rounded-lg text-xs font-semibold text-white transition-colors shadow-lg ${
+                          group.categoryColor === 'emerald' ? 'bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700' :
+                          group.categoryColor === 'blue' ? 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700' :
+                          'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700'
+                        }`} data-testid={`button-start-opportunity-${gIdx}-${iIdx}`}>
+                          Start Implementation
+                        </button>
+                        <button className="flex-1 px-3 py-2 rounded-lg bg-background/50 hover:bg-background/70 text-white font-semibold text-xs border border-white/10 transition-colors" data-testid={`button-schedule-review-${gIdx}-${iIdx}`}>
+                          Schedule Review
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <div className="flex gap-3 pt-4 border-t border-white/10">
+              <button
+                onClick={() => setExploreOpportunitiesOpen(false)}
+                className="flex-1 px-4 py-2 rounded-lg bg-background/60 hover:bg-background/80 text-white font-semibold transition-colors"
+              >
+                Close
+              </button>
+              <button
+                onClick={() => setExploreOpportunitiesOpen(false)}
+                className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-colors shadow-lg"
+                data-testid="button-export-opportunities"
+              >
+                Export Opportunities Report
               </button>
             </div>
           </div>
@@ -1204,7 +1383,7 @@ export default function Dashboard() {
               </Button>
               <Button
                 onClick={() => setExecSummaryOpen(false)}
-                className="flex-1 bg-primary hover:bg-primary/90 text-white"
+                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-lg"
               >
                 Generate
               </Button>
