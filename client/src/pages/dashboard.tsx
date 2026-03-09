@@ -639,7 +639,7 @@ export default function Dashboard() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
-                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Recent Recommendations</h3>
                   </div>
                   <CardContent className="p-4 space-y-3">
