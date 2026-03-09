@@ -156,6 +156,29 @@ export default function Dashboard() {
           {/* ========== OVERVIEW SECTION ========== */}
           {activeSection === 'overview' && (
             <div className="space-y-6">
+              {/* What would you like to do? Widget */}
+              <Card className="bg-gradient-to-r from-primary/30 to-blue-500/30 backdrop-blur-sm border border-primary/30 shadow-lg overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="px-6 py-4">
+                    <label className="block text-sm font-semibold text-white mb-3">What would you like to do?</label>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <button className="text-left p-3 rounded-lg bg-background/40 hover:bg-background/60 border border-white/10 hover:border-primary/50 transition-all group" data-testid="action-view-analytics">
+                        <p className="text-xs font-semibold text-white group-hover:text-primary transition-colors">View Analytics</p>
+                        <p className="text-[10px] text-white/60 mt-1">See detailed performance metrics</p>
+                      </button>
+                      <button className="text-left p-3 rounded-lg bg-background/40 hover:bg-background/60 border border-white/10 hover:border-primary/50 transition-all group" data-testid="action-request-support">
+                        <p className="text-xs font-semibold text-white group-hover:text-primary transition-colors">Request Support</p>
+                        <p className="text-[10px] text-white/60 mt-1">Connect with an implementation expert</p>
+                      </button>
+                      <button className="text-left p-3 rounded-lg bg-background/40 hover:bg-background/60 border border-white/10 hover:border-primary/50 transition-all group" data-testid="action-review-roadmap">
+                        <p className="text-xs font-semibold text-white group-hover:text-primary transition-colors">Review Roadmap</p>
+                        <p className="text-[10px] text-white/60 mt-1">See upcoming features and initiatives</p>
+                      </button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
               {/* KPI Metrics Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {kpiMetrics.map((metric, idx) => (
@@ -188,7 +211,7 @@ export default function Dashboard() {
                   <CardContent className="p-4 space-y-3">
                     {recommendations.slice(0, 3).map((rec) => (
                       <div key={rec.id} className="p-3 rounded-lg bg-background/50 hover:bg-background/70 transition-colors border border-white/5 hover:border-primary/30">
-                        <div className="flex items-start gap-3 mb-2">
+                        <div className="flex items-start gap-2 mb-2">
                           <div className="w-6 h-6 rounded flex justify-center items-center shrink-0 mt-0.5" style={{ backgroundColor: getStatusColor(rec.status) }}>
                             {getStatusIcon(rec.status)}
                           </div>
@@ -196,14 +219,14 @@ export default function Dashboard() {
                             <p className="text-xs font-medium text-white truncate">{rec.title}</p>
                             <p className="text-[10px] text-white/50 mt-1 capitalize">{rec.action}</p>
                           </div>
+                          <Button 
+                            size="sm"
+                            className="text-[10px] bg-primary hover:bg-primary/90 text-white h-6 font-semibold rounded px-2 py-0 shrink-0 whitespace-nowrap"
+                            data-testid={`button-view-report-${rec.id}`}
+                          >
+                            View
+                          </Button>
                         </div>
-                        <Button 
-                          size="sm"
-                          className="w-full text-[10px] bg-primary hover:bg-primary/90 text-white h-6 font-semibold rounded px-2 py-0"
-                          data-testid={`button-view-report-${rec.id}`}
-                        >
-                          View Detailed Report
-                        </Button>
                       </div>
                     ))}
                     <Button 
@@ -305,6 +328,9 @@ export default function Dashboard() {
                               <p className="text-sm font-medium text-white">Discovery & Definition</p>
                             </div>
                             <div className="p-3 bg-background/50 rounded text-white/60 text-xs">Next: Stakeholder approval</div>
+                            <Button className="w-full text-xs bg-primary hover:bg-primary/90 text-white h-7 font-semibold rounded-md" data-testid="button-explore-best-practices">
+                              Explore Best Practices
+                            </Button>
                           </div>
                         </div>
                       </div>
