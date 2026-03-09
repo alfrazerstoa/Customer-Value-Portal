@@ -674,7 +674,7 @@ export default function Dashboard() {
                 </Card>
 
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
-                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Roadmap & Initiatives</h3>
                   </div>
                   <CardContent className="p-4 space-y-3">
@@ -703,7 +703,7 @@ export default function Dashboard() {
                 </Card>
 
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
-                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Get Support</h3>
                   </div>
                   <CardContent className="p-4 space-y-3">
@@ -752,7 +752,7 @@ export default function Dashboard() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                    <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                    <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
                     </div>
                     <CardContent className="p-6">
@@ -783,7 +783,7 @@ export default function Dashboard() {
                   </Card>
 
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                    <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                    <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
                     </div>
                     <CardContent className="p-4">
@@ -816,7 +816,7 @@ export default function Dashboard() {
                   </Card>
 
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                    <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                    <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Enablement & Training</h3>
                     </div>
                     <CardContent className="p-4 space-y-3">
@@ -959,7 +959,7 @@ export default function Dashboard() {
               <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Roadmap & Initiatives</h3>
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden">
-                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                     <h4 className="text-sm font-semibold text-white tracking-wide">Timeline View</h4>
                   </div>
                   <CardContent className="p-6 overflow-x-auto">
@@ -1058,7 +1058,7 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="space-y-6">
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
                   </div>
                   <CardContent className="p-6">
@@ -1127,7 +1127,7 @@ export default function Dashboard() {
 
                 {selectedActivity && (
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                    <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                    <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Recommended Services & Agents</h3>
                     </div>
                     <CardContent className="p-4 space-y-3">
@@ -1156,7 +1156,7 @@ export default function Dashboard() {
 
               <div>
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg h-full">
-                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Recommendations Tracker</h3>
                   </div>
                   <CardContent className="p-4 space-y-4">
@@ -1335,7 +1335,7 @@ export default function Dashboard() {
             <div className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                   <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
                 </div>
                 <CardContent className="p-6">
@@ -1371,7 +1371,7 @@ export default function Dashboard() {
               </Card>
 
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                   <h3 className="text-sm font-semibold text-white tracking-wide">Enablement Programs</h3>
                 </div>
                 <CardContent className="p-6 space-y-4">
@@ -1398,7 +1398,7 @@ export default function Dashboard() {
             </div>
 
             <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
-              <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+              <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                 <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
               </div>
               <CardContent className="p-4">
