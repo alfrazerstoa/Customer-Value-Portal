@@ -31,6 +31,7 @@ export const recommendations = pgTable("recommendations", {
 export const initiatives = pgTable("initiatives", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
+  description: text("description").default(""),
   status: text("status").notNull(),
   size: text("size").notNull(),
   startQ: integer("start_q").notNull(),

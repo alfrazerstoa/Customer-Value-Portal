@@ -47,7 +47,7 @@ export default function Dashboard() {
   const [selectedKpi, setSelectedKpi] = useState<string | null>(null);
   const [sixBoxOpen, setSixBoxOpen] = useState(false);
   const [newInitiativeOpen, setNewInitiativeOpen] = useState(false);
-  const [newInit, setNewInit] = useState({ name: "", status: "Planned", size: "M", startQ: 0, duration: 1 });
+  const [newInit, setNewInit] = useState({ name: "", description: "", status: "Planned", size: "M", startQ: 0, duration: 1 });
 
   const kpiHistoricalData: Record<string, { month: string; value: number; target: number }[]> = useMemo(() => ({
     "Total Cost Savings": [
@@ -138,7 +138,7 @@ export default function Dashboard() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/initiatives"] });
       setNewInitiativeOpen(false);
-      setNewInit({ name: "", status: "Planned", size: "M", startQ: 0, duration: 1 });
+      setNewInit({ name: "", description: "", status: "Planned", size: "M", startQ: 0, duration: 1 });
     },
   });
 
@@ -1841,6 +1841,18 @@ export default function Dashboard() {
                 placeholder="e.g., Predictive Maintenance Rollout"
                 className="w-full px-3 py-2 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/30 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all"
                 data-testid="input-init-name"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-white/70 mb-1.5">Description</label>
+              <textarea
+                value={newInit.description}
+                onChange={(e) => setNewInit({ ...newInit, description: e.target.value })}
+                placeholder="Describe the initiative's goals, scope, and expected outcomes..."
+                rows={3}
+                className="w-full px-3 py-2 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/30 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all resize-none"
+                data-testid="input-init-description"
               />
             </div>
 
