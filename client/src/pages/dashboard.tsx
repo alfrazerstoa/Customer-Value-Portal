@@ -161,6 +161,24 @@ export default function Dashboard() {
                 <CardContent className="p-0">
                   <div className="px-6 py-4">
                     <label className="block text-sm font-semibold text-white mb-3">What would you like to do?</label>
+                    
+                    {/* Search and Exec Summary Row */}
+                    <div className="flex gap-3 mb-4">
+                      <input 
+                        type="text" 
+                        placeholder="Search or ask a question..." 
+                        className="flex-1 px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
+                        data-testid="input-search-query"
+                      />
+                      <Button 
+                        className="text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-4 whitespace-nowrap shadow-lg"
+                        data-testid="button-exec-summary"
+                      >
+                        Exec Summary
+                      </Button>
+                    </div>
+
+                    {/* Quick Action Cards */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <button className="text-left p-3 rounded-lg bg-background/40 hover:bg-background/60 border border-white/10 hover:border-primary/50 transition-all group" data-testid="action-view-analytics">
                         <p className="text-xs font-semibold text-white group-hover:text-primary transition-colors">View Analytics</p>
