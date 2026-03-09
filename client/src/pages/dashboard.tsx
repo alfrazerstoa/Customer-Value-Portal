@@ -457,55 +457,82 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              {/* Roadmap & Initiatives */}
+              {/* Roadmap & Initiatives Timeline */}
               <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Roadmap & Initiatives</h3>
-                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden">
                   <div className="bg-primary px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
-                    <h4 className="text-sm font-semibold text-white tracking-wide">Customer Value Initiatives</h4>
+                    <h4 className="text-sm font-semibold text-white tracking-wide">Timeline View</h4>
                   </div>
-                  <CardContent className="p-4 space-y-3">
-                    {[
-                      { name: "Advanced Analytics Implementation", status: "In Progress", size: "XL", progress: 65 },
-                      { name: "Cost Optimization Program", status: "Planned", size: "L", progress: 0 },
-                      { name: "Process Automation Phase 1", status: "In Progress", size: "M", progress: 40 },
-                      { name: "Supply Chain Visibility", status: "Planned", size: "M", progress: 0 },
-                      { name: "Data Integration", status: "Completed", size: "S", progress: 100 },
-                    ].map((initiative, idx) => (
-                      <div key={idx} className="p-4 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors">
-                        <div className="flex items-start justify-between mb-2">
-                          <div className="flex-1">
-                            <p className="text-sm font-semibold text-white">{initiative.name}</p>
-                            <div className="flex items-center gap-2 mt-1">
-                              <span className={`text-[10px] font-semibold px-2 py-1 rounded ${
-                                initiative.status === 'Completed' ? 'bg-emerald-500/30 text-emerald-300' :
-                                initiative.status === 'In Progress' ? 'bg-primary/30 text-primary' :
-                                'bg-amber-500/30 text-amber-300'
-                              }`}>
-                                {initiative.status}
-                              </span>
-                              <span className="text-[10px] font-bold text-white/60 bg-background/60 px-2 py-1 rounded">
-                                {initiative.size}
-                              </span>
-                            </div>
+                  <CardContent className="p-6">
+                    {/* Timeline */}
+                    <div className="relative">
+                      {/* Timeline Phases */}
+                      <div className="mb-8">
+                        <div className="flex justify-between items-center mb-4">
+                          <div className="text-center flex-1">
+                            <p className="text-xs font-bold text-white/80">Q1 2026</p>
+                            <p className="text-[10px] text-white/50">Jan - Mar</p>
+                          </div>
+                          <div className="text-center flex-1">
+                            <p className="text-xs font-bold text-white/80">Q2 2026</p>
+                            <p className="text-[10px] text-white/50">Apr - Jun</p>
+                          </div>
+                          <div className="text-center flex-1">
+                            <p className="text-xs font-bold text-white/80">Q3 2026</p>
+                            <p className="text-[10px] text-white/50">Jul - Sep</p>
+                          </div>
+                          <div className="text-center flex-1">
+                            <p className="text-xs font-bold text-white/80">Q4 2026</p>
+                            <p className="text-[10px] text-white/50">Oct - Dec</p>
                           </div>
                         </div>
-                        {initiative.progress > 0 && (
-                          <div className="mt-3">
-                            <div className="flex justify-between items-center mb-1">
-                              <span className="text-[10px] text-white/60">Progress</span>
-                              <span className="text-[10px] font-semibold text-white">{initiative.progress}%</span>
-                            </div>
-                            <div className="h-1.5 bg-background rounded-full overflow-hidden">
-                              <div 
-                                className="h-full bg-gradient-to-r from-primary to-blue-500 rounded-full" 
-                                style={{ width: `${initiative.progress}%` }}
-                              ></div>
+
+                        {/* Timeline bar */}
+                        <div className="relative h-1 bg-white/10 rounded-full mb-8">
+                          <div className="absolute top-1/2 left-0 h-3 w-3 -mt-1 -ml-1.5 bg-emerald-500 rounded-full shadow-lg"></div>
+                          <div className="absolute top-1/2 left-1/4 h-3 w-3 -mt-1 -ml-1.5 bg-primary rounded-full shadow-lg"></div>
+                          <div className="absolute top-1/2 left-1/2 h-3 w-3 -mt-1 -ml-1.5 bg-amber-500 rounded-full shadow-lg"></div>
+                          <div className="absolute top-1/2 right-0 h-3 w-3 -mt-1 -mr-1.5 bg-blue-500 rounded-full shadow-lg"></div>
+                        </div>
+                      </div>
+
+                      {/* Initiatives on Timeline */}
+                      <div className="space-y-4">
+                        {[
+                          { name: "Data Integration", status: "Completed", size: "S", phase: "Q1", position: "0%" },
+                          { name: "Advanced Analytics Implementation", status: "In Progress", size: "XL", phase: "Q1-Q2", position: "12.5%" },
+                          { name: "Process Automation Phase 1", status: "In Progress", size: "M", phase: "Q2", position: "25%" },
+                          { name: "Cost Optimization Program", status: "Planned", size: "L", phase: "Q2-Q3", position: "37.5%" },
+                          { name: "Supply Chain Visibility", status: "Planned", size: "M", phase: "Q3-Q4", position: "62.5%" },
+                        ].map((initiative, idx) => (
+                          <div key={idx} className="relative ml-4 pb-4 border-l-2 border-white/10 last:border-l-0 last:pb-0">
+                            <div className="absolute -left-3 top-0 w-4 h-4 rounded-full bg-background border-2 border-primary"></div>
+                            
+                            <div className="ml-6 p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-all">
+                              <div className="flex items-start justify-between">
+                                <div className="flex-1">
+                                  <p className="text-sm font-semibold text-white">{initiative.name}</p>
+                                  <p className="text-[10px] text-white/50 mt-0.5">{initiative.phase}</p>
+                                </div>
+                                <div className="flex items-center gap-2 ml-2">
+                                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded whitespace-nowrap ${
+                                    initiative.status === 'Completed' ? 'bg-emerald-500/30 text-emerald-300' :
+                                    initiative.status === 'In Progress' ? 'bg-primary/30 text-primary' :
+                                    'bg-amber-500/30 text-amber-300'
+                                  }`}>
+                                    {initiative.status}
+                                  </span>
+                                  <span className="text-[10px] font-bold text-white/60 bg-background/80 px-2 py-0.5 rounded">
+                                    {initiative.size}
+                                  </span>
+                                </div>
+                              </div>
                             </div>
                           </div>
-                        )}
+                        ))}
                       </div>
-                    ))}
+                    </div>
                   </CardContent>
                 </Card>
               </div>
