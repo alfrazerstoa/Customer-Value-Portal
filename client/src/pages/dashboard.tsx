@@ -699,13 +699,13 @@ export default function Dashboard() {
                         { label: "Company Context", description: "Industry overview, strategic priorities, and organisational structure", icon: Building2, color: "from-blue-500 to-cyan-500" },
                         { label: "Solution Overview", description: "Current solution landscape, deployed modules, and integration map", icon: Layers, color: "from-purple-500 to-violet-500" },
                         { label: "Recommendations & Decisions", description: "Tracked recommendations, approval history, and pending actions", icon: ClipboardCheck, color: "from-emerald-500 to-green-500" },
-                        { label: "Stakeholders", description: "Key contacts, decision-makers, and engagement history", icon: UserCircle, color: "from-amber-500 to-orange-500" },
+                        { label: "Engagement", description: "Key contacts, decision-makers, and engagement history", icon: UserCircle, color: "from-amber-500 to-orange-500" },
                       ].map((item, idx) => {
                         const slugMap: Record<string, string> = {
                           "Company Context": "company-context",
                           "Solution Overview": "solution-overview",
                           "Recommendations & Decisions": "recommendations-decisions",
-                          "Stakeholders": "stakeholders",
+                          "Engagement": "stakeholders",
                         };
                         return (
                         <button

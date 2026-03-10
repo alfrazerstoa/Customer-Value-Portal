@@ -242,7 +242,7 @@ const pages: Record<string, {
     ],
   },
   stakeholders: {
-    title: "Stakeholders",
+    title: "Engagement",
     subtitle: "Key contacts, decision-makers, and engagement history",
     icon: UserCircle,
     color: "from-amber-500 to-orange-500",
@@ -329,7 +329,7 @@ export default function BusinessDetail() {
     { slug: "company-context", label: "Company Context", icon: Building2, color: "from-blue-500 to-cyan-500" },
     { slug: "solution-overview", label: "Solution Overview", icon: Layers, color: "from-purple-500 to-violet-500" },
     { slug: "recommendations-decisions", label: "Recommendations", icon: ClipboardCheck, color: "from-emerald-500 to-green-500" },
-    { slug: "stakeholders", label: "Stakeholders", icon: UserCircle, color: "from-amber-500 to-orange-500" },
+    { slug: "stakeholders", label: "Engagement", icon: UserCircle, color: "from-amber-500 to-orange-500" },
   ];
 
   return (
