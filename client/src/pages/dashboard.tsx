@@ -38,7 +38,11 @@ import {
   Users,
   Lightbulb,
   Workflow,
-  Database
+  Database,
+  Building2,
+  Layers,
+  ClipboardCheck,
+  UserCircle
 } from "lucide-react";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/queryClient";
 import type { KpiMetric, Recommendation, Initiative, Product, QuarterlyMetric } from "@shared/schema";
@@ -663,45 +667,69 @@ export default function Dashboard() {
                         </TooltipContent>
                       </Tooltip>
                     </div>
+
+                    <div className="mt-4 pt-4 border-t border-white/10">
+                      <p className="text-xs font-semibold text-white/70 uppercase tracking-wider mb-3">Opportunities Identified</p>
+                      <div className="grid grid-cols-3 gap-2 mb-3">
+                        <div className="p-2.5 rounded-lg bg-background/40 border border-emerald-500/20 text-center">
+                          <p className="text-lg font-bold text-emerald-400">3</p>
+                          <p className="text-[10px] text-white/50">Cost Savings</p>
+                        </div>
+                        <div className="p-2.5 rounded-lg bg-background/40 border border-amber-500/20 text-center">
+                          <p className="text-lg font-bold text-amber-400">2</p>
+                          <p className="text-[10px] text-white/50">Efficiency Gaps</p>
+                        </div>
+                        <div className="p-2.5 rounded-lg bg-background/40 border border-blue-500/20 text-center">
+                          <p className="text-lg font-bold text-blue-400">{kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'}</p>
+                          <p className="text-[10px] text-white/50">Adoption</p>
+                        </div>
+                      </div>
+                      <Button 
+                        onClick={() => setExploreOpportunitiesOpen(true)}
+                        className="w-full h-9 text-xs bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold shadow-lg" 
+                        data-testid="button-explore-opportunities"
+                      >
+                        Explore Opportunities
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-r from-emerald-500/10 to-emerald-600/5 backdrop-blur-sm border border-emerald-500/20 shadow-lg">
+                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Your Business</h3>
+                  </div>
                   <CardContent className="p-4">
-                    <p className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                      Explore Your Data
-                    </p>
-                    <div className="grid grid-cols-1 gap-2">
+                    <p className="text-xs text-white/50 mb-4">Access customer-specific information and key decision context.</p>
+                    <div className="grid grid-cols-1 gap-3">
                       {[
-                        { label: "Cost Optimisation", detail: "3 areas with savings potential identified", keywords: "cost reduction, procurement efficiency, energy usage" },
-                        { label: "Efficiency Gaps", detail: "Process cycle times 2x above benchmark", keywords: "automation coverage, approval bottlenecks, batch reporting" },
-                        { label: "Feature Adoption", detail: `${kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'} adoption — untapped modules available`, keywords: "underutilised features, training opportunities, user engagement" },
+                        { label: "Company Context", description: "Industry overview, strategic priorities, and organisational structure", icon: Building2, color: "from-blue-500 to-cyan-500" },
+                        { label: "Solution Overview", description: "Current solution landscape, deployed modules, and integration map", icon: Layers, color: "from-purple-500 to-violet-500" },
+                        { label: "Recommendations & Decisions", description: "Tracked recommendations, approval history, and pending actions", icon: ClipboardCheck, color: "from-emerald-500 to-green-500" },
+                        { label: "Stakeholders", description: "Key contacts, decision-makers, and engagement history", icon: UserCircle, color: "from-amber-500 to-orange-500" },
                       ].map((item, idx) => (
                         <button
                           key={idx}
-                          onClick={() => setExploreOpportunitiesOpen(true)}
-                          className="p-3 rounded-lg bg-background/30 border border-emerald-500/15 hover:border-emerald-500/40 hover:bg-emerald-500/5 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none transition-all text-left group"
-                          data-testid={`explore-tile-${idx}`}
+                          onClick={() => {
+                            if (item.label === "Recommendations & Decisions") {
+                              handleSectionChange('solutions');
+                            }
+                            toast({ title: item.label, description: `Opening ${item.label.toLowerCase()}...` });
+                          }}
+                          className="flex items-center gap-4 p-4 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 hover:bg-primary/5 transition-all text-left group"
+                          data-testid={`button-business-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                         >
-                          <div className="flex items-start justify-between">
-                            <div>
-                              <p className="text-xs font-semibold text-white group-hover:text-emerald-400 transition-colors">{item.label}</p>
-                              <p className="text-[10px] text-white/50 mt-0.5">{item.detail}</p>
-                            </div>
-                            <span className="text-white/30 group-hover:text-emerald-400 transition-colors text-xs mt-0.5">→</span>
+                          <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg shrink-0`}>
+                            <item.icon className="w-5 h-5 text-white" />
                           </div>
-                          <p className="text-[9px] text-emerald-500/60 mt-1.5 leading-relaxed">{item.keywords}</p>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">{item.label}</p>
+                            <p className="text-[10px] text-white/50 leading-relaxed mt-0.5">{item.description}</p>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-primary/60 transition-colors shrink-0" />
                         </button>
                       ))}
                     </div>
-                    <Button 
-                      onClick={() => setExploreOpportunitiesOpen(true)}
-                      className="w-full mt-3 text-sm bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold shadow-lg" 
-                      data-testid="button-explore-opportunities"
-                    >
-                      Explore All Opportunities
-                    </Button>
                   </CardContent>
                 </Card>
               </div>
