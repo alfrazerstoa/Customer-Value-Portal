@@ -11,7 +11,7 @@ A data-driven enterprise dashboard with a "Dark Future" deep purple aesthetic. B
 
 ## Design System
 - Primary accent: deep purple (270 85% 55%) — used for subtle accents, active states, decorative elements
-- Action color: blue gradient (from-blue-500 to-blue-600) — used on all card headers, buttons, and CTAs for accessibility
+- Action color: muted purple-blue gradient (from-violet-600 to-indigo-600) — used on all action buttons and CTAs; blends with the purple theme
 - Background: dark (260 50% 6%)
 - Card: (260 50% 12%)
 - CSS variables in H S% L% format (no hsl() wrapper in @theme)

@@ -350,7 +350,7 @@ export default function Dashboard() {
                         data-testid="input-search-query"
                       />
                       <Button 
-                        className="text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg px-4 h-9 shrink-0"
+                        className="text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg px-4 h-9 shrink-0"
                         data-testid="button-search"
                       >
                         Search
@@ -373,7 +373,7 @@ export default function Dashboard() {
                     </div>
                     <Button 
                       onClick={() => setExecSummaryOpen(true)}
-                      className="mt-3 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg px-4 h-9"
+                      className="mt-3 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg px-4 h-9"
                       data-testid="button-exec-summary"
                     >
                       Generate Summary
@@ -442,7 +442,7 @@ export default function Dashboard() {
                           </div>
                           <Button 
                             size="sm"
-                            className="text-[10px] bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-6 font-semibold rounded px-2 py-0 shrink-0 whitespace-nowrap"
+                            className="text-[10px] bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white h-6 font-semibold rounded px-2 py-0 shrink-0 whitespace-nowrap"
                             data-testid={`button-view-report-${rec.id}`}
                           >
                             View
@@ -452,7 +452,7 @@ export default function Dashboard() {
                     ))}
                     <Button 
                       onClick={() => handleSectionChange('solutions')}
-                      className="w-full mt-2 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-8 font-semibold rounded-md shadow-lg"
+                      className="w-full mt-2 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white h-8 font-semibold rounded-md shadow-lg"
                       data-testid="button-view-all-recommendations"
                     >
                       View All Recommendations
@@ -486,7 +486,7 @@ export default function Dashboard() {
                     })}
                     <Button 
                       onClick={() => handleSectionChange('kpis')}
-                      className="w-full mt-2 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-8 font-semibold rounded-md shadow-lg"
+                      className="w-full mt-2 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white h-8 font-semibold rounded-md shadow-lg"
                       data-testid="button-view-roadmap"
                     >
                       Detailed Roadmap
@@ -500,7 +500,7 @@ export default function Dashboard() {
                   </div>
                   <CardContent className="p-4 space-y-3">
                     <Button 
-                      className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-lg font-semibold rounded-md h-9 transition-all"
+                      className="w-full text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg font-semibold rounded-md h-9 transition-all"
                       data-testid="button-request-agent"
                     >
                       Request Implementation Agent
@@ -569,7 +569,7 @@ export default function Dashboard() {
                                 ? `Next: ${implementationStages[implementationStages.indexOf(activeStage) + 1]}`
                                 : "Final stage"}
                             </div>
-                            <Button className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-8 font-semibold rounded-md shadow-lg" data-testid="button-explore-best-practices">
+                            <Button className="w-full text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white h-8 font-semibold rounded-md shadow-lg" data-testid="button-explore-best-practices">
                               Explore Best Practices
                             </Button>
                           </div>
@@ -621,12 +621,12 @@ export default function Dashboard() {
                       <div className="p-3 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                         <h4 className="font-semibold text-white text-xs mb-1">Onboarding</h4>
                         <p className="text-[10px] text-white/60 mb-2">Initial training and setup</p>
-                        <Button size="sm" className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 h-8 px-3">Learn More</Button>
+                        <Button size="sm" className="w-full text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 h-8 px-3">Learn More</Button>
                       </div>
                       <div className="p-3 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                         <h4 className="font-semibold text-white text-xs mb-1">Training Academy</h4>
                         <p className="text-[10px] text-white/60 mb-2">Advanced courses available</p>
-                        <Button size="sm" className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 h-8 px-3">Learn More</Button>
+                        <Button size="sm" className="w-full text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 h-8 px-3">Learn More</Button>
                       </div>
                     </CardContent>
                   </Card>
@@ -694,7 +694,7 @@ export default function Dashboard() {
                         <TooltipTrigger asChild>
                           <Button 
                             onClick={() => setChallengeAnalysisOpen(true)}
-                            className="h-9 text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-6 shadow-lg" 
+                            className="h-9 text-sm bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold px-6 shadow-lg" 
                             data-testid="button-analyze-challenge"
                           >
                             Analyze
@@ -986,7 +986,7 @@ export default function Dashboard() {
                         <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors flex items-center justify-between">
                           <p className="text-sm font-semibold text-white">{service.name}</p>
                           <div className="flex gap-2">
-                            <button className="px-3 py-1.5 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap" data-testid={`button-launch-agent-${idx}`}>
+                            <button className="px-3 py-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap" data-testid={`button-launch-agent-${idx}`}>
                               Launch Agent
                             </button>
                             <button className="px-3 py-1.5 bg-background/50 hover:bg-background/70 text-white font-semibold text-xs rounded-lg border border-white/10 transition-colors whitespace-nowrap" data-testid={`button-request-support-${idx}`}>
@@ -1067,7 +1067,7 @@ export default function Dashboard() {
                                 });
                                 setSelectedRecommendation({ ...selectedRecommendation, status: "Accepted" });
                               }}
-                              className="w-full px-4 py-2.5 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg transition-colors shadow-lg"
+                              className="w-full px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold rounded-lg transition-colors shadow-lg"
                               data-testid="button-approve-recommendation"
                             >
                               Approve Recommendation
@@ -1117,7 +1117,7 @@ export default function Dashboard() {
                             </button>
                             <button
                               onClick={(e) => { e.stopPropagation(); setImplementRec(rec.title); setImplementOpen(true); }}
-                              className="px-3 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shadow-lg"
+                              className="px-3 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shadow-lg"
                               data-testid={`button-implement-${rec.id}`}
                             >
                               Implement
@@ -1294,20 +1294,20 @@ export default function Dashboard() {
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Onboarding</h4>
                     <p className="text-sm text-white/60 mb-3">Complete user onboarding and initial training</p>
-                    <Button className="w-full h-9 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 font-semibold">Learn More</Button>
+                    <Button className="w-full h-9 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 font-semibold">Learn More</Button>
                   </div>
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Training & Academy</h4>
                     <p className="text-sm text-white/60 mb-3">Access advanced training materials and courses</p>
                     <div className="flex gap-2">
-                      <Button className="flex-1 h-9 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 font-semibold" data-testid="button-access-academy">Access Academy</Button>
+                      <Button className="flex-1 h-9 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 font-semibold" data-testid="button-access-academy">Access Academy</Button>
                       <Button className="flex-1 h-9 text-xs bg-background/50 hover:bg-background/70 border border-white/10 text-white font-semibold" data-testid="button-bespoke-training">Bespoke Training</Button>
                     </div>
                   </div>
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Insights Studio</h4>
                     <p className="text-sm text-white/60 mb-3">Analyze performance metrics and insights</p>
-                    <Button className="w-full h-9 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 font-semibold">View Dashboard</Button>
+                    <Button className="w-full h-9 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 font-semibold">View Dashboard</Button>
                   </div>
                 </div>
               </CardContent>
@@ -1487,7 +1487,7 @@ export default function Dashboard() {
                                 window.scrollTo({ top: 0, behavior: 'smooth' });
                                 toast({ title: `${agent.name} selected`, description: "Type your query in the box above to get started." });
                               }}
-                              className="flex-1 h-9 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg"
+                              className="flex-1 h-9 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
                               data-testid={`button-launch-${agent.id}`}
                             >
                               Launch Agent
@@ -1638,7 +1638,7 @@ export default function Dashboard() {
                       }`}>
                         <div className="flex items-start gap-3">
                           <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
-                            step.priority === 'P1' ? 'bg-gradient-to-r from-blue-500 to-blue-600' : 'bg-white/10'
+                            step.priority === 'P1' ? 'bg-gradient-to-r from-violet-600 to-indigo-600' : 'bg-white/10'
                           }`}>
                             <span className="text-[10px] font-bold text-white">{idx + 1}</span>
                           </div>
@@ -1681,7 +1681,7 @@ export default function Dashboard() {
                   </button>
                   <button
                     onClick={() => setChallengeAnalysisOpen(false)}
-                    className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-colors shadow-lg"
+                    className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold transition-colors shadow-lg"
                     data-testid="button-request-specialist-review"
                   >
                     Request Specialist Review
@@ -1946,7 +1946,7 @@ export default function Dashboard() {
               </button>
               <button
                 onClick={() => setSixBoxOpen(false)}
-                className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-colors shadow-lg"
+                className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold transition-colors shadow-lg"
                 data-testid="button-export-six-box"
               >
                 Export Assessment
@@ -2225,7 +2225,7 @@ export default function Dashboard() {
                       <div className="flex gap-2 mt-4 pt-3 border-t border-white/10">
                         <button className={`flex-1 px-3 py-2 rounded-lg text-xs font-semibold text-white transition-colors shadow-lg ${
                           group.categoryColor === 'emerald' ? 'bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700' :
-                          group.categoryColor === 'blue' ? 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700' :
+                          group.categoryColor === 'blue' ? 'bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700' :
                           'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700'
                         }`} data-testid={`button-start-opportunity-${gIdx}-${iIdx}`}>
                           Start Implementation
@@ -2249,7 +2249,7 @@ export default function Dashboard() {
               </button>
               <button
                 onClick={() => setExploreOpportunitiesOpen(false)}
-                className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-colors shadow-lg"
+                className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold transition-colors shadow-lg"
                 data-testid="button-export-opportunities"
               >
                 Export Opportunities Report
@@ -2363,7 +2363,7 @@ export default function Dashboard() {
                   toast({ title: inquiryType === "call" ? "Call request sent" : "Information request sent", description: `Your inquiry about ${selectedProduct} has been sent to the team.` });
                 }}
                 disabled={selectedUseCases.length === 0}
-                className="w-full text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full text-sm bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 data-testid="button-send-product-inquiry"
               >
                 {inquiryType === "call" ? "Request a Call" : "Request More Information"}
@@ -2424,7 +2424,7 @@ export default function Dashboard() {
 
                 <Button
                   onClick={() => setSowConfirmStep(true)}
-                  className="w-full text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg"
+                  className="w-full text-sm bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
                   data-testid="button-request-sow"
                 >
                   Request Consulting SoW
@@ -2455,7 +2455,7 @@ export default function Dashboard() {
                       setSowConfirmStep(false);
                       toast({ title: "SoW request submitted", description: "Your request for a Consulting Statement of Work has been sent to your account team." });
                     }}
-                    className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg"
+                    className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
                     data-testid="button-confirm-sow"
                   >
                     Confirm Request
@@ -2561,7 +2561,7 @@ export default function Dashboard() {
               </Button>
               <Button
                 onClick={() => setExecSummaryOpen(false)}
-                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-lg"
+                className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg"
               >
                 Generate
               </Button>
