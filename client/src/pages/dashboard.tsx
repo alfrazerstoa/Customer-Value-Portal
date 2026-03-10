@@ -47,7 +47,7 @@ import {
 } from "lucide-react";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/queryClient";
 import type { KpiMetric, Recommendation, Initiative, Product, QuarterlyMetric } from "@shared/schema";
-import { productUseCases, kpiHistoricalData, featureAnalysisData, suggestedTopics, implementationStages, ongoingActivities, implementationEstimate } from "@/lib/constants";
+import { productUseCases, kpiHistoricalData, featureAnalysisData, implementationStages, ongoingActivities, implementationEstimate } from "@/lib/constants";
 import { getChallengeAnalysis } from "@/lib/challengeAnalysis";
 
 const sections = [
@@ -343,33 +343,79 @@ export default function Dashboard() {
               <Card className="bg-gradient-to-r from-primary/30 to-blue-500/30 backdrop-blur-sm border border-primary/30 shadow-lg overflow-hidden">
                 <CardContent className="p-0">
                   <div className="px-6 py-4">
-                    <label className="block text-sm font-semibold text-white mb-3">What would you like to do?</label>
-                    <div className="flex gap-2 items-center">
-                      <input 
-                        type="text" 
-                        placeholder="Search or ask a question..." 
-                        className="flex-1 px-4 py-2 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
-                        data-testid="input-search-query"
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center shadow-lg">
+                        <Sparkles className="w-4 h-4 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-white">Ask Intelligence</p>
+                        <p className="text-[10px] text-white/50">Ask anything about your solution, data, or business challenges</p>
+                      </div>
+                    </div>
+                    <div className="relative">
+                      <textarea
+                        placeholder="e.g., What are the top risks in my implementation? How can I improve adoption rates?"
+                        value={intelligenceQuery}
+                        onChange={(e) => setIntelligenceQuery(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && !e.shiftKey && intelligenceQuery.trim()) {
+                            e.preventDefault();
+                            const query = intelligenceQuery.trim();
+                            setIntelligenceMessages(prev => [...prev, { role: 'user', content: query }]);
+                            setIntelligenceQuery("");
+                            setIntelligenceLoading(true);
+                            handleSectionChange('intelligence');
+                            setTimeout(() => {
+                              setIntelligenceMessages(prev => [...prev, {
+                                role: 'assistant',
+                                content: `Based on your data and current solution configuration, here's what I found regarding "${query}":\n\nYour implementation is progressing well with a Health Score of ${kpiMetrics.find(k => k.label === 'Health Score')?.value || '87%'} and ${kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'} adoption. I'd recommend focusing on the underutilised modules in Feature Analysis to drive further value. Would you like me to drill into a specific area?`
+                              }]);
+                              setIntelligenceLoading(false);
+                            }, 1500);
+                          }
+                        }}
+                        className="w-full px-4 py-3 pr-12 bg-background/60 border border-white/20 rounded-xl text-white placeholder-white/40 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+                        rows={2}
+                        data-testid="textarea-overview-intelligence"
                       />
-                      <Button 
-                        className="text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg px-4 h-9 shrink-0"
-                        data-testid="button-search"
+                      <button
+                        onClick={() => {
+                          if (intelligenceQuery.trim()) {
+                            const query = intelligenceQuery.trim();
+                            setIntelligenceMessages(prev => [...prev, { role: 'user', content: query }]);
+                            setIntelligenceQuery("");
+                            setIntelligenceLoading(true);
+                            handleSectionChange('intelligence');
+                            setTimeout(() => {
+                              setIntelligenceMessages(prev => [...prev, {
+                                role: 'assistant',
+                                content: `Based on your data and current solution configuration, here's what I found regarding "${query}":\n\nYour implementation is progressing well with a Health Score of ${kpiMetrics.find(k => k.label === 'Health Score')?.value || '87%'} and ${kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'} adoption. I'd recommend focusing on the underutilised modules in Feature Analysis to drive further value. Would you like me to drill into a specific area?`
+                              }]);
+                              setIntelligenceLoading(false);
+                            }, 1500);
+                          }
+                        }}
+                        disabled={!intelligenceQuery.trim() || intelligenceLoading}
+                        className="absolute right-3 bottom-3 p-2 rounded-lg bg-gradient-to-r from-primary to-blue-500 text-white hover:from-primary/80 hover:to-blue-500/80 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg"
+                        data-testid="button-send-overview-intelligence"
                       >
-                        Search
-                      </Button>
+                        <Send className="w-4 h-4" />
+                      </button>
                     </div>
                     <div className="flex flex-wrap gap-2 mt-3">
-                      {suggestedTopics.map((topic, idx) => (
+                      {[
+                        "What are my top risks right now?",
+                        "How can I improve adoption?",
+                        "Summarise implementation progress",
+                        "Which modules are underutilised?",
+                      ].map((suggestion, idx) => (
                         <button
                           key={idx}
-                          onClick={() => {
-                            const input = document.querySelector('[data-testid="input-search-query"]') as HTMLInputElement;
-                            if (input) { input.value = topic; input.focus(); }
-                          }}
-                          className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-white/70 hover:bg-primary/20 hover:border-primary/30 hover:text-white transition-all"
-                          data-testid={`suggested-topic-${idx}`}
+                          onClick={() => setIntelligenceQuery(suggestion)}
+                          className="px-3 py-1.5 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 hover:bg-primary/10 text-xs text-white/60 hover:text-white transition-all"
+                          data-testid={`overview-intelligence-suggestion-${idx}`}
                         >
-                          {topic}
+                          {suggestion}
                         </button>
                       ))}
                     </div>
