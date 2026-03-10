@@ -547,24 +547,26 @@ export default function Dashboard() {
                     <h3 className="text-sm font-semibold text-white tracking-wide">Get Support</h3>
                   </div>
                   <CardContent className="p-4 space-y-3">
-                    <Button 
-                      className="w-full text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg font-semibold rounded-md h-9 transition-all"
-                      data-testid="button-request-implementation"
-                    >
-                      Request Implementation Support
-                    </Button>
-                    <Button 
-                      className="w-full text-xs bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg font-semibold rounded-md h-9 transition-all"
-                      data-testid="button-request-expert"
-                    >
-                      Request Expert
-                    </Button>
-                    <Button 
-                      className="w-full text-xs bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white shadow-lg font-semibold rounded-md h-9 transition-all"
-                      data-testid="button-schedule-discovery"
-                    >
-                      Schedule a Discovery Call
-                    </Button>
+                    <div className="grid grid-cols-3 gap-2">
+                      <Button 
+                        className="text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg font-semibold rounded-md h-9 transition-all"
+                        data-testid="button-request-implementation"
+                      >
+                        Request Implementation Support
+                      </Button>
+                      <Button 
+                        className="text-xs bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg font-semibold rounded-md h-9 transition-all"
+                        data-testid="button-request-expert"
+                      >
+                        Request Expert
+                      </Button>
+                      <Button 
+                        className="text-xs bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white shadow-lg font-semibold rounded-md h-9 transition-all"
+                        data-testid="button-schedule-discovery"
+                      >
+                        Schedule a Discovery Call
+                      </Button>
+                    </div>
                     <div className="mt-3 space-y-2">
                       {[
                         { role: "Customer Success Manager", name: "Sarah Mitchell", email: "s.mitchell@company.com", initials: "SM" },
