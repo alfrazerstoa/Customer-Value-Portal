@@ -729,26 +729,26 @@ export default function Dashboard() {
                       >
                         Explore Opportunities
                       </Button>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button 
+                            onClick={() => setSixBoxOpen(true)}
+                            className="w-full h-9 text-xs bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold shadow-lg mt-2" 
+                            data-testid="button-run-six-box"
+                          >
+                            Run Six Box
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent side="bottom" className="max-w-[250px]">
+                          <p className="text-xs">Assess your solution across six strategic dimensions: Business Initiatives, As-Is Landscape, Target Landscape, Business Case, Obstacles, and Enablers.</p>
+                        </TooltipContent>
+                      </Tooltip>
                     </div>
                   </CardContent>
                 </Card>
               </div>
 
               <div className="flex gap-3 items-center">
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button 
-                      onClick={() => setSixBoxOpen(true)}
-                      className="h-9 text-sm bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold px-6 shadow-lg" 
-                      data-testid="button-run-six-box"
-                    >
-                      Run Six Box
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent side="bottom" className="max-w-[250px]">
-                    <p className="text-xs">Evaluate your solution across six strategic dimensions: revenue, cost, risk, people, process, and technology.</p>
-                  </TooltipContent>
-                </Tooltip>
                 <Button 
                   onClick={() => setNewInitiativeOpen(true)}
                   className="h-9 text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold px-6 shadow-lg" 
@@ -1804,9 +1804,9 @@ export default function Dashboard() {
       <Dialog open={sixBoxOpen} onOpenChange={setSixBoxOpen}>
         <DialogContent className="bg-card border-white/10 max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-white">Business Value Assessment — Six Box Model</DialogTitle>
+            <DialogTitle className="text-white">Six Box Assessment</DialogTitle>
             <DialogDescription className="text-white/60">
-              Evaluate your organisation across six strategic dimensions to identify value gaps and prioritise improvements
+              Structured analysis across six strategic dimensions to evaluate your current position, target state, and path forward
             </DialogDescription>
           </DialogHeader>
 
@@ -1814,96 +1814,116 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {[
                 {
-                  title: "1. Strategic Alignment",
-                  question: "How well does your technology investment align with business strategy?",
-                  score: 72,
-                  status: "Moderate",
-                  findings: ["Technology roadmap partially aligned with 3-year business plan", "2 of 5 strategic priorities lack dedicated system support", "No formal alignment review cadence established"],
-                  recommendation: "Establish quarterly strategic alignment reviews between IT and business leadership",
+                  title: "1. Business Initiatives",
+                  icon: Lightbulb,
+                  description: "Strategic initiatives driving transformation and value creation",
+                  items: [
+                    "Digital transformation of field service operations",
+                    "Enterprise-wide cost optimisation programme",
+                    "Predictive maintenance rollout across 3 plants",
+                    "Customer experience improvement initiative",
+                  ],
+                  status: "4 Active",
                   color: "blue"
                 },
                 {
-                  title: "2. Process Maturity",
-                  question: "How optimised and standardised are your core business processes?",
-                  score: 58,
-                  status: "Needs Improvement",
-                  findings: ["34% automation coverage vs 72% benchmark", "Process documentation exists for only 45% of workflows", "No continuous improvement programme in place"],
-                  recommendation: "Launch process mapping initiative for top-10 revenue-impacting workflows",
+                  title: "2. As-Is Landscape",
+                  icon: Layers,
+                  description: "Current state of systems, processes, and capabilities",
+                  items: [
+                    "Legacy ERP with manual workarounds in procurement",
+                    "Siloed data across finance, ops, and supply chain",
+                    "72% feature adoption — 28% capability untapped",
+                    "Batch reporting with 24-hour lag on key metrics",
+                  ],
+                  status: "Gaps Identified",
                   color: "amber"
                 },
                 {
-                  title: "3. Data & Analytics",
-                  question: "How effectively do you leverage data for decision-making?",
-                  score: 45,
-                  status: "At Risk",
-                  findings: ["Batch reporting with 24-hour lag on key metrics", "Data silos between finance, operations, and supply chain", "No predictive or prescriptive analytics capability"],
-                  recommendation: "Deploy real-time dashboards and establish a cross-functional data governance team",
+                  title: "3. Target Landscape",
+                  icon: Target,
+                  description: "Desired future state and strategic objectives",
+                  items: [
+                    "Unified real-time data platform across all functions",
+                    "90%+ feature adoption with role-based training",
+                    "Automated end-to-end workflows for core processes",
+                    "Predictive analytics driving proactive decisions",
+                  ],
+                  status: "Defined",
+                  color: "emerald"
+                },
+                {
+                  title: "4. Business Case",
+                  icon: TrendingUp,
+                  description: "Expected value, ROI, and financial justification",
+                  items: [
+                    "Projected ROI of 180% over 3 years",
+                    "$2.4M annual cost savings from automation",
+                    "30% reduction in operational downtime",
+                    "15% improvement in on-time delivery",
+                  ],
+                  status: "Strong",
+                  color: "emerald"
+                },
+                {
+                  title: "5. Obstacles",
+                  icon: Shield,
+                  description: "Risks, barriers, and challenges to address",
+                  items: [
+                    "Change resistance in legacy-dependent teams",
+                    "Data migration complexity across 3 source systems",
+                    "Skills gap in analytics and advanced planning",
+                    "Budget constraints on concurrent initiatives",
+                  ],
+                  status: "4 Risks",
                   color: "red"
                 },
                 {
-                  title: "4. People & Capability",
-                  question: "Does your workforce have the skills and tools to maximise value?",
-                  score: 65,
-                  status: "Moderate",
-                  findings: ["72% feature adoption — 28% of capability untapped", "14-week average time to competency for new users", "Skills gap in analytics and advanced planning modules"],
-                  recommendation: "Implement role-based training paths and reduce time-to-competency to 8 weeks",
-                  color: "amber"
-                },
-                {
-                  title: "5. Operational Excellence",
-                  question: "How well do your operations perform against industry benchmarks?",
-                  score: 71,
-                  status: "Moderate",
-                  findings: ["Operating cost 26.5% above industry benchmark", "Equipment downtime at 8.2% vs 3.5% world-class target", "Supply chain OTD at 78% vs 92% top quartile"],
-                  recommendation: "Focus on maintenance optimisation and supply chain consolidation for quick wins",
+                  title: "6. Enablers",
+                  icon: Sparkles,
+                  description: "Capabilities, resources, and factors that support success",
+                  items: [
+                    "Executive sponsorship and board-level commitment",
+                    "Experienced implementation partner engaged",
+                    "IFS best-practice frameworks and accelerators",
+                    "Dedicated change management workstream",
+                  ],
+                  status: "Well Positioned",
                   color: "blue"
                 },
-                {
-                  title: "6. Value Realisation",
-                  question: "Are you achieving the expected ROI from your technology investments?",
-                  score: 82,
-                  status: "Good",
-                  findings: ["ROI at 156% of business case projections", "Cost savings of $2.4M achieved year-to-date", "3 of 5 value drivers on track or ahead of plan"],
-                  recommendation: "Expand value tracking to cover unrealised opportunities in process and people dimensions",
-                  color: "emerald"
-                },
               ].map((box, idx) => {
-                const colorMap: Record<string, { bg: string; border: string; bar: string; text: string }> = {
-                  blue: { bg: "bg-blue-500/5", border: "border-blue-500/20", bar: "bg-blue-500", text: "text-blue-400" },
-                  amber: { bg: "bg-amber-500/5", border: "border-amber-500/20", bar: "bg-amber-500", text: "text-amber-400" },
-                  red: { bg: "bg-red-500/5", border: "border-red-500/20", bar: "bg-red-500", text: "text-red-400" },
-                  emerald: { bg: "bg-emerald-500/5", border: "border-emerald-500/20", bar: "bg-emerald-500", text: "text-emerald-400" },
+                const colorMap: Record<string, { bg: string; border: string; text: string; iconBg: string }> = {
+                  blue: { bg: "bg-blue-500/5", border: "border-blue-500/20", text: "text-blue-400", iconBg: "from-blue-500 to-cyan-500" },
+                  amber: { bg: "bg-amber-500/5", border: "border-amber-500/20", text: "text-amber-400", iconBg: "from-amber-500 to-orange-500" },
+                  red: { bg: "bg-red-500/5", border: "border-red-500/20", text: "text-red-400", iconBg: "from-red-500 to-rose-500" },
+                  emerald: { bg: "bg-emerald-500/5", border: "border-emerald-500/20", text: "text-emerald-400", iconBg: "from-emerald-500 to-green-500" },
                 };
                 const c = colorMap[box.color] || colorMap.blue;
+                const IconComponent = box.icon;
                 return (
                   <div key={idx} className={`p-4 rounded-lg ${c.bg} border ${c.border} hover:border-opacity-60 transition-colors`} data-testid={`six-box-${idx}`}>
-                    <div className="flex items-start justify-between mb-2">
-                      <p className="text-xs font-bold text-white">{box.title}</p>
-                      <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full ${c.bg} ${c.text} border ${c.border}`}>
-                        {box.status}
-                      </span>
-                    </div>
-                    <p className="text-[10px] text-white/50 italic mb-3">{box.question}</p>
-
-                    <div className="flex items-center gap-2 mb-3">
-                      <div className="flex-1 h-2 bg-background/60 rounded-full overflow-hidden">
-                        <div className={`h-full rounded-full ${c.bar}`} style={{ width: `${box.score}%` }}></div>
+                    <div className="flex items-start gap-3 mb-3">
+                      <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${c.iconBg} flex items-center justify-center shadow-lg shrink-0`}>
+                        <IconComponent className="w-4.5 h-4.5 text-white" />
                       </div>
-                      <span className={`text-xs font-bold ${c.text}`}>{box.score}%</span>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between">
+                          <p className="text-xs font-bold text-white">{box.title}</p>
+                          <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full ${c.bg} ${c.text} border ${c.border} shrink-0`}>
+                            {box.status}
+                          </span>
+                        </div>
+                        <p className="text-[10px] text-white/50 mt-0.5">{box.description}</p>
+                      </div>
                     </div>
 
-                    <div className="space-y-1 mb-3">
-                      {box.findings.map((f, fi) => (
-                        <div key={fi} className="flex items-start gap-1.5">
-                          <span className="text-white/30 text-[10px] mt-0.5">•</span>
-                          <p className="text-[10px] text-white/60 leading-relaxed">{f}</p>
+                    <div className="space-y-1.5">
+                      {box.items.map((item, fi) => (
+                        <div key={fi} className="flex items-start gap-2 p-2 rounded bg-background/30">
+                          <span className={`text-[10px] mt-0.5 ${c.text}`}>•</span>
+                          <p className="text-[10px] text-white/70 leading-relaxed">{item}</p>
                         </div>
                       ))}
-                    </div>
-
-                    <div className="pt-2 border-t border-white/5">
-                      <p className="text-[10px] text-white/40 font-bold uppercase mb-1">Recommendation</p>
-                      <p className={`text-[10px] ${c.text} font-semibold leading-relaxed`}>{box.recommendation}</p>
                     </div>
                   </div>
                 );
@@ -1911,30 +1931,13 @@ export default function Dashboard() {
             </div>
 
             <div className="p-4 rounded-lg bg-gradient-to-r from-blue-500/10 to-primary/10 border border-blue-500/20">
-              <p className="text-xs font-bold text-white mb-2">Overall Assessment Summary</p>
-              <p className="text-xs text-white/70 leading-relaxed mb-3">
-                Your organisation scores an average of 66% across the six dimensions. Strongest performance is in Value Realisation (82%) and Strategic Alignment (72%). 
-                The most critical gap is in Data & Analytics (45%), which acts as a constraint on improvements in all other areas. 
-                Addressing the Data & Analytics dimension first will unlock compound improvements across Process Maturity, Operational Excellence, and People & Capability.
+              <p className="text-xs font-bold text-white mb-2">Assessment Summary</p>
+              <p className="text-xs text-white/70 leading-relaxed">
+                Your organisation has strong executive sponsorship and a clear business case with projected 180% ROI. 
+                The primary gap is in the As-Is Landscape — siloed data and low feature adoption are constraining progress. 
+                Key obstacles include change resistance and data migration complexity, but these are offset by engaged implementation partners and dedicated change management. 
+                Prioritise closing the gap between As-Is and Target landscapes by focusing on data unification and adoption coaching.
               </p>
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
-                  <span className="text-[10px] text-white/50">Good (75%+)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-blue-500"></div>
-                  <span className="text-[10px] text-white/50">Moderate (60-74%)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-amber-500"></div>
-                  <span className="text-[10px] text-white/50">Needs Improvement (45-59%)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                  <span className="text-[10px] text-white/50">At Risk (&lt;45%)</span>
-                </div>
-              </div>
             </div>
 
             <div className="flex gap-3 pt-4 border-t border-white/10">
