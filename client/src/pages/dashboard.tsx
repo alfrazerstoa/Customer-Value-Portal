@@ -26,11 +26,12 @@ import {
   X,
   Loader2,
   HelpCircle,
-  Info
+  Info,
+  ChevronDown
 } from "lucide-react";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/queryClient";
 import type { KpiMetric, Recommendation, Initiative, Product, QuarterlyMetric } from "@shared/schema";
-import { productUseCases, kpiHistoricalData, featureAnalysisData, suggestedTopics, ongoingActivities, implementationEstimate } from "@/lib/constants";
+import { productUseCases, kpiHistoricalData, featureAnalysisData, suggestedTopics, implementationStages, ongoingActivities, implementationEstimate } from "@/lib/constants";
 import { getChallengeAnalysis } from "@/lib/challengeAnalysis";
 
 const sections = [
@@ -100,6 +101,7 @@ export default function Dashboard() {
   const [inquiryMessage, setInquiryMessage] = useState("");
 
   const [currentMode, setCurrentMode] = useState("Implementation");
+  const [activeStage, setActiveStage] = useState("Confirm Prototype");
   const [selectedActivity, setSelectedActivity] = useState<string | null>(null);
   const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
   const [recommendationSearch, setRecommendationSearch] = useState("");
@@ -539,9 +541,13 @@ export default function Dashboard() {
                           <p className="text-xs font-semibold text-white/80 uppercase mb-3">Current Phase</p>
                           <div className="space-y-2">
                             <div className="p-3 bg-primary/20 border border-primary/30 rounded">
-                              <p className="text-sm font-medium text-white">Confirm Prototype</p>
+                              <p className="text-sm font-medium text-white">{activeStage}</p>
                             </div>
-                            <div className="p-3 bg-background/50 rounded text-white/60 text-xs">Next: Stakeholder approval</div>
+                            <div className="p-3 bg-background/50 rounded text-white/60 text-xs">
+                              {implementationStages.indexOf(activeStage) < implementationStages.length - 1
+                                ? `Next: ${implementationStages[implementationStages.indexOf(activeStage) + 1]}`
+                                : "Final stage"}
+                            </div>
                             <Button className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-8 font-semibold rounded-md shadow-lg" data-testid="button-explore-best-practices">
                               Explore Best Practices
                             </Button>
@@ -875,37 +881,51 @@ export default function Dashboard() {
                         </div>
                       </div>
 
-                      <div className="pt-4 border-t border-white/10">
-                        <p className="text-xs font-semibold text-white/80 uppercase mb-3">Stage</p>
-                        <div className="p-3 bg-primary/20 border border-primary/30 rounded">
-                          <p className="text-sm font-medium text-white">Confirm Prototype</p>
-                        </div>
-                      </div>
-
-                      <div className="pt-4 border-t border-white/10">
-                        <div className="flex items-center justify-between mb-3">
-                          <p className="text-xs font-semibold text-white/80 uppercase">Ongoing Activities</p>
-                          <button className="px-3 py-1.5 bg-primary/20 hover:bg-primary/30 text-primary font-semibold text-[10px] rounded-lg border border-primary/30 transition-colors whitespace-nowrap" data-testid="button-explore-best-practices">
-                            Explore Best Practices
-                          </button>
-                        </div>
-                        <div className="space-y-2">
-                          {ongoingActivities.map((activity) => (
-                            <button
-                              key={activity}
-                              onClick={() => setSelectedActivity(selectedActivity === activity ? null : activity)}
-                              className={`w-full text-left p-3 rounded-lg transition-all ${
-                                selectedActivity === activity
-                                  ? 'bg-primary/30 border border-primary/60'
-                                  : 'bg-background/50 border border-white/10 hover:border-primary/30'
-                              }`}
-                              data-testid={`button-activity-${activity.toLowerCase().replace(' ', '-')}`}
+                      {currentMode === "Implementation" && (
+                        <div className="pt-4 border-t border-white/10">
+                          <p className="text-xs font-semibold text-white/80 uppercase mb-3">Stage</p>
+                          <div className="relative">
+                            <select
+                              value={activeStage}
+                              onChange={(e) => { setActiveStage(e.target.value); setSelectedActivity(null); }}
+                              className="w-full appearance-none px-4 py-3 bg-background/60 border border-white/20 rounded-lg text-sm font-medium text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all cursor-pointer"
+                              data-testid="select-implementation-stage"
                             >
-                              <p className="text-sm font-medium text-white">{activity}</p>
-                            </button>
-                          ))}
+                              {implementationStages.map((stage) => (
+                                <option key={stage} value={stage} className="bg-card text-white">{stage}</option>
+                              ))}
+                            </select>
+                            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50 pointer-events-none" />
+                          </div>
                         </div>
-                      </div>
+                      )}
+
+                      {currentMode === "Implementation" && activeStage === "Confirm Prototype" && (
+                        <div className="pt-4 border-t border-white/10">
+                          <div className="flex items-center justify-between mb-3">
+                            <p className="text-xs font-semibold text-white/80 uppercase">Ongoing Activities</p>
+                            <button className="px-3 py-1.5 bg-primary/20 hover:bg-primary/30 text-primary font-semibold text-[10px] rounded-lg border border-primary/30 transition-colors whitespace-nowrap" data-testid="button-explore-best-practices">
+                              Explore Best Practices
+                            </button>
+                          </div>
+                          <div className="space-y-2">
+                            {ongoingActivities.map((activity) => (
+                              <button
+                                key={activity}
+                                onClick={() => setSelectedActivity(selectedActivity === activity ? null : activity)}
+                                className={`w-full text-left p-3 rounded-lg transition-all ${
+                                  selectedActivity === activity
+                                    ? 'bg-primary/30 border border-primary/60'
+                                    : 'bg-background/50 border border-white/10 hover:border-primary/30'
+                                }`}
+                                data-testid={`button-activity-${activity.toLowerCase().replace(' ', '-')}`}
+                              >
+                                <p className="text-sm font-medium text-white">{activity}</p>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </CardContent>
                 </Card>

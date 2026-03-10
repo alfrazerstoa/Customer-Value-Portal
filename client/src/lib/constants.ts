@@ -136,6 +136,14 @@ export const suggestedTopics = [
   "Recommend next actions",
 ];
 
+export const implementationStages = [
+  "Initiate Project",
+  "Confirm Prototype",
+  "Establish Solution",
+  "Implement Solution",
+  "Go Live Phase",
+];
+
 export const ongoingActivities = [
   "Train in Standard IFS Software",
   "Define Business Rules and Processes",
