@@ -943,118 +943,6 @@ export default function Dashboard() {
             />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="space-y-6">
-                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                    <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
-                  </div>
-                  <CardContent className="p-6">
-                    <div className="flex gap-3 mb-6">
-                      {["Implementation", "Upgrade", "Optimisation"].map((mode) => (
-                        <button
-                          key={mode}
-                          onClick={() => setCurrentMode(mode)}
-                          className={`flex-1 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all ${
-                            currentMode === mode
-                              ? 'bg-primary text-white shadow-lg'
-                              : 'bg-background/50 text-white/70 border border-white/10 hover:border-white/20'
-                          }`}
-                          data-testid={`button-mode-${mode.toLowerCase()}`}
-                        >
-                          {mode}
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className="space-y-4">
-                      <div>
-                        <div className="flex justify-between items-center mb-2">
-                          <span className="text-sm font-medium text-white">Progress</span>
-                          <span className="text-xs font-semibold text-primary">40% Complete</span>
-                        </div>
-                        <div className="relative h-8 bg-background rounded-full overflow-hidden">
-                          <div className="h-full w-[40%] bg-gradient-to-r from-primary to-blue-500 rounded-r-full shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)]"></div>
-                        </div>
-                      </div>
-
-                      {currentMode === "Implementation" && (
-                        <div className="pt-4 border-t border-white/10">
-                          <p className="text-xs font-semibold text-white/80 uppercase mb-3">Stage</p>
-                          <div className="relative">
-                            <select
-                              value={activeStage}
-                              onChange={(e) => { setActiveStage(e.target.value); setSelectedActivity(null); }}
-                              className="w-full appearance-none px-4 py-3 bg-background/60 border border-white/20 rounded-lg text-sm font-medium text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all cursor-pointer"
-                              data-testid="select-implementation-stage"
-                            >
-                              {implementationStages.map((stage) => (
-                                <option key={stage} value={stage} className="bg-card text-white">{stage}</option>
-                              ))}
-                            </select>
-                            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50 pointer-events-none" />
-                          </div>
-                        </div>
-                      )}
-
-                      {currentMode === "Implementation" && activeStage === "Confirm Prototype" && (
-                        <div className="pt-4 border-t border-white/10">
-                          <div className="flex items-center justify-between mb-3">
-                            <p className="text-xs font-semibold text-white/80 uppercase">Ongoing Activities</p>
-                            <button className="px-3 py-1.5 bg-primary/20 hover:bg-primary/30 text-primary font-semibold text-[10px] rounded-lg border border-primary/30 transition-colors whitespace-nowrap" data-testid="button-explore-best-practices">
-                              Explore Best Practices
-                            </button>
-                          </div>
-                          <div className="space-y-2">
-                            {ongoingActivities.map((activity) => (
-                              <button
-                                key={activity}
-                                onClick={() => setSelectedActivity(selectedActivity === activity ? null : activity)}
-                                className={`w-full text-left p-3 rounded-lg transition-all ${
-                                  selectedActivity === activity
-                                    ? 'bg-primary/30 border border-primary/60'
-                                    : 'bg-background/50 border border-white/10 hover:border-primary/30'
-                                }`}
-                                data-testid={`button-activity-${activity.toLowerCase().replace(' ', '-')}`}
-                              >
-                                <p className="text-sm font-medium text-white">{activity}</p>
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {selectedActivity && (
-                  <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                    <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                      <h3 className="text-sm font-semibold text-white tracking-wide">Recommended Services & Agents</h3>
-                    </div>
-                    <CardContent className="p-4 space-y-3">
-                      {[
-                        { name: "Define and Review Business Specifications" },
-                        { name: "Code Quality Check" },
-                        { name: "Business Process Modelling Support" },
-                      ].map((service, idx) => (
-                        <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors flex items-center justify-between">
-                          <p className="text-sm font-semibold text-white">{service.name}</p>
-                          <div className="flex gap-2">
-                            <button className="px-3 py-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap" data-testid={`button-launch-agent-${idx}`}>
-                              Launch Agent
-                            </button>
-                            <button className="px-3 py-1.5 bg-background/50 hover:bg-background/70 text-white font-semibold text-xs rounded-lg border border-white/10 transition-colors whitespace-nowrap" data-testid={`button-request-support-${idx}`}>
-                              Request Support
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </CardContent>
-                  </Card>
-                )}
-
-              </div>
-
               <div>
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg h-full">
                   <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
@@ -1225,6 +1113,117 @@ export default function Dashboard() {
                     </div>
                   </CardContent>
                 </Card>
+              </div>
+
+              <div className="space-y-6">
+                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
+                  </div>
+                  <CardContent className="p-6">
+                    <div className="flex gap-3 mb-6">
+                      {["Implementation", "Upgrade", "Optimisation"].map((mode) => (
+                        <button
+                          key={mode}
+                          onClick={() => setCurrentMode(mode)}
+                          className={`flex-1 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all ${
+                            currentMode === mode
+                              ? 'bg-primary text-white shadow-lg'
+                              : 'bg-background/50 text-white/70 border border-white/10 hover:border-white/20'
+                          }`}
+                          data-testid={`button-mode-${mode.toLowerCase()}`}
+                        >
+                          {mode}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="space-y-4">
+                      <div>
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-sm font-medium text-white">Progress</span>
+                          <span className="text-xs font-semibold text-primary">40% Complete</span>
+                        </div>
+                        <div className="relative h-8 bg-background rounded-full overflow-hidden">
+                          <div className="h-full w-[40%] bg-gradient-to-r from-primary to-blue-500 rounded-r-full shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)]"></div>
+                        </div>
+                      </div>
+
+                      {currentMode === "Implementation" && (
+                        <div className="pt-4 border-t border-white/10">
+                          <p className="text-xs font-semibold text-white/80 uppercase mb-3">Stage</p>
+                          <div className="relative">
+                            <select
+                              value={activeStage}
+                              onChange={(e) => { setActiveStage(e.target.value); setSelectedActivity(null); }}
+                              className="w-full appearance-none px-4 py-3 bg-background/60 border border-white/20 rounded-lg text-sm font-medium text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all cursor-pointer"
+                              data-testid="select-implementation-stage"
+                            >
+                              {implementationStages.map((stage) => (
+                                <option key={stage} value={stage} className="bg-card text-white">{stage}</option>
+                              ))}
+                            </select>
+                            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50 pointer-events-none" />
+                          </div>
+                        </div>
+                      )}
+
+                      {currentMode === "Implementation" && activeStage === "Confirm Prototype" && (
+                        <div className="pt-4 border-t border-white/10">
+                          <div className="flex items-center justify-between mb-3">
+                            <p className="text-xs font-semibold text-white/80 uppercase">Ongoing Activities</p>
+                            <button className="px-3 py-1.5 bg-primary/20 hover:bg-primary/30 text-primary font-semibold text-[10px] rounded-lg border border-primary/30 transition-colors whitespace-nowrap" data-testid="button-explore-best-practices">
+                              Explore Best Practices
+                            </button>
+                          </div>
+                          <div className="space-y-2">
+                            {ongoingActivities.map((activity) => (
+                              <button
+                                key={activity}
+                                onClick={() => setSelectedActivity(selectedActivity === activity ? null : activity)}
+                                className={`w-full text-left p-3 rounded-lg transition-all ${
+                                  selectedActivity === activity
+                                    ? 'bg-primary/30 border border-primary/60'
+                                    : 'bg-background/50 border border-white/10 hover:border-primary/30'
+                                }`}
+                                data-testid={`button-activity-${activity.toLowerCase().replace(' ', '-')}`}
+                              >
+                                <p className="text-sm font-medium text-white">{activity}</p>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {selectedActivity && (
+                  <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                    <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                      <h3 className="text-sm font-semibold text-white tracking-wide">Recommended Services & Agents</h3>
+                    </div>
+                    <CardContent className="p-4 space-y-3">
+                      {[
+                        { name: "Define and Review Business Specifications" },
+                        { name: "Code Quality Check" },
+                        { name: "Business Process Modelling Support" },
+                      ].map((service, idx) => (
+                        <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors flex items-center justify-between">
+                          <p className="text-sm font-semibold text-white">{service.name}</p>
+                          <div className="flex gap-2">
+                            <button className="px-3 py-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap" data-testid={`button-launch-agent-${idx}`}>
+                              Launch Agent
+                            </button>
+                            <button className="px-3 py-1.5 bg-background/50 hover:bg-background/70 text-white font-semibold text-xs rounded-lg border border-white/10 transition-colors whitespace-nowrap" data-testid={`button-request-support-${idx}`}>
+                              Request Support
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                )}
               </div>
             </div>
 
