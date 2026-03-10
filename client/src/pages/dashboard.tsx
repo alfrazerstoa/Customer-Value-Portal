@@ -640,6 +640,44 @@ export default function Dashboard() {
           {activeSection === 'kpis' && (
             <div className="space-y-6">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Your Business</h3>
+                  </div>
+                  <CardContent className="p-4">
+                    <p className="text-xs text-white/50 mb-4">Access customer-specific information and key decision context.</p>
+                    <div className="grid grid-cols-1 gap-3">
+                      {[
+                        { label: "Company Context", description: "Industry overview, strategic priorities, and organisational structure", icon: Building2, color: "from-blue-500 to-cyan-500" },
+                        { label: "Solution Overview", description: "Current solution landscape, deployed modules, and integration map", icon: Layers, color: "from-purple-500 to-violet-500" },
+                        { label: "Recommendations & Decisions", description: "Tracked recommendations, approval history, and pending actions", icon: ClipboardCheck, color: "from-emerald-500 to-green-500" },
+                        { label: "Stakeholders", description: "Key contacts, decision-makers, and engagement history", icon: UserCircle, color: "from-amber-500 to-orange-500" },
+                      ].map((item, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => {
+                            if (item.label === "Recommendations & Decisions") {
+                              handleSectionChange('solutions');
+                            }
+                            toast({ title: item.label, description: `Opening ${item.label.toLowerCase()}...` });
+                          }}
+                          className="flex items-center gap-4 p-4 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 hover:bg-primary/5 transition-all text-left group"
+                          data-testid={`button-business-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                        >
+                          <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg shrink-0`}>
+                            <item.icon className="w-5 h-5 text-white" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">{item.label}</p>
+                            <p className="text-[10px] text-white/50 leading-relaxed mt-0.5">{item.description}</p>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-primary/60 transition-colors shrink-0" />
+                        </button>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
                 <Card className="bg-gradient-to-r from-primary/20 to-blue-500/20 backdrop-blur-sm border border-primary/30 shadow-lg">
                   <CardContent className="p-4">
                     <p className="text-sm font-semibold text-white mb-2">What business challenge are you facing?</p>
@@ -691,44 +729,6 @@ export default function Dashboard() {
                       >
                         Explore Opportunities
                       </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                    <h3 className="text-sm font-semibold text-white tracking-wide">Your Business</h3>
-                  </div>
-                  <CardContent className="p-4">
-                    <p className="text-xs text-white/50 mb-4">Access customer-specific information and key decision context.</p>
-                    <div className="grid grid-cols-1 gap-3">
-                      {[
-                        { label: "Company Context", description: "Industry overview, strategic priorities, and organisational structure", icon: Building2, color: "from-blue-500 to-cyan-500" },
-                        { label: "Solution Overview", description: "Current solution landscape, deployed modules, and integration map", icon: Layers, color: "from-purple-500 to-violet-500" },
-                        { label: "Recommendations & Decisions", description: "Tracked recommendations, approval history, and pending actions", icon: ClipboardCheck, color: "from-emerald-500 to-green-500" },
-                        { label: "Stakeholders", description: "Key contacts, decision-makers, and engagement history", icon: UserCircle, color: "from-amber-500 to-orange-500" },
-                      ].map((item, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => {
-                            if (item.label === "Recommendations & Decisions") {
-                              handleSectionChange('solutions');
-                            }
-                            toast({ title: item.label, description: `Opening ${item.label.toLowerCase()}...` });
-                          }}
-                          className="flex items-center gap-4 p-4 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 hover:bg-primary/5 transition-all text-left group"
-                          data-testid={`button-business-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                        >
-                          <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg shrink-0`}>
-                            <item.icon className="w-5 h-5 text-white" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">{item.label}</p>
-                            <p className="text-[10px] text-white/50 leading-relaxed mt-0.5">{item.description}</p>
-                          </div>
-                          <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-primary/60 transition-colors shrink-0" />
-                        </button>
-                      ))}
                     </div>
                   </CardContent>
                 </Card>
