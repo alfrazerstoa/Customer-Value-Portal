@@ -748,16 +748,6 @@ export default function Dashboard() {
                 </Card>
               </div>
 
-              <div className="flex gap-3 items-center">
-                <Button 
-                  onClick={() => setNewInitiativeOpen(true)}
-                  className="h-9 text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold px-6 shadow-lg" 
-                  data-testid="button-new-initiative"
-                >
-                  New Initiative
-                </Button>
-              </div>
-
               <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Critical KPI's</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -795,8 +785,15 @@ export default function Dashboard() {
               <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Roadmap & Initiatives</h3>
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden">
-                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)] flex items-center justify-between">
                     <h4 className="text-sm font-semibold text-white tracking-wide">Timeline View</h4>
+                    <Button
+                      onClick={() => setNewInitiativeOpen(true)}
+                      className="h-7 text-xs bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold px-4 shadow-lg"
+                      data-testid="button-new-initiative"
+                    >
+                      New Initiative
+                    </Button>
                   </div>
                   <CardContent className="p-6 overflow-x-auto">
                     <div className="min-w-full">
