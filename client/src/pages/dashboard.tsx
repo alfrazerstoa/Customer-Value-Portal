@@ -126,6 +126,7 @@ export default function Dashboard() {
   const [intelligenceMessages, setIntelligenceMessages] = useState<Array<{ role: "user" | "assistant"; content: string }>>([]);
   const [intelligenceLoading, setIntelligenceLoading] = useState(false);
   const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
+  const [selectedFeature, setSelectedFeature] = useState<typeof featureAnalysisData[0] | null>(null);
   const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
   const [recommendationSearch, setRecommendationSearch] = useState("");
   const [supportSearch, setSupportSearch] = useState("");
@@ -1305,14 +1306,22 @@ export default function Dashboard() {
                   <p className="text-xs text-white/50 mb-4">Usage summary across solution modules — highlighting active components and underutilised areas.</p>
                   <div className="space-y-2">
                     {featureAnalysisData.map((item, idx) => (
-                      <div key={idx} className="p-3 rounded-lg bg-background/50 border border-white/10 hover:border-primary/30 transition-colors" data-testid={`feature-module-${idx}`}>
+                      <button
+                        key={idx}
+                        onClick={() => setSelectedFeature(item)}
+                        className="w-full text-left p-3 rounded-lg bg-background/50 border border-white/10 hover:border-primary/30 hover:bg-primary/5 transition-all cursor-pointer group"
+                        data-testid={`feature-module-${idx}`}
+                      >
                         <div className="flex items-center justify-between mb-1.5">
-                          <h4 className="text-xs font-semibold text-white">{item.module}</h4>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                            item.status === "High" ? "bg-emerald-500/20 text-emerald-400" :
-                            item.status === "Medium" ? "bg-amber-500/20 text-amber-400" :
-                            "bg-red-500/20 text-red-400"
-                          }`}>{item.status}</span>
+                          <h4 className="text-xs font-semibold text-white group-hover:text-primary transition-colors">{item.module}</h4>
+                          <div className="flex items-center gap-2">
+                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                              item.status === "High" ? "bg-emerald-500/20 text-emerald-400" :
+                              item.status === "Medium" ? "bg-amber-500/20 text-amber-400" :
+                              "bg-red-500/20 text-red-400"
+                            }`}>{item.status}</span>
+                            <ChevronRight className="w-3.5 h-3.5 text-white/20 group-hover:text-primary/60 transition-colors" />
+                          </div>
                         </div>
                         <div className="mb-1.5">
                           <div className="flex justify-between text-[10px] text-white/50 mb-1">
@@ -1331,7 +1340,7 @@ export default function Dashboard() {
                           </div>
                         </div>
                         <p className="text-[10px] text-white/40 leading-relaxed">{item.detail}</p>
-                      </div>
+                      </button>
                     ))}
                   </div>
                 </CardContent>
@@ -2620,6 +2629,281 @@ export default function Dashboard() {
               </Button>
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!selectedFeature} onOpenChange={(open) => { if (!open) setSelectedFeature(null); }}>
+        <DialogContent className="bg-card border-white/10 text-white max-w-2xl max-h-[85vh] overflow-y-auto">
+          {selectedFeature && (() => {
+            const featureDeepDive: Record<string, { metrics: Array<{ label: string; value: string; trend: string }>; insights: string[]; recommendations: string[] }> = {
+              "Core Reporting": {
+                metrics: [
+                  { label: "Daily Active Users", value: "132", trend: "+8% this month" },
+                  { label: "Reports Generated", value: "2,847", trend: "+12% vs last quarter" },
+                  { label: "Avg Load Time", value: "1.2s", trend: "-15% improvement" },
+                  { label: "Scheduled Reports", value: "94", trend: "Stable" },
+                ],
+                insights: [
+                  "Dashboards are the most-used feature with 89% of active users accessing them daily",
+                  "Data export usage has increased 22% since the Q4 training sessions",
+                  "Custom report builder is used by only 18 users — potential for wider adoption",
+                ],
+                recommendations: [
+                  "Promote custom report builder through targeted training for power users",
+                  "Consider enabling self-service analytics for department heads",
+                  "Review scheduled report relevancy — 12 reports have zero opens in 30 days",
+                ],
+              },
+              "Workflow Automation": {
+                metrics: [
+                  { label: "Active Workflows", value: "67", trend: "+5 this month" },
+                  { label: "Tasks Automated", value: "14,320", trend: "+18% vs last quarter" },
+                  { label: "Avg Resolution Time", value: "2.4hrs", trend: "-25% improvement" },
+                  { label: "Error Rate", value: "0.8%", trend: "-0.3% improvement" },
+                ],
+                insights: [
+                  "Approval chains account for 45% of all automated workflows",
+                  "Task routing efficiency has improved by 25% since the last configuration update",
+                  "3 workflows have been flagged for high error rates in the past 14 days",
+                ],
+                recommendations: [
+                  "Audit the 3 high-error workflows and apply corrective configuration",
+                  "Expand automated alerts to cover supply chain exception scenarios",
+                  "Implement workflow versioning to track and rollback changes safely",
+                ],
+              },
+              "Compliance & Audit": {
+                metrics: [
+                  { label: "Audit Checks Run", value: "1,890", trend: "+9% this month" },
+                  { label: "Compliance Score", value: "96.2%", trend: "+1.4% improvement" },
+                  { label: "Risk Flags", value: "7", trend: "-3 vs last month" },
+                  { label: "Policy Updates", value: "12", trend: "3 pending review" },
+                ],
+                insights: [
+                  "Automated risk flagging caught 3 critical issues before they escalated",
+                  "Audit trail completeness has reached 98.7% across all modules",
+                  "Two departments have not completed their quarterly compliance review",
+                ],
+                recommendations: [
+                  "Follow up with Operations and Finance on overdue compliance reviews",
+                  "Enable real-time compliance alerts for high-risk transaction categories",
+                  "Schedule a compliance framework review for Q2 planning",
+                ],
+              },
+              "Document Mgmt": {
+                metrics: [
+                  { label: "Documents Stored", value: "8,420", trend: "+340 this month" },
+                  { label: "Active Collaborators", value: "68", trend: "+12 vs last month" },
+                  { label: "Template Usage", value: "23%", trend: "Low adoption" },
+                  { label: "Version Conflicts", value: "4", trend: "-2 vs last month" },
+                ],
+                insights: [
+                  "Version control is well-adopted but template library usage remains at 23%",
+                  "Collaboration features are growing but limited to 3 departments",
+                  "14 document types lack standardised templates, leading to inconsistency",
+                ],
+                recommendations: [
+                  "Create department-specific template packs to drive adoption",
+                  "Run a training session on collaborative editing features",
+                  "Implement mandatory template usage for SOW and contract documents",
+                ],
+              },
+              "Predictive Analytics": {
+                metrics: [
+                  { label: "Models Active", value: "8", trend: "Stable" },
+                  { label: "Predictions Generated", value: "1,240", trend: "+15% this quarter" },
+                  { label: "Accuracy Rate", value: "87.3%", trend: "+2.1% improvement" },
+                  { label: "Scenario Plans", value: "2", trend: "Underutilised" },
+                ],
+                insights: [
+                  "Demand forecasting models show 87.3% accuracy — above industry benchmark",
+                  "Only 2 scenario plans have been created vs the 12 available templates",
+                  "Advanced what-if modelling has not been activated by any user",
+                ],
+                recommendations: [
+                  "Host a workshop on scenario planning for Operations and Finance teams",
+                  "Activate what-if modelling and pair with a dedicated analyst",
+                  "Integrate predictive outputs into executive dashboard for visibility",
+                ],
+              },
+              "API Integrations": {
+                metrics: [
+                  { label: "Active Connectors", value: "4", trend: "Stable" },
+                  { label: "API Calls / Day", value: "12,800", trend: "+6% this month" },
+                  { label: "Failed Calls", value: "0.3%", trend: "Stable" },
+                  { label: "Pending Integrations", value: "3", trend: "IoT, Logistics, HR" },
+                ],
+                insights: [
+                  "ERP and CRM connectors are processing reliably with 99.7% success rate",
+                  "IoT sensor feed integration is scoped but not yet configured",
+                  "Third-party logistics API could reduce manual data entry by 60%",
+                ],
+                recommendations: [
+                  "Prioritise IoT gateway integration to support predictive maintenance",
+                  "Scope logistics API connector to automate shipment tracking",
+                  "Plan HR system integration for unified workforce analytics",
+                ],
+              },
+              "Mobile Access": {
+                metrics: [
+                  { label: "Mobile Users", value: "22", trend: "-3 vs last month" },
+                  { label: "Sessions / Week", value: "87", trend: "Low engagement" },
+                  { label: "Push Notifications", value: "Disabled", trend: "Not configured" },
+                  { label: "Offline Sync", value: "Inactive", trend: "Not enabled" },
+                ],
+                insights: [
+                  "Field teams have limited adoption — only 22 of 380 eligible users are active",
+                  "Push notifications and offline mode are available but remain unconfigured",
+                  "Mobile session duration averages just 2.1 minutes vs 12 minutes on desktop",
+                ],
+                recommendations: [
+                  "Enable push notifications for critical alerts and task assignments",
+                  "Activate offline sync for field teams with intermittent connectivity",
+                  "Run a pilot programme with 50 field engineers to drive adoption",
+                ],
+              },
+              "Customer Portal": {
+                metrics: [
+                  { label: "Portal Users", value: "14", trend: "Low" },
+                  { label: "Self-Service Rate", value: "8%", trend: "Below target" },
+                  { label: "Ticket Deflection", value: "12%", trend: "+3% this quarter" },
+                  { label: "CSAT Score", value: "3.8/5", trend: "Needs improvement" },
+                ],
+                insights: [
+                  "Self-service portal is configured but has not been promoted to customers",
+                  "Only 8% of support queries are resolved through self-service",
+                  "Knowledge base has 45 articles but 60% are outdated",
+                ],
+                recommendations: [
+                  "Launch customer portal awareness campaign with key accounts",
+                  "Update knowledge base articles and add video guides",
+                  "Implement chatbot to handle common queries and improve deflection",
+                ],
+              },
+              "Adv. Scheduling": {
+                metrics: [
+                  { label: "Active Users", value: "9", trend: "Very low" },
+                  { label: "Schedules Created", value: "34", trend: "Minimal usage" },
+                  { label: "Resource Utilisation", value: "Not tracked", trend: "Not configured" },
+                  { label: "Capacity Models", value: "0", trend: "Not started" },
+                ],
+                insights: [
+                  "Resource planner and capacity modelling are available but not yet rolled out",
+                  "Only 9 users have accessed the module, primarily for basic schedule views",
+                  "No capacity models have been created despite being available since deployment",
+                ],
+                recommendations: [
+                  "Engage Operations leadership to define scheduling requirements",
+                  "Build initial capacity models for the top 3 production facilities",
+                  "Assign a scheduling champion in each facility to drive adoption",
+                ],
+              },
+            };
+            const data = featureDeepDive[selectedFeature.module] || featureDeepDive["Core Reporting"];
+            return (
+              <>
+                <DialogHeader>
+                  <DialogTitle className="text-white flex items-center gap-3">
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-lg ${
+                      selectedFeature.status === "High" ? "bg-emerald-500/20" :
+                      selectedFeature.status === "Medium" ? "bg-amber-500/20" : "bg-red-500/20"
+                    }`}>
+                      <BarChart3 className={`w-5 h-5 ${
+                        selectedFeature.status === "High" ? "text-emerald-400" :
+                        selectedFeature.status === "Medium" ? "text-amber-400" : "text-red-400"
+                      }`} />
+                    </div>
+                    <div>
+                      <span className="text-lg">{selectedFeature.module}</span>
+                      <p className="text-xs text-white/50 font-normal mt-0.5">{selectedFeature.detail}</p>
+                    </div>
+                  </DialogTitle>
+                </DialogHeader>
+
+                <div className="space-y-6 mt-4">
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <h4 className="text-xs font-semibold text-white/70 uppercase tracking-wider">Usage Overview</h4>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        selectedFeature.status === "High" ? "bg-emerald-500/20 text-emerald-400" :
+                        selectedFeature.status === "Medium" ? "bg-amber-500/20 text-amber-400" :
+                        "bg-red-500/20 text-red-400"
+                      }`}>{selectedFeature.status} Usage — {selectedFeature.usage}%</span>
+                    </div>
+                    <div className="w-full h-3 bg-white/10 rounded-full overflow-hidden mb-4">
+                      <div
+                        className={`h-full rounded-full transition-all ${
+                          selectedFeature.status === "High" ? "bg-emerald-500" :
+                          selectedFeature.status === "Medium" ? "bg-amber-500" : "bg-red-500"
+                        }`}
+                        style={{ width: `${selectedFeature.usage}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-semibold text-white/70 uppercase tracking-wider mb-3">Key Metrics</h4>
+                    <div className="grid grid-cols-2 gap-3">
+                      {data.metrics.map((m, i) => (
+                        <div key={i} className="p-3 rounded-lg bg-background/50 border border-white/10">
+                          <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">{m.label}</p>
+                          <p className="text-sm font-semibold text-white">{m.value}</p>
+                          <p className="text-[10px] text-white/40 mt-0.5">{m.trend}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-semibold text-white/70 uppercase tracking-wider mb-3">Insights</h4>
+                    <div className="space-y-2">
+                      {data.insights.map((insight, i) => (
+                        <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-white/10">
+                          <Zap className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                          <p className="text-sm text-white/70 leading-relaxed">{insight}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-semibold text-white/70 uppercase tracking-wider mb-3">Recommendations</h4>
+                    <div className="space-y-2">
+                      {data.recommendations.map((rec, i) => (
+                        <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-white/10">
+                          <Target className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                          <p className="text-sm text-white/70 leading-relaxed">{rec}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 pt-4 border-t border-white/10">
+                    <Button
+                      onClick={() => {
+                        toast({ title: "Review Requested", description: `A review of ${selectedFeature.module} has been sent to your CSM.` });
+                        setSelectedFeature(null);
+                      }}
+                      className="flex-1 h-10 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
+                      data-testid="button-review-csm"
+                    >
+                      Review with CSM
+                    </Button>
+                    <Button
+                      onClick={() => {
+                        toast({ title: "Expert Review Requested", description: `An expert review of ${selectedFeature.module} has been submitted.` });
+                        setSelectedFeature(null);
+                      }}
+                      className="flex-1 h-10 text-xs bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold shadow-lg"
+                      data-testid="button-request-expert-review"
+                    >
+                      Request Expert Review
+                    </Button>
+                  </div>
+                </div>
+              </>
+            );
+          })()}
         </DialogContent>
       </Dialog>
     </div>
