@@ -27,7 +27,18 @@ import {
   Loader2,
   HelpCircle,
   Info,
-  ChevronDown
+  ChevronDown,
+  Brain,
+  Send,
+  Bot,
+  Sparkles,
+  Search,
+  FileText,
+  Shield,
+  Users,
+  Lightbulb,
+  Workflow,
+  Database
 } from "lucide-react";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/queryClient";
 import type { KpiMetric, Recommendation, Initiative, Product, QuarterlyMetric } from "@shared/schema";
@@ -39,6 +50,7 @@ const sections = [
   { id: "kpis", label: "Value Tracking", icon: TrendingUp },
   { id: "solutions", label: "Your Solution", icon: Zap },
   { id: "health", label: "Solution Health", icon: Target },
+  { id: "intelligence", label: "Intelligence", icon: Brain },
 ];
 
 function SkeletonCard() {
@@ -71,6 +83,7 @@ const sectionDescriptions: Record<string, string> = {
   kpis: "Track KPI trends, roadmaps, and industry benchmarks",
   solutions: "Review current implementation status and planned services",
   health: "Monitor solution adoption and health metrics",
+  intelligence: "AI-powered agents and tools to accelerate your outcomes",
 };
 
 export default function Dashboard() {
@@ -103,6 +116,10 @@ export default function Dashboard() {
   const [currentMode, setCurrentMode] = useState("Implementation");
   const [activeStage, setActiveStage] = useState("Confirm Prototype");
   const [selectedActivity, setSelectedActivity] = useState<string | null>(null);
+  const [intelligenceQuery, setIntelligenceQuery] = useState("");
+  const [intelligenceMessages, setIntelligenceMessages] = useState<Array<{ role: "user" | "assistant"; content: string }>>([]);
+  const [intelligenceLoading, setIntelligenceLoading] = useState(false);
+  const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
   const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
   const [recommendationSearch, setRecommendationSearch] = useState("");
   const [supportSearch, setSupportSearch] = useState("");
@@ -1271,6 +1288,199 @@ export default function Dashboard() {
               </CardContent>
             </Card>
 
+            </div>
+          )}
+
+          {/* ========== INTELLIGENCE SECTION ========== */}
+          {activeSection === 'intelligence' && (
+            <div className="space-y-6">
+              <Card className="bg-gradient-to-r from-primary/20 to-blue-500/20 backdrop-blur-sm border border-primary/30 shadow-lg">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center shadow-lg">
+                      <Sparkles className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-white">Ask Intelligence</p>
+                      <p className="text-xs text-white/50">Powered by AI — ask anything about your solution, data, or business challenges</p>
+                    </div>
+                  </div>
+
+                  {intelligenceMessages.length > 0 && (
+                    <div className="mb-4 max-h-[300px] overflow-y-auto space-y-3 pr-1">
+                      {intelligenceMessages.map((msg, idx) => (
+                        <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                          <div className={`max-w-[80%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
+                            msg.role === 'user'
+                              ? 'bg-primary/30 border border-primary/40 text-white rounded-br-md'
+                              : 'bg-background/60 border border-white/10 text-white/90 rounded-bl-md'
+                          }`}>
+                            {msg.role === 'assistant' && (
+                              <div className="flex items-center gap-1.5 mb-1.5">
+                                <Bot className="w-3.5 h-3.5 text-blue-400" />
+                                <span className="text-[10px] font-semibold text-blue-400 uppercase tracking-wider">Intelligence</span>
+                              </div>
+                            )}
+                            <p className="text-sm">{msg.content}</p>
+                          </div>
+                        </div>
+                      ))}
+                      {intelligenceLoading && (
+                        <div className="flex justify-start">
+                          <div className="px-4 py-3 rounded-2xl rounded-bl-md bg-background/60 border border-white/10">
+                            <div className="flex items-center gap-2">
+                              <Loader2 className="w-4 h-4 text-blue-400 animate-spin" />
+                              <span className="text-xs text-white/50">Thinking...</span>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="relative">
+                    <textarea
+                      placeholder="e.g., What are the top risks in my implementation? How can I improve adoption rates?"
+                      value={intelligenceQuery}
+                      onChange={(e) => setIntelligenceQuery(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.shiftKey && intelligenceQuery.trim()) {
+                          e.preventDefault();
+                          const query = intelligenceQuery.trim();
+                          setIntelligenceMessages(prev => [...prev, { role: 'user', content: query }]);
+                          setIntelligenceQuery("");
+                          setIntelligenceLoading(true);
+                          setTimeout(() => {
+                            setIntelligenceMessages(prev => [...prev, {
+                              role: 'assistant',
+                              content: `Based on your data and current solution configuration, here's what I found regarding "${query}":\n\nYour implementation is progressing well with a Health Score of ${kpiMetrics.find(k => k.label === 'Health Score')?.value || '87%'} and ${kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'} adoption. I'd recommend focusing on the underutilised modules in Feature Analysis to drive further value. Would you like me to drill into a specific area?`
+                            }]);
+                            setIntelligenceLoading(false);
+                          }, 1500);
+                        }
+                      }}
+                      className="w-full px-4 py-3 pr-12 bg-background/60 border border-white/20 rounded-xl text-white placeholder-white/40 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+                      rows={2}
+                      data-testid="textarea-intelligence-query"
+                    />
+                    <button
+                      onClick={() => {
+                        if (intelligenceQuery.trim()) {
+                          const query = intelligenceQuery.trim();
+                          setIntelligenceMessages(prev => [...prev, { role: 'user', content: query }]);
+                          setIntelligenceQuery("");
+                          setIntelligenceLoading(true);
+                          setTimeout(() => {
+                            setIntelligenceMessages(prev => [...prev, {
+                              role: 'assistant',
+                              content: `Based on your data and current solution configuration, here's what I found regarding "${query}":\n\nYour implementation is progressing well with a Health Score of ${kpiMetrics.find(k => k.label === 'Health Score')?.value || '87%'} and ${kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'} adoption. I'd recommend focusing on the underutilised modules in Feature Analysis to drive further value. Would you like me to drill into a specific area?`
+                            }]);
+                            setIntelligenceLoading(false);
+                          }, 1500);
+                        }
+                      }}
+                      disabled={!intelligenceQuery.trim() || intelligenceLoading}
+                      className="absolute right-3 bottom-3 p-2 rounded-lg bg-gradient-to-r from-primary to-blue-500 text-white hover:from-primary/80 hover:to-blue-500/80 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg"
+                      data-testid="button-send-intelligence"
+                    >
+                      <Send className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {intelligenceMessages.length === 0 && (
+                    <div className="flex flex-wrap gap-2 mt-3">
+                      {[
+                        "What are my top risks right now?",
+                        "How can I improve adoption?",
+                        "Summarise implementation progress",
+                        "Which modules are underutilised?",
+                      ].map((suggestion, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => setIntelligenceQuery(suggestion)}
+                          className="px-3 py-1.5 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 hover:bg-primary/10 text-xs text-white/60 hover:text-white transition-all"
+                          data-testid={`button-intelligence-suggestion-${idx}`}
+                        >
+                          {suggestion}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+
+              <div>
+                <h3 className="text-lg font-semibold text-white mb-1">AI Agents & Tools</h3>
+                <p className="text-xs text-white/50 mb-4">Select an agent or tool to get started — each is specialised for a different part of your business.</p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  { id: "challenge-analyst", name: "Challenge Analyst", description: "Analyse business challenges across operations, finance, technology, and more. Get evidence-based hypotheses and prioritised recommendations.", icon: Lightbulb, color: "from-amber-500 to-orange-500", tag: "Analysis" },
+                  { id: "value-tracker", name: "Value Tracker", description: "Monitor KPI trends, ROI achievement, and cost savings in real-time. Identify deviations before they become problems.", icon: TrendingUp, color: "from-emerald-500 to-green-500", tag: "Monitoring" },
+                  { id: "adoption-coach", name: "Adoption Coach", description: "Improve user adoption by identifying underutilised features, recommending training, and tracking engagement patterns.", icon: Users, color: "from-blue-500 to-cyan-500", tag: "Enablement" },
+                  { id: "risk-sentinel", name: "Risk Sentinel", description: "Continuously scan your implementation for risks across timeline, budget, scope, and quality. Get proactive alerts.", icon: Shield, color: "from-red-500 to-rose-500", tag: "Risk" },
+                  { id: "process-optimizer", name: "Process Optimiser", description: "Discover automation opportunities, workflow bottlenecks, and efficiency gains across your solution landscape.", icon: Workflow, color: "from-purple-500 to-violet-500", tag: "Optimisation" },
+                  { id: "data-insights", name: "Data Insights Engine", description: "Run advanced analytics on your operational data. Uncover patterns, anomalies, and predictive insights.", icon: Database, color: "from-indigo-500 to-blue-500", tag: "Analytics" },
+                  { id: "report-builder", name: "Report Builder", description: "Generate executive summaries, board reports, and stakeholder updates from your live data — ready to share.", icon: FileText, color: "from-teal-500 to-emerald-500", tag: "Reporting" },
+                  { id: "solution-scout", name: "Solution Scout", description: "Explore new products, modules, and capabilities matched to your business needs and current solution gaps.", icon: Search, color: "from-pink-500 to-rose-500", tag: "Discovery" },
+                  { id: "implementation-agent", name: "Implementation Agent", description: "Get hands-on guidance for configuration, integration setup, data migration, and go-live readiness checks.", icon: Bot, color: "from-sky-500 to-blue-500", tag: "Implementation" },
+                ].map((agent) => (
+                  <Card
+                    key={agent.id}
+                    className={`bg-card/60 backdrop-blur-sm border-white/10 shadow-lg cursor-pointer transition-all duration-200 hover:shadow-xl hover:scale-[1.02] ${
+                      selectedAgent === agent.id ? 'ring-2 ring-primary border-primary/50' : 'hover:border-primary/30'
+                    }`}
+                    onClick={() => setSelectedAgent(selectedAgent === agent.id ? null : agent.id)}
+                    data-testid={`card-agent-${agent.id}`}
+                  >
+                    <CardContent className="p-5">
+                      <div className="flex items-start gap-3 mb-3">
+                        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${agent.color} flex items-center justify-center shadow-lg shrink-0`}>
+                          <agent.icon className="w-5 h-5 text-white" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-0.5">
+                            <h4 className="text-sm font-semibold text-white truncate">{agent.name}</h4>
+                            <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-white/60 shrink-0">{agent.tag}</span>
+                          </div>
+                          <p className="text-xs text-white/50 leading-relaxed">{agent.description}</p>
+                        </div>
+                      </div>
+
+                      {selectedAgent === agent.id && (
+                        <div className="pt-3 border-t border-white/10 space-y-3">
+                          <div className="flex items-center gap-2">
+                            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                            <span className="text-xs text-emerald-400 font-medium">Available</span>
+                          </div>
+                          <div className="flex gap-2">
+                            <Button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setIntelligenceQuery(`Run ${agent.name}: `);
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                                toast({ title: `${agent.name} selected`, description: "Type your query in the box above to get started." });
+                              }}
+                              className="flex-1 h-9 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg"
+                              data-testid={`button-launch-${agent.id}`}
+                            >
+                              Launch Agent
+                            </Button>
+                            <Button
+                              onClick={(e) => { e.stopPropagation(); }}
+                              className="flex-1 h-9 text-xs bg-background/50 hover:bg-background/70 border border-white/10 text-white font-semibold"
+                              data-testid={`button-info-${agent.id}`}
+                            >
+                              Learn More
+                            </Button>
+                          </div>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
             </div>
           )}
 

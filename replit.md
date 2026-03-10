@@ -37,7 +37,7 @@ All tables use UUID primary keys via `gen_random_uuid()`.
 - `client/src/lib/queryClient.ts` - TanStack Query setup with API helpers
 
 ## Features
-- 4 navigable dashboard sections via sidebar with active state indicators (left border + highlight)
+- 5 navigable dashboard sections via sidebar with active state indicators (left border + highlight)
 - Section transitions: fade animation (150ms) + scroll-to-top via handleSectionChange
 - KPI cards with trend indicators and hover tooltips explaining each metric
 - Gantt chart for roadmap/initiatives
@@ -53,6 +53,7 @@ All tables use UUID primary keys via `gen_random_uuid()`.
 - Skeleton loaders (SkeletonCard, SkeletonList) for KPI cards, recommendations, and initiatives during loading
 - Empty states with icons and guidance text when lists are empty
 - Toast notifications for: initiative creation, recommendation updates, product inquiry, SoW request
+- Intelligence tab: ChatGPT-like query interface with conversation history, simulated AI responses, and 9 specialised AI agents (Challenge Analyst, Value Tracker, Adoption Coach, Risk Sentinel, Process Optimiser, Data Insights Engine, Report Builder, Solution Scout, Implementation Agent)
 - Feature analysis bars with hover tooltips showing module descriptions
 - Mobile responsive sidebar with backdrop-blur overlay transition
 - Standardized button sizes: h-8 for card buttons, h-9 for action buttons
