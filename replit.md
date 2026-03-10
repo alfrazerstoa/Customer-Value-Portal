@@ -27,7 +27,8 @@ A data-driven enterprise dashboard with a "Dark Future" deep purple aesthetic. B
 All tables use UUID primary keys via `gen_random_uuid()`.
 
 ## Key Files
-- `client/src/pages/dashboard.tsx` - Main dashboard with 4 sections (Overview, Value Tracking, Your Solution, Solution Health)
+- `client/src/pages/dashboard.tsx` - Main dashboard with 5 sections (Overview, Value Tracking, Your Solution, Solution Health, Intelligence)
+- `client/src/pages/business-detail.tsx` - Detail pages for Your Business (Company Context, Solution Overview, Recommendations & Decisions, Stakeholders) with Documents & Notes sections
 - `client/src/lib/constants.ts` - Extracted constants: productUseCases, kpiHistoricalData, featureAnalysisData, suggestedTopics, ongoingActivities, implementationEstimate
 - `client/src/lib/challengeAnalysis.ts` - Extracted getChallengeAnalysis() function (multi-domain NLP analysis engine)
 - `client/src/hooks/use-toast.ts` - Shadcn toast hook for notifications

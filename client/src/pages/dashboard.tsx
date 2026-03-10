@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from "react";
+import { useLocation } from "wouter";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Area, AreaChart } from "recharts";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
@@ -92,6 +93,7 @@ const sectionDescriptions: Record<string, string> = {
 
 export default function Dashboard() {
   const { toast } = useToast();
+  const [, navigate] = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   const [activeSection, setActiveSection] = useState("overview");
   const [sectionVisible, setSectionVisible] = useState(true);
@@ -652,15 +654,17 @@ export default function Dashboard() {
                         { label: "Solution Overview", description: "Current solution landscape, deployed modules, and integration map", icon: Layers, color: "from-purple-500 to-violet-500" },
                         { label: "Recommendations & Decisions", description: "Tracked recommendations, approval history, and pending actions", icon: ClipboardCheck, color: "from-emerald-500 to-green-500" },
                         { label: "Stakeholders", description: "Key contacts, decision-makers, and engagement history", icon: UserCircle, color: "from-amber-500 to-orange-500" },
-                      ].map((item, idx) => (
+                      ].map((item, idx) => {
+                        const slugMap: Record<string, string> = {
+                          "Company Context": "company-context",
+                          "Solution Overview": "solution-overview",
+                          "Recommendations & Decisions": "recommendations-decisions",
+                          "Stakeholders": "stakeholders",
+                        };
+                        return (
                         <button
                           key={idx}
-                          onClick={() => {
-                            if (item.label === "Recommendations & Decisions") {
-                              handleSectionChange('solutions');
-                            }
-                            toast({ title: item.label, description: `Opening ${item.label.toLowerCase()}...` });
-                          }}
+                          onClick={() => navigate(`/business/${slugMap[item.label]}`)}
                           className="flex items-center gap-4 p-4 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 hover:bg-primary/5 transition-all text-left group"
                           data-testid={`button-business-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                         >
@@ -673,7 +677,8 @@ export default function Dashboard() {
                           </div>
                           <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-primary/60 transition-colors shrink-0" />
                         </button>
-                      ))}
+                        );
+                      })}
                     </div>
                   </CardContent>
                 </Card>
