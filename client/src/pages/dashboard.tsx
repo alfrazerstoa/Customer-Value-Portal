@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo } from "react";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from "recharts";
+import { useState, useEffect, useMemo, useRef } from "react";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Area, AreaChart } from "recharts";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+import { useToast } from "@/hooks/use-toast";
 import { 
   CheckCircle2, 
   BarChart3,
@@ -22,10 +24,14 @@ import {
   ChevronRight,
   Menu,
   X,
-  Loader2
+  Loader2,
+  HelpCircle,
+  Info
 } from "lucide-react";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/queryClient";
 import type { KpiMetric, Recommendation, Initiative, Product, QuarterlyMetric } from "@shared/schema";
+import { productUseCases, kpiHistoricalData, featureAnalysisData, suggestedTopics, ongoingActivities, implementationEstimate } from "@/lib/constants";
+import { getChallengeAnalysis } from "@/lib/challengeAnalysis";
 
 const sections = [
   { id: "overview", label: "Overview", icon: BarChart3 },
@@ -34,10 +40,47 @@ const sections = [
   { id: "health", label: "Solution Health", icon: Target },
 ];
 
+function SkeletonCard() {
+  return (
+    <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden">
+      <CardContent className="p-4">
+        <div className="h-3 w-24 bg-white/10 rounded animate-pulse mb-3" />
+        <div className="h-8 w-20 bg-white/10 rounded animate-pulse mb-3" />
+        <div className="h-1.5 bg-white/10 rounded-full animate-pulse" />
+      </CardContent>
+    </Card>
+  );
+}
+
+function SkeletonList({ rows = 3 }: { rows?: number }) {
+  return (
+    <div className="space-y-3">
+      {Array.from({ length: rows }).map((_, i) => (
+        <div key={i} className="p-3 rounded-lg bg-background/50 border border-white/10 animate-pulse">
+          <div className="h-3 w-3/4 bg-white/10 rounded mb-2" />
+          <div className="h-2 w-1/2 bg-white/10 rounded" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const sectionDescriptions: Record<string, string> = {
+  overview: "Monitor your key performance indicators and business metrics",
+  kpis: "Track KPI trends, roadmaps, and industry benchmarks",
+  solutions: "Review current implementation status and planned services",
+  health: "Monitor solution adoption and health metrics",
+};
+
 export default function Dashboard() {
+  const { toast } = useToast();
+  const mainRef = useRef<HTMLElement>(null);
   const [activeSection, setActiveSection] = useState("overview");
+  const [sectionVisible, setSectionVisible] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [execSummaryOpen, setExecSummaryOpen] = useState(false);
+  const [initFormTouched, setInitFormTouched] = useState(false);
+  const [sowConfirmStep, setSowConfirmStep] = useState(false);
   const [timeframe, setTimeframe] = useState("last-quarter");
   const [focusAreas, setFocusAreas] = useState(["adoption", "performance"]);
   const [outputType, setOutputType] = useState("memo");
@@ -56,83 +99,6 @@ export default function Dashboard() {
   const [inquiryType, setInquiryType] = useState<"info" | "call">("info");
   const [inquiryMessage, setInquiryMessage] = useState("");
 
-  const productUseCases: Record<string, { useCases: string[]; contact: { name: string; email: string } }> = {
-    "Field Service Management": {
-      useCases: ["Scheduling & Dispatch Optimisation", "Mobile Workforce Enablement", "SLA Management & Compliance", "Parts & Inventory Management", "Customer Self-Service Portal"],
-      contact: { name: "Laura Bennett", email: "l.bennett@ifs.com" },
-    },
-    "Agentic Worker": {
-      useCases: ["Autonomous Task Execution", "Intelligent Decision Support", "Process Orchestration", "Exception Handling Automation", "Adaptive Workflow Management"],
-      contact: { name: "Tom Richards", email: "t.richards@ifs.com" },
-    },
-    "Connected Worker": {
-      useCases: ["Real-Time Field Collaboration", "IoT Device Integration", "Safety & Compliance Monitoring", "Remote Expert Assistance", "Digital Work Instructions"],
-      contact: { name: "Rachel Simmons", email: "r.simmons@ifs.com" },
-    },
-    "Nexus Black": {
-      useCases: ["Predictive Business Intelligence", "Strategic Scenario Planning", "Cross-Functional Analytics", "Executive Dashboard & Insights", "Anomaly Detection & Alerting"],
-      contact: { name: "David Chen", email: "d.chen@ifs.com" },
-    },
-    "Copperleaf": {
-      useCases: ["Asset Investment Planning", "Risk-Based Decision Analytics", "Capital Portfolio Optimisation", "Regulatory Compliance Planning", "Long-Term Asset Strategy"],
-      contact: { name: "Maria Lopez", email: "m.lopez@ifs.com" },
-    },
-    "Embedded AI": {
-      useCases: ["Predictive Maintenance Triggers", "Demand Forecasting", "Intelligent Document Processing", "Natural Language Querying", "Automated Quality Inspection"],
-      contact: { name: "Alex Turner", email: "a.turner@ifs.com" },
-    },
-    "Softeon": {
-      useCases: ["Warehouse Management Optimisation", "Order Fulfilment Automation", "Inventory Visibility & Control", "Labour Planning & Management", "Returns & Reverse Logistics"],
-      contact: { name: "Priya Sharma", email: "p.sharma@ifs.com" },
-    },
-  };
-
-  const kpiHistoricalData: Record<string, { month: string; value: number; target: number }[]> = useMemo(() => ({
-    "Total Cost Savings": [
-      { month: "Jul '25", value: 820, target: 1000 },
-      { month: "Aug '25", value: 950, target: 1100 },
-      { month: "Sep '25", value: 1100, target: 1200 },
-      { month: "Oct '25", value: 1340, target: 1400 },
-      { month: "Nov '25", value: 1560, target: 1600 },
-      { month: "Dec '25", value: 1780, target: 1800 },
-      { month: "Jan '26", value: 1950, target: 2000 },
-      { month: "Feb '26", value: 2180, target: 2200 },
-      { month: "Mar '26", value: 2400, target: 2400 },
-    ],
-    "Process Efficiency": [
-      { month: "Jul '25", value: 68, target: 80 },
-      { month: "Aug '25", value: 71, target: 80 },
-      { month: "Sep '25", value: 74, target: 82 },
-      { month: "Oct '25", value: 76, target: 83 },
-      { month: "Nov '25", value: 79, target: 84 },
-      { month: "Dec '25", value: 81, target: 85 },
-      { month: "Jan '26", value: 83, target: 86 },
-      { month: "Feb '26", value: 85, target: 87 },
-      { month: "Mar '26", value: 87, target: 88 },
-    ],
-    "Implementation Timeline": [
-      { month: "Jul '25", value: 95, target: 100 },
-      { month: "Aug '25", value: 92, target: 100 },
-      { month: "Sep '25", value: 88, target: 100 },
-      { month: "Oct '25", value: 85, target: 100 },
-      { month: "Nov '25", value: 90, target: 100 },
-      { month: "Dec '25", value: 93, target: 100 },
-      { month: "Jan '26", value: 91, target: 100 },
-      { month: "Feb '26", value: 94, target: 100 },
-      { month: "Mar '26", value: 95, target: 100 },
-    ],
-    "ROI Achievement": [
-      { month: "Jul '25", value: 85, target: 100 },
-      { month: "Aug '25", value: 92, target: 100 },
-      { month: "Sep '25", value: 98, target: 105 },
-      { month: "Oct '25", value: 108, target: 110 },
-      { month: "Nov '25", value: 118, target: 115 },
-      { month: "Dec '25", value: 128, target: 120 },
-      { month: "Jan '26", value: 138, target: 130 },
-      { month: "Feb '26", value: 148, target: 140 },
-      { month: "Mar '26", value: 156, target: 150 },
-    ],
-  }), []);
   const [currentMode, setCurrentMode] = useState("Implementation");
   const [selectedActivity, setSelectedActivity] = useState<string | null>(null);
   const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
@@ -177,16 +143,37 @@ export default function Dashboard() {
       queryClient.invalidateQueries({ queryKey: ["/api/initiatives"] });
       setNewInitiativeOpen(false);
       setNewInit({ name: "", description: "", status: "Planned", size: "M", startQ: 0, duration: 1 });
+      setInitFormTouched(false);
+      toast({ title: "Initiative added", description: "Your new initiative has been added to the roadmap." });
+    },
+    onError: () => {
+      toast({ title: "Failed to add initiative", description: "Something went wrong. Please try again.", variant: "destructive" });
     },
   });
 
   const updateRecommendationMutation = useMutation({
     mutationFn: ({ id, data }: { id: string; data: Partial<Recommendation> }) =>
       apiRequest("PATCH", `/api/recommendations/${id}`, data),
-    onSuccess: () => {
+    onSuccess: (_res, variables) => {
       queryClient.invalidateQueries({ queryKey: ["/api/recommendations"] });
+      const action = variables.data.status === "Accepted" ? "approved" : "updated";
+      toast({ title: `Recommendation ${action}`, description: `The recommendation has been ${action} successfully.` });
+    },
+    onError: () => {
+      toast({ title: "Update failed", description: "Could not update the recommendation. Please try again.", variant: "destructive" });
     },
   });
+
+  const handleSectionChange = (section: string) => {
+    if (section === activeSection) return;
+    setSectionVisible(false);
+    setTimeout(() => {
+      setActiveSection(section);
+      setSidebarOpen(false);
+      setSectionVisible(true);
+      mainRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    }, 150);
+  };
 
   const allDataLoaded = !kpiLoading && !recsLoading && !initsLoading && !productsLoading && !qmLoading;
   const needsSeed = allDataLoaded && (
@@ -221,280 +208,6 @@ export default function Dashboard() {
     }
   };
 
-  const getChallengeAnalysis = (text: string) => {
-    const lower = text.toLowerCase().replace(/[^\w\s'-]/g, ' ');
-    const matchKeyword = (k: string) => {
-      if (k.includes(' ')) return lower.includes(k);
-      return new RegExp(`\\b${k}\\b`).test(lower);
-    };
-    const hasKeyword = (keywords: string[]) => keywords.some(matchKeyword);
-    const countKeywords = (keywords: string[]) => keywords.filter(matchKeyword).length;
-
-    type Domain = {
-      id: string;
-      label: string;
-      score: number;
-      metrics: { metric: string; current: string; benchmark: string; gap: string; severity: "critical" | "warning" | "info" }[];
-      hypotheses: { title: string; description: string; confidence: "High" | "Medium" | "Low"; savingsPotential: string }[];
-      nextSteps: { action: string; owner: string; timeline: string; impact: string; priority: "P1" | "P2" | "P3" }[];
-    };
-
-    const domains: Domain[] = [];
-
-    const costScore = countKeywords(["cost", "expense", "spend", "budget", "saving", "reduce", "cheaper", "price", "margin", "overrun", "overspend", "financial"]);
-    const opsScore = countKeywords(["factory", "manufacturing", "production", "warehouse", "operations", "plant", "facility", "lean", "output", "yield"]);
-    const scScore = countKeywords(["supply chain", "supplier", "procurement", "logistics", "inventory", "shipping", "delivery", "vendor", "lead time", "stock"]);
-    const effScore = countKeywords(["efficiency", "productivity", "performance", "slow", "bottleneck", "throughput", "capacity", "cycle time", "turnaround", "speed", "streamline"]);
-    const maintScore = countKeywords(["maintenance", "downtime", "equipment", "asset", "breakdown", "repair", "uptime", "reliability", "failure", "mtbf"]);
-    const digiScore = countKeywords(["digital", "automation", "automate", "automated", "artificial intelligence", "analytics", "data driven", "reporting", "insight", "technology", "transform", "machine learning", "predictive"]);
-    const qualScore = countKeywords(["quality", "defect", "error", "compliance", "standard", "waste", "scrap", "rework", "reject", "iso", "non-conformance"]);
-    const workforceScore = countKeywords(["workforce", "staff", "employee", "talent", "training", "skill", "hiring", "retention", "turnover", "labour", "labor", "team", "people"]);
-    const sustainScore = countKeywords(["sustainability", "carbon", "emission", "green", "environment", "esg", "renewable", "energy", "net zero", "circular"]);
-    const customerScore = countKeywords(["customer", "satisfaction", "nps", "churn", "retention", "experience", "service", "support", "complaint", "loyalty"]);
-
-    if (costScore + opsScore > 0) {
-      const combined = costScore + opsScore;
-      domains.push({
-        id: "cost-ops", label: "Cost & Operations", score: combined,
-        metrics: [
-          { metric: "Operating Cost per Unit", current: "$12.40", benchmark: "$9.80 (industry avg)", gap: "26.5% above benchmark", severity: "critical" },
-          { metric: "Labour Cost Ratio", current: "34%", benchmark: "28% (best-in-class)", gap: "6pp overhead", severity: "warning" },
-          { metric: "Energy Cost per sqft", current: "$4.80", benchmark: "$3.60 (comparable sites)", gap: "33% above peers", severity: "critical" },
-          { metric: "Overhead Allocation Rate", current: "22%", benchmark: "15% (lean benchmark)", gap: "7pp excess", severity: "warning" },
-        ],
-        hypotheses: [
-          { title: "Manual processes driving labour cost overhead", description: "Data shows 67% of warehouse operations remain manual vs 35% industry average. Automating pick-pack-ship and invoice processing could reduce labour costs by 15-20%. Cross-referencing with your process efficiency KPI (87%) suggests specific bottlenecks in order fulfilment and goods receipt.", confidence: "High", savingsPotential: "$180-240K/yr" },
-          { title: "Energy inefficiency from legacy equipment", description: "Facilities running equipment older than 8 years show 33% higher energy consumption. Your energy cost per sqft ($4.80) is 33% above comparable sites. Targeted upgrades on top-10 energy consumers, combined with smart metering, could yield 20-25% energy savings.", confidence: "Medium", savingsPotential: "$90-120K/yr" },
-          { title: "Overhead misallocation masking true cost drivers", description: "Overhead rate of 22% vs 15% benchmark suggests indirect costs are being spread uniformly rather than activity-based. Implementing ABC costing could reveal that 30-40% of overhead is driven by just 2-3 process areas, enabling targeted reduction.", confidence: "Medium", savingsPotential: "$60-100K/yr" },
-        ],
-        nextSteps: [
-          { action: "Run Process Automation Assessment on top-5 manual workflows", owner: "Operations Lead", timeline: "2 weeks", impact: "Identifies $180-240K annual savings potential", priority: "P1" },
-          { action: "Commission Energy Audit for top 3 facilities by consumption", owner: "Facilities Manager", timeline: "4 weeks", impact: "Quantifies $90-120K energy reduction opportunity", priority: "P1" },
-          { action: "Review supplier contracts due for renewal in next 90 days", owner: "Procurement", timeline: "1 week", impact: "Renegotiation window for 12% of total spend", priority: "P2" },
-          { action: "Pilot activity-based costing model on highest-overhead department", owner: "Finance / Ops", timeline: "3 weeks", impact: "Reveal true cost drivers for 30% of overhead", priority: "P2" },
-        ],
-      });
-    }
-
-    if (scScore > 0) {
-      domains.push({
-        id: "supply-chain", label: "Supply Chain", score: scScore,
-        metrics: [
-          { metric: "Supplier On-time Delivery", current: "78%", benchmark: "92% (top quartile)", gap: "14pp below target", severity: "critical" },
-          { metric: "Inventory Carrying Cost", current: "$2.1M/yr", benchmark: "$1.4M (optimised)", gap: "$700K excess", severity: "critical" },
-          { metric: "Order Consolidation Rate", current: "23%", benchmark: "65% (best practice)", gap: "42pp improvement potential", severity: "warning" },
-          { metric: "Supplier Risk Index", current: "3.2/5", benchmark: "2.0/5 (target)", gap: "60% above threshold", severity: "warning" },
-        ],
-        hypotheses: [
-          { title: "Fragmented ordering creating excess logistics costs", description: "Analysis shows 23% of purchase orders go to the same suppliers within 48 hours. Implementing consolidation rules and batch ordering windows could reduce freight costs by 12-18% and improve supplier volume discounts.", confidence: "High", savingsPotential: "$150-220K/yr" },
-          { title: "Safety stock levels not calibrated to demand variability", description: "Static safety stock settings across all SKUs suggest over-stocking of stable items (60+ days) and under-stocking of volatile ones (stockouts 3x/quarter). Demand-driven MRP with IFS could free $300-500K in working capital while improving service levels.", confidence: "High", savingsPotential: "$300-500K working capital" },
-          { title: "Supplier concentration risk in key categories", description: "Risk index of 3.2/5 indicates heavy reliance on single-source suppliers for critical materials. Dual-sourcing the top-5 risk categories would reduce supply disruption probability by 60% based on industry risk models.", confidence: "Medium", savingsPotential: "Risk mitigation: $200K+ avoided disruption costs" },
-        ],
-        nextSteps: [
-          { action: "Activate order consolidation rules in IFS Supply Chain module", owner: "Procurement Lead", timeline: "1 week", impact: "12-18% freight cost reduction immediately", priority: "P1" },
-          { action: "Implement demand-driven safety stock model for A-class items", owner: "Supply Chain Analyst", timeline: "3 weeks", impact: "$300-500K working capital freed", priority: "P1" },
-          { action: "Set up supplier scorecard with automated KPI tracking", owner: "Vendor Manager", timeline: "2 weeks", impact: "Drive OTD from 78% to 90%+ within 2 quarters", priority: "P2" },
-          { action: "Identify and qualify secondary suppliers for top-5 risk categories", owner: "Strategic Sourcing", timeline: "6 weeks", impact: "60% reduction in single-source supply risk", priority: "P2" },
-        ],
-      });
-    }
-
-    if (effScore + digiScore > 0) {
-      const combined = effScore + digiScore;
-      domains.push({
-        id: "efficiency-digital", label: "Efficiency & Digital", score: combined,
-        metrics: [
-          { metric: "Process Cycle Time (avg)", current: "4.2 days", benchmark: "2.1 days (top quartile)", gap: "100% slower", severity: "critical" },
-          { metric: "Automation Coverage", current: "34%", benchmark: "72% (digitally mature)", gap: "38pp gap", severity: "critical" },
-          { metric: "Report Generation Time", current: "24 hours (batch)", benchmark: "Real-time", gap: "No live visibility", severity: "warning" },
-          { metric: "Digital Maturity Score", current: "2.4/5", benchmark: "3.8/5 (industry leaders)", gap: "1.4 points below", severity: "warning" },
-        ],
-        hypotheses: [
-          { title: "Batch reporting masking actionable trends", description: "Your system generates 15K+ data points daily but only batch reports are configured. This creates a 24-hour blind spot where anomalies go undetected. Real-time streaming dashboards connected to your IFS data could surface issues within minutes, enabling same-day corrective action.", confidence: "High", savingsPotential: "24-hour faster response time" },
-          { title: "Approval bottlenecks extending cycle times", description: "Average approval cycle is 3.2 days with 78% of approvers not using mobile access. Your 4.2-day process cycle time is double the benchmark — and approvals account for 76% of that delay. Enabling mobile workflows could compress this to under 1 day.", confidence: "High", savingsPotential: "75% cycle time reduction" },
-          { title: "Low automation coverage creating manual error risk", description: "At 34% automation coverage vs 72% benchmark, your organisation processes 66% of transactions manually. Industry data shows manual processing has 4-8x the error rate of automated workflows. Targeting the top-10 highest-volume manual processes could automate 40% of total transaction volume.", confidence: "Medium", savingsPotential: "40% volume automated, 5x fewer errors" },
-        ],
-        nextSteps: [
-          { action: "Enable real-time streaming connectors for top 5 operational KPIs", owner: "IT / Analytics", timeline: "1 week", impact: "24-hour faster anomaly detection", priority: "P1" },
-          { action: "Deploy mobile approval workflows for management team", owner: "IT Admin", timeline: "3 days", impact: "Reduce approval cycle from 3.2 days to <1 day", priority: "P1" },
-          { action: "Map and prioritise top-10 manual processes for automation", owner: "Process Owner", timeline: "2 weeks", impact: "Identify 15-20 automatable workflows worth $200K+/yr", priority: "P1" },
-          { action: "Conduct digital maturity assessment with improvement roadmap", owner: "Digital Lead", timeline: "4 weeks", impact: "Structured path from 2.4 to 3.5+ maturity score", priority: "P2" },
-        ],
-      });
-    }
-
-    if (maintScore > 0) {
-      domains.push({
-        id: "maintenance", label: "Maintenance & Reliability", score: maintScore,
-        metrics: [
-          { metric: "Unplanned Downtime", current: "8.2%", benchmark: "3.5% (world-class)", gap: "4.7pp excess", severity: "critical" },
-          { metric: "MTBF (Mean Time Between Failures)", current: "340 hrs", benchmark: "720 hrs (target)", gap: "53% below target", severity: "critical" },
-          { metric: "Maintenance Cost per Asset", current: "$18,400/yr", benchmark: "$12,200 (benchmark)", gap: "51% premium", severity: "warning" },
-          { metric: "Planned vs Reactive Ratio", current: "38:62", benchmark: "80:20 (best practice)", gap: "Inverted ratio", severity: "critical" },
-        ],
-        hypotheses: [
-          { title: "Reactive maintenance culture driving excess costs", description: "62% of work orders are reactive (break-fix) vs 20% benchmark. This reactive pattern means you're paying emergency premiums, expedited parts costs, and suffering cascading failures. Shifting to condition-based maintenance using your existing IoT sensor data could prevent 40% of unplanned failures and save $280K+ annually.", confidence: "High", savingsPotential: "$280K+/yr" },
-          { title: "Critical spares inventory misaligned with failure patterns", description: "Top-10 failure modes account for 68% of all downtime but spare parts availability for these specific items is only 45%. Meanwhile, 35% of spares inventory hasn't moved in 12+ months. Realigning stock to actual failure data would improve MTTR by 35% and free $120K in dead stock.", confidence: "High", savingsPotential: "$120K freed + 35% faster repairs" },
-          { title: "Predictive analytics opportunity from underused sensor data", description: "Your IoT infrastructure generates vibration, temperature, and pressure data from 340+ assets, but only 12% feeds into any predictive model. Industry benchmarks show that connecting these feeds to IFS's predictive maintenance module typically catches 70-80% of failures 2-4 weeks before they occur.", confidence: "Medium", savingsPotential: "70-80% of failures predicted" },
-        ],
-        nextSteps: [
-          { action: "Connect top-50 critical asset IoT feeds to IFS predictive module", owner: "Maintenance Engineer", timeline: "2 weeks", impact: "40% reduction in unplanned downtime", priority: "P1" },
-          { action: "Realign critical spares inventory to top-10 failure modes", owner: "Maintenance Planner", timeline: "1 week", impact: "Improve MTTR by 35%, free $120K dead stock", priority: "P1" },
-          { action: "Set up automated work order generation for predicted failures", owner: "IT / Maintenance", timeline: "3 weeks", impact: "Shift from 62% reactive to 70% planned maintenance", priority: "P2" },
-          { action: "Implement reliability-centred maintenance (RCM) for critical assets", owner: "Reliability Engineer", timeline: "6 weeks", impact: "Extend MTBF from 340 to 550+ hours", priority: "P2" },
-        ],
-      });
-    }
-
-    if (qualScore > 0) {
-      domains.push({
-        id: "quality", label: "Quality & Compliance", score: qualScore,
-        metrics: [
-          { metric: "First Pass Yield", current: "91.2%", benchmark: "97.5% (six sigma)", gap: "6.3pp defect rate", severity: "critical" },
-          { metric: "Cost of Quality", current: "4.8% of revenue", benchmark: "2.5% (benchmark)", gap: "2.3pp excess", severity: "critical" },
-          { metric: "Customer Returns Rate", current: "3.1%", benchmark: "1.2% (industry avg)", gap: "2.6x higher", severity: "warning" },
-          { metric: "Supplier Incoming Inspection Pass Rate", current: "72%", benchmark: "95% (target)", gap: "23pp below target", severity: "warning" },
-        ],
-        hypotheses: [
-          { title: "Inspection gaps at process transition points", description: "Defect analysis shows 72% of quality escapes occur at hand-off between production stages. Your 91.2% first pass yield loses 8.8% at these transition points alone. Inline automated checks using vision systems or sensor-based validation could catch issues 3x faster and improve FPY to 96%+.", confidence: "High", savingsPotential: "5pp FPY improvement = $340K/yr" },
-          { title: "Supplier quality variability not caught upstream", description: "Incoming material inspection pass rate of 72% with rejection rates varying 8-35% across suppliers, but only 40% of lots receive inspection. A risk-based inspection strategy using supplier quality history data would catch 80% of incoming defects while reducing inspection effort by 30%.", confidence: "High", savingsPotential: "80% incoming defect catch rate" },
-          { title: "Cost of quality inflated by rework loops", description: "At 4.8% of revenue vs 2.5% benchmark, your CoQ includes significant hidden rework. Data suggests 60% of CoQ is failure costs (internal rework + external returns) vs 15% for prevention. Shifting 2% of CoQ budget from failure to prevention activities typically yields 3:1 return.", confidence: "Medium", savingsPotential: "2.3pp CoQ reduction = $500K+/yr" },
-        ],
-        nextSteps: [
-          { action: "Implement inline quality checks at top-3 process transition points", owner: "Quality Manager", timeline: "3 weeks", impact: "Reduce quality escapes by 50-60%", priority: "P1" },
-          { action: "Deploy risk-based supplier inspection using quality history data", owner: "Quality Engineer", timeline: "2 weeks", impact: "Catch 80% of incoming defects, 30% less inspection effort", priority: "P1" },
-          { action: "Set up automated non-conformance trending and alerts", owner: "Quality Analyst", timeline: "1 week", impact: "Early warning on emerging quality issues", priority: "P2" },
-          { action: "Launch cost-of-quality improvement programme (failure → prevention)", owner: "Quality Director", timeline: "4 weeks", impact: "Target CoQ reduction from 4.8% to 3.0% of revenue", priority: "P2" },
-        ],
-      });
-    }
-
-    if (workforceScore > 0) {
-      domains.push({
-        id: "workforce", label: "Workforce & Talent", score: workforceScore,
-        metrics: [
-          { metric: "Employee Turnover Rate", current: "18%", benchmark: "10% (industry avg)", gap: "8pp above benchmark", severity: "critical" },
-          { metric: "Time to Competency", current: "14 weeks", benchmark: "8 weeks (best practice)", gap: "75% longer", severity: "warning" },
-          { metric: "Skills Coverage Ratio", current: "68%", benchmark: "90% (target)", gap: "22pp gap in critical skills", severity: "warning" },
-          { metric: "Training ROI", current: "1.2x", benchmark: "3.5x (top quartile)", gap: "65% below leaders", severity: "info" },
-        ],
-        hypotheses: [
-          { title: "High turnover driven by skills mismatch and limited growth paths", description: "18% turnover vs 10% industry average suggests systemic retention issues. Exit data patterns indicate that roles with lowest skills coverage (68%) correlate with highest attrition. Structured career pathways and targeted upskilling programmes could reduce turnover by 5-8pp within 12 months.", confidence: "High", savingsPotential: "$200-320K/yr (reduced recruitment costs)" },
-          { title: "Extended onboarding reducing workforce productivity", description: "14-week time to competency is 75% above benchmark, meaning new hires operate at reduced productivity for nearly a full quarter. Implementing structured digital onboarding with IFS-specific training modules could halve this to 7 weeks, gaining 7 productive weeks per hire.", confidence: "Medium", savingsPotential: "7 weeks faster productivity per new hire" },
-        ],
-        nextSteps: [
-          { action: "Conduct skills gap analysis across all critical roles", owner: "HR / Learning & Development", timeline: "3 weeks", impact: "Map exact upskilling needs for 68% → 85% coverage", priority: "P1" },
-          { action: "Design accelerated onboarding programme with digital learning paths", owner: "L&D Manager", timeline: "4 weeks", impact: "Reduce time to competency from 14 to 8 weeks", priority: "P1" },
-          { action: "Implement retention risk scoring model using HR analytics", owner: "HR Analytics", timeline: "2 weeks", impact: "Predict and prevent 40% of voluntary departures", priority: "P2" },
-        ],
-      });
-    }
-
-    if (sustainScore > 0) {
-      domains.push({
-        id: "sustainability", label: "Sustainability & ESG", score: sustainScore,
-        metrics: [
-          { metric: "Carbon Intensity", current: "142 tCO₂e/£M", benchmark: "85 tCO₂e/£M (sector target)", gap: "67% above target", severity: "critical" },
-          { metric: "Energy from Renewables", current: "18%", benchmark: "50% (2030 target)", gap: "32pp shortfall", severity: "warning" },
-          { metric: "Waste Diversion Rate", current: "62%", benchmark: "90% (zero-waste target)", gap: "28pp gap", severity: "warning" },
-          { metric: "ESG Reporting Compliance", current: "74%", benchmark: "100% (mandatory)", gap: "26% incomplete", severity: "critical" },
-        ],
-        hypotheses: [
-          { title: "Carbon reduction achievable through operational efficiency gains", description: "67% above sector carbon target, but analysis shows 40% of emissions come from energy-inefficient processes already flagged for optimisation. Addressing operational efficiency gaps would deliver carbon reduction as a co-benefit — estimated 25-30% emissions reduction without dedicated capital spend.", confidence: "High", savingsPotential: "25-30% carbon reduction + $80K energy savings" },
-          { title: "ESG reporting gaps creating compliance and reputational risk", description: "At 74% compliance with mandatory ESG reporting requirements, there are material gaps that could affect regulatory standing and investor confidence. Automating data collection through IFS sustainability modules could close 80% of gaps within one reporting cycle.", confidence: "High", savingsPotential: "Compliance risk elimination" },
-        ],
-        nextSteps: [
-          { action: "Map carbon hotspots across facilities and supply chain (Scope 1-3)", owner: "Sustainability Lead", timeline: "3 weeks", impact: "Identify top-5 reduction opportunities (25-30% potential)", priority: "P1" },
-          { action: "Implement automated ESG data collection via IFS modules", owner: "IT / Sustainability", timeline: "4 weeks", impact: "Close 80% of reporting compliance gaps", priority: "P1" },
-          { action: "Develop renewable energy procurement roadmap", owner: "Facilities / Procurement", timeline: "6 weeks", impact: "Path from 18% to 40% renewable within 18 months", priority: "P2" },
-        ],
-      });
-    }
-
-    if (customerScore > 0) {
-      domains.push({
-        id: "customer", label: "Customer Experience", score: customerScore,
-        metrics: [
-          { metric: "Net Promoter Score (NPS)", current: "32", benchmark: "55 (industry leader)", gap: "23 points below leaders", severity: "warning" },
-          { metric: "First Contact Resolution", current: "64%", benchmark: "82% (best practice)", gap: "18pp gap", severity: "critical" },
-          { metric: "Customer Churn Rate", current: "8.5%", benchmark: "4% (target)", gap: "4.5pp excess churn", severity: "critical" },
-          { metric: "Average Response Time", current: "18 hours", benchmark: "4 hours (SLA target)", gap: "4.5x slower", severity: "warning" },
-        ],
-        hypotheses: [
-          { title: "Low first-contact resolution driving repeat contacts and churn", description: "64% FCR means 36% of customer issues require multiple interactions. This creates frustration cascades — customers with unresolved first contacts are 3.2x more likely to churn. Improving knowledge base integration and agent decision support could lift FCR to 78%+ within one quarter.", confidence: "High", savingsPotential: "2-3pp churn reduction = $180K+/yr revenue protected" },
-          { title: "Response time SLA breaches correlating with NPS detractors", description: "Average 18-hour response vs 4-hour SLA target. Cross-referencing with NPS data shows 85% of detractors experienced response times >12 hours. Implementing automated ticket routing and priority escalation could reduce average response to under 6 hours.", confidence: "High", savingsPotential: "12-15 point NPS improvement" },
-        ],
-        nextSteps: [
-          { action: "Implement intelligent ticket routing and auto-prioritisation", owner: "Customer Service Lead", timeline: "2 weeks", impact: "Reduce average response from 18 to 6 hours", priority: "P1" },
-          { action: "Deploy agent decision-support with knowledge base integration", owner: "IT / Service", timeline: "3 weeks", impact: "Lift FCR from 64% to 78%+", priority: "P1" },
-          { action: "Launch at-risk customer identification and proactive outreach programme", owner: "Customer Success", timeline: "2 weeks", impact: "Prevent 30-40% of predicted churn", priority: "P2" },
-        ],
-      });
-    }
-
-    domains.sort((a, b) => b.score - a.score);
-
-    const detectedTopics = domains.map(d => d.label);
-
-    let summary = "";
-    if (domains.length === 0) {
-      summary = "Based on your system data and overall platform health metrics, we've identified several areas where value can be maximised. Your current adoption rate of 72% and health score of 87% indicate solid foundations with room for improvement. The analysis below highlights untapped potential across features, user engagement, and operational efficiency.";
-    } else if (domains.length === 1) {
-      summary = `Your challenge maps primarily to ${domains[0].label}. We've cross-referenced your input against system performance data, industry benchmarks, and best-practice frameworks to identify ${domains[0].metrics.length} relevant metrics, ${domains[0].hypotheses.length} evidence-based hypotheses, and ${domains[0].nextSteps.length} prioritised actions. The analysis below is tailored to your specific context.`;
-    } else {
-      const topTwo = domains.slice(0, 2).map(d => d.label).join(" and ");
-      const totalMetrics = domains.reduce((sum, d) => sum + d.metrics.length, 0);
-      const totalActions = domains.reduce((sum, d) => sum + d.nextSteps.length, 0);
-      summary = `Your challenge spans multiple domains: ${detectedTopics.join(", ")}. We've detected the strongest signals in ${topTwo}. Across all areas, we've identified ${totalMetrics} relevant metrics and ${totalActions} prioritised actions. Importantly, several cross-domain synergies exist — addressing one area will likely create positive knock-on effects in others.`;
-    }
-
-    const crossDomainInsights: string[] = [];
-    const domainIds = domains.map(d => d.id);
-    if (domainIds.includes("cost-ops") && domainIds.includes("maintenance")) {
-      crossDomainInsights.push("Maintenance & Cost synergy: Reducing unplanned downtime from 8.2% to 3.5% would directly lower operating cost per unit by an estimated 8-12%, creating a compound effect across both domains.");
-    }
-    if (domainIds.includes("cost-ops") && domainIds.includes("efficiency-digital")) {
-      crossDomainInsights.push("Operations & Digital synergy: Automating the top-10 manual processes would simultaneously reduce labour costs (cost domain) and improve cycle times (efficiency domain), with an estimated combined impact of $300-400K/yr.");
-    }
-    if (domainIds.includes("supply-chain") && domainIds.includes("quality")) {
-      crossDomainInsights.push("Supply Chain & Quality synergy: 28% of quality issues trace back to incoming material variability. Improving supplier quality management would reduce both procurement costs and cost-of-quality simultaneously.");
-    }
-    if (domainIds.includes("efficiency-digital") && domainIds.includes("workforce")) {
-      crossDomainInsights.push("Digital & Workforce synergy: Automation of routine tasks would free 15-20% of workforce capacity for higher-value activities, addressing both efficiency gaps and skills utilisation challenges.");
-    }
-    if (domainIds.includes("cost-ops") && domainIds.includes("sustainability")) {
-      crossDomainInsights.push("Cost & Sustainability synergy: Energy efficiency improvements targeting cost reduction would deliver an estimated 25-30% carbon reduction as a co-benefit, advancing ESG goals without additional capital.");
-    }
-    if (domainIds.includes("customer") && domainIds.includes("efficiency-digital")) {
-      crossDomainInsights.push("Customer & Digital synergy: Implementing real-time analytics and automated workflows would improve both internal process efficiency and customer-facing response times simultaneously.");
-    }
-
-    const allMetrics = domains.flatMap(d => d.metrics);
-    const allHypotheses = domains.flatMap(d => d.hypotheses);
-    const allNextSteps = domains.flatMap(d => d.nextSteps).sort((a, b) => {
-      const pMap: Record<string, number> = { P1: 1, P2: 2, P3: 3 };
-      return (pMap[a.priority] || 3) - (pMap[b.priority] || 3);
-    });
-
-    if (allMetrics.length === 0) {
-      allMetrics.push(
-        { metric: "Overall Health Score", current: "87%", benchmark: "95% (target)", gap: "8pp below target", severity: "info" as const },
-        { metric: "Feature Adoption Rate", current: "72%", benchmark: "90% (best-in-class)", gap: "18pp underutilised", severity: "warning" as const },
-        { metric: "Active Users Engagement", current: "2,847", benchmark: "3,500 (licenced)", gap: "19% not engaged", severity: "warning" as const },
-      );
-      allHypotheses.push(
-        { title: "Underutilised platform features limiting ROI", description: "Only 72% adoption suggests key modules are not being used to their full potential. A targeted enablement programme for low-adoption features could drive significant incremental value, with IFS Financials (95% matched) and IFS Maintenance (92% matched) showing the strongest opportunity.", confidence: "High" as const, savingsPotential: "15-25% more value from existing licence" },
-        { title: "User engagement drop-off after initial onboarding", description: "19% of licenced users are currently inactive. Re-engagement campaigns and role-specific training could reactivate dormant users and increase value realisation. Analysis of active vs inactive users could reveal specific functional areas with the highest drop-off.", confidence: "Medium" as const, savingsPotential: "653 users re-engaged" },
-      );
-      allNextSteps.push(
-        { action: "Run feature adoption gap analysis across all modules", owner: "Customer Success", timeline: "1 week", impact: "Identify top-5 underused features with highest value potential", priority: "P1" as const },
-        { action: "Design targeted training programme for low-adoption areas", owner: "Enablement Lead", timeline: "2 weeks", impact: "Drive adoption from 72% to 85%+", priority: "P1" as const },
-        { action: "Schedule strategic business review with stakeholders", owner: "Account Manager", timeline: "1 week", impact: "Align platform usage with evolving business priorities", priority: "P2" as const },
-      );
-    }
-
-    return { summary, detectedTopics, crossDomainInsights, metrics: allMetrics, hypotheses: allHypotheses, nextSteps: allNextSteps };
-  };
 
   const recStatusToLegacy = (status: string) => {
     if (status === 'Accepted') return 'success';
@@ -548,13 +261,10 @@ export default function Dashboard() {
             return (
               <button
                 key={section.id}
-                onClick={() => {
-                  setActiveSection(section.id);
-                  setSidebarOpen(false);
-                }}
+                onClick={() => handleSectionChange(section.id)}
                 className={`
                   w-full px-3 py-2.5 rounded-md transition-all duration-200
-                  flex items-center gap-3 text-sm font-medium
+                  flex items-center gap-3 text-sm font-medium relative
                   ${isActive 
                     ? 'bg-primary/20 border border-primary/50 text-white shadow-[inset_0_0_10px_rgba(139,92,246,0.2)]' 
                     : 'text-white/70 hover:text-white hover:bg-white/5 border border-transparent'
@@ -562,6 +272,9 @@ export default function Dashboard() {
                 `}
                 data-testid={`nav-${section.id}`}
               >
+                {isActive && (
+                  <div className="absolute left-0 top-1 bottom-1 w-[3px] rounded-full bg-primary shadow-[0_0_8px_rgba(139,92,246,0.6)]" />
+                )}
                 <Icon className="w-4 h-4 shrink-0" />
                 <span className="flex-1 text-left">{section.label}</span>
                 {isActive && <ChevronRight className="w-4 h-4 shrink-0" />}
@@ -577,7 +290,7 @@ export default function Dashboard() {
       </aside>
 
       {/* ========== MAIN CONTENT ========== */}
-      <main className="flex-1 overflow-auto">
+      <main ref={mainRef} className="flex-1 overflow-auto">
         <div className="p-4 md:p-8 max-w-[1600px]">
           
           {/* ========== BREADCRUMB / SECTION HEADER ========== */}
@@ -585,20 +298,19 @@ export default function Dashboard() {
             <div className="flex items-center gap-2 mb-2 text-sm text-white/60">
               <span>Dashboard</span>
               <ChevronRight className="w-4 h-4" />
-              <span className="text-primary font-medium capitalize">{activeSection}</span>
+              <span className="text-primary font-medium">{sections.find(s => s.id === activeSection)?.label}</span>
             </div>
             <div className="border-b border-white/10 pb-4">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-1">
                 {sections.find(s => s.id === activeSection)?.label}
               </h2>
               <p className="text-sm text-white/60">
-                {activeSection === 'overview' && 'Monitor your key performance indicators and business metrics'}
-                {activeSection === 'kpis' && 'Track KPI trends, roadmaps, and industry benchmarks'}
-                {activeSection === 'solutions' && 'Review current implementation status and planned services'}
-                {activeSection === 'health' && 'Monitor solution adoption and health metrics'}
+                {sectionDescriptions[activeSection]}
               </p>
             </div>
           </div>
+
+          <div className={`transition-all duration-200 ${sectionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}>
 
           {/* ========== OVERVIEW SECTION ========== */}
           {activeSection === 'overview' && (
@@ -622,14 +334,7 @@ export default function Dashboard() {
                       </Button>
                     </div>
                     <div className="flex flex-wrap gap-2 mt-3">
-                      {[
-                        "Show cost savings this quarter",
-                        "What are my top risks?",
-                        "Adoption rate trends",
-                        "Upcoming milestones",
-                        "Compare KPIs vs targets",
-                        "Recommend next actions",
-                      ].map((topic, idx) => (
+                      {suggestedTopics.map((topic, idx) => (
                         <button
                           key={idx}
                           onClick={() => {
@@ -655,23 +360,39 @@ export default function Dashboard() {
               </Card>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                {kpiMetrics.map((metric, idx) => (
-                  <Card key={metric.id} className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden hover:shadow-xl hover:shadow-primary/20 transition-shadow">
-                    <CardContent className="p-4">
-                      <p className="text-xs font-medium text-white/60 uppercase tracking-wider mb-2">{metric.label}</p>
-                      <div className="flex items-baseline justify-between gap-2 mb-2">
-                        <div className="text-3xl font-bold text-white">{metric.value}</div>
-                        <span className={`text-xs font-semibold flex items-center gap-1 ${metric.trend === 'up' ? 'text-emerald-400' : 'text-red-400'}`}>
-                          {metric.trend === 'up' ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
-                          {metric.change}
-                        </span>
-                      </div>
-                      <div className="h-1.5 bg-background rounded-full overflow-hidden">
-                        <div className="h-full w-3/4 bg-gradient-to-r from-primary to-blue-500 rounded-full"></div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
+                {kpiLoading ? (
+                  <>{Array.from({ length: 4 }).map((_, i) => <SkeletonCard key={i} />)}</>
+                ) : kpiMetrics.length === 0 ? (
+                  <div className="col-span-4 p-8 text-center">
+                    <BarChart3 className="w-8 h-8 text-white/20 mx-auto mb-2" />
+                    <p className="text-sm text-white/40">No KPI data available yet</p>
+                  </div>
+                ) : (
+                  kpiMetrics.map((metric, idx) => (
+                    <Tooltip key={metric.id}>
+                      <TooltipTrigger asChild>
+                        <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden hover:shadow-xl hover:shadow-primary/20 transition-shadow cursor-default">
+                          <CardContent className="p-4">
+                            <p className="text-xs font-medium text-white/60 uppercase tracking-wider mb-2">{metric.label}</p>
+                            <div className="flex items-baseline justify-between gap-2 mb-2">
+                              <div className="text-3xl font-bold text-white">{metric.value}</div>
+                              <span className={`text-xs font-semibold flex items-center gap-1 ${metric.trend === 'up' ? 'text-emerald-400' : 'text-red-400'}`}>
+                                {metric.trend === 'up' ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
+                                {metric.change}
+                              </span>
+                            </div>
+                            <div className="h-1.5 bg-background rounded-full overflow-hidden">
+                              <div className="h-full w-3/4 bg-gradient-to-r from-primary to-blue-500 rounded-full"></div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </TooltipTrigger>
+                      <TooltipContent side="bottom" className="max-w-[200px] text-center">
+                        <p>{metric.label}: {metric.value} ({metric.change} change)</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  ))
+                )}
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -681,7 +402,12 @@ export default function Dashboard() {
                     <h3 className="text-sm font-semibold text-white tracking-wide">Recent Recommendations</h3>
                   </div>
                   <CardContent className="p-4 space-y-3">
-                    {recommendations.slice(0, 3).map((rec) => (
+                    {recsLoading ? <SkeletonList rows={3} /> : recommendations.length === 0 ? (
+                      <div className="p-4 text-center">
+                        <CheckCircle2 className="w-6 h-6 text-white/20 mx-auto mb-1" />
+                        <p className="text-xs text-white/40">No recommendations yet</p>
+                      </div>
+                    ) : recommendations.slice(0, 3).map((rec) => (
                       <div key={rec.id} className="p-3 rounded-lg bg-background/50 hover:bg-background/70 transition-colors border border-white/5 hover:border-primary/30">
                         <div className="flex items-start gap-2 mb-2">
                           <div className="w-6 h-6 rounded flex justify-center items-center shrink-0 mt-0.5" style={{ backgroundColor: getStatusColor(rec.status) }}>
@@ -702,7 +428,7 @@ export default function Dashboard() {
                       </div>
                     ))}
                     <Button 
-                      onClick={() => setActiveSection('solutions')}
+                      onClick={() => handleSectionChange('solutions')}
                       className="w-full mt-2 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-8 font-semibold rounded-md shadow-lg"
                       data-testid="button-view-all-recommendations"
                     >
@@ -716,7 +442,12 @@ export default function Dashboard() {
                     <h3 className="text-sm font-semibold text-white tracking-wide">Roadmap & Initiatives</h3>
                   </div>
                   <CardContent className="p-4 space-y-3">
-                    {initiatives.slice(0, 3).map((init, idx) => {
+                    {initsLoading ? <SkeletonList rows={3} /> : initiatives.length === 0 ? (
+                      <div className="p-4 text-center">
+                        <Target className="w-6 h-6 text-white/20 mx-auto mb-1" />
+                        <p className="text-xs text-white/40">No initiatives yet</p>
+                      </div>
+                    ) : initiatives.slice(0, 3).map((init, idx) => {
                       const colors = [
                         { bg: 'bg-blue-500/10', border: 'border-blue-500/30', hover: 'hover:border-blue-500/50' },
                         { bg: 'bg-green-500/10', border: 'border-green-500/30', hover: 'hover:border-green-500/50' },
@@ -731,7 +462,7 @@ export default function Dashboard() {
                       );
                     })}
                     <Button 
-                      onClick={() => setActiveSection('kpis')}
+                      onClick={() => handleSectionChange('kpis')}
                       className="w-full mt-2 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-8 font-semibold rounded-md shadow-lg"
                       data-testid="button-view-roadmap"
                     >
@@ -811,7 +542,7 @@ export default function Dashboard() {
                               <p className="text-sm font-medium text-white">Confirm Prototype</p>
                             </div>
                             <div className="p-3 bg-background/50 rounded text-white/60 text-xs">Next: Stakeholder approval</div>
-                            <Button className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-7 font-semibold rounded-md shadow-lg" data-testid="button-explore-best-practices">
+                            <Button className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white h-8 font-semibold rounded-md shadow-lg" data-testid="button-explore-best-practices">
                               Explore Best Practices
                             </Button>
                           </div>
@@ -825,33 +556,31 @@ export default function Dashboard() {
                       <h3 className="text-sm font-semibold text-white tracking-wide">Feature Analysis</h3>
                     </div>
                     <CardContent className="p-4 space-y-2">
-                      {[
-                        { module: "Core Reporting", usage: 92, status: "High" },
-                        { module: "Workflow Automation", usage: 85, status: "High" },
-                        { module: "Compliance & Audit", usage: 88, status: "High" },
-                        { module: "Document Mgmt", usage: 64, status: "Medium" },
-                        { module: "Predictive Analytics", usage: 58, status: "Medium" },
-                        { module: "API Integrations", usage: 51, status: "Medium" },
-                        { module: "Mobile Access", usage: 28, status: "Low" },
-                        { module: "Customer Portal", usage: 22, status: "Low" },
-                        { module: "Adv. Scheduling", usage: 15, status: "Low" },
-                      ].map((item, idx) => (
-                        <div key={idx} className="flex items-center gap-2" data-testid={`overview-feature-${idx}`}>
-                          <span className="text-[10px] text-white/70 w-[100px] truncate shrink-0">{item.module}</span>
-                          <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
-                            <div
-                              className={`h-full rounded-full ${
-                                item.status === "High" ? "bg-emerald-500" :
-                                item.status === "Medium" ? "bg-amber-500" : "bg-red-500"
-                              }`}
-                              style={{ width: `${item.usage}%` }}
-                            />
-                          </div>
-                          <span className={`text-[9px] font-bold w-8 text-right ${
-                            item.status === "High" ? "text-emerald-400" :
-                            item.status === "Medium" ? "text-amber-400" : "text-red-400"
-                          }`}>{item.usage}%</span>
-                        </div>
+                      {featureAnalysisData.map((item, idx) => (
+                        <Tooltip key={idx}>
+                          <TooltipTrigger asChild>
+                            <div className="flex items-center gap-2 cursor-default" data-testid={`overview-feature-${idx}`}>
+                              <span className="text-[10px] text-white/70 w-[100px] truncate shrink-0">{item.module}</span>
+                              <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                <div
+                                  className={`h-full rounded-full ${
+                                    item.status === "High" ? "bg-emerald-500" :
+                                    item.status === "Medium" ? "bg-amber-500" : "bg-red-500"
+                                  }`}
+                                  style={{ width: `${item.usage}%` }}
+                                />
+                              </div>
+                              <span className={`text-[9px] font-bold w-8 text-right ${
+                                item.status === "High" ? "text-emerald-400" :
+                                item.status === "Medium" ? "text-amber-400" : "text-red-400"
+                              }`}>{item.usage}%</span>
+                            </div>
+                          </TooltipTrigger>
+                          <TooltipContent side="left" className="max-w-[250px]">
+                            <p className="font-semibold">{item.module}</p>
+                            <p className="text-xs opacity-80">{item.detail}</p>
+                          </TooltipContent>
+                        </Tooltip>
                       ))}
                       <p className="text-[10px] text-white/40 pt-1">3 high · 3 medium · 3 underutilised</p>
                     </CardContent>
@@ -865,12 +594,12 @@ export default function Dashboard() {
                       <div className="p-3 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                         <h4 className="font-semibold text-white text-xs mb-1">Onboarding</h4>
                         <p className="text-[10px] text-white/60 mb-2">Initial training and setup</p>
-                        <Button size="sm" className="w-full text-[10px] bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 h-6 px-2 py-0">Learn More</Button>
+                        <Button size="sm" className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 h-8 px-3">Learn More</Button>
                       </div>
                       <div className="p-3 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                         <h4 className="font-semibold text-white text-xs mb-1">Training Academy</h4>
                         <p className="text-[10px] text-white/60 mb-2">Advanced courses available</p>
-                        <Button size="sm" className="w-full text-[10px] bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 h-6 px-2 py-0">Learn More</Button>
+                        <Button size="sm" className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 h-8 px-3">Learn More</Button>
                       </div>
                     </CardContent>
                   </Card>
@@ -895,14 +624,21 @@ export default function Dashboard() {
                       rows={3}
                       data-testid="textarea-value-question"
                     />
-                    <div className="flex gap-3 mt-3">
-                      <Button 
-                        onClick={() => setChallengeAnalysisOpen(true)}
-                        className="text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-6 shadow-lg" 
-                        data-testid="button-analyze-challenge"
-                      >
-                        Analyze
-                      </Button>
+                    <div className="flex gap-3 mt-3 items-center">
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button 
+                            onClick={() => setChallengeAnalysisOpen(true)}
+                            className="h-9 text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-6 shadow-lg" 
+                            data-testid="button-analyze-challenge"
+                          >
+                            Analyze
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent side="bottom" className="max-w-[250px]">
+                          <p className="text-xs">Run a multi-domain analysis of your business challenge across operations, finance, technology, and more.</p>
+                        </TooltipContent>
+                      </Tooltip>
                     </div>
                   </CardContent>
                 </Card>
@@ -947,17 +683,24 @@ export default function Dashboard() {
                 </Card>
               </div>
 
-              <div className="flex gap-3">
-                <Button 
-                  onClick={() => setSixBoxOpen(true)}
-                  className="text-sm bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold px-6 shadow-lg" 
-                  data-testid="button-run-six-box"
-                >
-                  Run Six Box
-                </Button>
+              <div className="flex gap-3 items-center">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button 
+                      onClick={() => setSixBoxOpen(true)}
+                      className="h-9 text-sm bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold px-6 shadow-lg" 
+                      data-testid="button-run-six-box"
+                    >
+                      Run Six Box
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom" className="max-w-[250px]">
+                    <p className="text-xs">Evaluate your solution across six strategic dimensions: revenue, cost, risk, people, process, and technology.</p>
+                  </TooltipContent>
+                </Tooltip>
                 <Button 
                   onClick={() => setNewInitiativeOpen(true)}
-                  className="text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold px-6 shadow-lg" 
+                  className="h-9 text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold px-6 shadow-lg" 
                   data-testid="button-new-initiative"
                 >
                   New Initiative
@@ -1147,7 +890,7 @@ export default function Dashboard() {
                           </button>
                         </div>
                         <div className="space-y-2">
-                          {["Train in Standard IFS Software", "Define Business Rules and Processes", "Confirm Solution Scope / Design", "Specify Interfaces & Modifications (Identify CRIMs)", "Define Data Scope & Migration Approach"].map((activity) => (
+                          {ongoingActivities.map((activity) => (
                             <button
                               key={activity}
                               onClick={() => setSelectedActivity(selectedActivity === activity ? null : activity)}
@@ -1446,17 +1189,7 @@ export default function Dashboard() {
                 <CardContent className="p-6">
                   <p className="text-xs text-white/50 mb-4">Usage summary across solution modules — highlighting active components and underutilised areas.</p>
                   <div className="space-y-2">
-                    {[
-                      { module: "Core Reporting", status: "High", usage: 92, users: 148, detail: "Dashboards, scheduled reports, and data exports used daily across all teams" },
-                      { module: "Workflow Automation", status: "High", usage: 85, users: 112, detail: "Approval chains, task routing, and automated alerts actively configured" },
-                      { module: "Predictive Analytics", status: "Medium", usage: 58, users: 43, detail: "Forecasting models in use but advanced scenario planning remains untapped" },
-                      { module: "API Integrations", status: "Medium", usage: 51, users: 37, detail: "ERP and CRM connectors active; IoT and third-party feeds not yet configured" },
-                      { module: "Mobile Access", status: "Low", usage: 28, users: 22, detail: "Field teams have limited adoption — push notifications and offline mode unused" },
-                      { module: "Advanced Scheduling", status: "Low", usage: 15, users: 9, detail: "Resource planner and capacity modelling available but not yet rolled out" },
-                      { module: "Document Management", status: "Medium", usage: 64, users: 68, detail: "Version control and collaboration tools used; template library underutilised" },
-                      { module: "Customer Portal", status: "Low", usage: 22, users: 14, detail: "Self-service portal configured but not promoted to end customers" },
-                      { module: "Compliance & Audit", status: "High", usage: 88, users: 95, detail: "Audit trails and compliance checks running; automated risk flagging active" },
-                    ].map((item, idx) => (
+                    {featureAnalysisData.map((item, idx) => (
                       <div key={idx} className="p-3 rounded-lg bg-background/50 border border-white/10 hover:border-primary/30 transition-colors" data-testid={`feature-module-${idx}`}>
                         <div className="flex items-center justify-between mb-1.5">
                           <h4 className="text-xs font-semibold text-white">{item.module}</h4>
@@ -1499,20 +1232,20 @@ export default function Dashboard() {
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Onboarding</h4>
                     <p className="text-sm text-white/60 mb-3">Complete user onboarding and initial training</p>
-                    <Button className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700">Learn More</Button>
+                    <Button className="w-full h-9 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 font-semibold">Learn More</Button>
                   </div>
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Training & Academy</h4>
                     <p className="text-sm text-white/60 mb-3">Access advanced training materials and courses</p>
                     <div className="flex gap-2">
-                      <Button className="flex-1 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700" data-testid="button-access-academy">Access Academy</Button>
-                      <Button className="flex-1 text-xs bg-background/50 hover:bg-background/70 border border-white/10 text-white" data-testid="button-bespoke-training">Bespoke Training</Button>
+                      <Button className="flex-1 h-9 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 font-semibold" data-testid="button-access-academy">Access Academy</Button>
+                      <Button className="flex-1 h-9 text-xs bg-background/50 hover:bg-background/70 border border-white/10 text-white font-semibold" data-testid="button-bespoke-training">Bespoke Training</Button>
                     </div>
                   </div>
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Insights Studio</h4>
                     <p className="text-sm text-white/60 mb-3">Analyze performance metrics and insights</p>
-                    <Button className="w-full text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700">View Dashboard</Button>
+                    <Button className="w-full h-9 text-xs bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 font-semibold">View Dashboard</Button>
                   </div>
                 </div>
               </CardContent>
@@ -1521,16 +1254,15 @@ export default function Dashboard() {
             </div>
           )}
 
+          </div>
         </div>
       </main>
 
       {/* ========== MOBILE OVERLAY ========== */}
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-30 md:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
+      <div
+        className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-30 md:hidden transition-opacity duration-300 ${sidebarOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        onClick={() => setSidebarOpen(false)}
+      />
 
       {/* ========== CHALLENGE ANALYSIS DIALOG ========== */}
       <Dialog open={challengeAnalysisOpen} onOpenChange={setChallengeAnalysisOpen}>
@@ -1771,7 +1503,7 @@ export default function Dashboard() {
                         <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                         <XAxis dataKey="month" tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 11 }} axisLine={{ stroke: 'rgba(255,255,255,0.1)' }} tickLine={false} />
                         <YAxis tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 11 }} axisLine={{ stroke: 'rgba(255,255,255,0.1)' }} tickLine={false} width={45} />
-                        <Tooltip
+                        <RechartsTooltip
                           contentStyle={{ backgroundColor: 'hsl(270 30% 12%)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
                           labelStyle={{ color: 'rgba(255,255,255,0.7)', fontWeight: 600 }}
                           formatter={(value: number, name: string) => [
@@ -1978,15 +1710,18 @@ export default function Dashboard() {
 
           <div className="space-y-4 mt-4">
             <div>
-              <label className="block text-xs font-semibold text-white/70 mb-1.5">Initiative Name</label>
+              <label className="block text-xs font-semibold text-white/70 mb-1.5">Initiative Name <span className="text-red-400">*</span></label>
               <input
                 type="text"
                 value={newInit.name}
-                onChange={(e) => setNewInit({ ...newInit, name: e.target.value })}
+                onChange={(e) => { setNewInit({ ...newInit, name: e.target.value }); setInitFormTouched(true); }}
                 placeholder="e.g., Predictive Maintenance Rollout"
-                className="w-full px-3 py-2 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/30 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all"
+                className={`w-full px-3 py-2 bg-background/60 border rounded-lg text-white placeholder-white/30 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all ${initFormTouched && !newInit.name.trim() ? 'border-red-500/50' : 'border-white/20'}`}
                 data-testid="input-init-name"
               />
+              {initFormTouched && !newInit.name.trim() && (
+                <p className="text-[10px] text-red-400 mt-1">Initiative name is required</p>
+              )}
             </div>
 
             <div>
@@ -2079,13 +1814,13 @@ export default function Dashboard() {
 
             <div className="flex gap-3 pt-4 border-t border-white/10">
               <button
-                onClick={() => { setNewInitiativeOpen(false); setNewInit({ name: "", status: "Planned", size: "M", startQ: 0, duration: 1 }); }}
+                onClick={() => { setNewInitiativeOpen(false); setNewInit({ name: "", description: "", status: "Planned", size: "M", startQ: 0, duration: 1 }); setInitFormTouched(false); }}
                 className="flex-1 px-4 py-2 rounded-lg bg-background/60 hover:bg-background/80 text-white font-semibold transition-colors"
               >
                 Cancel
               </button>
               <button
-                onClick={() => { if (newInit.name.trim()) createInitiativeMutation.mutate(newInit); }}
+                onClick={() => { setInitFormTouched(true); if (newInit.name.trim()) createInitiativeMutation.mutate(newInit); }}
                 disabled={!newInit.name.trim() || createInitiativeMutation.isPending}
                 className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 data-testid="button-confirm-initiative"
@@ -2279,7 +2014,14 @@ export default function Dashboard() {
           {selectedProduct && productUseCases[selectedProduct] && (
             <div className="space-y-5 mt-4">
               <div>
-                <p className="text-xs font-semibold text-white/70 uppercase tracking-wider mb-3">Select Relevant Use Cases</p>
+                <p className="text-xs font-semibold text-white/70 uppercase tracking-wider mb-3">
+                  Select Relevant Use Cases
+                  {selectedUseCases.length > 0 && (
+                    <span className="ml-2 inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary text-[10px] font-bold text-white">
+                      {selectedUseCases.length}
+                    </span>
+                  )}
+                </p>
                 <div className="space-y-2">
                   {productUseCases[selectedProduct].useCases.map((uc, idx) => (
                     <button
@@ -2358,7 +2100,10 @@ export default function Dashboard() {
               </div>
 
               <Button
-                onClick={() => setProductInquiryOpen(false)}
+                onClick={() => {
+                  setProductInquiryOpen(false);
+                  toast({ title: inquiryType === "call" ? "Call request sent" : "Information request sent", description: `Your inquiry about ${selectedProduct} has been sent to the team.` });
+                }}
                 disabled={selectedUseCases.length === 0}
                 className="w-full text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 data-testid="button-send-product-inquiry"
@@ -2371,7 +2116,7 @@ export default function Dashboard() {
       </Dialog>
 
       {/* ========== IMPLEMENT DIALOG ========== */}
-      <Dialog open={implementOpen} onOpenChange={setImplementOpen}>
+      <Dialog open={implementOpen} onOpenChange={(open) => { setImplementOpen(open); if (!open) setSowConfirmStep(false); }}>
         <DialogContent className="bg-card border-white/10 text-white max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-white">Implementation Estimate</DialogTitle>
@@ -2381,54 +2126,85 @@ export default function Dashboard() {
           </DialogHeader>
 
           <div className="space-y-4 mt-4">
-            <div className="grid grid-cols-3 gap-3">
-              <div className="p-4 rounded-lg bg-background/50 border border-white/10 text-center">
-                <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Complexity</p>
-                <p className="text-lg font-bold text-amber-400">Medium</p>
-                <p className="text-[10px] text-white/40 mt-1">Cross-functional coordination required</p>
-              </div>
-              <div className="p-4 rounded-lg bg-background/50 border border-white/10 text-center">
-                <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Estimated Cost</p>
-                <p className="text-lg font-bold text-emerald-400">£45–65K</p>
-                <p className="text-[10px] text-white/40 mt-1">Based on scope and resource needs</p>
-              </div>
-              <div className="p-4 rounded-lg bg-background/50 border border-white/10 text-center">
-                <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Timeline</p>
-                <p className="text-lg font-bold text-blue-400">8–12 Wks</p>
-                <p className="text-[10px] text-white/40 mt-1">Discovery through to go-live</p>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-lg bg-background/50 border border-white/10">
-              <p className="text-xs font-semibold text-white mb-2">Scope Breakdown</p>
-              <div className="space-y-2">
-                {[
-                  { phase: "Discovery & Planning", duration: "2 weeks", detail: "Requirements gathering, stakeholder alignment, solution design" },
-                  { phase: "Configuration & Build", duration: "3–5 weeks", detail: "System configuration, integration setup, custom development" },
-                  { phase: "Testing & Validation", duration: "2–3 weeks", detail: "UAT, performance testing, data validation" },
-                  { phase: "Go-Live & Handover", duration: "1–2 weeks", detail: "Deployment, training, documentation, hypercare support" },
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-3">
-                    <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0"></div>
-                    <div className="flex-1">
-                      <div className="flex justify-between items-center">
-                        <p className="text-xs font-medium text-white">{item.phase}</p>
-                        <span className="text-[10px] text-white/50">{item.duration}</span>
-                      </div>
-                      <p className="text-[10px] text-white/40">{item.detail}</p>
-                    </div>
+            {!sowConfirmStep ? (
+              <>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="p-4 rounded-lg bg-background/50 border border-white/10 text-center">
+                    <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Complexity</p>
+                    <p className="text-lg font-bold text-amber-400">{implementationEstimate.complexity.label}</p>
+                    <p className="text-[10px] text-white/40 mt-1">{implementationEstimate.complexity.detail}</p>
                   </div>
-                ))}
-              </div>
-            </div>
+                  <div className="p-4 rounded-lg bg-background/50 border border-white/10 text-center">
+                    <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Estimated Cost</p>
+                    <p className="text-lg font-bold text-emerald-400">{implementationEstimate.cost.label}</p>
+                    <p className="text-[10px] text-white/40 mt-1">{implementationEstimate.cost.detail}</p>
+                  </div>
+                  <div className="p-4 rounded-lg bg-background/50 border border-white/10 text-center">
+                    <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Timeline</p>
+                    <p className="text-lg font-bold text-blue-400">{implementationEstimate.timeline.label}</p>
+                    <p className="text-[10px] text-white/40 mt-1">{implementationEstimate.timeline.detail}</p>
+                  </div>
+                </div>
 
-            <Button
-              onClick={() => setImplementOpen(false)}
-              className="w-full text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg"
-              data-testid="button-request-sow"
-            >
-              Request Consulting SoW
-            </Button>
+                <div className="p-4 rounded-lg bg-background/50 border border-white/10">
+                  <p className="text-xs font-semibold text-white mb-2">Scope Breakdown</p>
+                  <div className="space-y-2">
+                    {implementationEstimate.phases.map((item, idx) => (
+                      <div key={idx} className="flex items-start gap-3">
+                        <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0"></div>
+                        <div className="flex-1">
+                          <div className="flex justify-between items-center">
+                            <p className="text-xs font-medium text-white">{item.phase}</p>
+                            <span className="text-[10px] text-white/50">{item.duration}</span>
+                          </div>
+                          <p className="text-[10px] text-white/40">{item.detail}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <Button
+                  onClick={() => setSowConfirmStep(true)}
+                  className="w-full text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg"
+                  data-testid="button-request-sow"
+                >
+                  Request Consulting SoW
+                </Button>
+              </>
+            ) : (
+              <div className="space-y-4">
+                <div className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
+                  <p className="text-sm font-semibold text-white mb-2">Confirm SoW Request</p>
+                  <p className="text-xs text-white/70 leading-relaxed mb-3">
+                    You are about to request a Statement of Work for: <span className="text-blue-400 font-semibold">{implementRec}</span>
+                  </p>
+                  <div className="text-xs text-white/50 space-y-1">
+                    <p>Estimated cost: {implementationEstimate.cost.label}</p>
+                    <p>Timeline: {implementationEstimate.timeline.label}</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <Button
+                    onClick={() => setSowConfirmStep(false)}
+                    className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20"
+                  >
+                    Back
+                  </Button>
+                  <Button
+                    onClick={() => {
+                      setImplementOpen(false);
+                      setSowConfirmStep(false);
+                      toast({ title: "SoW request submitted", description: "Your request for a Consulting Statement of Work has been sent to your account team." });
+                    }}
+                    className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold shadow-lg"
+                    data-testid="button-confirm-sow"
+                  >
+                    Confirm Request
+                  </Button>
+                </div>
+              </div>
+            )}
           </div>
         </DialogContent>
       </Dialog>
