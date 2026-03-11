@@ -43,7 +43,8 @@ import {
   Building2,
   Layers,
   ClipboardCheck,
-  UserCircle
+  UserCircle,
+  Lock
 } from "lucide-react";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/queryClient";
 import type { KpiMetric, Recommendation, Initiative, Product, QuarterlyMetric } from "@shared/schema";
@@ -429,9 +430,19 @@ export default function Dashboard() {
           })}
         </nav>
 
-        <div className="px-4 py-4 border-t border-white/10 text-xs text-white/50">
-          <p className="mb-2">Last updated</p>
-          <p className="font-mono text-[10px]">Mar 9, 2026</p>
+        <div className="px-4 py-4 border-t border-white/10">
+          <div className="text-xs text-white/50 mb-3">
+            <p className="mb-1">Last updated</p>
+            <p className="font-mono text-[10px]">Mar 9, 2026</p>
+          </div>
+          <button
+            onClick={() => { localStorage.removeItem("portal_auth"); window.location.reload(); }}
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-xs text-white/50 hover:text-white/80 hover:bg-white/5 transition-colors"
+            data-testid="button-sign-out"
+          >
+            <Lock className="w-3.5 h-3.5" />
+            <span>Sign Out</span>
+          </button>
         </div>
       </aside>
 
