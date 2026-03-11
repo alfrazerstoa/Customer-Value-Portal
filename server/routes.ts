@@ -104,6 +104,18 @@ export async function registerRoutes(
     res.status(201).json(metric);
   });
 
+  app.post("/api/auth/verify", (req, res) => {
+    const { password } = req.body;
+    const portalPassword = process.env.PORTAL_PASSWORD;
+    if (!portalPassword) {
+      return res.json({ success: true });
+    }
+    if (password === portalPassword) {
+      return res.json({ success: true });
+    }
+    return res.status(401).json({ success: false, error: "Invalid password" });
+  });
+
   app.post("/api/seed", async (_req, res) => {
     const [existingKpis, existingRecs, existingInits, existingProds, existingQm] = await Promise.all([
       storage.getKpiMetrics(),
