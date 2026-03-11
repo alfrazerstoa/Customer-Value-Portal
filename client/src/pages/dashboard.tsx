@@ -230,6 +230,8 @@ export default function Dashboard() {
   const [implementRec, setImplementRec] = useState<string | null>(null);
   const [nextStepsPath, setNextStepsPath] = useState<"choose" | "os" | "consulting">("choose");
   const [recDecision, setRecDecision] = useState<Record<string, "Accepted" | "Revised" | "Rejected">>({});
+  const [supportDialogOpen, setSupportDialogOpen] = useState(false);
+  const [supportDialogType, setSupportDialogType] = useState<"implementation" | "expert" | "discovery">("implementation");
   const [productInquiryOpen, setProductInquiryOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
   const [selectedUseCases, setSelectedUseCases] = useState<string[]>([]);
@@ -668,18 +670,21 @@ export default function Dashboard() {
                   <CardContent className="p-4 space-y-3">
                     <div className="grid grid-cols-3 gap-2">
                       <Button 
+                        onClick={() => { setSupportDialogType("implementation"); setSupportDialogOpen(true); }}
                         className="text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg font-semibold rounded-md h-14 whitespace-normal leading-tight transition-all"
                         data-testid="button-request-implementation"
                       >
                         Request Implementation Support
                       </Button>
                       <Button 
+                        onClick={() => { setSupportDialogType("expert"); setSupportDialogOpen(true); }}
                         className="text-xs bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg font-semibold rounded-md h-14 whitespace-normal leading-tight transition-all"
                         data-testid="button-request-expert"
                       >
                         Request Expert
                       </Button>
                       <Button 
+                        onClick={() => { setSupportDialogType("discovery"); setSupportDialogOpen(true); }}
                         className="text-xs bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white shadow-lg font-semibold rounded-md h-14 whitespace-normal leading-tight transition-all"
                         data-testid="button-schedule-discovery"
                       >
@@ -738,7 +743,7 @@ export default function Dashboard() {
                                 ? `Next: ${implementationStages[implementationStages.indexOf(activeStage) + 1]}`
                                 : "Final stage"}
                             </div>
-                            <Button className="w-full text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white h-8 font-semibold rounded-md shadow-lg" data-testid="button-explore-best-practices">
+                            <Button onClick={() => handleSectionChange('solutions')} className="w-full text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white h-8 font-semibold rounded-md shadow-lg" data-testid="button-explore-best-practices">
                               Explore Best Practices
                             </Button>
                           </div>
@@ -779,6 +784,13 @@ export default function Dashboard() {
                         </Tooltip>
                       ))}
                       <p className="text-[10px] text-white/40 pt-1">3 high · 3 medium · 3 underutilised</p>
+                      <Button
+                        onClick={() => handleSectionChange('health')}
+                        className="w-full mt-2 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white h-8 font-semibold rounded-md shadow-lg"
+                        data-testid="button-view-feature-analysis"
+                      >
+                        View Full Analysis
+                      </Button>
                     </CardContent>
                   </Card>
 
@@ -2745,6 +2757,87 @@ export default function Dashboard() {
                 </div>
               );
             })()}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== GET SUPPORT DIALOG ========== */}
+      <Dialog open={supportDialogOpen} onOpenChange={setSupportDialogOpen}>
+        <DialogContent className="bg-card border-white/10 text-white max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="text-white">
+              {supportDialogType === "implementation" ? "Request Implementation Support" : supportDialogType === "expert" ? "Request Expert Review" : "Schedule a Discovery Call"}
+            </DialogTitle>
+            <DialogDescription className="text-white/60">
+              {supportDialogType === "implementation" ? "Get hands-on support from our delivery team to accelerate your implementation." : supportDialogType === "expert" ? "Connect with a subject matter expert for specialised guidance." : "Book a discovery session to explore new capabilities and opportunities."}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            {supportDialogType === "implementation" && (
+              <>
+                <div className="p-4 rounded-lg bg-primary/5 border border-primary/20">
+                  <p className="text-xs font-semibold text-white mb-3">How would you like to proceed?</p>
+                  <div className="space-y-2">
+                    <button onClick={() => { setSupportDialogOpen(false); handleSectionChange('solutions'); }} className="w-full p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 transition-all text-left group" data-testid="button-support-recommendations">
+                      <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">Review Recommendations</p>
+                      <p className="text-[10px] text-white/50">Browse your current recommendations and select Next Steps to request Operational Success or Consulting delivery.</p>
+                    </button>
+                    <button onClick={() => { setSupportDialogOpen(false); setImplementRec(null); setNextStepsPath("choose"); setImplementOpen(true); }} className="w-full p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 transition-all text-left group" data-testid="button-support-new-request">
+                      <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">New Implementation Request</p>
+                      <p className="text-[10px] text-white/50">Start a new request — choose between Operational Success tokens or a Consulting Statement of Work.</p>
+                    </button>
+                    <button onClick={() => { setSupportDialogOpen(false); toast({ title: "Message sent", description: "Your CSM Sarah Mitchell has been notified. She'll reach out within 1 business day." }); }} className="w-full p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 transition-all text-left group" data-testid="button-support-contact-csm">
+                      <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">Contact Your CSM</p>
+                      <p className="text-[10px] text-white/50">Send a message to Sarah Mitchell (Customer Success Manager) to discuss your support needs.</p>
+                    </button>
+                  </div>
+                </div>
+              </>
+            )}
+            {supportDialogType === "expert" && (
+              <>
+                <div className="p-4 rounded-lg bg-emerald-500/5 border border-emerald-500/20">
+                  <p className="text-xs font-semibold text-white mb-3">Select the type of expert you need:</p>
+                  <div className="space-y-2">
+                    {[
+                      { title: "Technical Architect", desc: "Deep-dive into solution design, integrations, and technical architecture", icon: "🏗️" },
+                      { title: "Functional Consultant", desc: "Business process optimisation and module configuration guidance", icon: "⚙️" },
+                      { title: "Data & Analytics Specialist", desc: "Reporting, dashboards, data migration, and analytics strategy", icon: "📊" },
+                      { title: "Change Management Advisor", desc: "User adoption, training strategy, and organisational change support", icon: "🎯" },
+                    ].map((expert) => (
+                      <button key={expert.title} onClick={() => { setSupportDialogOpen(false); toast({ title: "Expert request submitted", description: `Your request for a ${expert.title} has been sent to your account team. They'll match you with an expert within 2 business days.` }); }} className="w-full p-3 rounded-lg bg-background/40 border border-white/10 hover:border-emerald-500/40 transition-all text-left flex items-start gap-3 group" data-testid={`button-expert-${expert.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                        <span className="text-lg mt-0.5">{expert.icon}</span>
+                        <div>
+                          <p className="text-sm font-semibold text-white group-hover:text-emerald-400 transition-colors">{expert.title}</p>
+                          <p className="text-[10px] text-white/50">{expert.desc}</p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+            {supportDialogType === "discovery" && (
+              <>
+                <div className="p-4 rounded-lg bg-purple-500/5 border border-purple-500/20">
+                  <p className="text-xs font-semibold text-white mb-3">What would you like to explore?</p>
+                  <div className="space-y-2">
+                    {[
+                      { title: "New Module Discovery", desc: "Explore additional IFS modules and capabilities relevant to your business", action: "Schedule Module Walkthrough" },
+                      { title: "Innovation Workshop", desc: "Explore AI, automation, and emerging technology opportunities with your IFS solution", action: "Schedule Innovation Session" },
+                      { title: "Value Assessment", desc: "Review your current ROI and identify new value drivers for the next phase", action: "Schedule Value Review" },
+                      { title: "Roadmap Planning", desc: "Collaborative session to align your technology roadmap with business objectives", action: "Schedule Planning Session" },
+                    ].map((session) => (
+                      <button key={session.title} onClick={() => { setSupportDialogOpen(false); toast({ title: "Discovery call requested", description: `Your ${session.title} session request has been sent. Your CSM will confirm the date and participants within 2 business days.` }); }} className="w-full p-3 rounded-lg bg-background/40 border border-white/10 hover:border-purple-500/40 transition-all text-left group" data-testid={`button-discovery-${session.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                        <p className="text-sm font-semibold text-white group-hover:text-purple-400 transition-colors">{session.title}</p>
+                        <p className="text-[10px] text-white/50 mb-2">{session.desc}</p>
+                        <span className="text-[10px] font-semibold text-purple-400">{session.action} →</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         </DialogContent>
       </Dialog>
