@@ -956,15 +956,6 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <input
-              type="text"
-              placeholder="How would you like support?"
-              value={supportSearch}
-              onChange={(e) => setSupportSearch(e.target.value)}
-              className="w-full px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
-              data-testid="input-support-search"
-            />
-
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div>
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg h-full">
