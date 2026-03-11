@@ -1240,34 +1240,89 @@ export default function Dashboard() {
                     <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
                   </div>
                   <CardContent className="p-6">
-                    <div className="bg-white rounded-lg p-4 shadow-inner">
-                      <div className="grid grid-cols-4 gap-[4px] aspect-[4/3] mb-4">
-                        <div className="col-span-2 bg-amber-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                        <div className="bg-orange-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                        <div className="row-span-2 bg-amber-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                        
-                        <div className="row-span-2 bg-amber-600 rounded-sm flex items-end justify-center p-2 hover:ring-2 ring-white/50 transition-all cursor-pointer">
-                          <div className="w-6 h-6 rounded-full bg-black/40 flex items-center justify-center">
-                             <Target className="w-3.5 h-3.5 text-white" />
+                    <p className="text-xs text-white/50 mb-4">Adoption rates by business unit and location — darker cells indicate higher adoption.</p>
+                    {(() => {
+                      const locations = ["UK", "Germany", "Poland", "US East", "US West"];
+                      const units = [
+                        { name: "Field Engineers", data: [92, 78, 65, 84, 71] },
+                        { name: "Operations", data: [88, 82, 74, 69, 58] },
+                        { name: "Finance", data: [76, 72, 68, 81, 77] },
+                        { name: "Supply Chain", data: [45, 62, 71, 54, 38] },
+                        { name: "Customer Service", data: [83, 58, 42, 67, 52] },
+                        { name: "Management", data: [94, 89, 86, 91, 88] },
+                        { name: "IT & Digital", data: [97, 93, 88, 95, 90] },
+                      ];
+                      const getColor = (v: number) => {
+                        if (v >= 90) return "bg-emerald-500";
+                        if (v >= 80) return "bg-emerald-500/70";
+                        if (v >= 70) return "bg-amber-500/80";
+                        if (v >= 60) return "bg-amber-500/50";
+                        if (v >= 50) return "bg-orange-500/60";
+                        return "bg-red-500/60";
+                      };
+                      const getTextColor = (v: number) => {
+                        if (v >= 80) return "text-white";
+                        if (v >= 60) return "text-white/90";
+                        return "text-white/80";
+                      };
+                      return (
+                        <div className="overflow-x-auto">
+                          <div className="min-w-[500px]">
+                            <div className="grid gap-[3px]" style={{ gridTemplateColumns: `140px repeat(${locations.length}, 1fr)` }}>
+                              <div />
+                              {locations.map((loc) => (
+                                <div key={loc} className="text-center py-2 px-1">
+                                  <p className="text-[10px] font-bold text-white/70 uppercase tracking-wider">{loc}</p>
+                                </div>
+                              ))}
+
+                              {units.map((unit) => (
+                                <div key={unit.name} className="contents">
+                                  <div className="flex items-center pr-2">
+                                    <p className="text-xs font-semibold text-white/80 truncate">{unit.name}</p>
+                                  </div>
+                                  {unit.data.map((val, ci) => (
+                                    <Tooltip key={ci}>
+                                      <TooltipTrigger asChild>
+                                        <div
+                                          className={`${getColor(val)} rounded-md flex items-center justify-center py-3 cursor-pointer hover:ring-2 hover:ring-white/40 transition-all relative group`}
+                                          data-testid={`heatmap-${unit.name.toLowerCase().replace(/\s+/g, '-')}-${locations[ci].toLowerCase().replace(/\s+/g, '-')}`}
+                                        >
+                                          <span className={`text-sm font-bold ${getTextColor(val)}`}>{val}%</span>
+                                        </div>
+                                      </TooltipTrigger>
+                                      <TooltipContent side="top" className="bg-card border-white/20 text-white px-3 py-2">
+                                        <p className="text-xs font-semibold">{unit.name} — {locations[ci]}</p>
+                                        <p className="text-[10px] text-white/60 mt-0.5">{val}% adoption · {Math.round(val * unit.data.reduce((a, b) => a + b, 0) / 500)} active users</p>
+                                        <p className="text-[10px] text-white/40 mt-0.5">{val >= 80 ? "On track" : val >= 60 ? "Needs attention" : "Requires intervention"}</p>
+                                      </TooltipContent>
+                                    </Tooltip>
+                                  ))}
+                                </div>
+                              ))}
+                            </div>
+
+                            <div className="flex items-center justify-between mt-5 pt-4 border-t border-white/10">
+                              <div className="flex items-center gap-1">
+                                <span className="text-[10px] text-white/40 mr-1">Low</span>
+                                <div className="w-6 h-3 rounded-sm bg-red-500/60" />
+                                <div className="w-6 h-3 rounded-sm bg-orange-500/60" />
+                                <div className="w-6 h-3 rounded-sm bg-amber-500/50" />
+                                <div className="w-6 h-3 rounded-sm bg-amber-500/80" />
+                                <div className="w-6 h-3 rounded-sm bg-emerald-500/70" />
+                                <div className="w-6 h-3 rounded-sm bg-emerald-500" />
+                                <span className="text-[10px] text-white/40 ml-1">High</span>
+                              </div>
+                              <div className="flex items-center gap-3 text-[10px] text-white/50">
+                                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" /> 80%+</span>
+                                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-amber-500 inline-block" /> 60–79%</span>
+                                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-red-500/60 inline-block" /> &lt;60%</span>
+                              </div>
+                            </div>
                           </div>
                         </div>
-                        <div className="col-span-2 bg-amber-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                        
-                        <div className="bg-orange-400 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                        <div className="bg-amber-300 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer"></div>
-                        <div className="bg-green-500 rounded-sm hover:ring-2 ring-white/50 transition-all cursor-pointer relative">
-                          <div className="absolute inset-[2px] grid grid-cols-3 grid-rows-2 gap-[1px]">
-                            {[...Array(6)].map((_, i) => <div key={i} className="bg-green-400 rounded-sm"></div>)}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="grid grid-cols-4 gap-2 text-center text-xs font-medium text-black/60">
-                        <div>Low</div>
-                        <div>Medium</div>
-                        <div>High</div>
-                        <div>Optimal</div>
-                      </div>
-                    </div>
+                      );
+                    })()}
                   </CardContent>
                 </Card>
 
