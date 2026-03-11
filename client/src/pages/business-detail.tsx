@@ -300,6 +300,84 @@ const pages: Record<string, {
           </div>
         ),
       },
+      {
+        heading: "Planned & Consumed vs Contracted",
+        content: (() => {
+          const annualData = [
+            { year: "2024", planned: 850, consumed: 720, contracted: 900 },
+            { year: "2025", planned: 1200, consumed: 980, contracted: 1100 },
+            { year: "2026", planned: 1450, consumed: 640, contracted: 1350 },
+          ];
+          const maxVal = Math.max(...annualData.flatMap(d => [d.planned, d.consumed, d.contracted]));
+          return (
+            <div className="space-y-6">
+              <div className="grid grid-cols-3 gap-4 mb-2">
+                {annualData.map((d) => {
+                  const consumedPct = Math.round((d.consumed / d.contracted) * 100);
+                  return (
+                    <div key={d.year} className="p-4 rounded-lg bg-background/40 border border-white/10 text-center">
+                      <p className="text-lg font-bold text-white mb-1">{d.year}</p>
+                      <p className={`text-2xl font-bold ${consumedPct >= 80 ? 'text-emerald-400' : consumedPct >= 50 ? 'text-amber-400' : 'text-blue-400'}`}>
+                        {consumedPct}%
+                      </p>
+                      <p className="text-[10px] text-white/40 mt-1">consumed vs contracted</p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="space-y-5">
+                {annualData.map((d) => (
+                  <div key={d.year}>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm font-semibold text-white">{d.year}</span>
+                      <span className="text-[10px] text-white/50">{d.consumed.toLocaleString()} / {d.contracted.toLocaleString()} days</span>
+                    </div>
+                    <div className="space-y-1.5">
+                      <div className="flex items-center gap-3">
+                        <span className="text-[10px] text-white/50 w-20 text-right shrink-0">Planned</span>
+                        <div className="flex-1 h-7 bg-white/5 rounded-md overflow-hidden relative">
+                          <div className="h-full bg-primary/80 rounded-md transition-all" style={{ width: `${(d.planned / maxVal) * 100}%` }} />
+                          <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white/70">{d.planned.toLocaleString()}</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="text-[10px] text-white/50 w-20 text-right shrink-0">Consumed</span>
+                        <div className="flex-1 h-7 bg-white/5 rounded-md overflow-hidden relative">
+                          <div className="h-full bg-emerald-500/80 rounded-md transition-all" style={{ width: `${(d.consumed / maxVal) * 100}%` }} />
+                          <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white/70">{d.consumed.toLocaleString()}</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="text-[10px] text-white/50 w-20 text-right shrink-0">Contracted</span>
+                        <div className="flex-1 h-7 bg-white/5 rounded-md overflow-hidden relative">
+                          <div className="h-full bg-amber-500/80 rounded-md transition-all" style={{ width: `${(d.contracted / maxVal) * 100}%` }} />
+                          <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white/70">{d.contracted.toLocaleString()}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center justify-center gap-6 pt-3 border-t border-white/10">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded bg-primary/80" />
+                  <span className="text-[10px] text-white/60">Planned</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded bg-emerald-500/80" />
+                  <span className="text-[10px] text-white/60">Consumed</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded bg-amber-500/80" />
+                  <span className="text-[10px] text-white/60">Contracted</span>
+                </div>
+              </div>
+            </div>
+          );
+        })(),
+      },
     ],
   },
 };
