@@ -47,7 +47,7 @@ import {
 } from "lucide-react";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/queryClient";
 import type { KpiMetric, Recommendation, Initiative, Product, QuarterlyMetric } from "@shared/schema";
-import { productUseCases, kpiHistoricalData, featureAnalysisData, implementationStages, ongoingActivities, implementationEstimate } from "@/lib/constants";
+import { productUseCases, kpiHistoricalData, featureAnalysisData, implementationStages, ongoingActivities, implementationEstimate, solutionInstances, instanceFeatureData, instanceHeatmapData, instanceProgressData } from "@/lib/constants";
 import { getChallengeAnalysis } from "@/lib/challengeAnalysis";
 
 const sections = [
@@ -130,6 +130,7 @@ export default function Dashboard() {
   const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
   const [recommendationSearch, setRecommendationSearch] = useState("");
   const [supportSearch, setSupportSearch] = useState("");
+  const [selectedInstance, setSelectedInstance] = useState("ifs-cloud-erp");
 
   const { data: kpiMetrics = [], isLoading: kpiLoading } = useQuery<KpiMetric[]>({
     queryKey: ["/api/kpi-metrics"],
@@ -933,6 +934,28 @@ export default function Dashboard() {
           {/* ========== YOUR SOLUTION SECTION ========== */}
           {activeSection === 'solutions' && (
             <div className="space-y-6">
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-card/60 backdrop-blur-sm border border-white/10">
+              <div className="flex items-center gap-2 shrink-0">
+                <Layers className="w-4 h-4 text-primary" />
+                <span className="text-xs font-semibold text-white/60 uppercase tracking-wider">Instance</span>
+              </div>
+              <div className="relative flex-1">
+                <select
+                  value={selectedInstance}
+                  onChange={(e) => setSelectedInstance(e.target.value)}
+                  className="w-full appearance-none px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-sm font-semibold text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all cursor-pointer"
+                  data-testid="select-solution-instance"
+                >
+                  {solutionInstances.map((inst) => (
+                    <option key={inst.id} value={inst.id} className="bg-card text-white">
+                      {inst.name} ({inst.version}) — {inst.env}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50 pointer-events-none" />
+              </div>
+            </div>
+
             <input
               type="text"
               placeholder="How would you like support?"
@@ -1142,10 +1165,10 @@ export default function Dashboard() {
                       <div>
                         <div className="flex justify-between items-center mb-2">
                           <span className="text-sm font-medium text-white">Progress</span>
-                          <span className="text-xs font-semibold text-primary">40% Complete</span>
+                          <span className="text-xs font-semibold text-primary">{instanceProgressData[selectedInstance]?.progress || 40}% Complete</span>
                         </div>
                         <div className="relative h-8 bg-background rounded-full overflow-hidden">
-                          <div className="h-full w-[40%] bg-gradient-to-r from-primary to-blue-500 rounded-r-full shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)]"></div>
+                          <div className="h-full bg-gradient-to-r from-primary to-blue-500 rounded-r-full shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)]" style={{ width: `${instanceProgressData[selectedInstance]?.progress || 40}%` }}></div>
                         </div>
                       </div>
 
@@ -1233,6 +1256,28 @@ export default function Dashboard() {
           {/* ========== SOLUTION HEALTH SECTION ========== */}
           {activeSection === 'health' && (
             <div className="space-y-6">
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-card/60 backdrop-blur-sm border border-white/10">
+              <div className="flex items-center gap-2 shrink-0">
+                <Layers className="w-4 h-4 text-primary" />
+                <span className="text-xs font-semibold text-white/60 uppercase tracking-wider">Instance</span>
+              </div>
+              <div className="relative flex-1">
+                <select
+                  value={selectedInstance}
+                  onChange={(e) => setSelectedInstance(e.target.value)}
+                  className="w-full appearance-none px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-sm font-semibold text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all cursor-pointer"
+                  data-testid="select-health-instance"
+                >
+                  {solutionInstances.map((inst) => (
+                    <option key={inst.id} value={inst.id} className="bg-card text-white">
+                      {inst.name} ({inst.version}) — {inst.env}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50 pointer-events-none" />
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="space-y-6">
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
@@ -1242,16 +1287,9 @@ export default function Dashboard() {
                   <CardContent className="p-6">
                     <p className="text-xs text-white/50 mb-4">Adoption rates by business unit and location — darker cells indicate higher adoption.</p>
                     {(() => {
-                      const locations = ["UK", "Germany", "Poland", "US East", "US West"];
-                      const units = [
-                        { name: "Field Engineers", data: [92, 78, 65, 84, 71] },
-                        { name: "Operations", data: [88, 82, 74, 69, 58] },
-                        { name: "Finance", data: [76, 72, 68, 81, 77] },
-                        { name: "Supply Chain", data: [45, 62, 71, 54, 38] },
-                        { name: "Customer Service", data: [83, 58, 42, 67, 52] },
-                        { name: "Management", data: [94, 89, 86, 91, 88] },
-                        { name: "IT & Digital", data: [97, 93, 88, 95, 90] },
-                      ];
+                      const heatData = instanceHeatmapData[selectedInstance] || instanceHeatmapData["ifs-cloud-erp"];
+                      const locations = heatData.locations;
+                      const units = heatData.units;
                       const getColor = (v: number) => {
                         if (v >= 90) return "bg-emerald-500";
                         if (v >= 80) return "bg-emerald-500/70";
@@ -1359,7 +1397,7 @@ export default function Dashboard() {
                 <CardContent className="p-6">
                   <p className="text-xs text-white/50 mb-4">Usage summary across solution modules — highlighting active components and underutilised areas.</p>
                   <div className="space-y-2">
-                    {featureAnalysisData.map((item, idx) => (
+                    {(instanceFeatureData[selectedInstance] || featureAnalysisData).map((item, idx) => (
                       <button
                         key={idx}
                         onClick={() => setSelectedFeature(item)}

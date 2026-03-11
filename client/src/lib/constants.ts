@@ -88,6 +88,108 @@ export const featureAnalysisData = [
   { module: "Adv. Scheduling", usage: 15, status: "Low" as const, users: 9, detail: "Resource planner and capacity modelling available but not yet rolled out" },
 ];
 
+export const solutionInstances = [
+  { id: "ifs-cloud-erp", name: "IFS Cloud ERP", version: "v10.2", env: "Production" },
+  { id: "ifs-field-service", name: "IFS Field Service Management", version: "v6.1", env: "Production" },
+  { id: "ifs-asset-mgmt", name: "IFS Asset Management", version: "v8.0", env: "Production" },
+  { id: "ifs-analytics", name: "IFS Analytics Suite", version: "v3.4", env: "Rollout" },
+  { id: "ifs-mobile", name: "IFS Mobile Platform", version: "v2.1", env: "Pilot" },
+];
+
+export const instanceFeatureData: Record<string, typeof featureAnalysisData> = {
+  "ifs-cloud-erp": featureAnalysisData,
+  "ifs-field-service": [
+    { module: "Work Order Mgmt", usage: 94, status: "High" as const, users: 310, detail: "Core work order lifecycle fully adopted across all field regions" },
+    { module: "Scheduling & Dispatch", usage: 87, status: "High" as const, users: 245, detail: "AI-assisted scheduling active; manual overrides decreasing month-on-month" },
+    { module: "Mobile Workforce", usage: 72, status: "Medium" as const, users: 198, detail: "Field app adoption growing but offline sync underused in remote sites" },
+    { module: "Parts Management", usage: 65, status: "Medium" as const, users: 142, detail: "Inventory tracking active; predictive reorder not yet configured" },
+    { module: "SLA Tracking", usage: 81, status: "High" as const, users: 180, detail: "Real-time SLA dashboards used by operations leads and service managers" },
+    { module: "Customer Portal", usage: 34, status: "Low" as const, users: 28, detail: "Self-service booking available but not promoted to key accounts" },
+    { module: "IoT Integration", usage: 18, status: "Low" as const, users: 12, detail: "Sensor feeds configured for 2 sites; remaining 10 sites pending setup" },
+  ],
+  "ifs-asset-mgmt": [
+    { module: "Asset Registry", usage: 96, status: "High" as const, users: 420, detail: "Complete asset catalogue maintained with real-time status tracking" },
+    { module: "Preventive Maintenance", usage: 88, status: "High" as const, users: 285, detail: "Scheduled maintenance plans active across all production facilities" },
+    { module: "Condition Monitoring", usage: 62, status: "Medium" as const, users: 95, detail: "Sensor-based monitoring live at 4 of 12 sites; expansion planned" },
+    { module: "Lifecycle Costing", usage: 55, status: "Medium" as const, users: 48, detail: "TCO models built for critical assets; broader rollout needed" },
+    { module: "Warranty Management", usage: 71, status: "Medium" as const, users: 65, detail: "Warranty claims tracked; supplier recovery process partially automated" },
+    { module: "Predictive Maintenance", usage: 29, status: "Low" as const, users: 18, detail: "ML models in pilot for 3 asset classes; accuracy at 82% and improving" },
+  ],
+  "ifs-analytics": [
+    { module: "Executive Dashboards", usage: 91, status: "High" as const, users: 45, detail: "C-suite and senior leadership using daily for strategic oversight" },
+    { module: "Operational Reports", usage: 78, status: "Medium" as const, users: 120, detail: "Standard reports well-adopted; custom report builder underused" },
+    { module: "Predictive Models", usage: 52, status: "Medium" as const, users: 22, detail: "Demand forecasting active; advanced scenario planning not yet explored" },
+    { module: "Data Integration", usage: 68, status: "Medium" as const, users: 35, detail: "ERP and CRM feeds connected; IoT and HR data sources pending" },
+    { module: "Self-Service BI", usage: 24, status: "Low" as const, users: 15, detail: "Available but training gap preventing wider adoption" },
+  ],
+  "ifs-mobile": [
+    { module: "Task Management", usage: 78, status: "Medium" as const, users: 38, detail: "Field task assignment and completion tracking actively used in pilot group" },
+    { module: "Offline Mode", usage: 42, status: "Low" as const, users: 15, detail: "Configured but rarely used; connectivity generally available" },
+    { module: "Push Notifications", usage: 35, status: "Low" as const, users: 20, detail: "Alert rules defined but not fully activated for all user groups" },
+    { module: "Photo Capture", usage: 65, status: "Medium" as const, users: 30, detail: "Used for inspection documentation; integration with asset registry in progress" },
+  ],
+};
+
+export const instanceHeatmapData: Record<string, { locations: string[]; units: Array<{ name: string; data: number[] }> }> = {
+  "ifs-cloud-erp": {
+    locations: ["UK", "Germany", "Poland", "US East", "US West"],
+    units: [
+      { name: "Field Engineers", data: [92, 78, 65, 84, 71] },
+      { name: "Operations", data: [88, 82, 74, 69, 58] },
+      { name: "Finance", data: [76, 72, 68, 81, 77] },
+      { name: "Supply Chain", data: [45, 62, 71, 54, 38] },
+      { name: "Customer Service", data: [83, 58, 42, 67, 52] },
+      { name: "Management", data: [94, 89, 86, 91, 88] },
+      { name: "IT & Digital", data: [97, 93, 88, 95, 90] },
+    ],
+  },
+  "ifs-field-service": {
+    locations: ["UK", "Germany", "Poland", "US East", "US West"],
+    units: [
+      { name: "Field Engineers", data: [95, 82, 68, 88, 74] },
+      { name: "Service Managers", data: [91, 86, 78, 84, 80] },
+      { name: "Dispatch Team", data: [88, 74, 62, 76, 58] },
+      { name: "Parts Warehouse", data: [72, 65, 55, 68, 48] },
+      { name: "Customer Liaison", data: [64, 52, 38, 58, 42] },
+    ],
+  },
+  "ifs-asset-mgmt": {
+    locations: ["UK", "Germany", "Poland", "US East", "US West"],
+    units: [
+      { name: "Maintenance Eng.", data: [94, 88, 76, 82, 72] },
+      { name: "Reliability Team", data: [89, 82, 71, 78, 68] },
+      { name: "Operations", data: [86, 78, 68, 74, 62] },
+      { name: "Procurement", data: [72, 65, 58, 68, 55] },
+      { name: "HSE Team", data: [68, 58, 45, 62, 48] },
+    ],
+  },
+  "ifs-analytics": {
+    locations: ["UK", "Germany", "US East"],
+    units: [
+      { name: "Executive Team", data: [96, 92, 94] },
+      { name: "Ops Analysts", data: [82, 74, 78] },
+      { name: "Finance Team", data: [78, 72, 75] },
+      { name: "Data Engineers", data: [95, 88, 91] },
+    ],
+  },
+  "ifs-mobile": {
+    locations: ["UK", "Germany"],
+    units: [
+      { name: "Field Engineers", data: [78, 62] },
+      { name: "Inspectors", data: [72, 55] },
+      { name: "Supervisors", data: [85, 74] },
+    ],
+  },
+};
+
+export const instanceProgressData: Record<string, { progress: number; mode: string }> = {
+  "ifs-cloud-erp": { progress: 40, mode: "Implementation" },
+  "ifs-field-service": { progress: 72, mode: "Optimisation" },
+  "ifs-asset-mgmt": { progress: 65, mode: "Implementation" },
+  "ifs-analytics": { progress: 30, mode: "Implementation" },
+  "ifs-mobile": { progress: 15, mode: "Implementation" },
+};
+
 export const sixBoxDimensions = [
   {
     dimension: "Strategic Alignment",
