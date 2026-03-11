@@ -2542,7 +2542,7 @@ export default function Dashboard() {
         <DialogContent className="bg-card border-white/10 text-white max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-white">
-              {nextStepsPath === "choose" ? "Next Steps" : nextStepsPath === "os" ? "Outcome Services Request" : "Consulting Engagement"}
+              {nextStepsPath === "choose" ? "Next Steps" : nextStepsPath === "os" ? "Operational Success Request" : "Consulting Engagement"}
             </DialogTitle>
             <DialogDescription className="text-white/60">
               {implementRec || "Select how you'd like to proceed with this recommendation."}
@@ -2565,7 +2565,7 @@ export default function Dashboard() {
                       <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center mb-3">
                         <Zap className="w-5 h-5 text-primary" />
                       </div>
-                      <p className="text-sm font-semibold text-white mb-1">Outcome Services</p>
+                      <p className="text-sm font-semibold text-white mb-1">Operational Success</p>
                       <p className="text-[10px] text-white/50 leading-relaxed">Use your OS token balance for quick configuration and deployment</p>
                       {isSmall && <p className="text-[10px] text-primary font-semibold mt-2">Recommended for this size</p>}
                     </button>
@@ -2597,7 +2597,7 @@ export default function Dashboard() {
                         <Zap className="w-6 h-6 text-primary" />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-white">Outcome Services Delivery</p>
+                        <p className="text-sm font-semibold text-white">Operational Success Delivery</p>
                         <p className="text-[10px] text-white/50">Token-based implementation via your OS balance</p>
                       </div>
                     </div>
@@ -2644,12 +2644,12 @@ export default function Dashboard() {
                     <p className="text-xs text-white/70 leading-relaxed mb-3">
                       You are requesting <span className="text-primary font-semibold">{tokens.toLocaleString()} tokens</span> for: <span className="text-blue-400 font-semibold">{implementRec}</span>
                     </p>
-                    <p className="text-[10px] text-white/50">This will be deducted from your Outcome Services token balance upon completion.</p>
+                    <p className="text-[10px] text-white/50">This will be deducted from your Operational Success token balance upon completion.</p>
                   </div>
                   <div className="flex gap-3">
                     <Button onClick={() => setSowConfirmStep(false)} className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20">Back</Button>
                     <Button
-                      onClick={() => { setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose"); toast({ title: "OS request submitted", description: `Your Outcome Services request for ${tokens.toLocaleString()} tokens has been sent to your delivery team.` }); }}
+                      onClick={() => { setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose"); toast({ title: "OS request submitted", description: `Your Operational Success request for ${tokens.toLocaleString()} tokens has been sent to your delivery team.` }); }}
                       className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
                       data-testid="button-submit-os"
                     >
