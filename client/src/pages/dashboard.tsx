@@ -47,7 +47,7 @@ import {
 } from "lucide-react";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/queryClient";
 import type { KpiMetric, Recommendation, Initiative, Product, QuarterlyMetric } from "@shared/schema";
-import { productUseCases, kpiHistoricalData, featureAnalysisData, implementationStages, ongoingActivities, implementationEstimate, solutionInstances, instanceFeatureData, instanceHeatmapData, instanceProgressData } from "@/lib/constants";
+import { productUseCases, kpiHistoricalData, featureAnalysisData, implementationStages, ongoingActivities, implementationEstimate, solutionInstances, instanceFeatureData, instanceHeatmapData, instanceProgressData, recommendationDetails } from "@/lib/constants";
 import { getChallengeAnalysis } from "@/lib/challengeAnalysis";
 
 const sections = [
@@ -83,6 +83,121 @@ function SkeletonList({ rows = 3 }: { rows?: number }) {
   );
 }
 
+import type { RecommendationDetail } from "@/lib/constants";
+
+function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, onNextSteps }: {
+  rec: Recommendation;
+  detail: RecommendationDetail | undefined;
+  decision: "Accepted" | "Revised" | "Rejected" | undefined;
+  onBack: () => void;
+  onDecision: (d: "Accepted" | "Revised" | "Rejected") => void;
+  onNextSteps: () => void;
+}) {
+  return (
+    <div>
+      <button onClick={onBack} className="mb-4 text-primary hover:text-primary/80 font-semibold text-sm transition-colors" data-testid="button-back-recommendations">← Back to List</button>
+      <div className="space-y-4">
+        <div>
+          <h4 className="text-lg font-semibold text-white mb-2">{rec.title}</h4>
+          <div className="flex items-center gap-2 mb-4">
+            <div className={`px-3 py-1 rounded-full text-xs font-semibold ${rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-400' : rec.status === 'In review' ? 'bg-amber-500/20 text-amber-400' : 'bg-red-500/20 text-red-400'}`}>{rec.status}</div>
+            {detail && (
+              <div className={`px-3 py-1 rounded-full text-xs font-semibold ${detail.size === 'Small' ? 'bg-blue-500/20 text-blue-400' : detail.size === 'Medium' ? 'bg-amber-500/20 text-amber-400' : 'bg-red-500/20 text-red-400'}`}>{detail.size}</div>
+            )}
+          </div>
+        </div>
+
+        <div className="space-y-3 pt-4 border-t border-white/10">
+          <div>
+            <p className="text-xs font-semibold text-white/60 uppercase mb-2">Description</p>
+            <p className="text-sm text-white/80">{rec.description}</p>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <div>
+              <p className="text-xs font-semibold text-white/60 uppercase mb-1">Impact</p>
+              <p className="text-sm text-emerald-400 font-semibold">{rec.impact}</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-white/60 uppercase mb-1">Timeline</p>
+              <p className="text-sm text-white/80">{rec.timeline}</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-white/60 uppercase mb-1">Owner</p>
+              <p className="text-sm text-white/80">{rec.owner}</p>
+            </div>
+          </div>
+        </div>
+
+        {detail && (
+          <>
+            <div className="pt-4 border-t border-white/10">
+              <p className="text-xs font-semibold text-white/60 uppercase mb-3">Implementation Options</p>
+              <div className="space-y-3">
+                {detail.options.map((opt, idx) => (
+                  <div key={idx} className={`p-4 rounded-lg border transition-all ${opt.recommended ? 'bg-primary/10 border-primary/40 ring-1 ring-primary/20' : 'bg-background/40 border-white/10'}`}>
+                    <div className="flex items-start justify-between mb-2">
+                      <p className="text-sm font-semibold text-white">{opt.label}</p>
+                      {opt.recommended && (
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/20 text-primary shrink-0 ml-2">Expert Recommended</span>
+                      )}
+                    </div>
+                    <p className="text-xs text-white/70 mb-3">{opt.description}</p>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <p className="text-[10px] font-semibold text-emerald-400/80 uppercase mb-1">Pros</p>
+                        <ul className="space-y-1">
+                          {opt.pros.map((p, i) => (
+                            <li key={i} className="text-[10px] text-white/60 flex items-start gap-1.5"><span className="text-emerald-400 mt-0.5">+</span> {p}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-semibold text-red-400/80 uppercase mb-1">Cons</p>
+                        <ul className="space-y-1">
+                          {opt.cons.map((c, i) => (
+                            <li key={i} className="text-[10px] text-white/60 flex items-start gap-1.5"><span className="text-red-400 mt-0.5">-</span> {c}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="p-4 rounded-lg bg-primary/5 border border-primary/20">
+              <p className="text-xs font-semibold text-primary mb-2">Expert Assessment</p>
+              <p className="text-xs text-white/70 leading-relaxed">{detail.expertNote}</p>
+            </div>
+
+            <div className="p-3 rounded-lg bg-background/40 border border-white/10 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center shrink-0">
+                <FileText className="w-5 h-5 text-red-400" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-semibold text-white truncate">{detail.reportAttachment.name}</p>
+                <p className="text-[10px] text-white/40">{detail.reportAttachment.type} · {detail.reportAttachment.size}</p>
+              </div>
+              <button className="px-3 py-1.5 text-[10px] font-semibold text-primary hover:text-primary/80 border border-primary/30 rounded-md hover:bg-primary/10 transition-colors" data-testid="button-download-report">Download</button>
+            </div>
+          </>
+        )}
+
+        <div className="pt-4 border-t border-white/10">
+          <p className="text-xs font-semibold text-white/60 uppercase mb-3">Your Decision</p>
+          <div className="grid grid-cols-3 gap-2">
+            <button onClick={() => onDecision("Accepted")} className={`px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${decision === "Accepted" ? 'bg-emerald-500 text-white shadow-lg' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20'}`} data-testid="button-accept-recommendation">Accept</button>
+            <button onClick={() => onDecision("Revised")} className={`px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${decision === "Revised" ? 'bg-amber-500 text-white shadow-lg' : 'bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20'}`} data-testid="button-revise-recommendation">Revise</button>
+            <button onClick={() => onDecision("Rejected")} className={`px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${decision === "Rejected" ? 'bg-red-500 text-white shadow-lg' : 'bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500/20'}`} data-testid="button-reject-recommendation">Reject</button>
+          </div>
+        </div>
+
+        <button onClick={onNextSteps} className="w-full mt-2 px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold rounded-lg transition-colors shadow-lg" data-testid="button-next-steps">Next Steps</button>
+      </div>
+    </div>
+  );
+}
+
 const sectionDescriptions: Record<string, string> = {
   overview: "Monitor your key performance indicators and business metrics",
   kpis: "Track KPI trends, roadmaps, and industry benchmarks",
@@ -113,6 +228,8 @@ export default function Dashboard() {
   const [newInit, setNewInit] = useState({ name: "", description: "", status: "Planned", size: "M", startQ: 0, duration: 1 });
   const [implementOpen, setImplementOpen] = useState(false);
   const [implementRec, setImplementRec] = useState<string | null>(null);
+  const [nextStepsPath, setNextStepsPath] = useState<"choose" | "os" | "consulting">("choose");
+  const [recDecision, setRecDecision] = useState<Record<string, "Accepted" | "Revised" | "Rejected">>({});
   const [productInquiryOpen, setProductInquiryOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
   const [selectedUseCases, setSelectedUseCases] = useState<string[]>([]);
@@ -973,77 +1090,20 @@ export default function Dashboard() {
                     />
                     <div>
                       {selectedRecommendation ? (
-                        <div>
-                          <button
-                            onClick={() => setSelectedRecommendation(null)}
-                            className="mb-4 text-primary hover:text-primary/80 font-semibold text-sm transition-colors"
-                            data-testid="button-back-recommendations"
-                          >
-                            ← Back to List
-                          </button>
-                        <div className="space-y-4">
-                          <div>
-                            <h4 className="text-lg font-semibold text-white mb-2">{selectedRecommendation.title}</h4>
-                            <div className="flex items-center gap-2 mb-4">
-                              <div className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                                selectedRecommendation.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-400' :
-                                selectedRecommendation.status === 'In review' ? 'bg-amber-500/20 text-amber-400' :
-                                'bg-red-500/20 text-red-400'
-                              }`}>
-                                {selectedRecommendation.status}
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="space-y-3 pt-4 border-t border-white/10">
-                            <div>
-                              <p className="text-xs font-semibold text-white/60 uppercase mb-2">Description</p>
-                              <p className="text-sm text-white/80">{selectedRecommendation.description}</p>
-                            </div>
-                            <div>
-                              <p className="text-xs font-semibold text-white/60 uppercase mb-2">Impact</p>
-                              <p className="text-sm text-emerald-400 font-semibold">{selectedRecommendation.impact}</p>
-                            </div>
-                            <div>
-                              <p className="text-xs font-semibold text-white/60 uppercase mb-2">Timeline</p>
-                              <p className="text-sm text-white/80">{selectedRecommendation.timeline}</p>
-                            </div>
-                            <div>
-                              <p className="text-xs font-semibold text-white/60 uppercase mb-2">Owner</p>
-                              <p className="text-sm text-white/80">{selectedRecommendation.owner}</p>
-                            </div>
-                          </div>
-
-                          <div className="pt-4 border-t border-white/10 space-y-2">
-                            <button
-                              onClick={() => {
-                                updateRecommendationMutation.mutate({
-                                  id: selectedRecommendation.id,
-                                  data: { status: "Accepted" },
-                                });
-                                setSelectedRecommendation({ ...selectedRecommendation, status: "Accepted" });
-                              }}
-                              className="w-full px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold rounded-lg transition-colors shadow-lg"
-                              data-testid="button-approve-recommendation"
-                            >
-                              Approve Recommendation
-                            </button>
-                            <button
-                              onClick={() => {
-                                updateRecommendationMutation.mutate({
-                                  id: selectedRecommendation.id,
-                                  data: { status: "Rejected" },
-                                });
-                                setSelectedRecommendation({ ...selectedRecommendation, status: "Rejected" });
-                              }}
-                              className="w-full px-4 py-2.5 bg-background/50 hover:bg-background/60 text-white font-semibold rounded-lg border border-white/10 transition-colors"
-                              data-testid="button-request-changes"
-                            >
-                              Request Changes
-                            </button>
-                          </div>
-                        </div>
-                      </div>
+                        <RecommendationDetailView
+                          rec={selectedRecommendation}
+                          detail={recommendationDetails[selectedRecommendation.title]}
+                          decision={recDecision[selectedRecommendation.title]}
+                          onBack={() => setSelectedRecommendation(null)}
+                          onDecision={(d: "Accepted" | "Revised" | "Rejected") => {
+                            setRecDecision({ ...recDecision, [selectedRecommendation.title]: d });
+                            const statusMap = { Accepted: "Accepted", Revised: "In review", Rejected: "Rejected" } as const;
+                            updateRecommendationMutation.mutate({ id: selectedRecommendation.id, data: { status: statusMap[d] } });
+                            setSelectedRecommendation({ ...selectedRecommendation, status: statusMap[d] });
+                            if (d === "Revised") toast({ title: "Revision requested", description: "Your CSM will be notified to discuss revisions to this recommendation." });
+                          }}
+                          onNextSteps={() => { setImplementRec(selectedRecommendation.title); setNextStepsPath("choose"); setImplementOpen(true); }}
+                        />
                     ) : (
                       <div className="space-y-3 max-h-[600px] overflow-y-auto">
                         {filteredRecommendations.map((rec) => (
@@ -1072,11 +1132,11 @@ export default function Dashboard() {
                               <p className="text-[10px] text-primary hover:text-primary/80 transition-colors">View Details →</p>
                             </button>
                             <button
-                              onClick={(e) => { e.stopPropagation(); setImplementRec(rec.title); setImplementOpen(true); }}
+                              onClick={(e) => { e.stopPropagation(); setImplementRec(rec.title); setNextStepsPath("choose"); setImplementOpen(true); }}
                               className="px-3 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shadow-lg"
-                              data-testid={`button-implement-${rec.id}`}
+                              data-testid={`button-next-steps-${rec.id}`}
                             >
-                              Implement
+                              Next Steps
                             </button>
                           </div>
                         ))}
@@ -2477,96 +2537,214 @@ export default function Dashboard() {
         </DialogContent>
       </Dialog>
 
-      {/* ========== IMPLEMENT DIALOG ========== */}
-      <Dialog open={implementOpen} onOpenChange={(open) => { setImplementOpen(open); if (!open) setSowConfirmStep(false); }}>
+      {/* ========== NEXT STEPS DIALOG ========== */}
+      <Dialog open={implementOpen} onOpenChange={(open) => { setImplementOpen(open); if (!open) { setSowConfirmStep(false); setNextStepsPath("choose"); } }}>
         <DialogContent className="bg-card border-white/10 text-white max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-white">Implementation Estimate</DialogTitle>
+            <DialogTitle className="text-white">
+              {nextStepsPath === "choose" ? "Next Steps" : nextStepsPath === "os" ? "Outcome Services Request" : "Consulting Engagement"}
+            </DialogTitle>
             <DialogDescription className="text-white/60">
-              {implementRec ? `Estimated scope for: ${implementRec}` : "Review the estimated effort to implement this recommendation."}
+              {implementRec || "Select how you'd like to proceed with this recommendation."}
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 mt-4">
-            {!sowConfirmStep ? (
-              <>
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="p-4 rounded-lg bg-background/50 border border-white/10 text-center">
-                    <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Complexity</p>
-                    <p className="text-lg font-bold text-amber-400">{implementationEstimate.complexity.label}</p>
-                    <p className="text-[10px] text-white/40 mt-1">{implementationEstimate.complexity.detail}</p>
-                  </div>
-                  <div className="p-4 rounded-lg bg-background/50 border border-white/10 text-center">
-                    <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Estimated Cost</p>
-                    <p className="text-lg font-bold text-emerald-400">{implementationEstimate.cost.label}</p>
-                    <p className="text-[10px] text-white/40 mt-1">{implementationEstimate.cost.detail}</p>
-                  </div>
-                  <div className="p-4 rounded-lg bg-background/50 border border-white/10 text-center">
-                    <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Timeline</p>
-                    <p className="text-lg font-bold text-blue-400">{implementationEstimate.timeline.label}</p>
-                    <p className="text-[10px] text-white/40 mt-1">{implementationEstimate.timeline.detail}</p>
-                  </div>
-                </div>
-
-                <div className="p-4 rounded-lg bg-background/50 border border-white/10">
-                  <p className="text-xs font-semibold text-white mb-2">Scope Breakdown</p>
-                  <div className="space-y-2">
-                    {implementationEstimate.phases.map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-3">
-                        <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0"></div>
-                        <div className="flex-1">
-                          <div className="flex justify-between items-center">
-                            <p className="text-xs font-medium text-white">{item.phase}</p>
-                            <span className="text-[10px] text-white/50">{item.duration}</span>
-                          </div>
-                          <p className="text-[10px] text-white/40">{item.detail}</p>
-                        </div>
+            {nextStepsPath === "choose" && (() => {
+              const detail = implementRec ? recommendationDetails[implementRec] : null;
+              const isSmall = detail?.size === "Small";
+              return (
+                <>
+                  <p className="text-xs text-white/60">Choose your implementation path:</p>
+                  <div className="grid grid-cols-2 gap-4">
+                    <button
+                      onClick={() => setNextStepsPath("os")}
+                      className={`p-5 rounded-xl border text-left transition-all hover:scale-[1.02] ${isSmall ? 'border-primary/40 bg-primary/10 hover:bg-primary/15' : 'border-white/10 bg-background/50 hover:bg-background/60'}`}
+                      data-testid="button-choose-os"
+                    >
+                      <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center mb-3">
+                        <Zap className="w-5 h-5 text-primary" />
                       </div>
-                    ))}
+                      <p className="text-sm font-semibold text-white mb-1">Outcome Services</p>
+                      <p className="text-[10px] text-white/50 leading-relaxed">Use your OS token balance for quick configuration and deployment</p>
+                      {isSmall && <p className="text-[10px] text-primary font-semibold mt-2">Recommended for this size</p>}
+                    </button>
+                    <button
+                      onClick={() => setNextStepsPath("consulting")}
+                      className={`p-5 rounded-xl border text-left transition-all hover:scale-[1.02] ${!isSmall ? 'border-primary/40 bg-primary/10 hover:bg-primary/15' : 'border-white/10 bg-background/50 hover:bg-background/60'}`}
+                      data-testid="button-choose-consulting"
+                    >
+                      <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center mb-3">
+                        <Users className="w-5 h-5 text-blue-400" />
+                      </div>
+                      <p className="text-sm font-semibold text-white mb-1">Consulting</p>
+                      <p className="text-[10px] text-white/50 leading-relaxed">Engage a consulting team for a managed Statement of Work delivery</p>
+                      {!isSmall && detail && <p className="text-[10px] text-primary font-semibold mt-2">Recommended for this size</p>}
+                    </button>
                   </div>
-                </div>
+                </>
+              );
+            })()}
 
-                <Button
-                  onClick={() => setSowConfirmStep(true)}
-                  className="w-full text-sm bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
-                  data-testid="button-request-sow"
-                >
-                  Request Consulting SoW
-                </Button>
-              </>
-            ) : (
-              <div className="space-y-4">
-                <div className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
-                  <p className="text-sm font-semibold text-white mb-2">Confirm SoW Request</p>
-                  <p className="text-xs text-white/70 leading-relaxed mb-3">
-                    You are about to request a Statement of Work for: <span className="text-blue-400 font-semibold">{implementRec}</span>
-                  </p>
-                  <div className="text-xs text-white/50 space-y-1">
-                    <p>Estimated cost: {implementationEstimate.cost.label}</p>
-                    <p>Timeline: {implementationEstimate.timeline.label}</p>
+            {nextStepsPath === "os" && (() => {
+              const detail = implementRec ? recommendationDetails[implementRec] : null;
+              const tokens = detail?.osTokenEstimate || 500;
+              return !sowConfirmStep ? (
+                <>
+                  <div className="p-5 rounded-xl bg-primary/5 border border-primary/20">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                        <Zap className="w-6 h-6 text-primary" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-white">Outcome Services Delivery</p>
+                        <p className="text-[10px] text-white/50">Token-based implementation via your OS balance</p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="p-3 rounded-lg bg-background/40 border border-white/10 text-center">
+                        <p className="text-[10px] text-white/50 uppercase mb-1">Estimated Tokens</p>
+                        <p className="text-2xl font-bold text-primary">{tokens.toLocaleString()}</p>
+                      </div>
+                      <div className="p-3 rounded-lg bg-background/40 border border-white/10 text-center">
+                        <p className="text-[10px] text-white/50 uppercase mb-1">Delivery Time</p>
+                        <p className="text-2xl font-bold text-blue-400">2–4 wks</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-lg bg-background/40 border border-white/10">
+                    <p className="text-xs font-semibold text-white mb-2">What's Included</p>
+                    <div className="space-y-2">
+                      {["Configuration & setup by IFS delivery team", "Testing & validation", "Knowledge transfer & documentation", "2-week post-delivery support"].map((item, idx) => (
+                        <div key={idx} className="flex items-center gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                          <p className="text-xs text-white/70">{item}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3">
+                    <Button onClick={() => setNextStepsPath("choose")} className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20">Back</Button>
+                    <Button
+                      onClick={() => setSowConfirmStep(true)}
+                      className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
+                      data-testid="button-confirm-os"
+                    >
+                      Confirm & Send Request
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <div className="space-y-4">
+                  <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                    <p className="text-sm font-semibold text-white mb-2">Confirm OS Request</p>
+                    <p className="text-xs text-white/70 leading-relaxed mb-3">
+                      You are requesting <span className="text-primary font-semibold">{tokens.toLocaleString()} tokens</span> for: <span className="text-blue-400 font-semibold">{implementRec}</span>
+                    </p>
+                    <p className="text-[10px] text-white/50">This will be deducted from your Outcome Services token balance upon completion.</p>
+                  </div>
+                  <div className="flex gap-3">
+                    <Button onClick={() => setSowConfirmStep(false)} className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20">Back</Button>
+                    <Button
+                      onClick={() => { setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose"); toast({ title: "OS request submitted", description: `Your Outcome Services request for ${tokens.toLocaleString()} tokens has been sent to your delivery team.` }); }}
+                      className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
+                      data-testid="button-submit-os"
+                    >
+                      Submit Request
+                    </Button>
                   </div>
                 </div>
-                <div className="flex gap-3">
-                  <Button
-                    onClick={() => setSowConfirmStep(false)}
-                    className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20"
-                  >
-                    Back
-                  </Button>
-                  <Button
-                    onClick={() => {
-                      setImplementOpen(false);
-                      setSowConfirmStep(false);
-                      toast({ title: "SoW request submitted", description: "Your request for a Consulting Statement of Work has been sent to your account team." });
-                    }}
-                    className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
-                    data-testid="button-confirm-sow"
-                  >
-                    Confirm Request
-                  </Button>
+              );
+            })()}
+
+            {nextStepsPath === "consulting" && (() => {
+              const detail = implementRec ? recommendationDetails[implementRec] : null;
+              const rawEstimate = detail?.consultingEstimate;
+              const costLabel = rawEstimate ? rawEstimate.cost : implementationEstimate.cost.label;
+              const timelineLabel = rawEstimate ? rawEstimate.timeline : implementationEstimate.timeline.label;
+              const phases = rawEstimate ? rawEstimate.phases : implementationEstimate.phases;
+              return !sowConfirmStep ? (
+                <>
+                  <div className="p-5 rounded-xl bg-blue-500/5 border border-blue-500/20">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
+                        <Users className="w-6 h-6 text-blue-400" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-white">Consulting Engagement</p>
+                        <p className="text-[10px] text-white/50">Managed delivery via Statement of Work</p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="p-3 rounded-lg bg-background/40 border border-white/10 text-center">
+                        <p className="text-[10px] text-white/50 uppercase mb-1">Estimated Cost</p>
+                        <p className="text-xl font-bold text-emerald-400">{costLabel}</p>
+                      </div>
+                      <div className="p-3 rounded-lg bg-background/40 border border-white/10 text-center">
+                        <p className="text-[10px] text-white/50 uppercase mb-1">Timeline</p>
+                        <p className="text-xl font-bold text-blue-400">{timelineLabel}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-lg bg-background/40 border border-white/10">
+                    <p className="text-xs font-semibold text-white mb-2">Delivery Phases</p>
+                    <div className="space-y-2">
+                      {phases.map((item, idx) => (
+                        <div key={idx} className="flex items-start gap-3">
+                          <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0" />
+                          <div className="flex-1">
+                            <div className="flex justify-between items-center">
+                              <p className="text-xs font-medium text-white">{item.phase}</p>
+                              <span className="text-[10px] text-white/50">{item.duration}</span>
+                            </div>
+                            <p className="text-[10px] text-white/40">{item.detail}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3">
+                    <Button onClick={() => setNextStepsPath("choose")} className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20">Back</Button>
+                    <Button
+                      onClick={() => setSowConfirmStep(true)}
+                      className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
+                      data-testid="button-request-sow"
+                    >
+                      Request Consulting SoW
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <div className="space-y-4">
+                  <div className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
+                    <p className="text-sm font-semibold text-white mb-2">Confirm SoW Request</p>
+                    <p className="text-xs text-white/70 leading-relaxed mb-3">
+                      You are about to request a Statement of Work for: <span className="text-blue-400 font-semibold">{implementRec}</span>
+                    </p>
+                    <div className="text-xs text-white/50 space-y-1">
+                      <p>Estimated cost: {costLabel}</p>
+                      <p>Timeline: {timelineLabel}</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-3">
+                    <Button onClick={() => setSowConfirmStep(false)} className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20">Back</Button>
+                    <Button
+                      onClick={() => { setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose"); toast({ title: "SoW request submitted", description: "Your request for a Consulting Statement of Work has been sent to your account team." }); }}
+                      className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
+                      data-testid="button-confirm-sow"
+                    >
+                      Confirm Request
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            )}
+              );
+            })()}
           </div>
         </DialogContent>
       </Dialog>

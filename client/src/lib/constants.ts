@@ -265,3 +265,91 @@ export const implementationEstimate = {
     { phase: "Go-Live & Handover", duration: "1–2 weeks", detail: "Deployment, training, documentation, hypercare support" },
   ],
 };
+
+export type RecommendationOption = {
+  label: string;
+  description: string;
+  pros: string[];
+  cons: string[];
+  recommended: boolean;
+};
+
+export type RecommendationDetail = {
+  size: "Small" | "Medium" | "Large";
+  options: RecommendationOption[];
+  expertNote: string;
+  reportAttachment: { name: string; size: string; type: string };
+  osTokenEstimate?: number;
+  consultingEstimate?: { timeline: string; cost: string; phases: { phase: string; duration: string; detail: string }[] };
+};
+
+export const recommendationDetails: Record<string, RecommendationDetail> = {
+  "Process Automation Initiative": {
+    size: "Medium",
+    options: [
+      { label: "Option A: Full Automation", description: "End-to-end automation of warehouse operations using IFS workflow engine with IoT sensor integration", pros: ["Maximum efficiency gain (~25%)", "Eliminates manual errors", "Real-time inventory tracking"], cons: ["Higher implementation effort", "Requires IoT hardware investment"], recommended: true },
+      { label: "Option B: Phased Automation", description: "Automate high-volume processes first, manual oversight for exceptions", pros: ["Lower upfront cost", "Gradual change management"], cons: ["Partial efficiency gain (~15%)", "Longer time to full ROI"], recommended: false },
+      { label: "Option C: RPA Overlay", description: "Use robotic process automation on top of existing workflows", pros: ["Fastest to deploy", "No core system changes"], cons: ["Brittle long-term", "Limited to UI-level automation"], recommended: false },
+    ],
+    expertNote: "Full Automation (Option A) is recommended given your current IFS Cloud ERP maturity and the volume of warehouse transactions. The ROI payback period is estimated at 8 months.",
+    reportAttachment: { name: "Process_Automation_Assessment_v2.1.pdf", size: "2.4 MB", type: "PDF" },
+    consultingEstimate: { timeline: "8–12 weeks", cost: "£45–65K", phases: [
+      { phase: "Discovery & Planning", duration: "2 weeks", detail: "Requirements gathering, stakeholder alignment, solution design" },
+      { phase: "Configuration & Build", duration: "3–5 weeks", detail: "Workflow engine configuration, IoT integration setup" },
+      { phase: "Testing & Validation", duration: "2–3 weeks", detail: "UAT, performance testing, data validation" },
+      { phase: "Go-Live & Handover", duration: "1–2 weeks", detail: "Deployment, training, hypercare support" },
+    ]},
+  },
+  "Cloud Infrastructure Migration": {
+    size: "Large",
+    options: [
+      { label: "Option A: Lift & Shift + Optimise", description: "Migrate existing infrastructure to cloud with post-migration optimisation phase", pros: ["Fastest migration path", "Lower risk", "Can optimise in parallel"], cons: ["Initial cloud costs may be higher", "Technical debt carried forward"], recommended: false },
+      { label: "Option B: Cloud-Native Refactor", description: "Re-architect core services for cloud-native patterns including containerisation and serverless", pros: ["30%+ cost reduction long-term", "Better scalability", "Modern architecture"], cons: ["Longer timeline", "Requires specialist skills"], recommended: true },
+      { label: "Option C: Hybrid Model", description: "Keep sensitive workloads on-premise, migrate commodity services to cloud", pros: ["Data sovereignty compliance", "Gradual transition"], cons: ["Complexity of hybrid management", "Limited cost savings (~15%)"], recommended: false },
+    ],
+    expertNote: "Cloud-Native Refactor (Option B) aligns with your 3-year technology strategy and delivers the strongest cost reduction. Your current IFS Cloud ERP deployment already supports containerised workloads.",
+    reportAttachment: { name: "Cloud_Migration_Strategy_Report.pdf", size: "4.1 MB", type: "PDF" },
+    consultingEstimate: { timeline: "16–24 weeks", cost: "£120–180K", phases: [
+      { phase: "Architecture Assessment", duration: "3 weeks", detail: "Current state analysis, target architecture design, migration roadmap" },
+      { phase: "Foundation & Platform", duration: "4–6 weeks", detail: "Cloud platform setup, networking, security, CI/CD pipelines" },
+      { phase: "Application Migration", duration: "6–10 weeks", detail: "Service refactoring, data migration, integration reconfiguration" },
+      { phase: "Validation & Cutover", duration: "3–5 weeks", detail: "Performance testing, failover testing, phased cutover, hypercare" },
+    ]},
+  },
+  "Real-time Analytics Platform": {
+    size: "Small",
+    options: [
+      { label: "Option A: IFS Built-in Analytics", description: "Leverage IFS native reporting and dashboard capabilities with custom KPI configurations", pros: ["No additional licensing", "Seamless data access", "Fast to deploy"], cons: ["Limited advanced visualisation", "Dependent on IFS release cycle"], recommended: true },
+      { label: "Option B: Third-Party BI Integration", description: "Integrate Power BI or Tableau with IFS data warehouse for advanced analytics", pros: ["Rich visualisation", "Cross-system reporting"], cons: ["Additional licensing cost", "Data latency from ETL"], recommended: false },
+    ],
+    expertNote: "IFS Built-in Analytics (Option A) is recommended as a quick win. Your current licence includes the analytics module — this can be configured and deployed within your existing Outcome Services token balance.",
+    reportAttachment: { name: "Analytics_Platform_Options_Brief.pdf", size: "1.2 MB", type: "PDF" },
+    osTokenEstimate: 850,
+  },
+  "Supply Chain Optimization": {
+    size: "Medium",
+    options: [
+      { label: "Option A: IFS Supply Chain Planning", description: "Deploy IFS Planning & Scheduling module with demand forecasting and supplier collaboration portal", pros: ["Integrated with existing ERP", "AI-driven demand sensing", "Supplier self-service"], cons: ["Requires data cleansing", "Change management for suppliers"], recommended: true },
+      { label: "Option B: Best-of-Breed SCM", description: "Implement a specialist supply chain platform integrated via APIs", pros: ["Deep SCM capabilities", "Industry benchmarks"], cons: ["Integration complexity", "Additional vendor management", "Higher total cost"], recommended: false },
+      { label: "Option C: Incremental Improvements", description: "Optimise current procurement workflows and add basic supplier scorecards", pros: ["Low cost", "Quick wins", "Minimal disruption"], cons: ["Limited impact (~5%)", "Doesn't address root causes"], recommended: false },
+    ],
+    expertNote: "IFS Supply Chain Planning (Option A) leverages your existing investment and delivers 15% cost reduction through better demand forecasting. The supplier portal alone could save 200+ hours per quarter.",
+    reportAttachment: { name: "Supply_Chain_Optimisation_Report.pdf", size: "3.0 MB", type: "PDF" },
+    consultingEstimate: { timeline: "10–14 weeks", cost: "£55–80K", phases: [
+      { phase: "Data Assessment & Cleansing", duration: "2–3 weeks", detail: "Supplier data audit, master data cleanup, demand history analysis" },
+      { phase: "Module Configuration", duration: "4–5 weeks", detail: "Planning module setup, forecasting models, supplier portal configuration" },
+      { phase: "Integration & Testing", duration: "2–3 weeks", detail: "Supplier onboarding, UAT, forecast accuracy validation" },
+      { phase: "Go-Live & Optimisation", duration: "2–3 weeks", detail: "Phased rollout, user training, performance tuning" },
+    ]},
+  },
+  "Customer Portal Redesign": {
+    size: "Small",
+    options: [
+      { label: "Option A: IFS Customer Lifecycle Management", description: "Use the IFS CLM portal framework with custom branding and self-service workflows", pros: ["Integrated with IFS data", "No separate hosting", "Quick to configure"], cons: ["Template-based design constraints"], recommended: true },
+      { label: "Option B: Custom React Portal", description: "Build a fully custom portal using React with IFS API backend", pros: ["Complete design freedom", "Modern UX patterns"], cons: ["Higher development cost", "Ongoing maintenance burden"], recommended: false },
+    ],
+    expertNote: "IFS CLM Portal (Option A) is recommended — it can be configured using Outcome Services tokens and provides 80% of the UX improvements at a fraction of the custom build cost.",
+    reportAttachment: { name: "Customer_Portal_UX_Assessment.pdf", size: "1.8 MB", type: "PDF" },
+    osTokenEstimate: 1200,
+  },
+};
