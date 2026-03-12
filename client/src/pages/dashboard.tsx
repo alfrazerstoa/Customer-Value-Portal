@@ -186,16 +186,26 @@ function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, o
           </>
         )}
 
-        <div className="pt-4 border-t border-white/10">
-          <p className="text-xs font-semibold text-white/60 uppercase mb-3">Your Decision</p>
-          <div className="grid grid-cols-3 gap-2">
-            <button onClick={() => onDecision("Accepted")} className={`px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${decision === "Accepted" ? 'bg-emerald-500 text-white shadow-lg' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20'}`} data-testid="button-accept-recommendation">Accept</button>
-            <button onClick={() => onDecision("Revised")} className={`px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${decision === "Revised" ? 'bg-amber-500 text-white shadow-lg' : 'bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20'}`} data-testid="button-revise-recommendation">Revise</button>
-            <button onClick={() => onDecision("Rejected")} className={`px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${decision === "Rejected" ? 'bg-red-500 text-white shadow-lg' : 'bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500/20'}`} data-testid="button-reject-recommendation">Reject</button>
+        {rec.stage === "Completed" || rec.stage === "Complete" ? (
+          <>
+            <div className="pt-4 border-t border-white/10">
+              <p className="text-xs font-semibold text-white/60 uppercase mb-3">Your Decision</p>
+              <div className="grid grid-cols-3 gap-2">
+                <button onClick={() => onDecision("Accepted")} className={`px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${decision === "Accepted" ? 'bg-emerald-500 text-white shadow-lg' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20'}`} data-testid="button-accept-recommendation">Accept</button>
+                <button onClick={() => onDecision("Revised")} className={`px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${decision === "Revised" ? 'bg-amber-500 text-white shadow-lg' : 'bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20'}`} data-testid="button-revise-recommendation">Revise</button>
+                <button onClick={() => onDecision("Rejected")} className={`px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${decision === "Rejected" ? 'bg-red-500 text-white shadow-lg' : 'bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500/20'}`} data-testid="button-reject-recommendation">Reject</button>
+              </div>
+            </div>
+            <button onClick={onNextSteps} className="w-full mt-2 px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold rounded-lg transition-colors shadow-lg" data-testid="button-next-steps">Next Steps</button>
+          </>
+        ) : (
+          <div className="pt-4 border-t border-white/10">
+            <div className="p-3 rounded-lg bg-background/40 border border-white/10 text-center">
+              <p className="text-xs text-white/50">Accept, Revise, Reject and Next Steps will be available once this recommendation is <span className="text-primary font-semibold">Complete</span>.</p>
+              <p className="text-[10px] text-white/30 mt-1">Current stage: {rec.stage}</p>
+            </div>
           </div>
-        </div>
-
-        <button onClick={onNextSteps} className="w-full mt-2 px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold rounded-lg transition-colors shadow-lg" data-testid="button-next-steps">Next Steps</button>
+        )}
       </div>
     </div>
   );
@@ -337,9 +347,9 @@ export default function Dashboard() {
     }
   }, [needsSeed]);
 
-  const filteredRecommendations = recommendations.filter((rec) =>
-    rec.title.toLowerCase().includes(recommendationSearch.toLowerCase())
-  );
+  const filteredRecommendations = [...recommendations]
+    .reverse()
+    .filter((rec) => rec.title.toLowerCase().includes(recommendationSearch.toLowerCase()));
 
   const getStatusColor = (status: string) => {
     switch(status) {
@@ -1157,13 +1167,15 @@ export default function Dashboard() {
                             </div>
                             <p className="text-[10px] text-primary hover:text-primary/80 transition-colors">View Details →</p>
                           </button>
-                          <button
-                            onClick={(e) => { e.stopPropagation(); setImplementRec(rec.title); setNextStepsPath("choose"); setImplementOpen(true); }}
-                            className="px-3 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shadow-lg"
-                            data-testid={`button-next-steps-${rec.id}`}
-                          >
-                            Next Steps
-                          </button>
+                          {(rec.stage === "Completed" || rec.stage === "Complete") && (
+                            <button
+                              onClick={(e) => { e.stopPropagation(); setImplementRec(rec.title); setNextStepsPath("choose"); setImplementOpen(true); }}
+                              className="px-3 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shadow-lg"
+                              data-testid={`button-next-steps-${rec.id}`}
+                            >
+                              Next Steps
+                            </button>
+                          )}
                         </div>
                       ))}
                     </div>
