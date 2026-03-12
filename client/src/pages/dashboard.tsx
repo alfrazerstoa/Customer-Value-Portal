@@ -115,7 +115,7 @@ function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, o
             <p className="text-xs font-semibold text-white/60 uppercase mb-2">Description</p>
             <p className="text-sm text-white/80">{rec.description}</p>
           </div>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
               <p className="text-xs font-semibold text-white/60 uppercase mb-1">Impact</p>
               <p className="text-sm text-emerald-400 font-semibold">{rec.impact}</p>
@@ -123,6 +123,10 @@ function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, o
             <div>
               <p className="text-xs font-semibold text-white/60 uppercase mb-1">Timeline</p>
               <p className="text-sm text-white/80">{rec.timeline}</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-white/60 uppercase mb-1">Target Date</p>
+              <p className="text-sm text-white/80">{rec.targetDate || "—"}</p>
             </div>
             <div>
               <p className="text-xs font-semibold text-white/60 uppercase mb-1">Owner</p>
@@ -1155,7 +1159,10 @@ export default function Dashboard() {
                             <div className="flex items-start justify-between mb-2">
                               <div className="flex-1">
                                 <p className="text-sm font-semibold text-white">{rec.title}</p>
-                                <p className="text-xs text-white/60 mt-1">{rec.stage}</p>
+                                <div className="flex items-center gap-3 mt-1">
+                                  <p className="text-xs text-white/60">{rec.stage}</p>
+                                  {rec.targetDate && <p className="text-xs text-white/40">Target: <span className="text-white/60">{rec.targetDate}</span></p>}
+                                </div>
                               </div>
                               <div className={`px-2 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap ml-2 ${
                                 rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-400' :

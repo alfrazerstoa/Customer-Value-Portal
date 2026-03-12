@@ -352,6 +352,76 @@ export const recommendationDetails: Record<string, RecommendationDetail> = {
     reportAttachment: { name: "Customer_Portal_UX_Assessment.pdf", size: "1.8 MB", type: "PDF" },
     osTokenEstimate: 1200,
   },
+  "Predictive Maintenance Engine": {
+    size: "Large",
+    options: [
+      { label: "Option A: IFS IoT & Predictive Analytics", description: "Deploy IFS IoT Business Connector with built-in ML models for vibration, temperature, and cycle-based failure prediction", pros: ["Native IFS integration", "Pre-built ML models", "Real-time alerting"], cons: ["Requires IoT sensor deployment", "Higher upfront hardware cost"], recommended: true },
+      { label: "Option B: Third-Party APM Platform", description: "Integrate a specialist asset performance management platform via APIs", pros: ["Deep analytics capabilities", "Industry benchmarks"], cons: ["Integration complexity", "Ongoing licence cost", "Data duplication"], recommended: false },
+    ],
+    expertNote: "IFS IoT & Predictive Analytics (Option A) is recommended given your existing IFS Cloud deployment. The pre-built models cover 85% of common failure modes and can be extended with custom models as your data matures.",
+    reportAttachment: { name: "Predictive_Maintenance_Feasibility.pdf", size: "3.6 MB", type: "PDF" },
+    consultingEstimate: { timeline: "12–18 weeks", cost: "£90–130K", phases: [
+      { phase: "IoT Assessment & Sensor Planning", duration: "3 weeks", detail: "Asset criticality analysis, sensor specification, connectivity design" },
+      { phase: "Platform Configuration", duration: "4–6 weeks", detail: "IoT connector setup, ML model training, alert threshold configuration" },
+      { phase: "Pilot & Validation", duration: "3–5 weeks", detail: "Pilot on critical assets, accuracy validation, feedback loop" },
+      { phase: "Rollout & Handover", duration: "2–4 weeks", detail: "Full deployment, operator training, runbook creation" },
+    ]},
+  },
+  "Workforce Planning Module": {
+    size: "Medium",
+    options: [
+      { label: "Option A: IFS Planning & Scheduling", description: "Leverage IFS workforce planning with skills matching, shift optimisation, and capacity forecasting", pros: ["Integrated with HR and project data", "AI-driven skills matching", "Compliance-aware scheduling"], cons: ["Requires clean skills taxonomy", "Change management for managers"], recommended: true },
+      { label: "Option B: Standalone WFM Tool", description: "Deploy a specialist workforce management platform integrated via APIs", pros: ["Rich scheduling UI", "Mobile-first design"], cons: ["Integration overhead", "Duplicate employee data"], recommended: false },
+    ],
+    expertNote: "IFS Planning & Scheduling (Option A) is recommended — your existing skills data in IFS provides a strong foundation. Expected payback within 6 months through reduced agency spend and overtime.",
+    reportAttachment: { name: "Workforce_Planning_Business_Case.pdf", size: "2.2 MB", type: "PDF" },
+    consultingEstimate: { timeline: "8–12 weeks", cost: "£40–60K", phases: [
+      { phase: "Skills Taxonomy & Data Prep", duration: "2 weeks", detail: "Skills audit, data cleansing, competency framework alignment" },
+      { phase: "Module Configuration", duration: "3–4 weeks", detail: "Shift patterns, capacity rules, forecasting model setup" },
+      { phase: "Testing & Pilot", duration: "2–3 weeks", detail: "UAT with pilot teams, forecast accuracy validation" },
+      { phase: "Go-Live & Training", duration: "1–3 weeks", detail: "Rollout, manager training, adoption monitoring" },
+    ]},
+  },
+  "Sustainability Reporting Dashboard": {
+    size: "Small",
+    options: [
+      { label: "Option A: IFS Sustainability Hub", description: "Configure IFS built-in sustainability tracking with carbon calculation, waste metrics, and CSRD-aligned reporting templates", pros: ["No additional licensing", "Pre-built CSRD templates", "Integrated with operations data"], cons: ["Limited third-party data ingestion"], recommended: true },
+      { label: "Option B: Dedicated ESG Platform", description: "Implement a specialist ESG reporting platform with broader scope and audit trails", pros: ["Comprehensive ESG coverage", "Audit-grade trails", "Investor reporting"], cons: ["Significant implementation cost", "Data integration effort"], recommended: false },
+    ],
+    expertNote: "IFS Sustainability Hub (Option A) is recommended as a fast path to CSRD compliance. Your operational data already covers 70% of required metrics — the gap is primarily Scope 3 supplier data.",
+    reportAttachment: { name: "Sustainability_Reporting_Assessment.pdf", size: "1.5 MB", type: "PDF" },
+    osTokenEstimate: 950,
+  },
+  "Mobile Field Service App": {
+    size: "Medium",
+    options: [
+      { label: "Option A: IFS Mobile Workorder", description: "Deploy the IFS native mobile app with offline sync, barcode scanning, and IoT device pairing for field technicians", pros: ["Native IFS integration", "Offline-first architecture", "Built-in parts lookup"], cons: ["Limited UI customisation", "Requires MDM deployment"], recommended: true },
+      { label: "Option B: Custom Mobile App", description: "Build a bespoke React Native field service app with IFS API backend", pros: ["Full UI control", "Custom workflows", "Brand alignment"], cons: ["6-month+ build time", "Ongoing maintenance", "Higher total cost"], recommended: false },
+    ],
+    expertNote: "IFS Mobile Workorder (Option A) is recommended — it ships with your current licence and supports offline sync out of the box. Field trials show 40% faster job completion vs paper-based processes.",
+    reportAttachment: { name: "Mobile_Field_Service_Evaluation.pdf", size: "2.8 MB", type: "PDF" },
+    consultingEstimate: { timeline: "6–10 weeks", cost: "£35–50K", phases: [
+      { phase: "Requirements & MDM Setup", duration: "2 weeks", detail: "Device strategy, MDM configuration, security policies" },
+      { phase: "App Configuration", duration: "2–4 weeks", detail: "Workorder flows, offline rules, parts catalogue, IoT pairing" },
+      { phase: "Field Pilot", duration: "1–2 weeks", detail: "Pilot with selected technicians, feedback collection" },
+      { phase: "Rollout", duration: "1–2 weeks", detail: "Full deployment, training, support handover" },
+    ]},
+  },
+  "Invoice Automation & Matching": {
+    size: "Medium",
+    options: [
+      { label: "Option A: IFS Invoice Automation", description: "Enable IFS three-way matching with AI-driven OCR, exception routing, and automated approval workflows", pros: ["Native ERP integration", "Pre-built matching rules", "Audit trail"], cons: ["Requires supplier onboarding", "OCR accuracy depends on invoice quality"], recommended: true },
+      { label: "Option B: Standalone AP Automation", description: "Deploy a dedicated accounts payable automation platform integrated via APIs", pros: ["Best-in-class OCR", "Supplier portal"], cons: ["Integration complexity", "Duplicate master data", "Additional licensing"], recommended: false },
+    ],
+    expertNote: "IFS Invoice Automation (Option A) is recommended — the built-in matching engine handles 90%+ of standard invoices. AI-driven OCR accuracy improves with volume, reaching 95%+ within 3 months.",
+    reportAttachment: { name: "Invoice_Automation_Business_Case.pdf", size: "2.0 MB", type: "PDF" },
+    consultingEstimate: { timeline: "8–12 weeks", cost: "£40–55K", phases: [
+      { phase: "Process Mapping & Data Prep", duration: "2 weeks", detail: "Current state AP analysis, matching rules definition, supplier data audit" },
+      { phase: "Configuration & OCR Training", duration: "3–5 weeks", detail: "Matching engine setup, OCR model training, approval workflow design" },
+      { phase: "Testing & Validation", duration: "2–3 weeks", detail: "Invoice sample testing, exception handling validation, UAT" },
+      { phase: "Go-Live & Supplier Onboarding", duration: "1–2 weeks", detail: "Phased rollout, supplier communication, hypercare" },
+    ]},
+  },
 };
 
 export type ImplementationItem = {
