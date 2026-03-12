@@ -243,6 +243,7 @@ export default function Dashboard() {
   const [inquiryMessage, setInquiryMessage] = useState("");
 
   const [currentMode, setCurrentMode] = useState("Implementation");
+  const [osEnabled, setOsEnabled] = useState(true);
   const [activeStage, setActiveStage] = useState("Confirm Prototype");
   const [selectedActivity, setSelectedActivity] = useState<string | null>(null);
   const [intelligenceQuery, setIntelligenceQuery] = useState("");
@@ -1240,21 +1241,34 @@ export default function Dashboard() {
                 <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
               </div>
               <CardContent className="p-6">
-                <div className="flex gap-3 mb-6">
-                  {["Implementation", "Upgrade", "Optimisation"].map((mode) => (
-                    <button
-                      key={mode}
-                      onClick={() => setCurrentMode(mode)}
-                      className={`flex-1 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all ${
-                        currentMode === mode
-                          ? 'bg-primary text-white shadow-lg'
-                          : 'bg-background/50 text-white/70 border border-white/10 hover:border-white/20'
-                      }`}
-                      data-testid={`button-mode-${mode.toLowerCase()}`}
-                    >
-                      {mode}
-                    </button>
-                  ))}
+                <div className="space-y-3 mb-6">
+                  <div className="flex gap-3">
+                    {["Implementation", "Upgrade", "Optimisation", "Evergreen"].map((mode) => (
+                      <button
+                        key={mode}
+                        onClick={() => setCurrentMode(mode)}
+                        className={`flex-1 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all ${
+                          currentMode === mode
+                            ? 'bg-primary text-white shadow-lg'
+                            : 'bg-background/50 text-white/70 border border-white/10 hover:border-white/20'
+                        }`}
+                        data-testid={`button-mode-${mode.toLowerCase()}`}
+                      >
+                        {mode}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    onClick={() => setOsEnabled(!osEnabled)}
+                    className={`w-full px-4 py-2.5 rounded-lg font-semibold text-sm transition-all ${
+                      osEnabled
+                        ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20'
+                        : 'bg-background/50 text-white/70 border border-white/10 hover:border-white/20'
+                    }`}
+                    data-testid="button-mode-operational-success"
+                  >
+                    Operational Success
+                  </button>
                 </div>
 
                 <div className="space-y-4">
