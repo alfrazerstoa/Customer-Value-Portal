@@ -353,3 +353,43 @@ export const recommendationDetails: Record<string, RecommendationDetail> = {
     osTokenEstimate: 1200,
   },
 };
+
+export type ImplementationItem = {
+  recTitle: string;
+  route: "Operational Success" | "Consulting";
+  businessOwner: string;
+  ifsOwner: string;
+  stage: "Discovery" | "Planning" | "Configuration" | "Testing" | "Go-Live" | "Complete";
+  estimatedCompletion: string;
+};
+
+export const seededImplementations: ImplementationItem[] = [
+  {
+    recTitle: "Cloud Infrastructure Migration",
+    route: "Consulting",
+    businessOwner: "David Lee",
+    ifsOwner: "James Carter",
+    stage: "Configuration",
+    estimatedCompletion: "Sep 2026",
+  },
+  {
+    recTitle: "Supply Chain Optimization",
+    route: "Consulting",
+    businessOwner: "Michael Brown",
+    ifsOwner: "Sarah Mitchell",
+    stage: "Discovery",
+    estimatedCompletion: "Nov 2026",
+  },
+  {
+    recTitle: "Process Automation Initiative",
+    route: "Operational Success",
+    businessOwner: "Jane Smith",
+    ifsOwner: "Sarah Mitchell",
+    stage: "Planning",
+    estimatedCompletion: "Aug 2026",
+  },
+];
+
+export const implementationStageOrder: ImplementationItem["stage"][] = [
+  "Discovery", "Planning", "Configuration", "Testing", "Go-Live", "Complete",
+];

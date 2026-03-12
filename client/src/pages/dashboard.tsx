@@ -44,11 +44,13 @@ import {
   Layers,
   ClipboardCheck,
   UserCircle,
-  Lock
+  Lock,
+  Settings
 } from "lucide-react";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/queryClient";
 import type { KpiMetric, Recommendation, Initiative, Product, QuarterlyMetric } from "@shared/schema";
-import { productUseCases, kpiHistoricalData, featureAnalysisData, implementationStages, ongoingActivities, implementationEstimate, solutionInstances, instanceFeatureData, instanceHeatmapData, instanceProgressData, recommendationDetails } from "@/lib/constants";
+import { productUseCases, kpiHistoricalData, featureAnalysisData, implementationStages, ongoingActivities, implementationEstimate, solutionInstances, instanceFeatureData, instanceHeatmapData, instanceProgressData, recommendationDetails, seededImplementations, implementationStageOrder } from "@/lib/constants";
+import type { ImplementationItem } from "@/lib/constants";
 import { getChallengeAnalysis } from "@/lib/challengeAnalysis";
 
 const sections = [
@@ -231,6 +233,7 @@ export default function Dashboard() {
   const [implementRec, setImplementRec] = useState<string | null>(null);
   const [nextStepsPath, setNextStepsPath] = useState<"choose" | "os" | "consulting">("choose");
   const [recDecision, setRecDecision] = useState<Record<string, "Accepted" | "Revised" | "Rejected">>({});
+  const [implementationItems, setImplementationItems] = useState<ImplementationItem[]>(seededImplementations);
   const [supportDialogOpen, setSupportDialogOpen] = useState(false);
   const [supportDialogType, setSupportDialogType] = useState<"implementation" | "expert" | "discovery">("implementation");
   const [productInquiryOpen, setProductInquiryOpen] = useState(false);
@@ -1097,191 +1100,249 @@ export default function Dashboard() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div>
-                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg h-full">
-                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                    <h3 className="text-sm font-semibold text-white tracking-wide">Recommendations Tracker</h3>
-                  </div>
-                  <CardContent className="p-4 space-y-4">
-                    <input
-                      type="text"
-                      placeholder="Search recommendations..."
-                      value={recommendationSearch}
-                      onChange={(e) => setRecommendationSearch(e.target.value)}
-                      className="w-full px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
-                      data-testid="input-recommendation-search"
-                    />
-                    <div>
-                      {selectedRecommendation ? (
-                        <RecommendationDetailView
-                          rec={selectedRecommendation}
-                          detail={recommendationDetails[selectedRecommendation.title]}
-                          decision={recDecision[selectedRecommendation.title]}
-                          onBack={() => setSelectedRecommendation(null)}
-                          onDecision={(d: "Accepted" | "Revised" | "Rejected") => {
-                            setRecDecision({ ...recDecision, [selectedRecommendation.title]: d });
-                            const statusMap = { Accepted: "Accepted", Revised: "In review", Rejected: "Rejected" } as const;
-                            updateRecommendationMutation.mutate({ id: selectedRecommendation.id, data: { status: statusMap[d] } });
-                            setSelectedRecommendation({ ...selectedRecommendation, status: statusMap[d] });
-                            if (d === "Revised") toast({ title: "Revision requested", description: "Your CSM will be notified to discuss revisions to this recommendation." });
-                          }}
-                          onNextSteps={() => { setImplementRec(selectedRecommendation.title); setNextStepsPath("choose"); setImplementOpen(true); }}
-                        />
-                    ) : (
-                      <div className="space-y-3 max-h-[600px] overflow-y-auto">
-                        {filteredRecommendations.map((rec) => (
-                          <div
-                            key={rec.id}
-                            className="p-3 rounded-lg bg-background/50 border border-white/10 hover:border-primary/50 transition-all flex items-center justify-between gap-3"
-                            data-testid={`card-recommendation-tracker-${rec.id}`}
+              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg h-full">
+                <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Recommendations Tracker</h3>
+                </div>
+                <CardContent className="p-4 space-y-4">
+                  <input
+                    type="text"
+                    placeholder="Search recommendations..."
+                    value={recommendationSearch}
+                    onChange={(e) => setRecommendationSearch(e.target.value)}
+                    className="w-full px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
+                    data-testid="input-recommendation-search"
+                  />
+                  <div>
+                    {selectedRecommendation ? (
+                      <RecommendationDetailView
+                        rec={selectedRecommendation}
+                        detail={recommendationDetails[selectedRecommendation.title]}
+                        decision={recDecision[selectedRecommendation.title]}
+                        onBack={() => setSelectedRecommendation(null)}
+                        onDecision={(d: "Accepted" | "Revised" | "Rejected") => {
+                          setRecDecision({ ...recDecision, [selectedRecommendation.title]: d });
+                          const statusMap = { Accepted: "Accepted", Revised: "In review", Rejected: "Rejected" } as const;
+                          updateRecommendationMutation.mutate({ id: selectedRecommendation.id, data: { status: statusMap[d] } });
+                          setSelectedRecommendation({ ...selectedRecommendation, status: statusMap[d] });
+                          if (d === "Revised") toast({ title: "Revision requested", description: "Your CSM will be notified to discuss revisions to this recommendation." });
+                        }}
+                        onNextSteps={() => { setImplementRec(selectedRecommendation.title); setNextStepsPath("choose"); setImplementOpen(true); }}
+                      />
+                  ) : (
+                    <div className="space-y-3 max-h-[600px] overflow-y-auto">
+                      {filteredRecommendations.map((rec) => (
+                        <div
+                          key={rec.id}
+                          className="p-3 rounded-lg bg-background/50 border border-white/10 hover:border-primary/50 transition-all flex items-center justify-between gap-3"
+                          data-testid={`card-recommendation-tracker-${rec.id}`}
+                        >
+                          <button
+                            onClick={() => setSelectedRecommendation(rec)}
+                            className="flex-1 text-left"
                           >
-                            <button
-                              onClick={() => setSelectedRecommendation(rec)}
-                              className="flex-1 text-left"
-                            >
-                              <div className="flex items-start justify-between mb-2">
-                                <div className="flex-1">
-                                  <p className="text-sm font-semibold text-white">{rec.title}</p>
-                                  <p className="text-xs text-white/60 mt-1">{rec.stage}</p>
-                                </div>
-                                <div className={`px-2 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap ml-2 ${
-                                  rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-400' :
-                                  rec.status === 'In review' ? 'bg-amber-500/20 text-amber-400' :
-                                  'bg-red-500/20 text-red-400'
-                                }`}>
-                                  {rec.status}
-                                </div>
+                            <div className="flex items-start justify-between mb-2">
+                              <div className="flex-1">
+                                <p className="text-sm font-semibold text-white">{rec.title}</p>
+                                <p className="text-xs text-white/60 mt-1">{rec.stage}</p>
                               </div>
-                              <p className="text-[10px] text-primary hover:text-primary/80 transition-colors">View Details →</p>
-                            </button>
-                            <button
-                              onClick={(e) => { e.stopPropagation(); setImplementRec(rec.title); setNextStepsPath("choose"); setImplementOpen(true); }}
-                              className="px-3 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shadow-lg"
-                              data-testid={`button-next-steps-${rec.id}`}
-                            >
-                              Next Steps
-                            </button>
+                              <div className={`px-2 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap ml-2 ${
+                                rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-400' :
+                                rec.status === 'In review' ? 'bg-amber-500/20 text-amber-400' :
+                                'bg-red-500/20 text-red-400'
+                              }`}>
+                                {rec.status}
+                              </div>
+                            </div>
+                            <p className="text-[10px] text-primary hover:text-primary/80 transition-colors">View Details →</p>
+                          </button>
+                          <button
+                            onClick={(e) => { e.stopPropagation(); setImplementRec(rec.title); setNextStepsPath("choose"); setImplementOpen(true); }}
+                            className="px-3 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shadow-lg"
+                            data-testid={`button-next-steps-${rec.id}`}
+                          >
+                            Next Steps
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg h-full">
+                <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Implementation Progress</h3>
+                </div>
+                <CardContent className="p-4">
+                  {implementationItems.length === 0 ? (
+                    <div className="text-center py-10">
+                      <Settings className="w-8 h-8 text-white/20 mx-auto mb-3" />
+                      <p className="text-sm text-white/40">No implementations in progress</p>
+                      <p className="text-xs text-white/30 mt-1">Submit a recommendation through Next Steps to begin tracking</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3 max-h-[600px] overflow-y-auto">
+                      {implementationItems.map((item, idx) => {
+                        const stageIdx = implementationStageOrder.indexOf(item.stage);
+                        const stageProgress = Math.round(((stageIdx + 1) / implementationStageOrder.length) * 100);
+                        return (
+                          <div key={idx} className="p-3 rounded-lg bg-background/50 border border-white/10" data-testid={`card-implementation-${idx}`}>
+                            <div className="flex items-start justify-between mb-2">
+                              <p className="text-sm font-semibold text-white flex-1">{item.recTitle}</p>
+                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap ml-2 ${
+                                item.route === "Operational Success" ? "bg-blue-500/20 text-blue-400" : "bg-violet-500/20 text-violet-400"
+                              }`}>{item.route}</span>
+                            </div>
+                            <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 mt-2 text-xs">
+                              <div>
+                                <span className="text-white/40">Business Owner</span>
+                                <p className="text-white/80 font-medium">{item.businessOwner}</p>
+                              </div>
+                              <div>
+                                <span className="text-white/40">IFS Owner</span>
+                                <p className="text-white/80 font-medium">{item.ifsOwner}</p>
+                              </div>
+                              <div>
+                                <span className="text-white/40">Stage</span>
+                                <p className={`font-semibold ${
+                                  item.stage === "Complete" ? "text-emerald-400" :
+                                  item.stage === "Go-Live" ? "text-blue-400" :
+                                  "text-amber-400"
+                                }`}>{item.stage}</p>
+                              </div>
+                              <div>
+                                <span className="text-white/40">Est. Completion</span>
+                                <p className="text-white/80 font-medium">{item.estimatedCompletion}</p>
+                              </div>
+                            </div>
+                            <div className="mt-2.5">
+                              <div className="flex justify-between items-center mb-1">
+                                <span className="text-[10px] text-white/40">Progress</span>
+                                <span className="text-[10px] text-primary font-semibold">{stageProgress}%</span>
+                              </div>
+                              <div className="h-1.5 bg-background rounded-full overflow-hidden">
+                                <div className="h-full bg-gradient-to-r from-primary to-blue-500 rounded-full transition-all" style={{ width: `${stageProgress}%` }} />
+                              </div>
+                            </div>
                           </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+              <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
+              </div>
+              <CardContent className="p-6">
+                <div className="flex gap-3 mb-6">
+                  {["Implementation", "Upgrade", "Optimisation"].map((mode) => (
+                    <button
+                      key={mode}
+                      onClick={() => setCurrentMode(mode)}
+                      className={`flex-1 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all ${
+                        currentMode === mode
+                          ? 'bg-primary text-white shadow-lg'
+                          : 'bg-background/50 text-white/70 border border-white/10 hover:border-white/20'
+                      }`}
+                      data-testid={`button-mode-${mode.toLowerCase()}`}
+                    >
+                      {mode}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium text-white">Progress</span>
+                      <span className="text-xs font-semibold text-primary">{instanceProgressData[selectedInstance]?.progress || 40}% Complete</span>
+                    </div>
+                    <div className="relative h-8 bg-background rounded-full overflow-hidden">
+                      <div className="h-full bg-gradient-to-r from-primary to-blue-500 rounded-r-full shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)]" style={{ width: `${instanceProgressData[selectedInstance]?.progress || 40}%` }}></div>
+                    </div>
+                  </div>
+
+                  {currentMode === "Implementation" && (
+                    <div className="pt-4 border-t border-white/10">
+                      <p className="text-xs font-semibold text-white/80 uppercase mb-3">Stage</p>
+                      <div className="relative">
+                        <select
+                          value={activeStage}
+                          onChange={(e) => { setActiveStage(e.target.value); setSelectedActivity(null); }}
+                          className="w-full appearance-none px-4 py-3 bg-background/60 border border-white/20 rounded-lg text-sm font-medium text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all cursor-pointer"
+                          data-testid="select-implementation-stage"
+                        >
+                          {implementationStages.map((stage) => (
+                            <option key={stage} value={stage} className="bg-card text-white">{stage}</option>
+                          ))}
+                        </select>
+                        <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50 pointer-events-none" />
+                      </div>
+                    </div>
+                  )}
+
+                  {currentMode === "Implementation" && activeStage === "Confirm Prototype" && (
+                    <div className="pt-4 border-t border-white/10">
+                      <div className="flex items-center justify-between mb-3">
+                        <p className="text-xs font-semibold text-white/80 uppercase">Ongoing Activities</p>
+                        <button className="px-3 py-1.5 bg-primary/20 hover:bg-primary/30 text-primary font-semibold text-[10px] rounded-lg border border-primary/30 transition-colors whitespace-nowrap" data-testid="button-explore-best-practices">
+                          Explore Best Practices
+                        </button>
+                      </div>
+                      <div className="space-y-2">
+                        {ongoingActivities.map((activity) => (
+                          <button
+                            key={activity}
+                            onClick={() => setSelectedActivity(selectedActivity === activity ? null : activity)}
+                            className={`w-full text-left p-3 rounded-lg transition-all ${
+                              selectedActivity === activity
+                                ? 'bg-primary/30 border border-primary/60'
+                                : 'bg-background/50 border border-white/10 hover:border-primary/30'
+                            }`}
+                            data-testid={`button-activity-${activity.toLowerCase().replace(' ', '-')}`}
+                          >
+                            <p className="text-sm font-medium text-white">{activity}</p>
+                          </button>
                         ))}
                       </div>
-                    )}
                     </div>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
 
-                  </CardContent>
-                </Card>
-              </div>
-
-              <div className="space-y-6">
-                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                    <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
-                  </div>
-                  <CardContent className="p-6">
-                    <div className="flex gap-3 mb-6">
-                      {["Implementation", "Upgrade", "Optimisation"].map((mode) => (
-                        <button
-                          key={mode}
-                          onClick={() => setCurrentMode(mode)}
-                          className={`flex-1 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all ${
-                            currentMode === mode
-                              ? 'bg-primary text-white shadow-lg'
-                              : 'bg-background/50 text-white/70 border border-white/10 hover:border-white/20'
-                          }`}
-                          data-testid={`button-mode-${mode.toLowerCase()}`}
-                        >
-                          {mode}
+            {selectedActivity && (
+              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Recommended Services & Agents</h3>
+                </div>
+                <CardContent className="p-4 space-y-3">
+                  {[
+                    { name: "Define and Review Business Specifications" },
+                    { name: "Code Quality Check" },
+                    { name: "Business Process Modelling Support" },
+                  ].map((service, idx) => (
+                    <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors flex items-center justify-between">
+                      <p className="text-sm font-semibold text-white">{service.name}</p>
+                      <div className="flex gap-2">
+                        <button className="px-3 py-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap" data-testid={`button-launch-agent-${idx}`}>
+                          Launch Agent
                         </button>
-                      ))}
-                    </div>
-
-                    <div className="space-y-4">
-                      <div>
-                        <div className="flex justify-between items-center mb-2">
-                          <span className="text-sm font-medium text-white">Progress</span>
-                          <span className="text-xs font-semibold text-primary">{instanceProgressData[selectedInstance]?.progress || 40}% Complete</span>
-                        </div>
-                        <div className="relative h-8 bg-background rounded-full overflow-hidden">
-                          <div className="h-full bg-gradient-to-r from-primary to-blue-500 rounded-r-full shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)]" style={{ width: `${instanceProgressData[selectedInstance]?.progress || 40}%` }}></div>
-                        </div>
+                        <button className="px-3 py-1.5 bg-background/50 hover:bg-background/70 text-white font-semibold text-xs rounded-lg border border-white/10 transition-colors whitespace-nowrap" data-testid={`button-request-support-${idx}`}>
+                          Request Support
+                        </button>
                       </div>
-
-                      {currentMode === "Implementation" && (
-                        <div className="pt-4 border-t border-white/10">
-                          <p className="text-xs font-semibold text-white/80 uppercase mb-3">Stage</p>
-                          <div className="relative">
-                            <select
-                              value={activeStage}
-                              onChange={(e) => { setActiveStage(e.target.value); setSelectedActivity(null); }}
-                              className="w-full appearance-none px-4 py-3 bg-background/60 border border-white/20 rounded-lg text-sm font-medium text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all cursor-pointer"
-                              data-testid="select-implementation-stage"
-                            >
-                              {implementationStages.map((stage) => (
-                                <option key={stage} value={stage} className="bg-card text-white">{stage}</option>
-                              ))}
-                            </select>
-                            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50 pointer-events-none" />
-                          </div>
-                        </div>
-                      )}
-
-                      {currentMode === "Implementation" && activeStage === "Confirm Prototype" && (
-                        <div className="pt-4 border-t border-white/10">
-                          <div className="flex items-center justify-between mb-3">
-                            <p className="text-xs font-semibold text-white/80 uppercase">Ongoing Activities</p>
-                            <button className="px-3 py-1.5 bg-primary/20 hover:bg-primary/30 text-primary font-semibold text-[10px] rounded-lg border border-primary/30 transition-colors whitespace-nowrap" data-testid="button-explore-best-practices">
-                              Explore Best Practices
-                            </button>
-                          </div>
-                          <div className="space-y-2">
-                            {ongoingActivities.map((activity) => (
-                              <button
-                                key={activity}
-                                onClick={() => setSelectedActivity(selectedActivity === activity ? null : activity)}
-                                className={`w-full text-left p-3 rounded-lg transition-all ${
-                                  selectedActivity === activity
-                                    ? 'bg-primary/30 border border-primary/60'
-                                    : 'bg-background/50 border border-white/10 hover:border-primary/30'
-                                }`}
-                                data-testid={`button-activity-${activity.toLowerCase().replace(' ', '-')}`}
-                              >
-                                <p className="text-sm font-medium text-white">{activity}</p>
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      )}
                     </div>
-                  </CardContent>
-                </Card>
-
-                {selectedActivity && (
-                  <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                    <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                      <h3 className="text-sm font-semibold text-white tracking-wide">Recommended Services & Agents</h3>
-                    </div>
-                    <CardContent className="p-4 space-y-3">
-                      {[
-                        { name: "Define and Review Business Specifications" },
-                        { name: "Code Quality Check" },
-                        { name: "Business Process Modelling Support" },
-                      ].map((service, idx) => (
-                        <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors flex items-center justify-between">
-                          <p className="text-sm font-semibold text-white">{service.name}</p>
-                          <div className="flex gap-2">
-                            <button className="px-3 py-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap" data-testid={`button-launch-agent-${idx}`}>
-                              Launch Agent
-                            </button>
-                            <button className="px-3 py-1.5 bg-background/50 hover:bg-background/70 text-white font-semibold text-xs rounded-lg border border-white/10 transition-colors whitespace-nowrap" data-testid={`button-request-support-${idx}`}>
-                              Request Support
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </CardContent>
-                  </Card>
-                )}
-              </div>
-            </div>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
 
             </div>
           )}
@@ -2672,7 +2733,13 @@ export default function Dashboard() {
                   <div className="flex gap-3">
                     <Button onClick={() => setSowConfirmStep(false)} className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20">Back</Button>
                     <Button
-                      onClick={() => { setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose"); toast({ title: "OS request submitted", description: `Your Operational Success request for ${tokens.toLocaleString()} tokens has been sent to your delivery team.` }); }}
+                      onClick={() => {
+                        if (implementRec && !implementationItems.find(i => i.recTitle === implementRec)) {
+                          const rec = recommendations?.find(r => r.title === implementRec);
+                          setImplementationItems(prev => [...prev, { recTitle: implementRec, route: "Operational Success", businessOwner: rec?.owner || "TBC", ifsOwner: "Sarah Mitchell", stage: "Discovery", estimatedCompletion: "TBC" }]);
+                        }
+                        setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose"); toast({ title: "OS request submitted", description: `Your Operational Success request for ${tokens.toLocaleString()} tokens has been sent to your delivery team.` });
+                      }}
                       className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
                       data-testid="button-submit-os"
                     >
@@ -2758,7 +2825,13 @@ export default function Dashboard() {
                   <div className="flex gap-3">
                     <Button onClick={() => setSowConfirmStep(false)} className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20">Back</Button>
                     <Button
-                      onClick={() => { setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose"); toast({ title: "SoW request submitted", description: "Your request for a Consulting Statement of Work has been sent to your account team." }); }}
+                      onClick={() => {
+                        if (implementRec && !implementationItems.find(i => i.recTitle === implementRec)) {
+                          const rec = recommendations?.find(r => r.title === implementRec);
+                          setImplementationItems(prev => [...prev, { recTitle: implementRec, route: "Consulting", businessOwner: rec?.owner || "TBC", ifsOwner: "James Carter", stage: "Discovery", estimatedCompletion: "TBC" }]);
+                        }
+                        setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose"); toast({ title: "SoW request submitted", description: "Your request for a Consulting Statement of Work has been sent to your account team." });
+                      }}
                       className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
                       data-testid="button-confirm-sow"
                     >
