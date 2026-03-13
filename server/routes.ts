@@ -9,10 +9,34 @@ import {
   insertQuarterlyMetricSchema,
 } from "@shared/schema";
 
+const CURRENT_RECS = [
+  { title: "Process Automation Initiative", status: "Accepted", stage: "Complete", description: "Automate warehouse operations to reduce manual processing time and errors", impact: "20% efficiency gain", timeline: "Q2 2026", owner: "Jane Smith", targetDate: "Jun 2026" },
+  { title: "Cloud Infrastructure Migration", status: "Accepted", stage: "In Progress", description: "Move to cloud-native architecture for improved scalability and cost efficiency", impact: "30% cost reduction", timeline: "Q1-Q3 2026", owner: "David Lee", targetDate: "Sep 2026" },
+  { title: "Real-time Analytics Platform", status: "Accepted", stage: "Complete", description: "Implement advanced analytics for real-time business intelligence and reporting", impact: "Better insights", timeline: "Q3 2026", owner: "Sarah Johnson", targetDate: "Aug 2026" },
+  { title: "Supply Chain Optimization", status: "Accepted", stage: "In Progress", description: "Optimize supplier network and logistics for regional operations", impact: "15% cost reduction", timeline: "Q2-Q4 2026", owner: "Michael Brown", targetDate: "Nov 2026" },
+  { title: "Customer Portal Redesign", status: "Rejected", stage: "Complete", description: "Modern UI/UX overhaul of the customer-facing portal", impact: "Better UX", timeline: "Postponed", owner: "Emily Davis", targetDate: "Postponed" },
+  { title: "Predictive Maintenance Engine", status: "In review", stage: "Planned", description: "Deploy AI-powered predictive maintenance to reduce unplanned downtime across manufacturing assets", impact: "35% downtime reduction", timeline: "Q3-Q4 2026", owner: "Tom Hargreaves", targetDate: "Dec 2026" },
+  { title: "Workforce Planning Module", status: "Accepted", stage: "Complete", description: "Implement dynamic workforce planning with skills matching and capacity forecasting", impact: "18% labour cost saving", timeline: "Q1-Q2 2026", owner: "Lisa Chen", targetDate: "May 2026" },
+  { title: "Sustainability Reporting Dashboard", status: "In review", stage: "In Progress", description: "Build ESG and carbon tracking dashboards aligned with CSRD and IFRS S2 reporting requirements", impact: "Regulatory compliance", timeline: "Q2-Q3 2026", owner: "Rachel Adams", targetDate: "Oct 2026" },
+  { title: "Mobile Field Service App", status: "Accepted", stage: "Complete", description: "Native mobile application for field technicians with offline capability and IoT device integration", impact: "40% faster resolution", timeline: "Q1 2026", owner: "James Carter", targetDate: "Apr 2026" },
+  { title: "Invoice Automation & Matching", status: "In review", stage: "Planned", description: "Three-way automated invoice matching with AI-driven exception handling and approval workflows", impact: "60% processing reduction", timeline: "Q4 2026", owner: "Karen Wright", targetDate: "Jan 2027" },
+];
+
+async function refreshRecommendations() {
+  try {
+    await storage.deleteAllRecommendations();
+    for (const rec of CURRENT_RECS) await storage.createRecommendation(rec);
+    console.log("[seed] Recommendations refreshed:", CURRENT_RECS.length, "items");
+  } catch (e) {
+    console.error("[seed] Failed to refresh recommendations:", e);
+  }
+}
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  await refreshRecommendations();
 
   app.get("/api/kpi-metrics", async (_req, res) => {
     const metrics = await storage.getKpiMetrics();
@@ -125,21 +149,6 @@ export async function registerRoutes(
       storage.getQuarterlyMetrics(),
     ]);
     if (existingKpis.length > 0 && existingRecs.length > 0 && existingInits.length > 0 && existingQm.length > 0) {
-      await storage.deleteAllRecommendations();
-      const recs = [
-        { title: "Process Automation Initiative", status: "Accepted", stage: "Complete", description: "Automate warehouse operations to reduce manual processing time and errors", impact: "20% efficiency gain", timeline: "Q2 2026", owner: "Jane Smith", targetDate: "Jun 2026" },
-        { title: "Cloud Infrastructure Migration", status: "Accepted", stage: "In Progress", description: "Move to cloud-native architecture for improved scalability and cost efficiency", impact: "30% cost reduction", timeline: "Q1-Q3 2026", owner: "David Lee", targetDate: "Sep 2026" },
-        { title: "Real-time Analytics Platform", status: "Accepted", stage: "Complete", description: "Implement advanced analytics for real-time business intelligence and reporting", impact: "Better insights", timeline: "Q3 2026", owner: "Sarah Johnson", targetDate: "Aug 2026" },
-        { title: "Supply Chain Optimization", status: "Accepted", stage: "In Progress", description: "Optimize supplier network and logistics for regional operations", impact: "15% cost reduction", timeline: "Q2-Q4 2026", owner: "Michael Brown", targetDate: "Nov 2026" },
-        { title: "Customer Portal Redesign", status: "Rejected", stage: "Complete", description: "Modern UI/UX overhaul of the customer-facing portal", impact: "Better UX", timeline: "Postponed", owner: "Emily Davis", targetDate: "Postponed" },
-        { title: "Predictive Maintenance Engine", status: "In review", stage: "Planned", description: "Deploy AI-powered predictive maintenance to reduce unplanned downtime across manufacturing assets", impact: "35% downtime reduction", timeline: "Q3-Q4 2026", owner: "Tom Hargreaves", targetDate: "Dec 2026" },
-        { title: "Workforce Planning Module", status: "Accepted", stage: "Complete", description: "Implement dynamic workforce planning with skills matching and capacity forecasting", impact: "18% labour cost saving", timeline: "Q1-Q2 2026", owner: "Lisa Chen", targetDate: "May 2026" },
-        { title: "Sustainability Reporting Dashboard", status: "In review", stage: "In Progress", description: "Build ESG and carbon tracking dashboards aligned with CSRD and IFRS S2 reporting requirements", impact: "Regulatory compliance", timeline: "Q2-Q3 2026", owner: "Rachel Adams", targetDate: "Oct 2026" },
-        { title: "Mobile Field Service App", status: "Accepted", stage: "Complete", description: "Native mobile application for field technicians with offline capability and IoT device integration", impact: "40% faster resolution", timeline: "Q1 2026", owner: "James Carter", targetDate: "Apr 2026" },
-        { title: "Invoice Automation & Matching", status: "In review", stage: "Planned", description: "Three-way automated invoice matching with AI-driven exception handling and approval workflows", impact: "60% processing reduction", timeline: "Q4 2026", owner: "Karen Wright", targetDate: "Jan 2027" },
-      ];
-      for (const rec of recs) await storage.createRecommendation(rec);
-
       if (existingProds.length > 0) {
         await storage.deleteAllProducts();
         const prods = [
@@ -164,19 +173,7 @@ export async function registerRoutes(
     ];
     for (const kpi of kpis) await storage.createKpiMetric(kpi);
 
-    const recs = [
-      { title: "Process Automation Initiative", status: "Accepted", stage: "Complete", description: "Automate warehouse operations to reduce manual processing time and errors", impact: "20% efficiency gain", timeline: "Q2 2026", owner: "Jane Smith", targetDate: "Jun 2026" },
-      { title: "Cloud Infrastructure Migration", status: "Accepted", stage: "In Progress", description: "Move to cloud-native architecture for improved scalability and cost efficiency", impact: "30% cost reduction", timeline: "Q1-Q3 2026", owner: "David Lee", targetDate: "Sep 2026" },
-      { title: "Real-time Analytics Platform", status: "Accepted", stage: "Complete", description: "Implement advanced analytics for real-time business intelligence and reporting", impact: "Better insights", timeline: "Q3 2026", owner: "Sarah Johnson", targetDate: "Aug 2026" },
-      { title: "Supply Chain Optimization", status: "Accepted", stage: "In Progress", description: "Optimize supplier network and logistics for regional operations", impact: "15% cost reduction", timeline: "Q2-Q4 2026", owner: "Michael Brown", targetDate: "Nov 2026" },
-      { title: "Customer Portal Redesign", status: "Rejected", stage: "Complete", description: "Modern UI/UX overhaul of the customer-facing portal", impact: "Better UX", timeline: "Postponed", owner: "Emily Davis", targetDate: "Postponed" },
-      { title: "Predictive Maintenance Engine", status: "In review", stage: "Planned", description: "Deploy AI-powered predictive maintenance to reduce unplanned downtime across manufacturing assets", impact: "35% downtime reduction", timeline: "Q3-Q4 2026", owner: "Tom Hargreaves", targetDate: "Dec 2026" },
-      { title: "Workforce Planning Module", status: "Accepted", stage: "Complete", description: "Implement dynamic workforce planning with skills matching and capacity forecasting", impact: "18% labour cost saving", timeline: "Q1-Q2 2026", owner: "Lisa Chen", targetDate: "May 2026" },
-      { title: "Sustainability Reporting Dashboard", status: "In review", stage: "In Progress", description: "Build ESG and carbon tracking dashboards aligned with CSRD and IFRS S2 reporting requirements", impact: "Regulatory compliance", timeline: "Q2-Q3 2026", owner: "Rachel Adams", targetDate: "Oct 2026" },
-      { title: "Mobile Field Service App", status: "Accepted", stage: "Complete", description: "Native mobile application for field technicians with offline capability and IoT device integration", impact: "40% faster resolution", timeline: "Q1 2026", owner: "James Carter", targetDate: "Apr 2026" },
-      { title: "Invoice Automation & Matching", status: "In review", stage: "Planned", description: "Three-way automated invoice matching with AI-driven exception handling and approval workflows", impact: "60% processing reduction", timeline: "Q4 2026", owner: "Karen Wright", targetDate: "Jan 2027" },
-    ];
-    for (const rec of recs) await storage.createRecommendation(rec);
+    for (const rec of CURRENT_RECS) await storage.createRecommendation(rec);
 
     const inits = [
       { name: "ERP Core Module", status: "Completed", size: "XL", startQ: 0, duration: 2 },
