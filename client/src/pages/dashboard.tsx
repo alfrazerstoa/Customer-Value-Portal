@@ -454,7 +454,7 @@ export default function Dashboard() {
             <p className="font-mono text-[10px]">Mar 9, 2026</p>
           </div>
           <button
-            onClick={() => { localStorage.removeItem("portal_auth"); window.location.reload(); }}
+            onClick={() => { const token = localStorage.getItem("portal_auth"); if (token) fetch("/api/auth/logout", { method: "POST", headers: { Authorization: `Bearer ${token}` } }); localStorage.removeItem("portal_auth"); window.location.reload(); }}
             className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-xs text-white/50 hover:text-white/80 hover:bg-white/5 transition-colors"
             data-testid="button-sign-out"
           >

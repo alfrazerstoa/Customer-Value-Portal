@@ -22,8 +22,8 @@ export default function PasswordGate({ onAuthenticated }: { onAuthenticated: () 
         body: JSON.stringify({ password }),
       });
       const data = await res.json();
-      if (data.success) {
-        localStorage.setItem("portal_auth", btoa(Date.now().toString()));
+      if (data.success && data.token) {
+        localStorage.setItem("portal_auth", data.token);
         onAuthenticated();
       } else {
         setError("Incorrect password. Please try again.");

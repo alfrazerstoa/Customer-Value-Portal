@@ -1,5 +1,6 @@
-import type { Express } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
+import { randomBytes } from "crypto";
 import { storage } from "./storage";
 import {
   insertKpiMetricSchema,
@@ -8,6 +9,51 @@ import {
   insertProductSchema,
   insertQuarterlyMetricSchema,
 } from "@shared/schema";
+
+const activeSessions = new Map<string, { createdAt: number }>();
+const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
+
+function generateToken(): string {
+  return randomBytes(32).toString("hex");
+}
+
+function cleanExpiredSessions() {
+  const now = Date.now();
+  for (const [token, session] of activeSessions) {
+    if (now - session.createdAt > SESSION_TTL_MS) activeSessions.delete(token);
+  }
+}
+
+setInterval(cleanExpiredSessions, 60 * 60 * 1000);
+
+const loginAttempts = new Map<string, { count: number; firstAttempt: number }>();
+const MAX_ATTEMPTS = 10;
+const WINDOW_MS = 15 * 60 * 1000;
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = loginAttempts.get(ip);
+  if (!entry || now - entry.firstAttempt > WINDOW_MS) {
+    loginAttempts.set(ip, { count: 1, firstAttempt: now });
+    return true;
+  }
+  entry.count++;
+  return entry.count <= MAX_ATTEMPTS;
+}
+
+function requireAuth(req: Request, res: Response, next: NextFunction) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({ error: "Authentication required" });
+  }
+  const token = authHeader.slice(7);
+  const session = activeSessions.get(token);
+  if (!session || Date.now() - session.createdAt > SESSION_TTL_MS) {
+    activeSessions.delete(token);
+    return res.status(401).json({ error: "Session expired" });
+  }
+  next();
+}
 
 const CURRENT_RECS = [
   { title: "Process Automation Initiative", status: "Accepted", stage: "Complete", description: "Automate warehouse operations to reduce manual processing time and errors", impact: "20% efficiency gain", timeline: "Q2 2026", owner: "Jane Smith", targetDate: "Jun 2026" },
@@ -37,6 +83,11 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   await refreshRecommendations();
+
+  app.use("/api", (req, res, next) => {
+    if (req.path === "/auth/verify" || req.path === "/auth/logout") return next();
+    requireAuth(req, res, next);
+  });
 
   app.get("/api/kpi-metrics", async (_req, res) => {
     const metrics = await storage.getKpiMetrics();
@@ -129,15 +180,28 @@ export async function registerRoutes(
   });
 
   app.post("/api/auth/verify", (req, res) => {
+    const clientIp = req.ip || req.socket.remoteAddress || "unknown";
+    if (!checkRateLimit(clientIp)) {
+      return res.status(429).json({ success: false, error: "Too many attempts. Please try again later." });
+    }
+
     const { password } = req.body;
     const portalPassword = process.env.PORTAL_PASSWORD;
-    if (!portalPassword) {
-      return res.json({ success: true });
-    }
-    if (password === portalPassword) {
-      return res.json({ success: true });
+
+    if (!portalPassword || password === portalPassword) {
+      const token = generateToken();
+      activeSessions.set(token, { createdAt: Date.now() });
+      return res.json({ success: true, token });
     }
     return res.status(401).json({ success: false, error: "Invalid password" });
+  });
+
+  app.post("/api/auth/logout", (req, res) => {
+    const authHeader = req.headers.authorization;
+    if (authHeader?.startsWith("Bearer ")) {
+      activeSessions.delete(authHeader.slice(7));
+    }
+    return res.json({ success: true });
   });
 
   app.post("/api/seed", async (_req, res) => {
