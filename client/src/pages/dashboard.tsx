@@ -115,7 +115,7 @@ function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, o
             <p className="text-xs font-semibold text-white/60 uppercase mb-2">Description</p>
             <p className="text-sm text-white/80">{rec.description}</p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className={`grid grid-cols-2 ${rec.completedDate ? 'sm:grid-cols-5' : 'sm:grid-cols-4'} gap-3`}>
             <div>
               <p className="text-xs font-semibold text-white/60 uppercase mb-1">Impact</p>
               <p className="text-sm text-emerald-400 font-semibold">{rec.impact}</p>
@@ -128,6 +128,12 @@ function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, o
               <p className="text-xs font-semibold text-white/60 uppercase mb-1">Target Date</p>
               <p className="text-sm text-white/80">{rec.targetDate || "—"}</p>
             </div>
+            {rec.completedDate && (
+              <div>
+                <p className="text-xs font-semibold text-white/60 uppercase mb-1">Completed</p>
+                <p className="text-sm text-emerald-400 font-semibold">{rec.completedDate}</p>
+              </div>
+            )}
             <div>
               <p className="text-xs font-semibold text-white/60 uppercase mb-1">Owner</p>
               <p className="text-sm text-white/80">{rec.owner}</p>
@@ -1172,9 +1178,10 @@ export default function Dashboard() {
                             <div className="flex items-start justify-between mb-2">
                               <div className="flex-1">
                                 <p className="text-sm font-semibold text-white">{rec.title}</p>
-                                <div className="flex items-center gap-3 mt-1">
+                                <div className="flex items-center gap-3 mt-1 flex-wrap">
                                   <p className="text-xs text-white/60">{rec.stage}</p>
                                   {rec.targetDate && <p className="text-xs text-white/40">Target: <span className="text-white/60">{rec.targetDate}</span></p>}
+                                  {rec.completedDate && <p className="text-xs text-white/40">Completed: <span className="text-emerald-400">{rec.completedDate}</span></p>}
                                 </div>
                               </div>
                               <div className={`px-2 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap ml-2 ${
@@ -1220,13 +1227,13 @@ export default function Dashboard() {
                     <div className="space-y-3 max-h-[600px] overflow-y-auto">
                       {implementationItems.map((item, idx) => {
                         const stageIdx = implementationStageOrder.indexOf(item.stage);
-                        const stageProgress = Math.round(((stageIdx + 1) / implementationStageOrder.length) * 100);
+                        const stageProgress = item.stage === "Requested" ? 1 : Math.round(((stageIdx + 1) / implementationStageOrder.length) * 100);
                         return (
                           <div key={idx} className="p-3 rounded-lg bg-background/50 border border-white/10" data-testid={`card-implementation-${idx}`}>
                             <div className="flex items-start justify-between mb-2">
                               <p className="text-sm font-semibold text-white flex-1">{item.recTitle}</p>
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap ml-2 ${
-                                item.route === "Operational Success" ? "bg-blue-500/20 text-blue-400" : "bg-violet-500/20 text-violet-400"
+                                item.route === "Success" ? "bg-blue-500/20 text-blue-400" : "bg-violet-500/20 text-violet-400"
                               }`}>{item.route}</span>
                             </div>
                             <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 mt-2 text-xs">
@@ -1243,6 +1250,7 @@ export default function Dashboard() {
                                 <p className={`font-semibold ${
                                   item.stage === "Complete" ? "text-emerald-400" :
                                   item.stage === "Go-Live" ? "text-blue-400" :
+                                  item.stage === "Requested" ? "text-white/50" :
                                   "text-amber-400"
                                 }`}>{item.stage}</p>
                               </div>
@@ -2696,7 +2704,7 @@ export default function Dashboard() {
         <DialogContent className="bg-card border-white/10 text-white max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-white">
-              {nextStepsPath === "choose" ? "Next Steps" : nextStepsPath === "os" ? "Operational Success Request" : "Consulting Engagement"}
+              {nextStepsPath === "choose" ? "Next Steps" : nextStepsPath === "os" ? "Success Request" : "Consulting Engagement"}
             </DialogTitle>
             <DialogDescription className="text-white/60">
               {implementRec || "Select how you'd like to proceed with this recommendation."}
@@ -2707,25 +2715,28 @@ export default function Dashboard() {
             {nextStepsPath === "choose" && (() => {
               const detail = implementRec ? recommendationDetails[implementRec] : null;
               const isSmall = detail?.size === "Small";
+              const consultingRecommended = !isSmall && !!detail;
               return (
                 <>
                   <p className="text-xs text-white/60">Choose your implementation path:</p>
                   <div className="grid grid-cols-2 gap-4">
                     <button
-                      onClick={() => setNextStepsPath("os")}
-                      className={`p-5 rounded-xl border text-left transition-all hover:scale-[1.02] ${isSmall ? 'border-primary/40 bg-primary/10 hover:bg-primary/15' : 'border-white/10 bg-background/50 hover:bg-background/60'}`}
+                      onClick={() => !consultingRecommended && setNextStepsPath("os")}
+                      disabled={consultingRecommended}
+                      className={`p-5 rounded-xl border text-left transition-all ${consultingRecommended ? 'opacity-40 cursor-not-allowed border-white/5 bg-background/30' : `hover:scale-[1.02] ${isSmall ? 'border-primary/40 bg-primary/10 hover:bg-primary/15' : 'border-white/10 bg-background/50 hover:bg-background/60'}`}`}
                       data-testid="button-choose-os"
                     >
                       <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center mb-3">
                         <Zap className="w-5 h-5 text-primary" />
                       </div>
-                      <p className="text-sm font-semibold text-white mb-1">Operational Success</p>
-                      <p className="text-[10px] text-white/50 leading-relaxed">Use your OS token balance for quick configuration and deployment</p>
+                      <p className="text-sm font-semibold text-white mb-1">Success</p>
+                      <p className="text-[10px] text-white/50 leading-relaxed">Use your token balance for quick configuration and deployment</p>
                       {isSmall && <p className="text-[10px] text-primary font-semibold mt-2">Recommended for this size</p>}
+                      {consultingRecommended && <p className="text-[10px] text-white/30 mt-2">Not available — Consulting recommended</p>}
                     </button>
                     <button
                       onClick={() => setNextStepsPath("consulting")}
-                      className={`p-5 rounded-xl border text-left transition-all hover:scale-[1.02] ${!isSmall ? 'border-primary/40 bg-primary/10 hover:bg-primary/15' : 'border-white/10 bg-background/50 hover:bg-background/60'}`}
+                      className={`p-5 rounded-xl border text-left transition-all hover:scale-[1.02] ${consultingRecommended ? 'border-primary/40 bg-primary/10 hover:bg-primary/15' : 'border-white/10 bg-background/50 hover:bg-background/60'}`}
                       data-testid="button-choose-consulting"
                     >
                       <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center mb-3">
@@ -2733,7 +2744,7 @@ export default function Dashboard() {
                       </div>
                       <p className="text-sm font-semibold text-white mb-1">Consulting</p>
                       <p className="text-[10px] text-white/50 leading-relaxed">Engage a consulting team for a managed Statement of Work delivery</p>
-                      {!isSmall && detail && <p className="text-[10px] text-primary font-semibold mt-2">Recommended for this size</p>}
+                      {consultingRecommended && <p className="text-[10px] text-primary font-semibold mt-2">Recommended for this size</p>}
                     </button>
                   </div>
                 </>
@@ -2751,8 +2762,8 @@ export default function Dashboard() {
                         <Zap className="w-6 h-6 text-primary" />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-white">Operational Success Delivery</p>
-                        <p className="text-[10px] text-white/50">Token-based implementation via your OS balance</p>
+                        <p className="text-sm font-semibold text-white">Success Delivery</p>
+                        <p className="text-[10px] text-white/50">Token-based implementation via your Success balance</p>
                       </div>
                     </div>
 
@@ -2798,7 +2809,7 @@ export default function Dashboard() {
                     <p className="text-xs text-white/70 leading-relaxed mb-3">
                       You are requesting <span className="text-primary font-semibold">{tokens.toLocaleString()} tokens</span> for: <span className="text-blue-400 font-semibold">{implementRec}</span>
                     </p>
-                    <p className="text-[10px] text-white/50">This will be deducted from your Operational Success token balance upon completion.</p>
+                    <p className="text-[10px] text-white/50">This will be deducted from your Success token balance upon completion.</p>
                   </div>
                   <div className="flex gap-3">
                     <Button onClick={() => setSowConfirmStep(false)} className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20">Back</Button>
@@ -2806,9 +2817,9 @@ export default function Dashboard() {
                       onClick={() => {
                         if (implementRec && !implementationItems.find(i => i.recTitle === implementRec)) {
                           const rec = recommendations?.find(r => r.title === implementRec);
-                          setImplementationItems(prev => [...prev, { recTitle: implementRec, route: "Operational Success", businessOwner: rec?.owner || "TBC", ifsOwner: "Sarah Mitchell", stage: "Discovery", estimatedCompletion: "TBC" }]);
+                          setImplementationItems(prev => [...prev, { recTitle: implementRec, route: "Success", businessOwner: rec?.owner || "TBC", ifsOwner: "Sarah Mitchell", stage: "Requested", estimatedCompletion: "TBC" }]);
                         }
-                        setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose"); toast({ title: "OS request submitted", description: `Your Operational Success request for ${tokens.toLocaleString()} tokens has been sent to your delivery team.` });
+                        setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose"); toast({ title: "Success request submitted", description: `Your Success request for ${tokens.toLocaleString()} tokens has been sent to your delivery team.` });
                       }}
                       className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
                       data-testid="button-submit-os"
@@ -2898,7 +2909,7 @@ export default function Dashboard() {
                       onClick={() => {
                         if (implementRec && !implementationItems.find(i => i.recTitle === implementRec)) {
                           const rec = recommendations?.find(r => r.title === implementRec);
-                          setImplementationItems(prev => [...prev, { recTitle: implementRec, route: "Consulting", businessOwner: rec?.owner || "TBC", ifsOwner: "James Carter", stage: "Discovery", estimatedCompletion: "TBC" }]);
+                          setImplementationItems(prev => [...prev, { recTitle: implementRec, route: "Consulting", businessOwner: rec?.owner || "TBC", ifsOwner: "James Carter", stage: "Requested", estimatedCompletion: "TBC" }]);
                         }
                         setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose"); toast({ title: "SoW request submitted", description: "Your request for a Consulting Statement of Work has been sent to your account team." });
                       }}
@@ -2934,11 +2945,11 @@ export default function Dashboard() {
                   <div className="space-y-2">
                     <button onClick={() => { setSupportDialogOpen(false); handleSectionChange('solutions'); }} className="w-full p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 transition-all text-left group" data-testid="button-support-recommendations">
                       <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">Review Recommendations</p>
-                      <p className="text-[10px] text-white/50">Browse your current recommendations and select Next Steps to request Operational Success or Consulting delivery.</p>
+                      <p className="text-[10px] text-white/50">Browse your current recommendations and select Next Steps to request Success or Consulting delivery.</p>
                     </button>
                     <button onClick={() => { setSupportDialogOpen(false); setImplementRec(null); setNextStepsPath("choose"); setImplementOpen(true); }} className="w-full p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 transition-all text-left group" data-testid="button-support-new-request">
                       <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">New Implementation Request</p>
-                      <p className="text-[10px] text-white/50">Start a new request — choose between Operational Success tokens or a Consulting Statement of Work.</p>
+                      <p className="text-[10px] text-white/50">Start a new request — choose between Success tokens or a Consulting Statement of Work.</p>
                     </button>
                     <button onClick={() => { setSupportDialogOpen(false); toast({ title: "Message sent", description: "Your CSM Sarah Mitchell has been notified. She'll reach out within 1 business day." }); }} className="w-full p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 transition-all text-left group" data-testid="button-support-contact-csm">
                       <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">Contact Your CSM</p>

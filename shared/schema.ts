@@ -27,6 +27,7 @@ export const recommendations = pgTable("recommendations", {
   timeline: text("timeline").notNull(),
   owner: text("owner").notNull(),
   targetDate: text("target_date").default(""),
+  completedDate: text("completed_date").default(""),
 });
 
 export const initiatives = pgTable("initiatives", {
