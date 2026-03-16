@@ -19,9 +19,9 @@ function generateToken(): string {
 
 function cleanExpiredSessions() {
   const now = Date.now();
-  for (const [token, session] of activeSessions) {
+  activeSessions.forEach((session, token) => {
     if (now - session.createdAt > SESSION_TTL_MS) activeSessions.delete(token);
-  }
+  });
 }
 
 setInterval(cleanExpiredSessions, 60 * 60 * 1000);

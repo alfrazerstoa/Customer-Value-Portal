@@ -463,3 +463,47 @@ export const seededImplementations: ImplementationItem[] = [
 export const implementationStageOrder: ImplementationItem["stage"][] = [
   "Discovery", "Planning", "Configuration", "Testing", "Go-Live", "Complete",
 ];
+
+export const instanceRecommendationMap: Record<string, string[]> = {
+  "ifs-cloud-erp": ["Process Automation Initiative", "Cloud Infrastructure Migration", "Real-time Analytics Platform", "Supply Chain Optimization", "Customer Portal Redesign", "Predictive Maintenance Engine", "Workforce Planning Module", "Sustainability Reporting Dashboard", "Invoice Automation & Matching"],
+  "ifs-field-service": ["Mobile Field Service App", "Predictive Maintenance Engine", "Process Automation Initiative", "Customer Portal Redesign"],
+  "ifs-asset-mgmt": ["Predictive Maintenance Engine", "Sustainability Reporting Dashboard", "Process Automation Initiative"],
+  "ifs-analytics": ["Real-time Analytics Platform", "Sustainability Reporting Dashboard", "Workforce Planning Module"],
+  "ifs-mobile": ["Mobile Field Service App", "Customer Portal Redesign"],
+};
+
+export type CrimsService = {
+  id: string;
+  name: string;
+  description: string;
+  agentSummary: string;
+  agentTokens: number;
+  expertSummary: string;
+};
+
+export const crimsServices: CrimsService[] = [
+  {
+    id: "brs",
+    name: "Business Requirements Specification",
+    description: "Structured capture and validation of business requirements against IFS solution capabilities",
+    agentSummary: "This agent analyses your existing business process documentation and IFS configuration to auto-generate a draft Business Requirements Specification. It cross-references your active modules, data model, and integration points to identify gaps and suggest requirement categories.",
+    agentTokens: 38,
+    expertSummary: "A senior IFS business analyst will conduct a series of structured workshops with your key stakeholders to capture, validate, and prioritise business requirements. Deliverables include a formal BRS document, traceability matrix, and sign-off pack.",
+  },
+  {
+    id: "iar",
+    name: "Integration Architecture Review",
+    description: "Assessment of current and planned integration patterns, middleware, and data flows",
+    agentSummary: "This agent scans your IFS integration landscape — APIs, middleware connections, and data exchange patterns — to produce an architecture health report. It flags deprecated connectors, identifies single points of failure, and recommends optimisation paths.",
+    agentTokens: 42,
+    expertSummary: "An integration architect will review your current integration topology, middleware stack, and API usage patterns. Deliverables include an integration architecture diagram, risk assessment, and a recommended target-state design aligned with IFS best practices.",
+  },
+  {
+    id: "crims",
+    name: "CRIMS Assessment",
+    description: "Change Request, Interface, and Modification assessment to identify customisation risk and technical debt",
+    agentSummary: "This agent audits your IFS environment for custom modifications, interface configurations, and outstanding change requests. It produces a risk-scored inventory of all CRIMs items with upgrade impact analysis and remediation recommendations.",
+    agentTokens: 45,
+    expertSummary: "A CRIMS specialist will perform a comprehensive audit of your customisations, interfaces, and modifications. Deliverables include a CRIMS register, risk heatmap, upgrade impact assessment, and a prioritised remediation roadmap.",
+  },
+];

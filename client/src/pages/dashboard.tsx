@@ -49,8 +49,8 @@ import {
 } from "lucide-react";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/queryClient";
 import type { KpiMetric, Recommendation, Initiative, Product, QuarterlyMetric } from "@shared/schema";
-import { productUseCases, kpiHistoricalData, featureAnalysisData, implementationStages, ongoingActivities, implementationEstimate, solutionInstances, instanceFeatureData, instanceHeatmapData, instanceProgressData, recommendationDetails, seededImplementations, implementationStageOrder } from "@/lib/constants";
-import type { ImplementationItem } from "@/lib/constants";
+import { productUseCases, kpiHistoricalData, featureAnalysisData, implementationStages, ongoingActivities, implementationEstimate, solutionInstances, instanceFeatureData, instanceHeatmapData, instanceProgressData, recommendationDetails, seededImplementations, implementationStageOrder, instanceRecommendationMap, crimsServices } from "@/lib/constants";
+import type { ImplementationItem, CrimsService } from "@/lib/constants";
 import { getChallengeAnalysis } from "@/lib/challengeAnalysis";
 
 const sections = [
@@ -103,7 +103,7 @@ function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, o
         <div>
           <h4 className="text-lg font-semibold text-white mb-2">{rec.title}</h4>
           <div className="flex items-center gap-2 mb-4">
-            <div className={`px-3 py-1 rounded-full text-xs font-semibold ${rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-400' : rec.status === 'In review' ? 'bg-amber-500/20 text-amber-400' : 'bg-red-500/20 text-red-400'}`}>{rec.status}</div>
+            <div className={`px-3 py-1 rounded-full text-xs font-semibold ${rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-400' : rec.status === 'In review' ? 'bg-amber-500/20 text-amber-400' : rec.status === 'Requested' ? 'bg-blue-500/20 text-blue-400' : 'bg-red-500/20 text-red-400'}`}>{rec.status}</div>
             {detail && (
               <div className={`px-3 py-1 rounded-full text-xs font-semibold ${detail.size === 'Small' ? 'bg-blue-500/20 text-blue-400' : detail.size === 'Medium' ? 'bg-amber-500/20 text-amber-400' : 'bg-red-500/20 text-red-400'}`}>{detail.size}</div>
             )}
@@ -257,7 +257,6 @@ export default function Dashboard() {
   const [inquiryMessage, setInquiryMessage] = useState("");
 
   const [currentMode, setCurrentMode] = useState("Implementation");
-  const [osEnabled, setOsEnabled] = useState(true);
   const [activeStage, setActiveStage] = useState("Confirm Prototype");
   const [selectedActivity, setSelectedActivity] = useState<string | null>(null);
   const [intelligenceQuery, setIntelligenceQuery] = useState("");
@@ -269,6 +268,13 @@ export default function Dashboard() {
   const [recommendationSearch, setRecommendationSearch] = useState("");
   const [supportSearch, setSupportSearch] = useState("");
   const [selectedInstance, setSelectedInstance] = useState("ifs-cloud-erp");
+  const [agentDialogOpen, setAgentDialogOpen] = useState(false);
+  const [expertDialogOpen, setExpertDialogOpen] = useState(false);
+  const [selectedCrimsService, setSelectedCrimsService] = useState<CrimsService | null>(null);
+  const [expertInitiativeMode, setExpertInitiativeMode] = useState<"choose" | "existing" | "new">("choose");
+  const [expertNewInitName, setExpertNewInitName] = useState("");
+  const [expertSelectedInitiative, setExpertSelectedInitiative] = useState<string>("");
+  const [expertConfirmed, setExpertConfirmed] = useState(false);
 
   const { data: kpiMetrics = [], isLoading: kpiLoading } = useQuery<KpiMetric[]>({
     queryKey: ["/api/kpi-metrics"],
@@ -351,9 +357,16 @@ export default function Dashboard() {
     }
   }, [needsSeed]);
 
+  const instanceRecTitles = instanceRecommendationMap[selectedInstance] || [];
   const filteredRecommendations = [...recommendations]
     .reverse()
-    .filter((rec) => rec.title.toLowerCase().includes(recommendationSearch.toLowerCase()));
+    .filter((rec) => {
+      const matchesSearch = rec.title.toLowerCase().includes(recommendationSearch.toLowerCase());
+      if (activeSection === "solutions") {
+        return matchesSearch && (instanceRecTitles.includes(rec.title) || rec.status === "Requested");
+      }
+      return matchesSearch;
+    });
 
   const getStatusColor = (status: string) => {
     switch(status) {
@@ -1167,6 +1180,7 @@ export default function Dashboard() {
                               <div className={`px-2 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap ml-2 ${
                                 rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-400' :
                                 rec.status === 'In review' ? 'bg-amber-500/20 text-amber-400' :
+                                rec.status === 'Requested' ? 'bg-blue-500/20 text-blue-400' :
                                 'bg-red-500/20 text-red-400'
                               }`}>
                                 {rec.status}
@@ -1277,17 +1291,17 @@ export default function Dashboard() {
                       </button>
                     ))}
                   </div>
-                  <button
-                    onClick={() => setOsEnabled(!osEnabled)}
-                    className={`w-full px-4 py-2.5 rounded-lg font-semibold text-sm transition-all ${
-                      osEnabled
-                        ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20'
-                        : 'bg-background/50 text-white/70 border border-white/10 hover:border-white/20'
-                    }`}
-                    data-testid="button-mode-operational-success"
-                  >
-                    Operational Success
-                  </button>
+                  <div className="flex flex-wrap gap-2">
+                    {["Digital Worker", "IFS.ai", "Copperleaf", "Ultimo", "Assyst"].map((addon) => (
+                      <button
+                        key={addon}
+                        className="px-3 py-2 rounded-lg font-semibold text-xs bg-background/50 text-white/70 border border-white/10 hover:border-primary/40 hover:bg-primary/10 hover:text-white transition-all"
+                        data-testid={`button-addon-${addon.toLowerCase().replace(/\./g, '')}`}
+                      >
+                        {addon}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="space-y-4">
@@ -1350,29 +1364,52 @@ export default function Dashboard() {
               </CardContent>
             </Card>
 
-            {selectedActivity && (
+            {selectedActivity === "Specify Interfaces & Modifications (Identify CRIMs)" && (
+              <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Services & Agents</h3>
+                </div>
+                <CardContent className="p-4 space-y-3">
+                  {crimsServices.map((service) => (
+                    <div key={service.id} className="p-4 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-semibold text-white mb-1">{service.name}</p>
+                          <p className="text-xs text-white/50">{service.description}</p>
+                        </div>
+                        <div className="flex gap-2 shrink-0">
+                          <button
+                            onClick={() => { setSelectedCrimsService(service); setAgentDialogOpen(true); }}
+                            className="px-3 py-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap"
+                            data-testid={`button-launch-agent-${service.id}`}
+                          >
+                            Launch Agent
+                          </button>
+                          <button
+                            onClick={() => { setSelectedCrimsService(service); setExpertInitiativeMode("choose"); setExpertConfirmed(false); setExpertNewInitName(""); setExpertSelectedInitiative(""); setExpertDialogOpen(true); }}
+                            className="px-3 py-1.5 bg-background/50 hover:bg-background/70 text-white font-semibold text-xs rounded-lg border border-white/10 transition-colors whitespace-nowrap"
+                            data-testid={`button-request-expert-${service.id}`}
+                          >
+                            Request Expert
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
+
+            {selectedActivity && selectedActivity !== "Specify Interfaces & Modifications (Identify CRIMs)" && (
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                 <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                   <h3 className="text-sm font-semibold text-white tracking-wide">Recommended Services & Agents</h3>
                 </div>
-                <CardContent className="p-4 space-y-3">
-                  {[
-                    { name: "Define and Review Business Specifications" },
-                    { name: "Code Quality Check" },
-                    { name: "Business Process Modelling Support" },
-                  ].map((service, idx) => (
-                    <div key={idx} className="p-3 rounded-lg bg-background/40 border border-white/10 hover:border-primary/30 transition-colors flex items-center justify-between">
-                      <p className="text-sm font-semibold text-white">{service.name}</p>
-                      <div className="flex gap-2">
-                        <button className="px-3 py-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap" data-testid={`button-launch-agent-${idx}`}>
-                          Launch Agent
-                        </button>
-                        <button className="px-3 py-1.5 bg-background/50 hover:bg-background/70 text-white font-semibold text-xs rounded-lg border border-white/10 transition-colors whitespace-nowrap" data-testid={`button-request-support-${idx}`}>
-                          Request Support
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+                <CardContent className="p-4">
+                  <div className="text-center py-6">
+                    <Settings className="w-8 h-8 text-white/20 mx-auto mb-3" />
+                    <p className="text-sm text-white/40">Services for this activity coming soon</p>
+                  </div>
                 </CardContent>
               </Card>
             )}
@@ -2956,6 +2993,207 @@ export default function Dashboard() {
               </>
             )}
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== LAUNCH AGENT DIALOG ========== */}
+      <Dialog open={agentDialogOpen} onOpenChange={setAgentDialogOpen}>
+        <DialogContent className="bg-card border-white/10 text-white max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-white flex items-center gap-2">
+              <Bot className="w-5 h-5 text-primary" />
+              Launch Agent
+            </DialogTitle>
+            <DialogDescription className="text-white/60">
+              {selectedCrimsService?.name}
+            </DialogDescription>
+          </DialogHeader>
+          {selectedCrimsService && (
+            <div className="space-y-4">
+              <div className="p-4 rounded-lg bg-background/40 border border-white/10">
+                <p className="text-xs font-semibold text-white/60 uppercase mb-2">Agent Summary</p>
+                <p className="text-sm text-white/80 leading-relaxed">{selectedCrimsService.agentSummary}</p>
+              </div>
+              <div className="p-4 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-between">
+                <div>
+                  <p className="text-xs font-semibold text-white/60 uppercase mb-1">Token Consumption</p>
+                  <p className="text-2xl font-bold text-primary">{selectedCrimsService.agentTokens} <span className="text-sm font-normal text-white/50">tokens</span></p>
+                </div>
+                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+                  <Zap className="w-6 h-6 text-primary" />
+                </div>
+              </div>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setAgentDialogOpen(false)}
+                  className="flex-1 px-4 py-2.5 bg-background/50 text-white/70 font-semibold text-sm rounded-lg border border-white/10 hover:bg-background/70 transition-colors"
+                  data-testid="button-agent-cancel"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={() => {
+                    setAgentDialogOpen(false);
+                    toast({ title: "Agent launched", description: `${selectedCrimsService.name} agent is now running. You'll be notified when the analysis is complete.` });
+                  }}
+                  className="flex-1 px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-sm rounded-lg transition-colors shadow-lg"
+                  data-testid="button-agent-confirm"
+                >
+                  Confirm & Launch
+                </button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== REQUEST EXPERT DIALOG ========== */}
+      <Dialog open={expertDialogOpen} onOpenChange={(open) => { setExpertDialogOpen(open); if (!open) { setExpertConfirmed(false); setExpertInitiativeMode("choose"); } }}>
+        <DialogContent className="bg-card border-white/10 text-white max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-white flex items-center gap-2">
+              <UserCircle className="w-5 h-5 text-primary" />
+              Request Expert
+            </DialogTitle>
+            <DialogDescription className="text-white/60">
+              {selectedCrimsService?.name}
+            </DialogDescription>
+          </DialogHeader>
+          {selectedCrimsService && !expertConfirmed && (
+            <div className="space-y-4">
+              <div className="p-4 rounded-lg bg-background/40 border border-white/10">
+                <p className="text-xs font-semibold text-white/60 uppercase mb-2">Request Summary</p>
+                <p className="text-sm text-white/80 leading-relaxed">{selectedCrimsService.expertSummary}</p>
+              </div>
+
+              <div className="pt-2 border-t border-white/10">
+                <p className="text-xs font-semibold text-white/60 uppercase mb-3">Link to Initiative</p>
+                {expertInitiativeMode === "choose" && (
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      onClick={() => setExpertInitiativeMode("existing")}
+                      className="px-3 py-2.5 rounded-lg text-xs font-semibold bg-background/50 text-white/70 border border-white/10 hover:border-primary/40 hover:bg-primary/10 transition-all"
+                      data-testid="button-expert-existing-initiative"
+                    >
+                      Add to Existing Initiative
+                    </button>
+                    <button
+                      onClick={() => setExpertInitiativeMode("new")}
+                      className="px-3 py-2.5 rounded-lg text-xs font-semibold bg-background/50 text-white/70 border border-white/10 hover:border-primary/40 hover:bg-primary/10 transition-all"
+                      data-testid="button-expert-new-initiative"
+                    >
+                      Create New Initiative
+                    </button>
+                  </div>
+                )}
+                {expertInitiativeMode === "existing" && (
+                  <div className="space-y-2">
+                    <select
+                      value={expertSelectedInitiative}
+                      onChange={(e) => setExpertSelectedInitiative(e.target.value)}
+                      className="w-full appearance-none px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-sm text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all cursor-pointer"
+                      data-testid="select-expert-initiative"
+                    >
+                      <option value="" className="bg-card text-white">Select an initiative...</option>
+                      {initiatives.map((init) => (
+                        <option key={init.id} value={init.name} className="bg-card text-white">{init.name}</option>
+                      ))}
+                    </select>
+                    <button onClick={() => setExpertInitiativeMode("choose")} className="text-xs text-primary hover:text-primary/80 transition-colors">← Back</button>
+                  </div>
+                )}
+                {expertInitiativeMode === "new" && (
+                  <div className="space-y-2">
+                    <input
+                      type="text"
+                      placeholder="New initiative name..."
+                      value={expertNewInitName}
+                      onChange={(e) => setExpertNewInitName(e.target.value)}
+                      className="w-full px-4 py-2.5 bg-background/60 border border-white/20 rounded-lg text-sm text-white placeholder-white/30 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
+                      data-testid="input-expert-new-initiative"
+                    />
+                    <button onClick={() => setExpertInitiativeMode("choose")} className="text-xs text-primary hover:text-primary/80 transition-colors">← Back</button>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setExpertDialogOpen(false)}
+                  className="flex-1 px-4 py-2.5 bg-background/50 text-white/70 font-semibold text-sm rounded-lg border border-white/10 hover:bg-background/70 transition-colors"
+                  data-testid="button-expert-cancel"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={() => {
+                    const initiativeName = expertInitiativeMode === "existing" ? expertSelectedInitiative : expertInitiativeMode === "new" ? expertNewInitName : "";
+                    if (expertInitiativeMode !== "choose" && !initiativeName) {
+                      toast({ title: "Please select or name an initiative", variant: "destructive" });
+                      return;
+                    }
+                    setExpertConfirmed(true);
+                    const recTitle = selectedCrimsService.name;
+                    const existing = recommendations.find(r => r.title === recTitle);
+                    if (!existing) {
+                      apiRequest("POST", "/api/recommendations", {
+                        title: recTitle,
+                        status: "Requested",
+                        stage: "Planned",
+                        description: selectedCrimsService.description,
+                        impact: "Assessment pending",
+                        timeline: "TBC",
+                        owner: "TBC",
+                        targetDate: "TBC",
+                      }).then(() => {
+                        queryClient.invalidateQueries({ queryKey: ["/api/recommendations"] });
+                      });
+                    }
+                    if (expertInitiativeMode === "new" && expertNewInitName) {
+                      apiRequest("POST", "/api/initiatives", {
+                        name: expertNewInitName,
+                        status: "Planned",
+                        size: "M",
+                        startQ: 2,
+                        duration: 1,
+                      }).then(() => {
+                        queryClient.invalidateQueries({ queryKey: ["/api/initiatives"] });
+                      });
+                    }
+                  }}
+                  className="flex-1 px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-sm rounded-lg transition-colors shadow-lg"
+                  data-testid="button-expert-confirm"
+                >
+                  Confirm Request
+                </button>
+              </div>
+            </div>
+          )}
+          {selectedCrimsService && expertConfirmed && (
+            <div className="space-y-4">
+              <div className="text-center py-4">
+                <div className="w-16 h-16 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle2 className="w-8 h-8 text-emerald-400" />
+                </div>
+                <h4 className="text-lg font-bold text-white mb-2">Request Submitted</h4>
+                <p className="text-sm text-white/60">Your expert request for <span className="text-white font-semibold">{selectedCrimsService.name}</span> has been submitted.</p>
+                {(expertInitiativeMode === "existing" && expertSelectedInitiative) && (
+                  <p className="text-xs text-white/40 mt-2">Linked to initiative: <span className="text-primary">{expertSelectedInitiative}</span></p>
+                )}
+                {(expertInitiativeMode === "new" && expertNewInitName) && (
+                  <p className="text-xs text-white/40 mt-2">New initiative created: <span className="text-primary">{expertNewInitName}</span></p>
+                )}
+                <p className="text-xs text-white/40 mt-2">This has been added to your Recommendations Tracker as "Requested".</p>
+              </div>
+              <button
+                onClick={() => { setExpertDialogOpen(false); setExpertConfirmed(false); setExpertInitiativeMode("choose"); }}
+                className="w-full px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-sm rounded-lg transition-colors shadow-lg"
+                data-testid="button-expert-done"
+              >
+                Done
+              </button>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
 
