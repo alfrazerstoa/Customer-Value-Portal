@@ -248,6 +248,7 @@ export default function Dashboard() {
   const [challengeAnalysisOpen, setChallengeAnalysisOpen] = useState(false);
   const [challengeThinking, setChallengeThinking] = useState(false);
   const [agentLearnMoreId, setAgentLearnMoreId] = useState<string | null>(null);
+  const [ifsCloudOpen, setIfsCloudOpen] = useState(false);
   const [exploreOpportunitiesOpen, setExploreOpportunitiesOpen] = useState(false);
   const [challengeText, setChallengeText] = useState("");
   const [selectedKpi, setSelectedKpi] = useState<string | null>(null);
@@ -1323,7 +1324,7 @@ export default function Dashboard() {
                     {["Implementation", "Upgrade", "Optimisation", "Evergreen"].map((mode) => (
                       <button
                         key={mode}
-                        onClick={() => setCurrentMode(mode)}
+                        onClick={() => { setCurrentMode(mode); if (mode !== "Implementation") setIfsCloudOpen(false); }}
                         className={`flex-1 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all ${
                           currentMode === mode
                             ? 'bg-primary text-white shadow-lg'
@@ -1336,6 +1337,20 @@ export default function Dashboard() {
                     ))}
                   </div>
                   <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => { if (currentMode === "Implementation") setIfsCloudOpen(o => !o); }}
+                      className={`px-3 py-2 rounded-lg font-semibold text-xs border transition-all flex items-center gap-1.5 ${
+                        ifsCloudOpen && currentMode === "Implementation"
+                          ? "bg-primary/20 border-primary/50 text-white"
+                          : "bg-background/50 text-white/70 border-white/10 hover:border-primary/40 hover:bg-primary/10 hover:text-white"
+                      } ${currentMode === "Implementation" ? "cursor-pointer" : ""}`}
+                      data-testid="button-addon-ifscloud"
+                    >
+                      IFS Cloud
+                      {currentMode === "Implementation" && (
+                        <ChevronRight className={`w-3 h-3 transition-transform ${ifsCloudOpen ? "rotate-90" : ""}`} />
+                      )}
+                    </button>
                     {["Digital Worker", "IFS.ai", "Copperleaf", "Ultimo", "Assyst"].map((addon) => (
                       <button
                         key={addon}
@@ -1346,6 +1361,34 @@ export default function Dashboard() {
                       </button>
                     ))}
                   </div>
+                  {ifsCloudOpen && currentMode === "Implementation" && (
+                    <div className="rounded-xl border border-primary/20 bg-background/60 overflow-hidden">
+                      <p className="text-[10px] font-bold text-white/40 uppercase tracking-wider px-4 pt-3 pb-2">IFS Cloud Products</p>
+                      <div className="divide-y divide-white/5">
+                        {solutionInstances.map((inst) => (
+                          <button
+                            key={inst.id}
+                            onClick={() => setSelectedInstance(inst.id)}
+                            className={`w-full flex items-center justify-between px-4 py-2.5 text-left transition-all hover:bg-primary/10 group ${selectedInstance === inst.id ? "bg-primary/15" : ""}`}
+                            data-testid={`button-ifscloud-${inst.id}`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${selectedInstance === inst.id ? "bg-primary" : "bg-white/20 group-hover:bg-primary/60"}`} />
+                              <div>
+                                <p className={`text-xs font-semibold transition-colors ${selectedInstance === inst.id ? "text-white" : "text-white/70 group-hover:text-white"}`}>{inst.name}</p>
+                                <p className="text-[10px] text-white/30">{inst.version}</p>
+                              </div>
+                            </div>
+                            <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
+                              inst.env === "Production" ? "bg-emerald-500/20 text-emerald-400" :
+                              inst.env === "Rollout" ? "bg-amber-500/20 text-amber-400" :
+                              "bg-blue-500/20 text-blue-400"
+                            }`}>{inst.env}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-4">
@@ -1447,7 +1490,7 @@ export default function Dashboard() {
             {selectedActivity && selectedActivity !== "Specify Interfaces & Modifications (Identify CRIMs)" && (
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                 <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                  <h3 className="text-sm font-semibold text-white tracking-wide">Recommended Services & Agents</h3>
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Activators & Agents</h3>
                 </div>
                 <CardContent className="p-4">
                   <div className="text-center py-6">
