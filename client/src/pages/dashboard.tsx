@@ -732,14 +732,42 @@ export default function Dashboard() {
                         Request Implementation Support
                       </Button>
                       <Button 
-                        onClick={() => { setSupportDialogType("expert"); setSupportDialogOpen(true); }}
+                        onClick={() => {
+                          setSelectedCrimsService({
+                            id: "expert-review",
+                            name: "Expert Review",
+                            description: "Connect with a subject matter expert for specialised guidance on your IFS solution.",
+                            agentSummary: "",
+                            agentTokens: 0,
+                            expertSummary: "An expert will conduct an in-depth review of your IFS environment, evaluate current usage patterns, and provide tailored recommendations to optimise your solution for your specific business needs.",
+                          });
+                          setExpertConfirmed(false);
+                          setExpertInitiativeMode("choose");
+                          setExpertSelectedInitiative("");
+                          setExpertNewInitName("");
+                          setExpertDialogOpen(true);
+                        }}
                         className="text-xs bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg font-semibold rounded-md h-14 whitespace-normal leading-tight transition-all"
                         data-testid="button-request-expert"
                       >
                         Request Expert
                       </Button>
                       <Button 
-                        onClick={() => { setSupportDialogType("discovery"); setSupportDialogOpen(true); }}
+                        onClick={() => {
+                          setSelectedCrimsService({
+                            id: "discovery-call",
+                            name: "Discovery Call",
+                            description: "Book a discovery session to explore new capabilities and opportunities.",
+                            agentSummary: "",
+                            agentTokens: 0,
+                            expertSummary: "A structured discovery session with your account team to explore new IFS capabilities, modules, and technology opportunities aligned to your business goals and next-phase roadmap.",
+                          });
+                          setExpertConfirmed(false);
+                          setExpertInitiativeMode("choose");
+                          setExpertSelectedInitiative("");
+                          setExpertNewInitName("");
+                          setExpertDialogOpen(true);
+                        }}
                         className="text-xs bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white shadow-lg font-semibold rounded-md h-14 whitespace-normal leading-tight transition-all"
                         data-testid="button-schedule-discovery"
                       >
@@ -2041,7 +2069,22 @@ export default function Dashboard() {
                     Close
                   </button>
                   <button
-                    onClick={() => setChallengeAnalysisOpen(false)}
+                    onClick={() => {
+                      setChallengeAnalysisOpen(false);
+                      setSelectedCrimsService({
+                        id: "specialist-review",
+                        name: "Specialist Review" + (challengeText ? `: "${challengeText.slice(0, 60)}${challengeText.length > 60 ? '...' : ''}"` : ""),
+                        description: challengeText || "Business challenge specialist review",
+                        agentSummary: challengeText,
+                        agentTokens: 0,
+                        expertSummary: `A specialist will conduct a focused review of your business challenge and deliver a structured response plan, including identified root causes, recommended IFS capabilities to address the issue, and a prioritised action list.`,
+                      });
+                      setExpertConfirmed(false);
+                      setExpertInitiativeMode("choose");
+                      setExpertSelectedInitiative("");
+                      setExpertNewInitName("");
+                      setExpertDialogOpen(true);
+                    }}
                     className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold transition-colors shadow-lg"
                     data-testid="button-request-specialist-review"
                   >
@@ -3140,12 +3183,27 @@ export default function Dashboard() {
                   <p className="text-xs font-semibold text-white mb-3">Select the type of expert you need:</p>
                   <div className="space-y-2">
                     {[
-                      { title: "Technical Architect", desc: "Deep-dive into solution design, integrations, and technical architecture", icon: "🏗️" },
-                      { title: "Functional Consultant", desc: "Business process optimisation and module configuration guidance", icon: "⚙️" },
-                      { title: "Data & Analytics Specialist", desc: "Reporting, dashboards, data migration, and analytics strategy", icon: "📊" },
-                      { title: "Change Management Advisor", desc: "User adoption, training strategy, and organisational change support", icon: "🎯" },
+                      { title: "Technical Architect", desc: "Deep-dive into solution design, integrations, and technical architecture", icon: "🏗️", summary: "A Technical Architect will conduct a comprehensive review of your IFS solution design, integration patterns, and technical architecture, providing a detailed improvement and modernisation plan." },
+                      { title: "Functional Consultant", desc: "Business process optimisation and module configuration guidance", icon: "⚙️", summary: "A Functional Consultant will analyse your current business processes against IFS best practices and identify configuration improvements to maximise platform value." },
+                      { title: "Data & Analytics Specialist", desc: "Reporting, dashboards, data migration, and analytics strategy", icon: "📊", summary: "A Data & Analytics Specialist will review your current reporting and data strategy, identify gaps, and deliver an analytics improvement roadmap tailored to your business objectives." },
+                      { title: "Change Management Advisor", desc: "User adoption, training strategy, and organisational change support", icon: "🎯", summary: "A Change Management Advisor will assess your user adoption metrics, identify barriers to effective system use, and create a structured training and engagement programme." },
                     ].map((expert) => (
-                      <button key={expert.title} onClick={() => { setSupportDialogOpen(false); toast({ title: "Expert request submitted", description: `Your request for a ${expert.title} has been sent to your account team. They'll match you with an expert within 2 business days.` }); }} className="w-full p-3 rounded-lg bg-background/40 border border-white/10 hover:border-emerald-500/40 transition-all text-left flex items-start gap-3 group" data-testid={`button-expert-${expert.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                      <button key={expert.title} onClick={() => {
+                        setSupportDialogOpen(false);
+                        setSelectedCrimsService({
+                          id: `expert-${expert.title.toLowerCase().replace(/\s+/g, '-')}`,
+                          name: expert.title,
+                          description: expert.desc,
+                          agentSummary: "",
+                          agentTokens: 0,
+                          expertSummary: expert.summary,
+                        });
+                        setExpertConfirmed(false);
+                        setExpertInitiativeMode("choose");
+                        setExpertSelectedInitiative("");
+                        setExpertNewInitName("");
+                        setExpertDialogOpen(true);
+                      }} className="w-full p-3 rounded-lg bg-background/40 border border-white/10 hover:border-emerald-500/40 transition-all text-left flex items-start gap-3 group" data-testid={`button-expert-${expert.title.toLowerCase().replace(/\s+/g, '-')}`}>
                         <span className="text-lg mt-0.5">{expert.icon}</span>
                         <div>
                           <p className="text-sm font-semibold text-white group-hover:text-emerald-400 transition-colors">{expert.title}</p>
@@ -3163,12 +3221,27 @@ export default function Dashboard() {
                   <p className="text-xs font-semibold text-white mb-3">What would you like to explore?</p>
                   <div className="space-y-2">
                     {[
-                      { title: "New Module Discovery", desc: "Explore additional IFS modules and capabilities relevant to your business", action: "Schedule Module Walkthrough" },
-                      { title: "Innovation Workshop", desc: "Explore AI, automation, and emerging technology opportunities with your IFS solution", action: "Schedule Innovation Session" },
-                      { title: "Value Assessment", desc: "Review your current ROI and identify new value drivers for the next phase", action: "Schedule Value Review" },
-                      { title: "Roadmap Planning", desc: "Collaborative session to align your technology roadmap with business objectives", action: "Schedule Planning Session" },
+                      { title: "New Module Discovery", desc: "Explore additional IFS modules and capabilities relevant to your business", action: "Schedule Module Walkthrough", summary: "A structured walkthrough of IFS modules relevant to your industry and business stage, helping you identify untapped capabilities that can deliver immediate operational value." },
+                      { title: "Innovation Workshop", desc: "Explore AI, automation, and emerging technology opportunities with your IFS solution", action: "Schedule Innovation Session", summary: "A facilitated innovation session exploring AI, automation, and emerging technology opportunities within your IFS environment, mapped to your strategic objectives." },
+                      { title: "Value Assessment", desc: "Review your current ROI and identify new value drivers for the next phase", action: "Schedule Value Review", summary: "A comprehensive value assessment reviewing your current IFS ROI, benchmarking against industry peers, and identifying new value drivers for the next phase of your digital journey." },
+                      { title: "Roadmap Planning", desc: "Collaborative session to align your technology roadmap with business objectives", action: "Schedule Planning Session", summary: "A collaborative roadmap planning session with your account team to align your IFS technology roadmap with key business objectives and prioritise your next phase of investment." },
                     ].map((session) => (
-                      <button key={session.title} onClick={() => { setSupportDialogOpen(false); toast({ title: "Discovery call requested", description: `Your ${session.title} session request has been sent. Your CSM will confirm the date and participants within 2 business days.` }); }} className="w-full p-3 rounded-lg bg-background/40 border border-white/10 hover:border-purple-500/40 transition-all text-left group" data-testid={`button-discovery-${session.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                      <button key={session.title} onClick={() => {
+                        setSupportDialogOpen(false);
+                        setSelectedCrimsService({
+                          id: `discovery-${session.title.toLowerCase().replace(/\s+/g, '-')}`,
+                          name: session.title,
+                          description: session.desc,
+                          agentSummary: "",
+                          agentTokens: 0,
+                          expertSummary: session.summary,
+                        });
+                        setExpertConfirmed(false);
+                        setExpertInitiativeMode("choose");
+                        setExpertSelectedInitiative("");
+                        setExpertNewInitName("");
+                        setExpertDialogOpen(true);
+                      }} className="w-full p-3 rounded-lg bg-background/40 border border-white/10 hover:border-purple-500/40 transition-all text-left group" data-testid={`button-discovery-${session.title.toLowerCase().replace(/\s+/g, '-')}`}>
                         <p className="text-sm font-semibold text-white group-hover:text-purple-400 transition-colors">{session.title}</p>
                         <p className="text-[10px] text-white/50 mb-2">{session.desc}</p>
                         <span className="text-[10px] font-semibold text-purple-400">{session.action} →</span>
@@ -3820,8 +3893,21 @@ export default function Dashboard() {
                     </Button>
                     <Button
                       onClick={() => {
-                        toast({ title: "Expert Review Requested", description: `An expert review of ${selectedFeature.module} has been submitted.` });
+                        const featureName = selectedFeature?.module || "Feature";
                         setSelectedFeature(null);
+                        setSelectedCrimsService({
+                          id: `feature-expert-${featureName.toLowerCase().replace(/\s+/g, '-')}`,
+                          name: `Expert Review: ${featureName}`,
+                          description: `In-depth expert review of the ${featureName} module usage, health, and optimisation opportunities.`,
+                          agentSummary: "",
+                          agentTokens: 0,
+                          expertSummary: `An IFS expert will conduct a focused review of your ${featureName} module, analysing current usage patterns, configuration gaps, and adoption barriers — delivering a prioritised set of recommendations to maximise value.`,
+                        });
+                        setExpertConfirmed(false);
+                        setExpertInitiativeMode("choose");
+                        setExpertSelectedInitiative("");
+                        setExpertNewInitName("");
+                        setExpertDialogOpen(true);
                       }}
                       className="flex-1 h-10 text-xs bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold shadow-lg"
                       data-testid="button-request-expert-review"
