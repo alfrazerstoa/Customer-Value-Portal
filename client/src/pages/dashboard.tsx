@@ -290,6 +290,7 @@ export default function Dashboard() {
   const [expertNewInitName, setExpertNewInitName] = useState("");
   const [expertSelectedInitiative, setExpertSelectedInitiative] = useState<string>("");
   const [expertConfirmed, setExpertConfirmed] = useState(false);
+  const [expertTokenEstimate, setExpertTokenEstimate] = useState(200);
 
   const { data: kpiMetrics = [], isLoading: kpiLoading } = useQuery<KpiMetric[]>({
     queryKey: ["/api/kpi-metrics"],
@@ -3512,7 +3513,7 @@ export default function Dashboard() {
       </Dialog>
 
       {/* ========== REQUEST EXPERT DIALOG ========== */}
-      <Dialog open={expertDialogOpen} onOpenChange={(open) => { setExpertDialogOpen(open); if (!open) { setExpertConfirmed(false); setExpertInitiativeMode("choose"); } }}>
+      <Dialog open={expertDialogOpen} onOpenChange={(open) => { setExpertDialogOpen(open); if (!open) { setExpertConfirmed(false); setExpertInitiativeMode("choose"); setExpertTokenEstimate(200); } }}>
         <DialogContent className="bg-card border-white/10 text-white max-w-md">
           <DialogHeader>
             <DialogTitle className="text-white flex items-center gap-2">
@@ -3528,6 +3529,33 @@ export default function Dashboard() {
               <div className="p-4 rounded-lg bg-background/40 border border-white/10">
                 <p className="text-xs font-semibold text-white/60 uppercase mb-2">Request Summary</p>
                 <p className="text-sm text-white/80 leading-relaxed">{selectedCrimsService.expertSummary}</p>
+              </div>
+
+              <div className="p-4 rounded-lg bg-primary/5 border border-primary/20 space-y-3">
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-semibold text-white/60 uppercase">Token Estimate</p>
+                  <div className="flex items-center gap-1.5">
+                    <Zap className="w-3.5 h-3.5 text-primary" />
+                    <span className="text-lg font-bold text-white">{expertTokenEstimate}</span>
+                    <span className="text-xs text-white/40">tokens</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min={200}
+                  max={1000}
+                  step={50}
+                  value={expertTokenEstimate}
+                  onChange={(e) => setExpertTokenEstimate(Number(e.target.value))}
+                  className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-violet-500 bg-white/10"
+                  data-testid="slider-expert-tokens"
+                />
+                <div className="flex justify-between text-[10px] text-white/30">
+                  <span>200</span>
+                  <span>500</span>
+                  <span>1,000</span>
+                </div>
+                <p className="text-[10px] text-white/40 leading-relaxed">Estimated tokens required for this expert engagement. Your CSM will confirm the final allocation before work begins.</p>
               </div>
 
               <div className="pt-2 border-t border-white/10">
