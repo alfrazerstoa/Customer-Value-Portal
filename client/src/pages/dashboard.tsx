@@ -246,6 +246,7 @@ export default function Dashboard() {
   const [focusAreas, setFocusAreas] = useState(["adoption", "performance"]);
   const [outputType, setOutputType] = useState("memo");
   const [challengeAnalysisOpen, setChallengeAnalysisOpen] = useState(false);
+  const [challengeThinking, setChallengeThinking] = useState(false);
   const [exploreOpportunitiesOpen, setExploreOpportunitiesOpen] = useState(false);
   const [challengeText, setChallengeText] = useState("");
   const [selectedKpi, setSelectedKpi] = useState<string | null>(null);
@@ -1057,7 +1058,7 @@ export default function Dashboard() {
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Button
-                            onClick={() => setChallengeAnalysisOpen(true)}
+                            onClick={() => { setChallengeThinking(true); setChallengeAnalysisOpen(true); setTimeout(() => setChallengeThinking(false), 5000); }}
                             className="h-9 text-sm bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold px-6 shadow-lg"
                             data-testid="button-analyze-challenge"
                           >
@@ -1852,12 +1853,12 @@ export default function Dashboard() {
       />
 
       {/* ========== CHALLENGE ANALYSIS DIALOG ========== */}
-      <Dialog open={challengeAnalysisOpen} onOpenChange={setChallengeAnalysisOpen}>
+      <Dialog open={challengeAnalysisOpen} onOpenChange={(open) => { setChallengeAnalysisOpen(open); if (!open) setChallengeThinking(false); }}>
         <DialogContent className="bg-card border-white/10 max-w-3xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-white">Challenge Analysis</DialogTitle>
             <DialogDescription className="text-white/60">
-              {challengeText ? (
+              {challengeThinking ? "Processing your challenge across multiple domains..." : challengeText ? (
                 <span>Analysing: <em className="text-blue-400">"{challengeText.length > 120 ? challengeText.slice(0, 120) + '...' : challengeText}"</em></span>
               ) : (
                 "Based on your system data and industry best practices"
@@ -1865,7 +1866,35 @@ export default function Dashboard() {
             </DialogDescription>
           </DialogHeader>
 
-          {(() => {
+          {challengeThinking ? (
+            <div className="flex flex-col items-center justify-center py-16 space-y-6">
+              <div className="relative">
+                <div className="w-20 h-20 rounded-full border-2 border-primary/20 flex items-center justify-center">
+                  <div className="w-14 h-14 rounded-full border-2 border-primary/40 flex items-center justify-center animate-pulse">
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 animate-ping opacity-75"></div>
+                  </div>
+                </div>
+                <div className="absolute inset-0 rounded-full border-2 border-primary/30 animate-spin" style={{ borderTopColor: 'transparent', borderRightColor: 'transparent' }}></div>
+              </div>
+              <div className="text-center space-y-2">
+                <p className="text-lg font-semibold text-white">Thinking...</p>
+                <p className="text-sm text-white/50">Analysing your challenge across operations, finance, technology and risk domains</p>
+              </div>
+              <div className="w-full max-w-sm space-y-2">
+                {[
+                  "Scanning platform usage data",
+                  "Cross-referencing industry benchmarks",
+                  "Identifying opportunity patterns",
+                  "Generating recommendations",
+                ].map((step, idx) => (
+                  <div key={idx} className="flex items-center gap-3">
+                    <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shrink-0" style={{ animationDelay: `${idx * 0.3}s` }}></div>
+                    <p className="text-xs text-white/40">{step}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (() => {
             const analysis = getChallengeAnalysis(challengeText);
             return (
               <div className="space-y-6 mt-4">
