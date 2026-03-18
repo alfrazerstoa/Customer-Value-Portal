@@ -247,6 +247,7 @@ export default function Dashboard() {
   const [outputType, setOutputType] = useState("memo");
   const [challengeAnalysisOpen, setChallengeAnalysisOpen] = useState(false);
   const [challengeThinking, setChallengeThinking] = useState(false);
+  const [agentLearnMoreId, setAgentLearnMoreId] = useState<string | null>(null);
   const [exploreOpportunitiesOpen, setExploreOpportunitiesOpen] = useState(false);
   const [challengeText, setChallengeText] = useState("");
   const [selectedKpi, setSelectedKpi] = useState<string | null>(null);
@@ -1854,7 +1855,7 @@ export default function Dashboard() {
                               Launch Agent
                             </Button>
                             <Button
-                              onClick={(e) => { e.stopPropagation(); }}
+                              onClick={(e) => { e.stopPropagation(); setAgentLearnMoreId(agent.id); }}
                               className="flex-1 h-9 text-xs bg-background/50 hover:bg-background/70 border border-white/10 text-white font-semibold"
                               data-testid={`button-info-${agent.id}`}
                             >
@@ -1879,6 +1880,154 @@ export default function Dashboard() {
         className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-30 md:hidden transition-opacity duration-300 ${sidebarOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
         onClick={() => setSidebarOpen(false)}
       />
+
+      {/* ========== AGENT LEARN MORE DIALOG ========== */}
+      {(() => {
+        const agentDetails: Record<string, {
+          name: string; tag: string; description: string;
+          included: string[]; premium: string[]; premiumLabel: string;
+        }> = {
+          "challenge-analyst": {
+            name: "Challenge Analyst", tag: "Analysis",
+            description: "Analyse business challenges across operations, finance, technology, and more. Get evidence-based hypotheses and prioritised recommendations.",
+            included: ["AI-powered challenge analysis across 6 domains", "Evidence-based root cause hypotheses", "Prioritised recommendations mapped to IFS capabilities", "Keyword-aware context & topic detection", "Challenge history tracking"],
+            premium: ["Custom analysis frameworks for your industry vertical", "24-month historical trend analysis", "Integration with external data sources & benchmarks", "White-label executive analysis reports", "Dedicated quarterly analyst review sessions with IFS experts"],
+            premiumLabel: "Intelligence Pro",
+          },
+          "value-tracker": {
+            name: "Value Tracker", tag: "Monitoring",
+            description: "Monitor KPI trends, ROI achievement, and cost savings in real-time. Identify deviations before they become problems.",
+            included: ["Real-time KPI monitoring across your solution", "ROI and cost savings tracking", "Target vs actual comparison dashboards", "Automated deviation detection", "Quarterly value review reporting"],
+            premium: ["Custom KPI definitions & personalised targets", "Predictive deviation alerts before they occur", "Cross-platform benchmark comparisons vs industry peers", "Board-ready automated ROI dashboards", "Automated monthly value reports sent to stakeholders"],
+            premiumLabel: "Value Intelligence",
+          },
+          "adoption-coach": {
+            name: "Adoption Coach", tag: "Enablement",
+            description: "Improve user adoption by identifying underutilised features, recommending training, and tracking engagement patterns.",
+            included: ["User adoption rate tracking per module", "Underutilised feature identification", "Training resource recommendations", "Engagement pattern monitoring", "Module-level adoption scoring"],
+            premium: ["Personalised training recommendations per user role", "Gamified adoption campaigns with reward mechanics", "Role-based learning pathways with progress tracking", "Manager adoption scorecards and team insights", "Automated re-engagement workflows for inactive users"],
+            premiumLabel: "Adoption Pro",
+          },
+          "risk-sentinel": {
+            name: "Risk Sentinel", tag: "Risk",
+            description: "Continuously scan your implementation for risks across timeline, budget, scope, and quality. Get proactive alerts.",
+            included: ["Continuous risk scanning across 4 dimensions", "Risk severity classification (critical / warning / info)", "Proactive risk alerts", "Risk trend tracking over time", "Standard risk dashboard"],
+            premium: ["Real-time risk scoring engine with dynamic weighting", "Automated escalation workflows to your team", "Regulatory compliance monitoring for your industry", "Integrated risk register with mitigation tracking", "Executive risk reporting with board-ready summaries"],
+            premiumLabel: "Risk Intelligence",
+          },
+          "process-optimizer": {
+            name: "Process Optimiser", tag: "Optimisation",
+            description: "Discover automation opportunities, workflow bottlenecks, and efficiency gains across your solution landscape.",
+            included: ["Workflow bottleneck identification", "Automation opportunity discovery", "Process efficiency scoring", "Optimisation recommendation summaries", "Module-level process health indicators"],
+            premium: ["AI-driven automation discovery with ROI estimation", "Process mining integration for deep-dive analysis", "Cross-module bottleneck analysis at transaction level", "Optimisation ROI modelling and business case generation", "Continuous improvement tracking against baseline"],
+            premiumLabel: "Process Intelligence",
+          },
+          "data-insights": {
+            name: "Data Insights Engine", tag: "Analytics",
+            description: "Run advanced analytics on your operational data. Uncover patterns, anomalies, and predictive insights.",
+            included: ["Operational data analytics across core modules", "Pattern and anomaly detection", "Standard predictive insights", "Data quality scoring", "Pre-built insight templates"],
+            premium: ["Unlimited custom analytics model creation", "Cross-system data fusion from multiple platforms", "Predictive & prescriptive analytics with scenario modelling", "Real-time anomaly detection with instant alerting", "Enterprise data lake integration & governed data access"],
+            premiumLabel: "Analytics Pro",
+          },
+          "report-builder": {
+            name: "Report Builder", tag: "Reporting",
+            description: "Generate executive summaries, board reports, and stakeholder updates from your live data — ready to share.",
+            included: ["AI-generated executive summaries from live data", "Standard report templates for key stakeholders", "PDF and email export", "On-demand report generation", "Key metric callouts and highlights"],
+            premium: ["Custom branded report templates with your logo & style", "Automated scheduling & distribution to distribution lists", "Multi-language report generation for global teams", "PowerPoint & Excel export with formatted tables", "Board pack automation with one-click quarterly packs"],
+            premiumLabel: "Report Pro",
+          },
+          "solution-scout": {
+            name: "Solution Scout", tag: "Discovery",
+            description: "Explore new products, modules, and capabilities matched to your business needs and current solution gaps.",
+            included: ["Product and module discovery matched to your profile", "Solution gap analysis against your current setup", "Feature capability comparisons", "Standard product overviews", "Fit scoring for recommended modules"],
+            premium: ["Personalised product matching engine tuned to your industry", "ROI modelling for new modules before purchase", "Industry peer benchmarking to validate investment cases", "Guided demo facilitation with IFS product specialists", "Custom solution briefing documents for internal sign-off"],
+            premiumLabel: "Scout Pro",
+          },
+          "implementation-agent": {
+            name: "Implementation Agent", tag: "Implementation",
+            description: "Get hands-on guidance for configuration, integration setup, data migration, and go-live readiness checks.",
+            included: ["Configuration guidance for core modules", "Integration setup walkthroughs", "Data migration checklists", "Go-live readiness scoring", "Standard implementation milestone tracking"],
+            premium: ["Custom configuration playbooks for your solution design", "Automated go-live readiness checks with pass/fail scoring", "Integration health monitoring with real-time diagnostics", "Dedicated implementation specialist assigned to your account", "Post-go-live hypercare programme with SLA-backed support"],
+            premiumLabel: "Implementation Pro",
+          },
+        };
+        const detail = agentLearnMoreId ? agentDetails[agentLearnMoreId] : null;
+        return (
+          <Dialog open={!!agentLearnMoreId} onOpenChange={(open) => { if (!open) setAgentLearnMoreId(null); }}>
+            <DialogContent className="bg-card border-white/10 max-w-2xl max-h-[85vh] overflow-y-auto">
+              {detail && (
+                <>
+                  <DialogHeader>
+                    <div className="flex items-center gap-3">
+                      <DialogTitle className="text-white text-lg">{detail.name}</DialogTitle>
+                      <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-white/60">{detail.tag}</span>
+                    </div>
+                    <DialogDescription className="text-white/60 text-sm leading-relaxed">
+                      {detail.description}
+                    </DialogDescription>
+                  </DialogHeader>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div className="p-4 rounded-xl bg-background/50 border border-white/10 space-y-3">
+                      <p className="text-xs font-bold text-white uppercase tracking-wider">What's Included</p>
+                      <p className="text-[10px] text-white/40">Available to you as part of your current plan</p>
+                      <ul className="space-y-2">
+                        {detail.included.map((item, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                            <span className="text-xs text-white/70 leading-relaxed">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="p-4 rounded-xl bg-gradient-to-br from-primary/10 to-blue-500/10 border border-primary/30 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <p className="text-xs font-bold text-white uppercase tracking-wider">Premium Offering</p>
+                        <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 text-white uppercase tracking-wider shadow-lg">{detail.premiumLabel}</span>
+                      </div>
+                      <p className="text-[10px] text-white/40">Upgrade to unlock advanced capabilities</p>
+                      <ul className="space-y-2">
+                        {detail.premium.map((item, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <Sparkles className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                            <span className="text-xs text-white/80 leading-relaxed">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <div className="mt-5 p-4 rounded-xl bg-background/40 border border-white/10">
+                    <p className="text-[10px] text-white/50 uppercase tracking-wider mb-2">Interested in the premium offering?</p>
+                    <p className="text-xs text-white/60 mb-4">Speak with your Account Executive to discuss pricing, use cases, and a tailored demo of the {detail.premiumLabel} tier.</p>
+                    <div className="flex gap-3">
+                      <Button
+                        onClick={() => {
+                          setAgentLearnMoreId(null);
+                          setSelectedProduct(detail.name);
+                          setSelectedUseCases([]);
+                          setInquiryType("call");
+                          setInquiryMessage("");
+                          setProductInquiryOpen(true);
+                        }}
+                        className="flex-1 h-10 text-sm bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
+                        data-testid={`button-request-call-${agentLearnMoreId}`}
+                      >
+                        Request Call
+                      </Button>
+                      <Button
+                        onClick={() => setAgentLearnMoreId(null)}
+                        className="flex-1 h-10 text-sm bg-background/60 hover:bg-background/80 border border-white/10 text-white font-semibold"
+                        data-testid="button-close-agent-learn-more"
+                      >
+                        Close
+                      </Button>
+                    </div>
+                  </div>
+                </>
+              )}
+            </DialogContent>
+          </Dialog>
+        );
+      })()}
 
       {/* ========== CHALLENGE ANALYSIS DIALOG ========== */}
       <Dialog open={challengeAnalysisOpen} onOpenChange={(open) => { setChallengeAnalysisOpen(open); if (!open) setChallengeThinking(false); }}>

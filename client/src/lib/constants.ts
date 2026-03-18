@@ -27,6 +27,42 @@ export const productUseCases: Record<string, { useCases: string[]; contact: { na
     useCases: ["Warehouse Management Optimisation", "Order Fulfilment Automation", "Inventory Visibility & Control", "Labour Planning & Management", "Returns & Reverse Logistics"],
     contact: { name: "Priya Sharma", email: "p.sharma@ifs.com" },
   },
+  "Challenge Analyst": {
+    useCases: ["Custom Analysis Frameworks", "24-Month Historical Analysis", "External Data Source Integration", "White-Label Executive Reports", "Dedicated Analyst Review Sessions"],
+    contact: { name: "Mark Davidson", email: "m.davidson@ifs.com" },
+  },
+  "Value Tracker": {
+    useCases: ["Custom KPI Definitions & Targets", "Predictive Deviation Alerts", "Cross-Platform Benchmark Comparisons", "Board-Ready ROI Dashboards", "Automated Monthly Value Reports"],
+    contact: { name: "Mark Davidson", email: "m.davidson@ifs.com" },
+  },
+  "Adoption Coach": {
+    useCases: ["Personalised Training Recommendations", "Gamified Adoption Campaigns", "Role-Based Learning Pathways", "Manager Adoption Scorecards", "Automated Re-Engagement Workflows"],
+    contact: { name: "Mark Davidson", email: "m.davidson@ifs.com" },
+  },
+  "Risk Sentinel": {
+    useCases: ["Real-Time Risk Scoring Engine", "Automated Escalation Workflows", "Regulatory Compliance Monitoring", "Integrated Risk Register", "Executive Risk Reporting"],
+    contact: { name: "Mark Davidson", email: "m.davidson@ifs.com" },
+  },
+  "Process Optimiser": {
+    useCases: ["AI-Driven Automation Discovery", "Process Mining Integration", "Cross-Module Bottleneck Analysis", "Optimisation ROI Modelling", "Continuous Improvement Tracking"],
+    contact: { name: "Mark Davidson", email: "m.davidson@ifs.com" },
+  },
+  "Data Insights Engine": {
+    useCases: ["Unlimited Custom Analytics Models", "Cross-System Data Fusion", "Predictive & Prescriptive Analytics", "Real-Time Anomaly Detection", "Enterprise Data Lake Integration"],
+    contact: { name: "Mark Davidson", email: "m.davidson@ifs.com" },
+  },
+  "Report Builder": {
+    useCases: ["Custom Branded Report Templates", "Automated Scheduling & Distribution", "Multi-Language Report Generation", "PowerPoint & Excel Export", "Board Pack Automation"],
+    contact: { name: "Mark Davidson", email: "m.davidson@ifs.com" },
+  },
+  "Solution Scout": {
+    useCases: ["Personalised Product Matching Engine", "ROI Modelling for New Modules", "Industry Peer Benchmarking", "Guided Demo Facilitation", "Custom Solution Briefing Documents"],
+    contact: { name: "Mark Davidson", email: "m.davidson@ifs.com" },
+  },
+  "Implementation Agent": {
+    useCases: ["Custom Configuration Playbooks", "Automated Go-Live Readiness Checks", "Integration Health Monitoring", "Dedicated Implementation Specialist", "Post-Go-Live Hypercare Programme"],
+    contact: { name: "Mark Davidson", email: "m.davidson@ifs.com" },
+  },
 };
 
 export const kpiHistoricalData: Record<string, { month: string; value: number; target: number }[]> = {
