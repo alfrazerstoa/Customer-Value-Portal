@@ -237,6 +237,9 @@ export default function Dashboard() {
   const [sectionVisible, setSectionVisible] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [execSummaryOpen, setExecSummaryOpen] = useState(false);
+  const [summaryStep, setSummaryStep] = useState<"form" | "preview">("form");
+  const [shareEmail, setShareEmail] = useState("");
+  const [shareSuccess, setShareSuccess] = useState(false);
   const [initFormTouched, setInitFormTouched] = useState(false);
   const [sowConfirmStep, setSowConfirmStep] = useState(false);
   const [timeframe, setTimeframe] = useState("last-quarter");
@@ -3209,105 +3212,180 @@ export default function Dashboard() {
       </Dialog>
 
       {/* ========== EXEC SUMMARY DIALOG ========== */}
-      <Dialog open={execSummaryOpen} onOpenChange={setExecSummaryOpen}>
-        <DialogContent className="bg-card border-white/10 max-w-md">
+      <Dialog open={execSummaryOpen} onOpenChange={(open) => { setExecSummaryOpen(open); if (!open) { setSummaryStep("form"); setShareEmail(""); setShareSuccess(false); } }}>
+        <DialogContent className="bg-card border-white/10 max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-white">Executive Summary Generator</DialogTitle>
+            <DialogTitle className="text-white">
+              {summaryStep === "form" ? "Executive Summary Generator" : "Summary Preview"}
+            </DialogTitle>
             <DialogDescription className="text-white/60">
-              Create a comprehensive summary of your key metrics and insights
+              {summaryStep === "form"
+                ? "Create a comprehensive summary of your key metrics and insights"
+                : `${outputType === "memo" ? "Memo" : "QBR Deck"} · ${timeframe === "last-month" ? "Last Month" : timeframe === "last-quarter" ? "Last Quarter" : timeframe === "last-year" ? "Last Year" : "Custom Range"}`}
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-6">
-            <div>
-              <label className="block text-sm font-semibold text-white mb-3">Timeframe</label>
-              <div className="space-y-2">
-                {[
-                  { value: "last-month", label: "Last Month" },
-                  { value: "last-quarter", label: "Last Quarter" },
-                  { value: "last-year", label: "Last Year" },
-                  { value: "custom", label: "Custom Range" },
-                ].map((opt) => (
-                  <label key={opt.value} className="flex items-center gap-3 p-2 rounded hover:bg-background/40 cursor-pointer transition-colors">
-                    <input
-                      type="radio"
-                      name="timeframe"
-                      value={opt.value}
-                      checked={timeframe === opt.value}
-                      onChange={(e) => setTimeframe(e.target.value)}
-                      className="w-4 h-4"
-                    />
-                    <span className="text-sm text-white">{opt.label}</span>
-                  </label>
-                ))}
+          {summaryStep === "form" ? (
+            <div className="space-y-6">
+              <div>
+                <label className="block text-sm font-semibold text-white mb-3">Timeframe</label>
+                <div className="space-y-2">
+                  {[
+                    { value: "last-month", label: "Last Month" },
+                    { value: "last-quarter", label: "Last Quarter" },
+                    { value: "last-year", label: "Last Year" },
+                    { value: "custom", label: "Custom Range" },
+                  ].map((opt) => (
+                    <label key={opt.value} className="flex items-center gap-3 p-2 rounded hover:bg-background/40 cursor-pointer transition-colors">
+                      <input type="radio" name="timeframe" value={opt.value} checked={timeframe === opt.value} onChange={(e) => setTimeframe(e.target.value)} className="w-4 h-4" />
+                      <span className="text-sm text-white">{opt.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-white mb-3">Focus Areas</label>
+                <div className="space-y-2">
+                  {[
+                    { id: "adoption", label: "Adoption Metrics" },
+                    { id: "performance", label: "Performance Trends" },
+                    { id: "recommendations", label: "Recommendations" },
+                    { id: "risk", label: "Risk Assessment" },
+                    { id: "value-impact", label: "Value Impact" },
+                  ].map((area) => (
+                    <label key={area.id} className="flex items-center gap-3 p-2 rounded hover:bg-background/40 cursor-pointer transition-colors">
+                      <input
+                        type="checkbox"
+                        checked={focusAreas.includes(area.id)}
+                        onChange={(e) => {
+                          if (e.target.checked) setFocusAreas([...focusAreas, area.id]);
+                          else setFocusAreas(focusAreas.filter(f => f !== area.id));
+                        }}
+                        className="w-4 h-4"
+                        data-testid={`checkbox-focus-${area.id}`}
+                      />
+                      <span className="text-sm text-white">{area.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-white mb-3">Output Type</label>
+                <div className="space-y-2">
+                  {[
+                    { value: "memo", label: "Memo" },
+                    { value: "qbr", label: "QBR Deck" },
+                  ].map((opt) => (
+                    <label key={opt.value} className="flex items-center gap-3 p-2 rounded hover:bg-background/40 cursor-pointer transition-colors">
+                      <input type="radio" name="outputType" value={opt.value} checked={outputType === opt.value} onChange={(e) => setOutputType(e.target.value)} className="w-4 h-4" />
+                      <span className="text-sm text-white">{opt.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex gap-3 pt-4 border-t border-white/10">
+                <Button onClick={() => setExecSummaryOpen(false)} className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20">
+                  Cancel
+                </Button>
+                <Button
+                  onClick={() => setSummaryStep("preview")}
+                  disabled={focusAreas.length === 0}
+                  className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg disabled:opacity-40"
+                  data-testid="button-generate-summary"
+                >
+                  Generate Summary
+                </Button>
               </div>
             </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="rounded-xl border border-white/10 bg-background/40 p-4 space-y-4 max-h-[52vh] overflow-y-auto text-sm">
+                <div>
+                  <p className="text-[10px] uppercase tracking-widest text-white/30 mb-1">Executive Summary</p>
+                  <p className="text-base font-bold text-white">Customer Value Portal — {timeframe === "last-month" ? "Last Month" : timeframe === "last-quarter" ? "Last Quarter" : timeframe === "last-year" ? "Last Year" : "Custom Range"} Review</p>
+                  <p className="text-[11px] text-white/40 mt-0.5">Prepared for: Meridian Technologies · {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
+                </div>
+                <hr className="border-white/10" />
 
-            <div>
-              <label className="block text-sm font-semibold text-white mb-3">Focus Areas</label>
-              <div className="space-y-2">
-                {[
-                  { id: "adoption", label: "Adoption Metrics" },
-                  { id: "performance", label: "Performance Trends" },
-                  { id: "recommendations", label: "Recommendations" },
-                  { id: "risk", label: "Risk Assessment" },
-                ].map((area) => (
-                  <label key={area.id} className="flex items-center gap-3 p-2 rounded hover:bg-background/40 cursor-pointer transition-colors">
+                {focusAreas.includes("adoption") && (
+                  <div>
+                    <p className="text-xs font-semibold text-primary mb-1.5">Adoption Metrics</p>
+                    <p className="text-white/70 leading-relaxed text-xs">Platform adoption reached 78% across 420 licensed users this period, up from 71% last quarter. Daily active usage averaged 327 sessions, with Core Reporting and Workflow Automation accounting for 65% of all activity. Three modules remain under 40% adoption — targeted enablement is recommended.</p>
+                  </div>
+                )}
+
+                {focusAreas.includes("performance") && (
+                  <div>
+                    <p className="text-xs font-semibold text-primary mb-1.5">Performance Trends</p>
+                    <p className="text-white/70 leading-relaxed text-xs">System performance improved markedly, with average page load times dropping to 1.2s (from 1.8s). API reliability held at 99.94% uptime. Workflow automation throughput rose 18% quarter-on-quarter, processing 14,320 tasks with an error rate of just 0.8%.</p>
+                  </div>
+                )}
+
+                {focusAreas.includes("recommendations") && (
+                  <div>
+                    <p className="text-xs font-semibold text-primary mb-1.5">Recommendations</p>
+                    <p className="text-white/70 leading-relaxed text-xs">Of the 10 active recommendations, 5 have been completed this period. 3 are currently accepted and in delivery, and 2 remain open for review. High-priority items include Mobile Field Service App deployment and the AI-assisted approval workflow initiative, both flagged for Q2 delivery.</p>
+                  </div>
+                )}
+
+                {focusAreas.includes("risk") && (
+                  <div>
+                    <p className="text-xs font-semibold text-primary mb-1.5">Risk Assessment</p>
+                    <p className="text-white/70 leading-relaxed text-xs">Compliance score stands at 96.2%, with 7 active risk flags (down from 10). Three workflow configurations carry elevated error rates and require review. Licence utilisation at 78% remains healthy; no over-capacity risk is anticipated in the next 90 days.</p>
+                  </div>
+                )}
+
+                {focusAreas.includes("value-impact") && (
+                  <div>
+                    <p className="text-xs font-semibold text-emerald-400 mb-1.5">Value Impact</p>
+                    <p className="text-white/70 leading-relaxed text-xs">Estimated productivity gain this period: <span className="text-emerald-400 font-semibold">£142,000</span> through workflow automation and reduced manual processing. Time-to-resolution improved by 25%, equating to approximately <span className="text-emerald-400 font-semibold">1,200 person-hours</span> reclaimed. Completed recommendations have contributed a combined ROI uplift of <span className="text-emerald-400 font-semibold">3.4×</span> against implementation cost. Projected annual value at current trajectory: <span className="text-emerald-400 font-semibold">£568,000</span>.</p>
+                  </div>
+                )}
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-background/30 p-4 space-y-3">
+                <p className="text-xs font-semibold text-white">Share this summary</p>
+                {shareSuccess ? (
+                  <div className="flex items-center gap-2 text-emerald-400 text-sm">
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Summary shared successfully</span>
+                  </div>
+                ) : (
+                  <div className="flex gap-2">
                     <input
-                      type="checkbox"
-                      checked={focusAreas.includes(area.id)}
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setFocusAreas([...focusAreas, area.id]);
-                        } else {
-                          setFocusAreas(focusAreas.filter(f => f !== area.id));
-                        }
-                      }}
-                      className="w-4 h-4"
+                      type="email"
+                      placeholder="Enter email address"
+                      value={shareEmail}
+                      onChange={(e) => setShareEmail(e.target.value)}
+                      className="flex-1 bg-background/60 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-white/30 outline-none focus:border-primary/50 transition-colors"
+                      data-testid="input-share-email"
                     />
-                    <span className="text-sm text-white">{area.label}</span>
-                  </label>
-                ))}
+                    <Button
+                      onClick={() => { if (shareEmail.includes("@")) { setShareSuccess(true); } }}
+                      disabled={!shareEmail.includes("@")}
+                      className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-sm px-4 disabled:opacity-40"
+                      data-testid="button-share-summary"
+                    >
+                      Share
+                    </Button>
+                  </div>
+                )}
+                <p className="text-[10px] text-white/30">The recipient will receive a read-only link to this summary.</p>
+              </div>
+
+              <div className="flex gap-3 pt-1 border-t border-white/10">
+                <Button onClick={() => { setSummaryStep("form"); setShareEmail(""); setShareSuccess(false); }} className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20">
+                  Back
+                </Button>
+                <Button onClick={() => { setExecSummaryOpen(false); setSummaryStep("form"); setShareEmail(""); setShareSuccess(false); }} className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg">
+                  Done
+                </Button>
               </div>
             </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-white mb-3">Output Type</label>
-              <div className="space-y-2">
-                {[
-                  { value: "memo", label: "Memo" },
-                  { value: "qbr", label: "QBR Deck" },
-                ].map((opt) => (
-                  <label key={opt.value} className="flex items-center gap-3 p-2 rounded hover:bg-background/40 cursor-pointer transition-colors">
-                    <input
-                      type="radio"
-                      name="outputType"
-                      value={opt.value}
-                      checked={outputType === opt.value}
-                      onChange={(e) => setOutputType(e.target.value)}
-                      className="w-4 h-4"
-                    />
-                    <span className="text-sm text-white">{opt.label}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex gap-3 pt-4 border-t border-white/10">
-              <Button
-                onClick={() => setExecSummaryOpen(false)}
-                className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20"
-              >
-                Cancel
-              </Button>
-              <Button
-                onClick={() => setExecSummaryOpen(false)}
-                className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg"
-              >
-                Generate
-              </Button>
-            </div>
-          </div>
+          )}
         </DialogContent>
       </Dialog>
 
