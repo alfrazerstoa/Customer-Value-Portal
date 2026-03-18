@@ -14,7 +14,8 @@ import {
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
 import { 
-  CheckCircle2, 
+  CheckCircle2,
+  Trash2,
   BarChart3,
   Zap,
   TrendingUp,
@@ -349,6 +350,21 @@ export default function Dashboard() {
     },
     onError: () => {
       toast({ title: "Update failed", description: "Could not update the recommendation. Please try again.", variant: "destructive" });
+    },
+  });
+
+  const [deleteRecId, setDeleteRecId] = useState<string | null>(null);
+  const [deleteImplIdx, setDeleteImplIdx] = useState<number | null>(null);
+
+  const deleteRecommendationMutation = useMutation({
+    mutationFn: (id: string) => apiRequest("DELETE", `/api/recommendations/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/recommendations"] });
+      setDeleteRecId(null);
+      toast({ title: "Recommendation removed", description: "The recommendation has been removed from the tracker." });
+    },
+    onError: () => {
+      toast({ title: "Delete failed", description: "Could not remove the recommendation. Please try again.", variant: "destructive" });
     },
   });
 
@@ -1235,15 +1251,25 @@ export default function Dashboard() {
                             </div>
                             <p className="text-[10px] text-primary hover:text-primary/80 transition-colors">View Details →</p>
                           </button>
-                          {(rec.stage === "Completed" || rec.stage === "Complete") && (
+                          <div className="flex items-center gap-2 shrink-0">
+                            {(rec.stage === "Completed" || rec.stage === "Complete") && (
+                              <button
+                                onClick={(e) => { e.stopPropagation(); setImplementRec(rec.title); setNextStepsPath("choose"); setImplementOpen(true); }}
+                                className="px-3 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shadow-lg"
+                                data-testid={`button-next-steps-${rec.id}`}
+                              >
+                                Next Steps
+                              </button>
+                            )}
                             <button
-                              onClick={(e) => { e.stopPropagation(); setImplementRec(rec.title); setNextStepsPath("choose"); setImplementOpen(true); }}
-                              className="px-3 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shadow-lg"
-                              data-testid={`button-next-steps-${rec.id}`}
+                              onClick={(e) => { e.stopPropagation(); setDeleteRecId(rec.id); }}
+                              className="p-2 rounded-lg text-white/30 hover:text-red-400 hover:bg-red-500/10 transition-all"
+                              data-testid={`button-delete-rec-${rec.id}`}
+                              title="Remove recommendation"
                             >
-                              Next Steps
+                              <Trash2 className="w-4 h-4" />
                             </button>
-                          )}
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -1270,11 +1296,21 @@ export default function Dashboard() {
                         const stageProgress = item.stage === "Requested" ? 1 : Math.round(((stageIdx + 1) / implementationStageOrder.length) * 100);
                         return (
                           <div key={idx} className="p-3 rounded-lg bg-background/50 border border-white/10" data-testid={`card-implementation-${idx}`}>
-                            <div className="flex items-start justify-between mb-2">
-                              <p className="text-sm font-semibold text-white flex-1">{item.recTitle}</p>
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap ml-2 ${
-                                item.route === "Success" ? "bg-blue-500/20 text-blue-400" : "bg-violet-500/20 text-violet-400"
-                              }`}>{item.route}</span>
+                            <div className="flex items-start justify-between mb-2 gap-2">
+                              <p className="text-sm font-semibold text-white flex-1 leading-tight">{item.recTitle}</p>
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap ${
+                                  item.route === "Success" ? "bg-blue-500/20 text-blue-400" : "bg-violet-500/20 text-violet-400"
+                                }`}>{item.route}</span>
+                                <button
+                                  onClick={() => setDeleteImplIdx(idx)}
+                                  className="p-1.5 rounded-lg text-white/30 hover:text-red-400 hover:bg-red-500/10 transition-all"
+                                  data-testid={`button-delete-impl-${idx}`}
+                                  title="Remove from progress"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
                             </div>
                             <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 mt-2 text-xs">
                               <div>
@@ -3511,6 +3547,53 @@ export default function Dashboard() {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== DELETE CONFIRMATION DIALOG ========== */}
+      <Dialog open={!!deleteRecId || deleteImplIdx !== null} onOpenChange={(open) => { if (!open) { setDeleteRecId(null); setDeleteImplIdx(null); } }}>
+        <DialogContent className="bg-card border-white/10 text-white max-w-sm" data-testid="dialog-delete-confirm">
+          <DialogHeader>
+            <DialogTitle className="text-white flex items-center gap-2">
+              <Trash2 className="w-4 h-4 text-red-400" />
+              {deleteRecId ? "Remove Recommendation" : "Remove Implementation"}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="py-2">
+            <p className="text-sm text-white/70 leading-relaxed">
+              {deleteRecId
+                ? `Are you sure you want to remove "${recommendations.find(r => r.id === deleteRecId)?.title ?? "this recommendation"}" from the tracker? This action cannot be undone.`
+                : deleteImplIdx !== null
+                ? `Are you sure you want to remove "${implementationItems[deleteImplIdx]?.recTitle ?? "this item"}" from the implementation progress tracker?`
+                : ""}
+            </p>
+          </div>
+          <div className="flex gap-3 justify-end pt-1">
+            <Button
+              variant="ghost"
+              onClick={() => { setDeleteRecId(null); setDeleteImplIdx(null); }}
+              className="text-white/60 hover:text-white"
+              data-testid="button-delete-cancel"
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={() => {
+                if (deleteRecId) {
+                  deleteRecommendationMutation.mutate(deleteRecId);
+                } else if (deleteImplIdx !== null) {
+                  setImplementationItems(prev => prev.filter((_, i) => i !== deleteImplIdx));
+                  setDeleteImplIdx(null);
+                  toast({ title: "Item removed", description: "The implementation item has been removed from tracking." });
+                }
+              }}
+              disabled={deleteRecommendationMutation.isPending}
+              className="bg-red-600 hover:bg-red-700 text-white font-semibold shadow-lg"
+              data-testid="button-delete-confirm"
+            >
+              {deleteRecommendationMutation.isPending ? "Removing…" : "Remove"}
+            </Button>
+          </div>
         </DialogContent>
       </Dialog>
 

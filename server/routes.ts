@@ -127,6 +127,11 @@ export async function registerRoutes(
     res.status(201).json(rec);
   });
 
+  app.delete("/api/recommendations/:id", async (req, res) => {
+    await storage.deleteRecommendation(req.params.id);
+    res.status(204).send();
+  });
+
   app.patch("/api/recommendations/:id", async (req, res) => {
     const parsed = insertRecommendationSchema.partial().safeParse(req.body);
     if (!parsed.success) return res.status(400).json({ error: parsed.error.message });

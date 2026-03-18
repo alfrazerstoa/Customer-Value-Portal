@@ -34,6 +34,7 @@ export interface IStorage {
   getRecommendation(id: string): Promise<Recommendation | undefined>;
   createRecommendation(rec: InsertRecommendation): Promise<Recommendation>;
   updateRecommendation(id: string, rec: Partial<InsertRecommendation>): Promise<Recommendation | undefined>;
+  deleteRecommendation(id: string): Promise<void>;
   deleteAllRecommendations(): Promise<void>;
 
   getInitiatives(): Promise<Initiative[]>;
@@ -108,6 +109,10 @@ export class DatabaseStorage implements IStorage {
   async updateInitiative(id: string, init: Partial<InsertInitiative>): Promise<Initiative | undefined> {
     const [updated] = await db.update(initiatives).set(init).where(eq(initiatives.id, id)).returning();
     return updated;
+  }
+
+  async deleteRecommendation(id: string): Promise<void> {
+    await db.delete(recommendations).where(eq(recommendations.id, id));
   }
 
   async deleteAllRecommendations(): Promise<void> {
