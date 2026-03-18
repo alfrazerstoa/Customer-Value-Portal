@@ -871,118 +871,6 @@ export default function Dashboard() {
           {/* ========== VALUE TRACKING SECTION ========== */}
           {activeSection === 'kpis' && (
             <div className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                    <h3 className="text-sm font-semibold text-white tracking-wide">Your Business</h3>
-                  </div>
-                  <CardContent className="p-4">
-                    <p className="text-xs text-white/50 mb-4">Access customer-specific information and key decision context.</p>
-                    <div className="grid grid-cols-1 gap-3">
-                      {[
-                        { label: "Company Context", description: "Industry overview, strategic priorities, and organisational structure", icon: Building2, color: "from-blue-500 to-cyan-500" },
-                        { label: "Solution Overview", description: "Current solution landscape, deployed modules, and integration map", icon: Layers, color: "from-purple-500 to-violet-500" },
-                        { label: "Recommendations & Decisions", description: "Tracked recommendations, approval history, and pending actions", icon: ClipboardCheck, color: "from-emerald-500 to-green-500" },
-                        { label: "Engagement", description: "Key contacts, decision-makers, and engagement history", icon: UserCircle, color: "from-amber-500 to-orange-500" },
-                      ].map((item, idx) => {
-                        const slugMap: Record<string, string> = {
-                          "Company Context": "company-context",
-                          "Solution Overview": "solution-overview",
-                          "Recommendations & Decisions": "recommendations-decisions",
-                          "Engagement": "stakeholders",
-                        };
-                        return (
-                        <button
-                          key={idx}
-                          onClick={() => navigate(`/business/${slugMap[item.label]}`)}
-                          className="flex items-center gap-4 p-4 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 hover:bg-primary/5 transition-all text-left group"
-                          data-testid={`button-business-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                        >
-                          <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg shrink-0`}>
-                            <item.icon className="w-5 h-5 text-white" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">{item.label}</p>
-                            <p className="text-[10px] text-white/50 leading-relaxed mt-0.5">{item.description}</p>
-                          </div>
-                          <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-primary/60 transition-colors shrink-0" />
-                        </button>
-                        );
-                      })}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="bg-gradient-to-r from-primary/20 to-blue-500/20 backdrop-blur-sm border border-primary/30 shadow-lg">
-                  <CardContent className="p-4">
-                    <p className="text-sm font-semibold text-white mb-2">What business challenge are you facing?</p>
-                    <textarea 
-                      placeholder="e.g., I need to reduce the cost of my factory operations in Eastern Europe. Identify opportunities for me to look at..."
-                      value={challengeText}
-                      onChange={(e) => setChallengeText(e.target.value)}
-                      className="w-full px-4 py-3 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
-                      rows={3}
-                      data-testid="textarea-value-question"
-                    />
-                    <div className="flex gap-3 mt-3 items-center">
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button 
-                            onClick={() => setChallengeAnalysisOpen(true)}
-                            className="h-9 text-sm bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold px-6 shadow-lg" 
-                            data-testid="button-analyze-challenge"
-                          >
-                            Analyze
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent side="bottom" className="max-w-[250px]">
-                          <p className="text-xs">Run a multi-domain analysis of your business challenge across operations, finance, technology, and more.</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </div>
-
-                    <div className="mt-4 pt-4 border-t border-white/10">
-                      <p className="text-xs font-semibold text-white/70 uppercase tracking-wider mb-3">Opportunities Identified</p>
-                      <div className="grid grid-cols-3 gap-2 mb-3">
-                        <div className="p-2.5 rounded-lg bg-background/40 border border-emerald-500/20 text-center">
-                          <p className="text-lg font-bold text-emerald-400">3</p>
-                          <p className="text-[10px] text-white/50">Cost Savings</p>
-                        </div>
-                        <div className="p-2.5 rounded-lg bg-background/40 border border-amber-500/20 text-center">
-                          <p className="text-lg font-bold text-amber-400">2</p>
-                          <p className="text-[10px] text-white/50">Efficiency Gaps</p>
-                        </div>
-                        <div className="p-2.5 rounded-lg bg-background/40 border border-blue-500/20 text-center">
-                          <p className="text-lg font-bold text-blue-400">{kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'}</p>
-                          <p className="text-[10px] text-white/50">Adoption</p>
-                        </div>
-                      </div>
-                      <Button 
-                        onClick={() => setExploreOpportunitiesOpen(true)}
-                        className="w-full h-9 text-xs bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold shadow-lg" 
-                        data-testid="button-explore-opportunities"
-                      >
-                        Explore Opportunities
-                      </Button>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button 
-                            onClick={() => setSixBoxOpen(true)}
-                            className="w-full h-9 text-xs bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold shadow-lg mt-2" 
-                            data-testid="button-run-six-box"
-                          >
-                            Run Six Box
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent side="bottom" className="max-w-[250px]">
-                          <p className="text-xs">Assess your solution across six strategic dimensions: Business Initiatives, As-Is Landscape, Target Landscape, Business Case, Obstacles, and Enablers.</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-
               <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Critical KPI's</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1104,6 +992,118 @@ export default function Dashboard() {
                           })}
                         </div>
                       </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
+                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Your Business</h3>
+                  </div>
+                  <CardContent className="p-4">
+                    <p className="text-xs text-white/50 mb-4">Access customer-specific information and key decision context.</p>
+                    <div className="grid grid-cols-1 gap-3">
+                      {[
+                        { label: "Company Context", description: "Industry overview, strategic priorities, and organisational structure", icon: Building2, color: "from-blue-500 to-cyan-500" },
+                        { label: "Solution Overview", description: "Current solution landscape, deployed modules, and integration map", icon: Layers, color: "from-purple-500 to-violet-500" },
+                        { label: "Recommendations & Decisions", description: "Tracked recommendations, approval history, and pending actions", icon: ClipboardCheck, color: "from-emerald-500 to-green-500" },
+                        { label: "Engagement", description: "Key contacts, decision-makers, and engagement history", icon: UserCircle, color: "from-amber-500 to-orange-500" },
+                      ].map((item, idx) => {
+                        const slugMap: Record<string, string> = {
+                          "Company Context": "company-context",
+                          "Solution Overview": "solution-overview",
+                          "Recommendations & Decisions": "recommendations-decisions",
+                          "Engagement": "stakeholders",
+                        };
+                        return (
+                        <button
+                          key={idx}
+                          onClick={() => navigate(`/business/${slugMap[item.label]}`)}
+                          className="flex items-center gap-4 p-4 rounded-lg bg-background/40 border border-white/10 hover:border-primary/40 hover:bg-primary/5 transition-all text-left group"
+                          data-testid={`button-business-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                        >
+                          <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg shrink-0`}>
+                            <item.icon className="w-5 h-5 text-white" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">{item.label}</p>
+                            <p className="text-[10px] text-white/50 leading-relaxed mt-0.5">{item.description}</p>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-primary/60 transition-colors shrink-0" />
+                        </button>
+                        );
+                      })}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gradient-to-r from-primary/20 to-blue-500/20 backdrop-blur-sm border border-primary/30 shadow-lg">
+                  <CardContent className="p-4">
+                    <p className="text-sm font-semibold text-white mb-2">What business challenge are you facing?</p>
+                    <textarea
+                      placeholder="e.g., I need to reduce the cost of my factory operations in Eastern Europe. Identify opportunities for me to look at..."
+                      value={challengeText}
+                      onChange={(e) => setChallengeText(e.target.value)}
+                      className="w-full px-4 py-3 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/50 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+                      rows={3}
+                      data-testid="textarea-value-question"
+                    />
+                    <div className="flex gap-3 mt-3 items-center">
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            onClick={() => setChallengeAnalysisOpen(true)}
+                            className="h-9 text-sm bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold px-6 shadow-lg"
+                            data-testid="button-analyze-challenge"
+                          >
+                            Analyze
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent side="bottom" className="max-w-[250px]">
+                          <p className="text-xs">Run a multi-domain analysis of your business challenge across operations, finance, technology, and more.</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    </div>
+
+                    <div className="mt-4 pt-4 border-t border-white/10">
+                      <p className="text-xs font-semibold text-white/70 uppercase tracking-wider mb-3">Opportunities Identified</p>
+                      <div className="grid grid-cols-3 gap-2 mb-3">
+                        <div className="p-2.5 rounded-lg bg-background/40 border border-emerald-500/20 text-center">
+                          <p className="text-lg font-bold text-emerald-400">3</p>
+                          <p className="text-[10px] text-white/50">Cost Savings</p>
+                        </div>
+                        <div className="p-2.5 rounded-lg bg-background/40 border border-amber-500/20 text-center">
+                          <p className="text-lg font-bold text-amber-400">2</p>
+                          <p className="text-[10px] text-white/50">Efficiency Gaps</p>
+                        </div>
+                        <div className="p-2.5 rounded-lg bg-background/40 border border-blue-500/20 text-center">
+                          <p className="text-lg font-bold text-blue-400">{kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'}</p>
+                          <p className="text-[10px] text-white/50">Adoption</p>
+                        </div>
+                      </div>
+                      <Button
+                        onClick={() => setExploreOpportunitiesOpen(true)}
+                        className="w-full h-9 text-xs bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold shadow-lg"
+                        data-testid="button-explore-opportunities"
+                      >
+                        Explore Opportunities
+                      </Button>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            onClick={() => setSixBoxOpen(true)}
+                            className="w-full h-9 text-xs bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold shadow-lg mt-2"
+                            data-testid="button-run-six-box"
+                          >
+                            Run Six Box
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent side="bottom" className="max-w-[250px]">
+                          <p className="text-xs">Assess your solution across six strategic dimensions: Business Initiatives, As-Is Landscape, Target Landscape, Business Case, Obstacles, and Enablers.</p>
+                        </TooltipContent>
+                      </Tooltip>
                     </div>
                   </CardContent>
                 </Card>
