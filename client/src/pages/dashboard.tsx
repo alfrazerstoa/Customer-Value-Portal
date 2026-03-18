@@ -2552,11 +2552,30 @@ export default function Dashboard() {
                         </div>
                       </div>
                       <div className="flex gap-2 mt-4 pt-3 border-t border-white/10">
-                        <button className={`flex-1 px-3 py-2 rounded-lg text-xs font-semibold text-white transition-colors shadow-lg ${
-                          group.categoryColor === 'emerald' ? 'bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700' :
-                          group.categoryColor === 'blue' ? 'bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700' :
-                          'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700'
-                        }`} data-testid={`button-start-opportunity-${gIdx}-${iIdx}`}>
+                        <button
+                          onClick={() => {
+                            setSelectedCrimsService({
+                              id: `opportunity-${gIdx}-${iIdx}`,
+                              name: item.title,
+                              description: item.benefit,
+                              agentSummary: item.source,
+                              agentTokens: 0,
+                              expertSummary: `An IFS expert will conduct a focused review and implementation plan for: ${item.benefit}. This includes assessing your current configuration, identifying quick wins, and producing a recommended roadmap to fully realise this opportunity.`,
+                            });
+                            setExpertConfirmed(false);
+                            setExpertInitiativeMode("choose");
+                            setExpertSelectedInitiative("");
+                            setExpertNewInitName("");
+                            setExploreOpportunitiesOpen(false);
+                            setExpertDialogOpen(true);
+                          }}
+                          className={`flex-1 px-3 py-2 rounded-lg text-xs font-semibold text-white transition-colors shadow-lg ${
+                            group.categoryColor === 'emerald' ? 'bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700' :
+                            group.categoryColor === 'blue' ? 'bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700' :
+                            'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700'
+                          }`}
+                          data-testid={`button-start-opportunity-${gIdx}-${iIdx}`}
+                        >
                           Schedule Expert Review
                         </button>
                         <button className="flex-1 px-3 py-2 rounded-lg bg-background/50 hover:bg-background/70 text-white font-semibold text-xs border border-white/10 transition-colors" data-testid={`button-schedule-review-${gIdx}-${iIdx}`}>
