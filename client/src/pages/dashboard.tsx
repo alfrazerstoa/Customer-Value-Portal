@@ -1454,7 +1454,7 @@ export default function Dashboard() {
             {selectedActivity === "Specify Interfaces & Modifications (Identify CRIMs)" && (
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
                 <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                  <h3 className="text-sm font-semibold text-white tracking-wide">Services & Agents</h3>
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Activators & Agents</h3>
                 </div>
                 <CardContent className="p-4 space-y-3">
                   {crimsServices.map((service) => (
