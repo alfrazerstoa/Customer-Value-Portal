@@ -249,6 +249,7 @@ export default function Dashboard() {
   const [challengeThinking, setChallengeThinking] = useState(false);
   const [agentLearnMoreId, setAgentLearnMoreId] = useState<string | null>(null);
   const [ifsCloudOpen, setIfsCloudOpen] = useState(false);
+  const [initiativePanelId, setInitiativePanelId] = useState<string | null>(null);
   const [exploreOpportunitiesOpen, setExploreOpportunitiesOpen] = useState(false);
   const [challengeText, setChallengeText] = useState("");
   const [selectedKpi, setSelectedKpi] = useState<string | null>(null);
@@ -1010,14 +1011,15 @@ export default function Dashboard() {
 
                                 <div className="flex-1 relative h-10 bg-background/30 rounded-lg border border-white/10 overflow-hidden">
                                   <div 
-                                    className={`absolute top-1 bottom-1 left-1 ${statusColor} rounded-md border border-white/20 shadow-lg hover:shadow-xl transition-all cursor-pointer`}
+                                    onClick={() => setInitiativePanelId(initiative.id)}
+                                    className={`absolute top-1 bottom-1 ${statusColor} rounded-md border border-white/20 shadow-lg hover:shadow-xl hover:brightness-110 transition-all cursor-pointer group`}
                                     style={{
                                       width: `calc(${barWidth}% - 8px)`,
                                       left: `calc(${barLeft}% + 4px)`,
                                       minWidth: '40px'
                                     }}
                                   >
-                                    <div className="h-full flex items-center justify-center text-[10px] font-bold text-white truncate px-1">
+                                    <div className="h-full flex items-center justify-center text-[10px] font-bold text-white truncate px-1 gap-1">
                                       {initiative.duration === 1 ? `Q${initiative.startQ + 1}` : `Q${initiative.startQ + 1}-Q${initiative.startQ + initiative.duration}`}
                                     </div>
                                   </div>
@@ -3511,6 +3513,196 @@ export default function Dashboard() {
           )}
         </DialogContent>
       </Dialog>
+
+      {/* ========== INITIATIVE DETAIL PANEL ========== */}
+      {(() => {
+        const init = initiatives.find(i => i.id === initiativePanelId);
+        if (!init) return null;
+
+        type AgentEntry = { name: string; icon: React.ComponentType<{ className?: string }>; color: string; tag: string };
+        const agentMap: Record<string, AgentEntry[]> = {
+          "ERP Core Module": [
+            { name: "Process Optimiser", icon: Workflow, color: "from-emerald-500 to-green-500", tag: "Efficiency" },
+            { name: "Embedded AI", icon: Brain, color: "from-violet-500 to-purple-500", tag: "AI Native" },
+            { name: "Risk Sentinel", icon: Shield, color: "from-red-500 to-rose-500", tag: "Risk" },
+          ],
+          "Analytics Suite": [
+            { name: "Data Insights Engine", icon: BarChart3, color: "from-cyan-500 to-blue-500", tag: "Analytics" },
+            { name: "Report Builder", icon: FileText, color: "from-indigo-500 to-blue-500", tag: "Reporting" },
+            { name: "Nexus Black", icon: Sparkles, color: "from-slate-600 to-gray-700", tag: "Intelligence" },
+          ],
+          "Mobile Platform": [
+            { name: "Digital Worker", icon: Bot, color: "from-violet-500 to-indigo-500", tag: "Automation" },
+            { name: "Connected Worker", icon: Users, color: "from-cyan-500 to-teal-500", tag: "Collaboration" },
+          ],
+          "API Gateway": [
+            { name: "Risk Sentinel", icon: Shield, color: "from-red-500 to-rose-500", tag: "Risk" },
+            { name: "Process Optimiser", icon: Workflow, color: "from-emerald-500 to-green-500", tag: "Efficiency" },
+          ],
+          "Data Warehouse": [
+            { name: "Data Insights Engine", icon: BarChart3, color: "from-cyan-500 to-blue-500", tag: "Analytics" },
+            { name: "Value Tracker", icon: TrendingUp, color: "from-amber-500 to-yellow-500", tag: "Value" },
+          ],
+          "Cost  Optimisation": [
+            { name: "Value Tracker", icon: TrendingUp, color: "from-amber-500 to-yellow-500", tag: "Value" },
+            { name: "Challenge Analyst", icon: Lightbulb, color: "from-orange-500 to-amber-500", tag: "Analysis" },
+            { name: "Process Optimiser", icon: Workflow, color: "from-emerald-500 to-green-500", tag: "Efficiency" },
+          ],
+        };
+
+        const ownerMap: Record<string, string> = {
+          "Completed": "Sarah Mitchell",
+          "In Progress": "James Carter",
+          "Planned": "Mark Davidson",
+        };
+        const tokenMap: Record<string, number> = { XL: 850, L: 650, M: 400, S: 200 };
+        const tokens = tokenMap[init.size] ?? 300;
+        const agents: AgentEntry[] = agentMap[init.name] ?? [
+          { name: "Process Optimiser", icon: Workflow, color: "from-emerald-500 to-green-500", tag: "Efficiency" },
+          { name: "Value Tracker", icon: TrendingUp, color: "from-amber-500 to-yellow-500", tag: "Value" },
+        ];
+        const owner = ownerMap[init.status] ?? "Sarah Mitchell";
+
+        const keywords = init.name.toLowerCase().split(/\s+/).filter((w: string) => w.length > 3);
+        const linkedRecs = recommendations.filter((r: Recommendation) =>
+          keywords.some((kw: string) => r.title.toLowerCase().includes(kw) || r.description.toLowerCase().includes(kw))
+        ).slice(0, 3);
+
+        const quarterLabel = (q: number) => `Q${q + 1} 2026`;
+        const startLabel = quarterLabel(init.startQ);
+        const endLabel = init.duration > 1 ? quarterLabel(init.startQ + init.duration - 1) : startLabel;
+        const timelineLabel = init.duration > 1 ? `${startLabel} – ${endLabel}` : startLabel;
+
+        const progressMap: Record<string, number> = { Completed: 100, "In Progress": 60, Planned: 10 };
+        const progress = progressMap[init.status] ?? 10;
+
+        const statusBadgeClass = init.status === "Completed"
+          ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/30"
+          : init.status === "In Progress"
+          ? "bg-primary/20 text-primary border-primary/30"
+          : "bg-amber-500/20 text-amber-300 border-amber-500/30";
+
+        const barFill = init.status === "Completed" ? "bg-emerald-500"
+          : init.status === "In Progress" ? "bg-primary" : "bg-amber-500";
+
+        const sizeLabel: Record<string, string> = { XL: "Extra Large", L: "Large", M: "Medium", S: "Small" };
+
+        return (
+          <Dialog open={!!initiativePanelId} onOpenChange={(open) => { if (!open) setInitiativePanelId(null); }}>
+            <DialogContent className="bg-card border-white/10 text-white max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="dialog-initiative-detail">
+              <DialogHeader>
+                <DialogTitle className="text-white flex items-center gap-2 flex-wrap">
+                  <span className="font-bold text-lg leading-tight">{init.name}</span>
+                  <span className={`text-[11px] font-semibold px-2 py-0.5 rounded border ${statusBadgeClass}`}>{init.status}</span>
+                  <span className="text-[11px] font-bold text-white/60 bg-background/60 px-2 py-0.5 rounded border border-white/10">{init.size}</span>
+                </DialogTitle>
+              </DialogHeader>
+
+              <div className="space-y-5 pt-1">
+                {/* Overview */}
+                <div className="bg-background/40 rounded-xl border border-white/10 p-4 space-y-4">
+                  <h4 className="text-[10px] font-bold text-white/40 uppercase tracking-wider">Overview</h4>
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-3">
+                    <div>
+                      <p className="text-[10px] text-white/40 uppercase tracking-wide mb-1">Timeline</p>
+                      <p className="text-sm font-semibold text-white">{timelineLabel}</p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-white/40 uppercase tracking-wide mb-1">Duration</p>
+                      <p className="text-sm font-semibold text-white">{init.duration} Quarter{init.duration > 1 ? "s" : ""}</p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-white/40 uppercase tracking-wide mb-1">Owner</p>
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center shrink-0">
+                          <span className="text-[9px] font-bold text-white">{owner.split(" ").map((n: string) => n[0]).join("")}</span>
+                        </div>
+                        <p className="text-sm font-semibold text-white">{owner}</p>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-white/40 uppercase tracking-wide mb-1">Size</p>
+                      <p className="text-sm font-semibold text-white">{sizeLabel[init.size] ?? init.size}</p>
+                    </div>
+                  </div>
+                  {init.description && (
+                    <div>
+                      <p className="text-[10px] text-white/40 uppercase tracking-wide mb-1">Description</p>
+                      <p className="text-sm text-white/70 leading-relaxed">{init.description}</p>
+                    </div>
+                  )}
+                  <div>
+                    <div className="flex justify-between text-[10px] text-white/40 mb-1.5">
+                      <span>Progress</span>
+                      <span className="font-semibold text-white/60">{progress}%</span>
+                    </div>
+                    <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+                      <div className={`h-full ${barFill} rounded-full transition-all`} style={{ width: `${progress}%` }} />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Agents & Activators */}
+                <div>
+                  <h4 className="text-[10px] font-bold text-white/40 uppercase tracking-wider mb-3">Agents & Activators</h4>
+                  <div className="grid grid-cols-1 gap-2">
+                    {agents.map((agent, idx) => (
+                      <div key={idx} className="flex items-center gap-3 p-3 rounded-lg bg-background/40 border border-white/10" data-testid={`initiative-agent-${idx}`}>
+                        <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${agent.color} flex items-center justify-center shrink-0 shadow-lg`}>
+                          <agent.icon className="w-4 h-4 text-white" />
+                        </div>
+                        <p className="text-sm font-semibold text-white flex-1 min-w-0">{agent.name}</p>
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-primary/15 text-primary border border-primary/25 shrink-0">{agent.tag}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Linked Recommendations */}
+                <div>
+                  <h4 className="text-[10px] font-bold text-white/40 uppercase tracking-wider mb-3">Linked Recommendations</h4>
+                  {linkedRecs.length > 0 ? (
+                    <div className="space-y-2">
+                      {linkedRecs.map((rec: Recommendation) => (
+                        <div key={rec.id} className="flex items-start gap-3 p-3 rounded-lg bg-background/40 border border-white/10" data-testid={`initiative-rec-${rec.id}`}>
+                          <CheckCircle2 className={`w-4 h-4 mt-0.5 shrink-0 ${rec.status === "Accepted" ? "text-emerald-400" : rec.status === "Rejected" ? "text-red-400" : "text-amber-400"}`} />
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-semibold text-white leading-tight">{rec.title}</p>
+                            <p className="text-[10px] text-white/50 mt-0.5">{rec.impact} · {rec.timeline}</p>
+                          </div>
+                          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded shrink-0 ${
+                            rec.status === "Accepted" ? "bg-emerald-500/20 text-emerald-300" :
+                            rec.status === "Rejected" ? "bg-red-500/20 text-red-300" :
+                            "bg-amber-500/20 text-amber-300"
+                          }`}>{rec.status}</span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-sm text-white/35 italic px-1">No linked recommendations for this initiative yet.</p>
+                  )}
+                </div>
+
+                {/* Tokens Consumed */}
+                <div className="bg-gradient-to-r from-primary/15 to-blue-500/15 rounded-xl border border-primary/25 p-4 flex items-center gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center shrink-0 shadow-lg">
+                    <Zap className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-[10px] text-white/45 uppercase tracking-wide mb-0.5">Tokens Consumed</p>
+                    <p className="text-2xl font-bold text-white">{tokens.toLocaleString()}</p>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <p className="text-[10px] text-white/40 mb-0.5">Allocation</p>
+                    <p className="text-sm font-bold text-primary">{Math.round(tokens * 1.2).toLocaleString()} total</p>
+                    <p className="text-[10px] text-emerald-400 mt-0.5">{Math.round((tokens / (tokens * 1.2)) * 100)}% utilised</p>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+        );
+      })()}
 
       {/* ========== REQUEST EXPERT DIALOG ========== */}
       <Dialog open={expertDialogOpen} onOpenChange={(open) => { setExpertDialogOpen(open); if (!open) { setExpertConfirmed(false); setExpertInitiativeMode("choose"); setExpertTokenEstimate(200); } }}>
