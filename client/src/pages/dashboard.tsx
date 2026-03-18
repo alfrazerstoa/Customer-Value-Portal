@@ -2557,10 +2557,10 @@ export default function Dashboard() {
                           group.categoryColor === 'blue' ? 'bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700' :
                           'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700'
                         }`} data-testid={`button-start-opportunity-${gIdx}-${iIdx}`}>
-                          Start Implementation
+                          Schedule Expert Review
                         </button>
                         <button className="flex-1 px-3 py-2 rounded-lg bg-background/50 hover:bg-background/70 text-white font-semibold text-xs border border-white/10 transition-colors" data-testid={`button-schedule-review-${gIdx}-${iIdx}`}>
-                          Schedule Review
+                          Not Applicable
                         </button>
                       </div>
                     </div>
