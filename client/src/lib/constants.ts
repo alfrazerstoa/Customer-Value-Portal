@@ -3,7 +3,7 @@ export const productUseCases: Record<string, { useCases: string[]; contact: { na
     useCases: ["Scheduling & Dispatch Optimisation", "Mobile Workforce Enablement", "SLA Management & Compliance", "Parts & Inventory Management", "Customer Self-Service Portal"],
     contact: { name: "Laura Bennett", email: "l.bennett@ifs.com" },
   },
-  "Agentic Worker": {
+  "Digital Worker": {
     useCases: ["Autonomous Task Execution", "Intelligent Decision Support", "Process Orchestration", "Exception Handling Automation", "Adaptive Workflow Management"],
     contact: { name: "Tom Richards", email: "t.richards@ifs.com" },
   },
