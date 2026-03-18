@@ -279,6 +279,9 @@ export default function Dashboard() {
   const [selectedInstance, setSelectedInstance] = useState("ifs-cloud-erp");
   const [agentDialogOpen, setAgentDialogOpen] = useState(false);
   const [expertDialogOpen, setExpertDialogOpen] = useState(false);
+  const [opportunitiesReportOpen, setOpportunitiesReportOpen] = useState(false);
+  const [opportunitiesReportShareEmail, setOpportunitiesReportShareEmail] = useState("");
+  const [opportunitiesReportShareSuccess, setOpportunitiesReportShareSuccess] = useState(false);
   const [selectedCrimsService, setSelectedCrimsService] = useState<CrimsService | null>(null);
   const [expertInitiativeMode, setExpertInitiativeMode] = useState<"choose" | "existing" | "new">("choose");
   const [expertNewInitName, setExpertNewInitName] = useState("");
@@ -2596,13 +2599,134 @@ export default function Dashboard() {
                 Close
               </button>
               <button
-                onClick={() => setExploreOpportunitiesOpen(false)}
+                onClick={() => { setExploreOpportunitiesOpen(false); setOpportunitiesReportShareEmail(""); setOpportunitiesReportShareSuccess(false); setOpportunitiesReportOpen(true); }}
                 className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold transition-colors shadow-lg"
                 data-testid="button-export-opportunities"
               >
                 Export Opportunities Report
               </button>
             </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== OPPORTUNITIES REPORT PREVIEW DIALOG ========== */}
+      <Dialog open={opportunitiesReportOpen} onOpenChange={(open) => { setOpportunitiesReportOpen(open); if (!open) { setOpportunitiesReportShareEmail(""); setOpportunitiesReportShareSuccess(false); } }}>
+        <DialogContent className="bg-card border-white/10 text-white max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+          <DialogHeader>
+            <DialogTitle className="text-white">Opportunities Report</DialogTitle>
+            <DialogDescription className="text-white/60">
+              Meridian Technologies · {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex-1 overflow-y-auto space-y-4 pr-1">
+            <div className="rounded-xl border border-white/10 bg-background/40 p-4 space-y-5 text-sm">
+              <div>
+                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-1">Opportunities Report</p>
+                <p className="text-base font-bold text-white">Value Realisation Opportunities — IFS Solution Review</p>
+                <p className="text-[11px] text-white/40 mt-0.5">Prepared for: Meridian Technologies · Confidential</p>
+              </div>
+              <hr className="border-white/10" />
+
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
+                  <p className="text-xs font-bold text-emerald-400 uppercase tracking-wide">Quick Wins</p>
+                </div>
+                <div className="space-y-3">
+                  {[
+                    { title: "Increase Adoption in Financial Reporting Module", benefit: "Increase licence ROI by improving active usage from 43% to 80%+, recovering approximately £38,000 in unused licence value" },
+                    { title: "Activate Real-Time Analytics Dashboard", benefit: "Real-time visibility for decision-making, reducing reporting lag from 24 hours to instant" },
+                    { title: "Deploy Mobile Approval Workflows", benefit: "Reduce approval cycle to under 1 day with mobile push notifications" },
+                  ].map((item, idx) => (
+                    <div key={idx} className="p-3 rounded-lg bg-emerald-500/5 border border-emerald-500/20">
+                      <p className="text-xs font-semibold text-white mb-1">{item.title}</p>
+                      <p className="text-[11px] text-emerald-400 leading-relaxed">{item.benefit}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-2 h-2 rounded-full bg-blue-500"></div>
+                  <p className="text-xs font-bold text-blue-400 uppercase tracking-wide">Strategic Opportunities</p>
+                </div>
+                <div className="space-y-3">
+                  {[
+                    { title: "Integrate AI-Assisted Demand Forecasting", benefit: "Reduce inventory holding costs by 15–20% through predictive demand signals aligned to your production schedule" },
+                    { title: "Consolidate Multi-Site Reporting", benefit: "Eliminate 12+ hours per week of manual data consolidation across your 4 operating sites" },
+                  ].map((item, idx) => (
+                    <div key={idx} className="p-3 rounded-lg bg-blue-500/5 border border-blue-500/20">
+                      <p className="text-xs font-semibold text-white mb-1">{item.title}</p>
+                      <p className="text-[11px] text-blue-400 leading-relaxed">{item.benefit}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-2 h-2 rounded-full bg-amber-500"></div>
+                  <p className="text-xs font-bold text-amber-400 uppercase tracking-wide">Cost Efficiency</p>
+                </div>
+                <div className="space-y-3">
+                  {[
+                    { title: "Automate Supplier Invoice Reconciliation", benefit: "Reduce accounts payable processing time by 60%, eliminating manual matching across 1,200+ monthly invoices" },
+                    { title: "Consolidate Duplicate Configuration Sets", benefit: "Reduce maintenance overhead by 35% and eliminate configuration drift across production and test environments" },
+                  ].map((item, idx) => (
+                    <div key={idx} className="p-3 rounded-lg bg-amber-500/5 border border-amber-500/20">
+                      <p className="text-xs font-semibold text-white mb-1">{item.title}</p>
+                      <p className="text-[11px] text-amber-400 leading-relaxed">{item.benefit}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-white/10">
+                <p className="text-[11px] text-white/40 leading-relaxed">This report was generated from live platform usage data and configuration analysis. Benefit estimates are indicative and subject to detailed scoping. Contact your Customer Success Manager to discuss next steps.</p>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-background/30 p-4 space-y-3">
+              <p className="text-xs font-semibold text-white">Share this report</p>
+              {opportunitiesReportShareSuccess ? (
+                <div className="flex items-center gap-2 text-emerald-400 text-sm">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Report shared successfully</span>
+                </div>
+              ) : (
+                <div className="flex gap-2">
+                  <input
+                    type="email"
+                    placeholder="Enter email address"
+                    value={opportunitiesReportShareEmail}
+                    onChange={(e) => setOpportunitiesReportShareEmail(e.target.value)}
+                    className="flex-1 bg-background/60 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-white/30 outline-none focus:border-primary/50 transition-colors"
+                    data-testid="input-opportunities-report-share-email"
+                  />
+                  <Button
+                    onClick={() => { if (opportunitiesReportShareEmail.includes("@")) setOpportunitiesReportShareSuccess(true); }}
+                    disabled={!opportunitiesReportShareEmail.includes("@")}
+                    className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-sm px-4 disabled:opacity-40"
+                    data-testid="button-share-opportunities-report"
+                  >
+                    Share
+                  </Button>
+                </div>
+              )}
+              <p className="text-[10px] text-white/30">The recipient will receive a read-only link to this report.</p>
+            </div>
+          </div>
+
+          <div className="flex gap-3 pt-3 border-t border-white/10 mt-2">
+            <Button
+              onClick={() => setOpportunitiesReportOpen(false)}
+              className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg"
+            >
+              Done
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
