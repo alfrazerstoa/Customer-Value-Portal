@@ -3213,7 +3213,7 @@ export default function Dashboard() {
 
       {/* ========== EXEC SUMMARY DIALOG ========== */}
       <Dialog open={execSummaryOpen} onOpenChange={(open) => { setExecSummaryOpen(open); if (!open) { setSummaryStep("form"); setShareEmail(""); setShareSuccess(false); } }}>
-        <DialogContent className="bg-card border-white/10 max-w-lg">
+        <DialogContent className="bg-card border-white/10 max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
           <DialogHeader>
             <DialogTitle className="text-white">
               {summaryStep === "form" ? "Executive Summary Generator" : "Summary Preview"}
@@ -3226,7 +3226,7 @@ export default function Dashboard() {
           </DialogHeader>
 
           {summaryStep === "form" ? (
-            <div className="space-y-6">
+            <div className="space-y-6 overflow-y-auto flex-1 pr-1">
               <div>
                 <label className="block text-sm font-semibold text-white mb-3">Timeframe</label>
                 <div className="space-y-2">
@@ -3301,8 +3301,8 @@ export default function Dashboard() {
               </div>
             </div>
           ) : (
-            <div className="space-y-4">
-              <div className="rounded-xl border border-white/10 bg-background/40 p-4 space-y-4 max-h-[52vh] overflow-y-auto text-sm">
+            <div className="space-y-4 overflow-y-auto flex-1 pr-1">
+              <div className="rounded-xl border border-white/10 bg-background/40 p-4 space-y-4 text-sm">
                 <div>
                   <p className="text-[10px] uppercase tracking-widest text-white/30 mb-1">Executive Summary</p>
                   <p className="text-base font-bold text-white">Customer Value Portal — {timeframe === "last-month" ? "Last Month" : timeframe === "last-quarter" ? "Last Quarter" : timeframe === "last-year" ? "Last Year" : "Custom Range"} Review</p>
