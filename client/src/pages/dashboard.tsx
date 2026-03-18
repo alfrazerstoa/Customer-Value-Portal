@@ -1993,6 +1993,19 @@ export default function Dashboard() {
                           </li>
                         ))}
                       </ul>
+                      <div className="pt-3 border-t border-primary/20 space-y-2">
+                        {[
+                          "Expert best practice support",
+                          "Customer Success Manager",
+                          "Structured engagement programme",
+                          "Product analytics & insights",
+                        ].map((item, i) => (
+                          <div key={i} className="flex items-start gap-2">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0 mt-0.5" />
+                            <span className="text-xs text-indigo-200/80 leading-relaxed">{item}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
                   <div className="mt-5 p-4 rounded-xl bg-background/40 border border-white/10">
