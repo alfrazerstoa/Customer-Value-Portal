@@ -207,7 +207,7 @@ function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, o
                 <button onClick={() => onDecision("Rejected")} className={`px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${decision === "Rejected" ? 'bg-red-500 text-white shadow-lg' : 'bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500/20'}`} data-testid="button-reject-recommendation">Reject</button>
               </div>
             </div>
-            <button onClick={onNextSteps} className="w-full mt-2 px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold rounded-lg transition-colors shadow-lg" data-testid="button-next-steps">Next Steps</button>
+            <button onClick={onNextSteps} className="w-full mt-2 px-4 py-2.5 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold rounded-lg transition-colors shadow-lg" data-testid="button-next-steps">Next Steps</button>
           </>
         ) : (
           <div className="pt-4 border-t border-white/10">
@@ -455,17 +455,20 @@ export default function Dashboard() {
       {/* ========== SIDEBAR NAVIGATION ========== */}
       <aside className={`
         fixed md:relative inset-0 md:inset-auto
-        w-64 md:w-56 bg-card/80 backdrop-blur-sm border-r border-white/10 
+        w-64 md:w-56 bg-white border-r border-gray-200
         flex flex-col pt-16 md:pt-0 z-40
         transition-transform duration-300 ease-out
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
       `}>
-        <div className="px-4 py-4 border-b border-white/10">
-          <h1 className="text-xl font-bold tracking-tight text-white mb-1">Customer Value Portal</h1>
-          <p className="text-xs text-blue-400 font-medium tracking-wide">Dashboard</p>
+        <div className="px-4 py-4 border-b border-gray-200">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-2xl font-bold text-primary tracking-tight leading-none">IFS</span>
+            <div className="w-px h-5 bg-gray-300" />
+            <span className="text-xs font-semibold text-gray-500 leading-tight">Customer Value<br />Portal</span>
+          </div>
         </div>
 
-        <nav className="flex-1 px-3 py-4 space-y-1">
+        <nav className="flex-1 px-3 py-4 space-y-0.5">
           {sections.map((section) => {
             const Icon = section.icon;
             const isActive = activeSection === section.id;
@@ -475,33 +478,30 @@ export default function Dashboard() {
                 onClick={() => handleSectionChange(section.id)}
                 className={`
                   w-full px-3 py-2.5 rounded-md transition-all duration-200
-                  flex items-center gap-3 text-sm font-medium relative
-                  ${isActive 
-                    ? 'bg-primary/20 border border-primary/50 text-white shadow-[inset_0_0_10px_rgba(139,92,246,0.2)]' 
-                    : 'text-white/70 hover:text-white hover:bg-white/5 border border-transparent'
+                  flex items-center gap-3 text-sm font-medium
+                  ${isActive
+                    ? 'bg-primary text-white shadow-md'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-purple-50 border border-transparent'
                   }
                 `}
                 data-testid={`nav-${section.id}`}
               >
-                {isActive && (
-                  <div className="absolute left-0 top-1 bottom-1 w-[3px] rounded-full bg-primary shadow-[0_0_8px_rgba(139,92,246,0.6)]" />
-                )}
                 <Icon className="w-4 h-4 shrink-0" />
                 <span className="flex-1 text-left">{section.label}</span>
-                {isActive && <ChevronRight className="w-4 h-4 shrink-0" />}
+                {isActive && <ChevronRight className="w-4 h-4 shrink-0 opacity-70" />}
               </button>
             );
           })}
         </nav>
 
-        <div className="px-4 py-4 border-t border-white/10">
-          <div className="text-xs text-white/50 mb-3">
-            <p className="mb-1">Last updated</p>
-            <p className="font-mono text-[10px]">Mar 9, 2026</p>
+        <div className="px-4 py-4 border-t border-gray-200">
+          <div className="text-xs text-gray-400 mb-3">
+            <p className="mb-0.5">Last updated</p>
+            <p className="font-mono text-[10px] text-gray-500">Mar 9, 2026</p>
           </div>
           <button
             onClick={() => { const token = localStorage.getItem("portal_auth"); if (token) fetch("/api/auth/logout", { method: "POST", headers: { Authorization: `Bearer ${token}` } }); localStorage.removeItem("portal_auth"); window.location.reload(); }}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-xs text-white/50 hover:text-white/80 hover:bg-white/5 transition-colors"
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-xs text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
             data-testid="button-sign-out"
           >
             <Lock className="w-3.5 h-3.5" />
@@ -515,27 +515,43 @@ export default function Dashboard() {
         <div className="p-4 md:p-8 max-w-[1600px]">
           
           {/* ========== BREADCRUMB / SECTION HEADER ========== */}
-          <div className="mb-8">
-            <div className="flex items-center gap-2 mb-2 text-sm text-white/60">
-              <span>Dashboard</span>
-              <ChevronRight className="w-4 h-4" />
-              <span className="text-primary font-medium">{sections.find(s => s.id === activeSection)?.label}</span>
-            </div>
-            <div className="border-b border-white/10 pb-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-1">
+          {activeSection !== 'overview' && (
+            <div className="mb-8 -mx-4 md:-mx-8 -mt-4 md:-mt-8 px-6 py-4 bg-gradient-to-r from-violet-950 to-purple-900 border-b border-purple-800/60 shadow-lg">
+              <div className="flex items-center gap-2 mb-1 text-xs text-purple-300/70">
+                <span>Dashboard</span>
+                <ChevronRight className="w-3 h-3" />
+                <span className="text-purple-200 font-medium">{sections.find(s => s.id === activeSection)?.label}</span>
+              </div>
+              <h2 className="text-xl md:text-2xl font-bold text-white">
                 {sections.find(s => s.id === activeSection)?.label}
               </h2>
-              <p className="text-sm text-white/60">
+              <p className="text-xs text-purple-200/60 mt-0.5">
                 {sectionDescriptions[activeSection]}
               </p>
             </div>
-          </div>
+          )}
 
           <div className={`transition-all duration-200 ${sectionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}>
 
           {/* ========== OVERVIEW SECTION ========== */}
           {activeSection === 'overview' && (
             <div className="space-y-6">
+
+              {/* ===== OVERVIEW HERO BANNER ===== */}
+              <div className="relative -mx-4 md:-mx-8 -mt-4 md:-mt-8 mb-2 overflow-hidden">
+                <div className="bg-gradient-to-br from-violet-950 via-purple-900 to-indigo-950 px-8 py-10 md:py-14">
+                  <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "radial-gradient(circle, #ffffff 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
+                  <div className="relative z-10 max-w-2xl">
+                    <p className="text-purple-300/80 text-sm font-medium mb-2 tracking-wide uppercase">Dashboard</p>
+                    <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-2">
+                      Welcome to your<br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-fuchsia-400">Customer Value Portal</span>
+                    </h2>
+                    <p className="text-purple-200/70 text-sm md:text-base mt-3">What would you like to do today?</p>
+                  </div>
+                </div>
+              </div>
+
               <Card className="bg-gradient-to-r from-primary/30 to-blue-500/30 backdrop-blur-sm border border-primary/30 shadow-lg overflow-hidden">
                 <CardContent className="p-0">
                   <div className="px-6 py-4">
@@ -617,7 +633,7 @@ export default function Dashboard() {
                     </div>
                     <Button 
                       onClick={() => setExecSummaryOpen(true)}
-                      className="mt-3 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg px-4 h-9"
+                      className="mt-3 text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg px-4 h-9"
                       data-testid="button-exec-summary"
                     >
                       Generate Summary
@@ -665,7 +681,7 @@ export default function Dashboard() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
-                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Recent Recommendations</h3>
                   </div>
                   <CardContent className="p-4 space-y-3">
@@ -686,7 +702,7 @@ export default function Dashboard() {
                           </div>
                           <Button 
                             size="sm"
-                            className="text-[10px] bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white h-6 font-semibold rounded px-2 py-0 shrink-0 whitespace-nowrap"
+                            className="text-[10px] bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white h-6 font-semibold rounded px-2 py-0 shrink-0 whitespace-nowrap"
                             data-testid={`button-view-report-${rec.id}`}
                           >
                             View
@@ -696,7 +712,7 @@ export default function Dashboard() {
                     ))}
                     <Button 
                       onClick={() => handleSectionChange('solutions')}
-                      className="w-full mt-2 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white h-8 font-semibold rounded-md shadow-lg"
+                      className="w-full mt-2 text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white h-8 font-semibold rounded-md shadow-lg"
                       data-testid="button-view-all-recommendations"
                     >
                       View All Recommendations
@@ -705,7 +721,7 @@ export default function Dashboard() {
                 </Card>
 
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
-                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Roadmap & Initiatives</h3>
                   </div>
                   <CardContent className="p-4 space-y-3">
@@ -730,7 +746,7 @@ export default function Dashboard() {
                     })}
                     <Button 
                       onClick={() => handleSectionChange('kpis')}
-                      className="w-full mt-2 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white h-8 font-semibold rounded-md shadow-lg"
+                      className="w-full mt-2 text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white h-8 font-semibold rounded-md shadow-lg"
                       data-testid="button-view-roadmap"
                     >
                       Detailed Roadmap
@@ -739,14 +755,14 @@ export default function Dashboard() {
                 </Card>
 
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg lg:col-span-1">
-                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Get Support</h3>
                   </div>
                   <CardContent className="p-4 space-y-3">
                     <div className="grid grid-cols-3 gap-2">
                       <Button 
                         onClick={() => { setSupportDialogType("implementation"); setSupportDialogOpen(true); }}
-                        className="text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg font-semibold rounded-md h-14 whitespace-normal leading-tight transition-all"
+                        className="text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white shadow-lg font-semibold rounded-md h-14 whitespace-normal leading-tight transition-all"
                         data-testid="button-request-implementation"
                       >
                         Request Implementation Support
@@ -821,7 +837,7 @@ export default function Dashboard() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                    <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                    <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
                     </div>
                     <CardContent className="p-6">
@@ -846,7 +862,7 @@ export default function Dashboard() {
                                 ? `Next: ${implementationStages[implementationStages.indexOf(activeStage) + 1]}`
                                 : "Final stage"}
                             </div>
-                            <Button onClick={() => handleSectionChange('solutions')} className="w-full text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white h-8 font-semibold rounded-md shadow-lg" data-testid="button-explore-best-practices">
+                            <Button onClick={() => handleSectionChange('solutions')} className="w-full text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white h-8 font-semibold rounded-md shadow-lg" data-testid="button-explore-best-practices">
                               Explore Best Practices
                             </Button>
                           </div>
@@ -856,7 +872,7 @@ export default function Dashboard() {
                   </Card>
 
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                    <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                    <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Feature Analysis</h3>
                     </div>
                     <CardContent className="p-4 space-y-2">
@@ -889,7 +905,7 @@ export default function Dashboard() {
                       <p className="text-[10px] text-white/40 pt-1">3 high · 3 medium · 3 underutilised</p>
                       <Button
                         onClick={() => handleSectionChange('health')}
-                        className="w-full mt-2 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white h-8 font-semibold rounded-md shadow-lg"
+                        className="w-full mt-2 text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white h-8 font-semibold rounded-md shadow-lg"
                         data-testid="button-view-feature-analysis"
                       >
                         View Full Analysis
@@ -898,19 +914,19 @@ export default function Dashboard() {
                   </Card>
 
                   <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                    <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                    <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                       <h3 className="text-sm font-semibold text-white tracking-wide">Enablement & Training</h3>
                     </div>
                     <CardContent className="p-4 space-y-3">
                       <div className="p-3 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                         <h4 className="font-semibold text-white text-xs mb-1">Onboarding</h4>
                         <p className="text-[10px] text-white/60 mb-2">Initial training and setup</p>
-                        <Button size="sm" className="w-full text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 h-8 px-3">Learn More</Button>
+                        <Button size="sm" className="w-full text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 h-8 px-3">Learn More</Button>
                       </div>
                       <div className="p-3 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                         <h4 className="font-semibold text-white text-xs mb-1">Training Academy</h4>
                         <p className="text-[10px] text-white/60 mb-2">Advanced courses available</p>
-                        <Button size="sm" className="w-full text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 h-8 px-3">Learn More</Button>
+                        <Button size="sm" className="w-full text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 h-8 px-3">Learn More</Button>
                       </div>
                     </CardContent>
                   </Card>
@@ -960,7 +976,7 @@ export default function Dashboard() {
               <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Roadmap & Initiatives</h3>
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg overflow-hidden">
-                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)] flex items-center justify-between">
+                  <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)] flex items-center justify-between">
                     <h4 className="text-sm font-semibold text-white tracking-wide">Timeline View</h4>
                     <Button
                       onClick={() => setNewInitiativeOpen(true)}
@@ -1052,7 +1068,7 @@ export default function Dashboard() {
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Your Business</h3>
                   </div>
                   <CardContent className="p-4">
@@ -1108,7 +1124,7 @@ export default function Dashboard() {
                         <TooltipTrigger asChild>
                           <Button
                             onClick={() => { setChallengeThinking(true); setChallengeAnalysisOpen(true); setTimeout(() => setChallengeThinking(false), 5000); }}
-                            className="h-9 text-sm bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold px-6 shadow-lg"
+                            className="h-9 text-sm bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold px-6 shadow-lg"
                             data-testid="button-analyze-challenge"
                           >
                             Analyze
@@ -1191,7 +1207,7 @@ export default function Dashboard() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg h-full">
-                <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                   <h3 className="text-sm font-semibold text-white tracking-wide">Recommendations Tracker</h3>
                 </div>
                 <CardContent className="p-4 space-y-4">
@@ -1255,7 +1271,7 @@ export default function Dashboard() {
                             {(rec.stage === "Completed" || rec.stage === "Complete") && (
                               <button
                                 onClick={(e) => { e.stopPropagation(); setImplementRec(rec.title); setNextStepsPath("choose"); setImplementOpen(true); }}
-                                className="px-3 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shadow-lg"
+                                className="px-3 py-2 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shadow-lg"
                                 data-testid={`button-next-steps-${rec.id}`}
                               >
                                 Next Steps
@@ -1279,7 +1295,7 @@ export default function Dashboard() {
               </Card>
 
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg h-full">
-                <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                   <h3 className="text-sm font-semibold text-white tracking-wide">Implementation Progress</h3>
                 </div>
                 <CardContent className="p-4">
@@ -1354,7 +1370,7 @@ export default function Dashboard() {
             </div>
 
             <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-              <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+              <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                 <h3 className="text-sm font-semibold text-white tracking-wide">Current Mode</h3>
               </div>
               <CardContent className="p-6">
@@ -1492,7 +1508,7 @@ export default function Dashboard() {
 
             {selectedActivity === "Specify Interfaces & Modifications (Identify CRIMs)" && (
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                   <h3 className="text-sm font-semibold text-white tracking-wide">Activators & Agents</h3>
                 </div>
                 <CardContent className="p-4 space-y-3">
@@ -1506,7 +1522,7 @@ export default function Dashboard() {
                         <div className="flex gap-2 shrink-0">
                           <button
                             onClick={() => { setSelectedCrimsService(service); setAgentDialogOpen(true); }}
-                            className="px-3 py-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap"
+                            className="px-3 py-1.5 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap"
                             data-testid={`button-launch-agent-${service.id}`}
                           >
                             Launch Agent
@@ -1528,7 +1544,7 @@ export default function Dashboard() {
 
             {selectedActivity && selectedActivity !== "Specify Interfaces & Modifications (Identify CRIMs)" && (
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                   <h3 className="text-sm font-semibold text-white tracking-wide">Activators & Agents</h3>
                 </div>
                 <CardContent className="p-4">
@@ -1571,7 +1587,7 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="space-y-6">
                 <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
                   </div>
                   <CardContent className="p-6">
@@ -1655,7 +1671,7 @@ export default function Dashboard() {
                 </Card>
 
                 <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
-                  <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                     <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
                   </div>
                   <CardContent className="p-4">
@@ -1681,7 +1697,7 @@ export default function Dashboard() {
               </div>
 
               <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-                <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                   <h3 className="text-sm font-semibold text-white tracking-wide">Feature Analysis</h3>
                 </div>
                 <CardContent className="p-6">
@@ -1730,7 +1746,7 @@ export default function Dashboard() {
             </div>
 
             <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-              <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+              <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                 <h3 className="text-sm font-semibold text-white tracking-wide">Enablement Programs</h3>
               </div>
               <CardContent className="p-6">
@@ -1738,20 +1754,20 @@ export default function Dashboard() {
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Onboarding</h4>
                     <p className="text-sm text-white/60 mb-3">Complete user onboarding and initial training</p>
-                    <Button className="w-full h-9 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 font-semibold">Learn More</Button>
+                    <Button className="w-full h-9 text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 font-semibold">Learn More</Button>
                   </div>
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Training & Academy</h4>
                     <p className="text-sm text-white/60 mb-3">Access advanced training materials and courses</p>
                     <div className="flex gap-2">
-                      <Button className="flex-1 h-9 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 font-semibold" data-testid="button-access-academy">Access Academy</Button>
+                      <Button className="flex-1 h-9 text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 font-semibold" data-testid="button-access-academy">Access Academy</Button>
                       <Button className="flex-1 h-9 text-xs bg-background/50 hover:bg-background/70 border border-white/10 text-white font-semibold" data-testid="button-bespoke-training">Bespoke Training</Button>
                     </div>
                   </div>
                   <div className="p-4 bg-background/50 rounded-lg border border-white/10 hover:border-primary/50 transition-colors">
                     <h4 className="font-semibold text-white mb-2">Insights Studio</h4>
                     <p className="text-sm text-white/60 mb-3">Analyze performance metrics and insights</p>
-                    <Button className="w-full h-9 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 font-semibold">View Dashboard</Button>
+                    <Button className="w-full h-9 text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 font-semibold">View Dashboard</Button>
                   </div>
                 </div>
               </CardContent>
@@ -1931,7 +1947,7 @@ export default function Dashboard() {
                                 window.scrollTo({ top: 0, behavior: 'smooth' });
                                 toast({ title: `${agent.name} selected`, description: "Type your query in the box above to get started." });
                               }}
-                              className="flex-1 h-9 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
+                              className="flex-1 h-9 text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg"
                               data-testid={`button-launch-${agent.id}`}
                             >
                               Launch Agent
@@ -2064,7 +2080,7 @@ export default function Dashboard() {
                     <div className="p-4 rounded-xl bg-gradient-to-br from-primary/10 to-blue-500/10 border border-primary/30 space-y-3">
                       <div className="flex items-center justify-between">
                         <p className="text-xs font-bold text-white uppercase tracking-wider">Premium Offering</p>
-                        <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 text-white uppercase tracking-wider shadow-lg">{detail.premiumLabel}</span>
+                        <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-gradient-to-r from-pink-600 to-fuchsia-600 text-white uppercase tracking-wider shadow-lg">{detail.premiumLabel}</span>
                       </div>
                       <p className="text-[10px] text-white/40">Upgrade to unlock advanced capabilities</p>
                       <ul className="space-y-2">
@@ -2103,7 +2119,7 @@ export default function Dashboard() {
                           setInquiryMessage("");
                           setProductInquiryOpen(true);
                         }}
-                        className="flex-1 h-10 text-sm bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
+                        className="flex-1 h-10 text-sm bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg"
                         data-testid={`button-request-call-${agentLearnMoreId}`}
                       >
                         Request Call
@@ -2143,7 +2159,7 @@ export default function Dashboard() {
               <div className="relative">
                 <div className="w-20 h-20 rounded-full border-2 border-primary/20 flex items-center justify-center">
                   <div className="w-14 h-14 rounded-full border-2 border-primary/40 flex items-center justify-center animate-pulse">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 animate-ping opacity-75"></div>
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-pink-600 to-fuchsia-600 animate-ping opacity-75"></div>
                   </div>
                 </div>
                 <div className="absolute inset-0 rounded-full border-2 border-primary/30 animate-spin" style={{ borderTopColor: 'transparent', borderRightColor: 'transparent' }}></div>
@@ -2271,7 +2287,7 @@ export default function Dashboard() {
                       }`}>
                         <div className="flex items-start gap-3">
                           <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
-                            step.priority === 'P1' ? 'bg-gradient-to-r from-violet-600 to-indigo-600' : 'bg-white/10'
+                            step.priority === 'P1' ? 'bg-gradient-to-r from-pink-600 to-fuchsia-600' : 'bg-white/10'
                           }`}>
                             <span className="text-[10px] font-bold text-white">{idx + 1}</span>
                           </div>
@@ -2329,7 +2345,7 @@ export default function Dashboard() {
                       setExpertNewInitName("");
                       setExpertDialogOpen(true);
                     }}
-                    className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold transition-colors shadow-lg"
+                    className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold transition-colors shadow-lg"
                     data-testid="button-request-specialist-review"
                   >
                     Request Specialist Review
@@ -2594,7 +2610,7 @@ export default function Dashboard() {
               </button>
               <button
                 onClick={() => setSixBoxOpen(false)}
-                className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold transition-colors shadow-lg"
+                className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold transition-colors shadow-lg"
                 data-testid="button-export-six-box"
               >
                 Export Assessment
@@ -2890,7 +2906,7 @@ export default function Dashboard() {
                           }}
                           className={`flex-1 px-3 py-2 rounded-lg text-xs font-semibold text-white transition-colors shadow-lg ${
                             group.categoryColor === 'emerald' ? 'bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700' :
-                            group.categoryColor === 'blue' ? 'bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700' :
+                            group.categoryColor === 'blue' ? 'bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700' :
                             'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700'
                           }`}
                           data-testid={`button-start-opportunity-${gIdx}-${iIdx}`}
@@ -2916,7 +2932,7 @@ export default function Dashboard() {
               </button>
               <button
                 onClick={() => { setExploreOpportunitiesOpen(false); setOpportunitiesReportShareEmail(""); setOpportunitiesReportShareSuccess(false); setOpportunitiesReportOpen(true); }}
-                className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold transition-colors shadow-lg"
+                className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold transition-colors shadow-lg"
                 data-testid="button-export-opportunities"
               >
                 Export Opportunities Report
@@ -3025,7 +3041,7 @@ export default function Dashboard() {
                   <Button
                     onClick={() => { if (opportunitiesReportShareEmail.includes("@")) setOpportunitiesReportShareSuccess(true); }}
                     disabled={!opportunitiesReportShareEmail.includes("@")}
-                    className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-sm px-4 disabled:opacity-40"
+                    className="bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white text-sm px-4 disabled:opacity-40"
                     data-testid="button-share-opportunities-report"
                   >
                     Share
@@ -3039,7 +3055,7 @@ export default function Dashboard() {
           <div className="flex gap-3 pt-3 border-t border-white/10 mt-2">
             <Button
               onClick={() => setOpportunitiesReportOpen(false)}
-              className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg"
+              className="flex-1 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white shadow-lg"
             >
               Done
             </Button>
@@ -3151,7 +3167,7 @@ export default function Dashboard() {
                   toast({ title: inquiryType === "call" ? "Call request sent" : "Information request sent", description: `Your inquiry about ${selectedProduct} has been sent to the team.` });
                 }}
                 disabled={selectedUseCases.length === 0}
-                className="w-full text-sm bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full text-sm bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 data-testid="button-send-product-inquiry"
               >
                 {inquiryType === "call" ? "Request a Call" : "Request More Information"}
@@ -3257,7 +3273,7 @@ export default function Dashboard() {
                     <Button onClick={() => setNextStepsPath("choose")} className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20">Back</Button>
                     <Button
                       onClick={() => setSowConfirmStep(true)}
-                      className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
+                      className="flex-1 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg"
                       data-testid="button-confirm-os"
                     >
                       Confirm & Send Request
@@ -3283,7 +3299,7 @@ export default function Dashboard() {
                         }
                         setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose"); toast({ title: "Success request submitted", description: `Your Success request for ${tokens.toLocaleString()} tokens has been sent to your delivery team.` });
                       }}
-                      className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
+                      className="flex-1 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg"
                       data-testid="button-submit-os"
                     >
                       Submit Request
@@ -3346,7 +3362,7 @@ export default function Dashboard() {
                     <Button onClick={() => setNextStepsPath("choose")} className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20">Back</Button>
                     <Button
                       onClick={() => setSowConfirmStep(true)}
-                      className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
+                      className="flex-1 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg"
                       data-testid="button-request-sow"
                     >
                       Request Consulting SoW
@@ -3375,7 +3391,7 @@ export default function Dashboard() {
                         }
                         setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose"); toast({ title: "SoW request submitted", description: "Your request for a Consulting Statement of Work has been sent to your account team." });
                       }}
-                      className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
+                      className="flex-1 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg"
                       data-testid="button-confirm-sow"
                     >
                       Confirm Request
@@ -3539,7 +3555,7 @@ export default function Dashboard() {
                     setAgentDialogOpen(false);
                     toast({ title: "Agent launched", description: `${selectedCrimsService.name} agent is now running. You'll be notified when the analysis is complete.` });
                   }}
-                  className="flex-1 px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-sm rounded-lg transition-colors shadow-lg"
+                  className="flex-1 px-4 py-2.5 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold text-sm rounded-lg transition-colors shadow-lg"
                   data-testid="button-agent-confirm"
                 >
                   Confirm & Launch
@@ -3928,7 +3944,7 @@ export default function Dashboard() {
                       });
                     }
                   }}
-                  className="flex-1 px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-sm rounded-lg transition-colors shadow-lg"
+                  className="flex-1 px-4 py-2.5 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold text-sm rounded-lg transition-colors shadow-lg"
                   data-testid="button-expert-confirm"
                 >
                   Confirm Request
@@ -3954,7 +3970,7 @@ export default function Dashboard() {
               </div>
               <button
                 onClick={() => { setExpertDialogOpen(false); setExpertConfirmed(false); setExpertInitiativeMode("choose"); }}
-                className="w-full px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold text-sm rounded-lg transition-colors shadow-lg"
+                className="w-full px-4 py-2.5 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold text-sm rounded-lg transition-colors shadow-lg"
                 data-testid="button-expert-done"
               >
                 Done
@@ -4046,7 +4062,7 @@ export default function Dashboard() {
                 <Button
                   onClick={() => setSummaryStep("preview")}
                   disabled={focusAreas.length === 0}
-                  className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg disabled:opacity-40"
+                  className="flex-1 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white shadow-lg disabled:opacity-40"
                   data-testid="button-generate-summary"
                 >
                   Generate Summary
@@ -4119,7 +4135,7 @@ export default function Dashboard() {
                     <Button
                       onClick={() => { if (shareEmail.includes("@")) { setShareSuccess(true); } }}
                       disabled={!shareEmail.includes("@")}
-                      className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-sm px-4 disabled:opacity-40"
+                      className="bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white text-sm px-4 disabled:opacity-40"
                       data-testid="button-share-summary"
                     >
                       Share
@@ -4133,7 +4149,7 @@ export default function Dashboard() {
                 <Button onClick={() => { setSummaryStep("form"); setShareEmail(""); setShareSuccess(false); }} className="flex-1 bg-background/60 hover:bg-background/80 text-white border border-white/20">
                   Back
                 </Button>
-                <Button onClick={() => { setExecSummaryOpen(false); setSummaryStep("form"); setShareEmail(""); setShareSuccess(false); }} className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-lg">
+                <Button onClick={() => { setExecSummaryOpen(false); setSummaryStep("form"); setShareEmail(""); setShareSuccess(false); }} className="flex-1 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white shadow-lg">
                   Done
                 </Button>
               </div>
@@ -4394,7 +4410,7 @@ export default function Dashboard() {
                         toast({ title: "Review Requested", description: `A review of ${selectedFeature.module} has been sent to your CSM.` });
                         setSelectedFeature(null);
                       }}
-                      className="flex-1 h-10 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg"
+                      className="flex-1 h-10 text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg"
                       data-testid="button-review-csm"
                     >
                       Review with CSM
