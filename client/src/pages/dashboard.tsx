@@ -455,16 +455,16 @@ export default function Dashboard() {
       {/* ========== SIDEBAR NAVIGATION ========== */}
       <aside className={`
         fixed md:relative inset-0 md:inset-auto
-        w-64 md:w-56 bg-white border-r border-gray-200
+        w-64 md:w-56 bg-sidebar border-r border-sidebar-border
         flex flex-col pt-16 md:pt-0 z-40
         transition-transform duration-300 ease-out
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
       `}>
-        <div className="px-4 py-4 border-b border-gray-200">
+        <div className="px-4 py-4 border-b border-sidebar-border">
           <div className="flex items-center gap-2 mb-1">
             <span className="text-2xl font-bold text-primary tracking-tight leading-none">IFS</span>
-            <div className="w-px h-5 bg-gray-300" />
-            <span className="text-xs font-semibold text-gray-500 leading-tight">Customer Value<br />Portal</span>
+            <div className="w-px h-5 bg-sidebar-border" />
+            <span className="text-xs font-semibold text-sidebar-foreground/50 leading-tight">Customer Value<br />Portal</span>
           </div>
         </div>
 
@@ -481,7 +481,7 @@ export default function Dashboard() {
                   flex items-center gap-3 text-sm font-medium
                   ${isActive
                     ? 'bg-primary text-white shadow-md'
-                    : 'text-gray-600 hover:text-gray-900 hover:bg-purple-50 border border-transparent'
+                    : 'text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-primary/5 border border-transparent'
                   }
                 `}
                 data-testid={`nav-${section.id}`}
@@ -494,14 +494,14 @@ export default function Dashboard() {
           })}
         </nav>
 
-        <div className="px-4 py-4 border-t border-gray-200">
-          <div className="text-xs text-gray-400 mb-3">
+        <div className="px-4 py-4 border-t border-sidebar-border">
+          <div className="text-xs text-sidebar-foreground/40 mb-3">
             <p className="mb-0.5">Last updated</p>
-            <p className="font-mono text-[10px] text-gray-500">Mar 9, 2026</p>
+            <p className="font-mono text-[10px] text-sidebar-foreground/50">Mar 9, 2026</p>
           </div>
           <button
             onClick={() => { const token = localStorage.getItem("portal_auth"); if (token) fetch("/api/auth/logout", { method: "POST", headers: { Authorization: `Bearer ${token}` } }); localStorage.removeItem("portal_auth"); window.location.reload(); }}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-xs text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-xs text-sidebar-foreground/40 hover:text-sidebar-foreground/70 hover:bg-primary/5 transition-colors"
             data-testid="button-sign-out"
           >
             <Lock className="w-3.5 h-3.5" />

@@ -23,6 +23,10 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-pink-cta: hsl(var(--pink-cta));
   
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -39,7 +43,7 @@
   --card-foreground: 210 40% 98%;
   --popover: 260 50% 12%;
   --popover-foreground: 210 40% 98%;
-  --primary: 270 85% 55%;
+  --primary: 268 76% 52%;
   --primary-foreground: 0 0% 100%;
   --secondary: 260 30% 20%;
   --secondary-foreground: 210 40% 98%;
@@ -51,8 +55,12 @@
   --destructive-foreground: 210 40% 98%;
   --border: 270 50% 35%;
   --input: 260 30% 25%;
-  --ring: 270 85% 55%;
+  --ring: 268 76% 52%;
   --radius: 0.5rem;
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 222 47% 11%;
+  --sidebar-border: 220 13% 91%;
+  --pink-cta: 328 84% 52%;
 }
 
 @layer base {
