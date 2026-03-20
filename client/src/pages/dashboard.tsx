@@ -102,7 +102,7 @@ function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, o
       <button onClick={onBack} className="mb-4 text-primary hover:text-primary/80 font-semibold text-sm transition-colors" data-testid="button-back-recommendations">← Back to List</button>
       <div className="space-y-4">
         <div>
-          <h4 className="text-lg font-semibold text-white mb-2">{rec.title}</h4>
+          <h4 className="text-lg font-semibold text-gray-900 mb-2">{rec.title}</h4>
           <div className="flex items-center gap-2 mb-4">
             <div className={`px-3 py-1 rounded-full text-xs font-semibold ${rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-600' : rec.status === 'In review' ? 'bg-amber-500/20 text-amber-600' : rec.status === 'Requested' ? 'bg-blue-500/20 text-blue-600' : 'bg-red-500/20 text-red-500'}`}>{rec.status}</div>
             {detail && (
@@ -150,7 +150,7 @@ function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, o
                 {detail.options.map((opt, idx) => (
                   <div key={idx} className={`p-4 rounded-lg border transition-all ${opt.recommended ? 'bg-primary/10 border-primary/40 ring-1 ring-primary/20' : 'bg-gray-50 border-gray-200'}`}>
                     <div className="flex items-start justify-between mb-2">
-                      <p className="text-sm font-semibold text-white">{opt.label}</p>
+                      <p className="text-sm font-semibold text-gray-900">{opt.label}</p>
                       {opt.recommended && (
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/20 text-primary shrink-0 ml-2">Expert Recommended</span>
                       )}
@@ -189,7 +189,7 @@ function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, o
                 <FileText className="w-5 h-5 text-red-500" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-white truncate">{detail.reportAttachment.name}</p>
+                <p className="text-xs font-semibold text-gray-900 truncate">{detail.reportAttachment.name}</p>
                 <p className="text-[10px] text-gray-400">{detail.reportAttachment.type} · {detail.reportAttachment.size}</p>
               </div>
               <button className="px-3 py-1.5 text-[10px] font-semibold text-primary hover:text-primary/80 border border-primary/30 rounded-md hover:bg-primary/10 transition-colors" data-testid="button-download-report">Download</button>
@@ -598,7 +598,7 @@ export default function Dashboard() {
                         <Sparkles className="w-4 h-4 text-white" />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-white">Ask Intelligence</p>
+                        <p className="text-sm font-semibold text-gray-900">Ask Intelligence</p>
                         <p className="text-[10px] text-gray-400">Ask anything about your solution, data, or business challenges</p>
                       </div>
                     </div>
@@ -696,7 +696,7 @@ export default function Dashboard() {
                           <CardContent className="p-4">
                             <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">{metric.label}</p>
                             <div className="flex items-baseline justify-between gap-2 mb-2">
-                              <div className="text-3xl font-bold text-white">{metric.value}</div>
+                              <div className="text-3xl font-bold text-gray-900">{metric.value}</div>
                               <span className={`text-xs font-semibold flex items-center gap-1 ${metric.trend === 'up' ? 'text-emerald-600' : 'text-red-500'}`}>
                                 {metric.trend === 'up' ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
                                 {metric.change}
@@ -735,7 +735,7 @@ export default function Dashboard() {
                             {getStatusIcon(rec.status)}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-xs font-medium text-white truncate">{rec.title}</p>
+                            <p className="text-xs font-medium text-gray-900 truncate">{rec.title}</p>
                             <p className="text-[10px] text-gray-400 mt-1 capitalize">{rec.stage}</p>
                           </div>
                           <Button 
@@ -777,7 +777,7 @@ export default function Dashboard() {
                       const color = colors[idx % 3];
                       return (
                         <div key={init.id} className={`p-3 rounded-lg ${color.bg} border ${color.border} ${color.hover} transition-colors`}>
-                          <p className="text-xs font-semibold text-white mb-1">{init.status}</p>
+                          <p className="text-xs font-semibold text-amber-700 mb-1">{init.status}</p>
                           <p className="text-[10px] text-gray-500">{init.name}</p>
                         </div>
                       );
@@ -859,7 +859,7 @@ export default function Dashboard() {
                           </div>
                           <div className="min-w-0">
                             <p className="text-[10px] text-gray-400 uppercase tracking-wider">{person.role}</p>
-                            <p className="text-xs font-semibold text-white truncate">{person.name}</p>
+                            <p className="text-xs font-semibold text-gray-900 truncate">{person.name}</p>
                             <a href={`mailto:${person.email}`} className="text-[10px] text-blue-600 hover:text-blue-300 transition-colors truncate block" data-testid={`email-${idx}`}>{person.email}</a>
                           </div>
                         </div>
@@ -871,7 +871,7 @@ export default function Dashboard() {
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold text-white mb-4">Your Solution</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Your Solution</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   
                   <Card className="bg-card border border-gray-200 shadow-md">
@@ -882,7 +882,7 @@ export default function Dashboard() {
                       <div className="space-y-4">
                         <div>
                           <div className="flex justify-between items-center mb-2">
-                            <span className="text-sm font-medium text-white">Implementation</span>
+                            <span className="text-sm font-medium text-gray-700">Implementation</span>
                             <span className="text-xs font-semibold text-primary">40% Complete</span>
                           </div>
                           <div className="relative h-8 bg-background rounded-full overflow-hidden">
@@ -893,7 +893,7 @@ export default function Dashboard() {
                           <p className="text-xs font-semibold text-gray-700 uppercase mb-3">Current Phase</p>
                           <div className="space-y-2">
                             <div className="p-3 bg-primary/20 border border-primary/30 rounded">
-                              <p className="text-sm font-medium text-white">{activeStage}</p>
+                              <p className="text-sm font-medium text-primary">{activeStage}</p>
                             </div>
                             <div className="p-3 bg-gray-50 rounded text-gray-500 text-xs">
                               {implementationStages.indexOf(activeStage) < implementationStages.length - 1
@@ -957,12 +957,12 @@ export default function Dashboard() {
                     </div>
                     <CardContent className="p-4 space-y-3">
                       <div className="p-3 bg-gray-50 rounded-lg border border-gray-200 hover:border-primary/50 transition-colors">
-                        <h4 className="font-semibold text-white text-xs mb-1">Onboarding</h4>
+                        <h4 className="font-semibold text-gray-900 text-xs mb-1">Onboarding</h4>
                         <p className="text-[10px] text-gray-500 mb-2">Initial training and setup</p>
                         <Button size="sm" className="w-full text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 h-8 px-3">Learn More</Button>
                       </div>
                       <div className="p-3 bg-gray-50 rounded-lg border border-gray-200 hover:border-primary/50 transition-colors">
-                        <h4 className="font-semibold text-white text-xs mb-1">Training Academy</h4>
+                        <h4 className="font-semibold text-gray-900 text-xs mb-1">Training Academy</h4>
                         <p className="text-[10px] text-gray-500 mb-2">Advanced courses available</p>
                         <Button size="sm" className="w-full text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 h-8 px-3">Learn More</Button>
                       </div>
@@ -978,7 +978,7 @@ export default function Dashboard() {
           {activeSection === 'kpis' && (
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-semibold text-white mb-4">Critical KPI's</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Critical KPI's</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                   {[
                     { label: "Total Cost Savings", value: "$2.4M", trend: "+18%", trendUp: true },
@@ -995,7 +995,7 @@ export default function Dashboard() {
                       <CardContent className="p-4">
                         <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2 group-hover:text-blue-600 transition-colors">{kpi.label}</p>
                         <div className="flex items-baseline justify-between gap-2 mb-3">
-                          <div className="text-2xl font-bold text-white">{kpi.value}</div>
+                          <div className="text-2xl font-bold text-gray-900">{kpi.value}</div>
                           <span className={`text-xs font-semibold flex items-center gap-1 ${kpi.trendUp ? 'text-emerald-600' : 'text-amber-600'}`}>
                             {kpi.trendUp ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
                             {kpi.trend}
@@ -1012,7 +1012,7 @@ export default function Dashboard() {
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold text-white mb-4">Roadmap & Initiatives</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Roadmap & Initiatives</h3>
                 <Card className="bg-card border border-gray-200 shadow-sm overflow-hidden">
                   <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)] flex items-center justify-between">
                     <h4 className="text-sm font-semibold text-white tracking-wide">Timeline View</h4>
@@ -1064,7 +1064,7 @@ export default function Dashboard() {
                             return (
                               <div key={initiative.id} className="flex gap-2">
                                 <div className="w-48 shrink-0 pr-2">
-                                  <p className="text-sm font-semibold text-white truncate">{initiative.name}</p>
+                                  <p className="text-sm font-semibold text-gray-900 truncate">{initiative.name}</p>
                                   <div className="flex items-center gap-2 mt-1">
                                     <span className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
                                       initiative.status === 'Completed' ? 'bg-emerald-500/30 text-emerald-300' :
@@ -1135,7 +1135,7 @@ export default function Dashboard() {
                             <item.icon className="w-5 h-5 text-white" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">{item.label}</p>
+                            <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.label}</p>
                             <p className="text-[10px] text-gray-400 leading-relaxed mt-0.5">{item.description}</p>
                           </div>
                           <ChevronRight className="w-4 h-4 text-gray-200 group-hover:text-primary/60 transition-colors shrink-0" />
@@ -1148,7 +1148,7 @@ export default function Dashboard() {
 
                 <Card className="bg-gradient-to-r from-primary/20 to-violet-800/20 backdrop-blur-sm border border-primary/30 shadow-lg">
                   <CardContent className="p-4">
-                    <p className="text-sm font-semibold text-white mb-2">What business challenge are you facing?</p>
+                    <p className="text-sm font-semibold text-gray-900 mb-2">What business challenge are you facing?</p>
                     <textarea
                       placeholder="e.g., I need to reduce the cost of my factory operations in Eastern Europe. Identify opportunities for me to look at..."
                       value={challengeText}
@@ -1287,7 +1287,7 @@ export default function Dashboard() {
                           >
                             <div className="flex items-start justify-between mb-2">
                               <div className="flex-1">
-                                <p className="text-sm font-semibold text-white">{rec.title}</p>
+                                <p className="text-sm font-semibold text-gray-900">{rec.title}</p>
                                 <div className="flex items-center gap-3 mt-1 flex-wrap">
                                   <p className="text-xs text-gray-500">{rec.stage}</p>
                                   {rec.targetDate && <p className="text-xs text-gray-400">Target: <span className="text-gray-500">{rec.targetDate}</span></p>}
@@ -1351,7 +1351,7 @@ export default function Dashboard() {
                         return (
                           <div key={idx} className="p-3 rounded-lg bg-gray-50 border border-gray-200" data-testid={`card-implementation-${idx}`}>
                             <div className="flex items-start justify-between mb-2 gap-2">
-                              <p className="text-sm font-semibold text-white flex-1 leading-tight">{item.recTitle}</p>
+                              <p className="text-sm font-semibold text-gray-900 flex-1 leading-tight">{item.recTitle}</p>
                               <div className="flex items-center gap-1.5 shrink-0">
                                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap ${
                                   item.route === "Success" ? "bg-blue-500/20 text-blue-600" : "bg-violet-500/20 text-violet-400"
@@ -1487,7 +1487,7 @@ export default function Dashboard() {
                 <div className="space-y-4">
                   <div>
                     <div className="flex justify-between items-center mb-2">
-                      <span className="text-sm font-medium text-white">Progress</span>
+                      <span className="text-sm font-medium text-gray-700">Progress</span>
                       <span className="text-xs font-semibold text-primary">{instanceProgressData[selectedInstance]?.progress || 40}% Complete</span>
                     </div>
                     <div className="relative h-8 bg-background rounded-full overflow-hidden">
@@ -1534,7 +1534,7 @@ export default function Dashboard() {
                             }`}
                             data-testid={`button-activity-${activity.toLowerCase().replace(' ', '-')}`}
                           >
-                            <p className="text-sm font-medium text-white">{activity}</p>
+                            <p className="text-sm font-medium text-gray-900">{activity}</p>
                           </button>
                         ))}
                       </div>
@@ -1554,7 +1554,7 @@ export default function Dashboard() {
                     <div key={service.id} className="p-4 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/30 transition-colors">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-semibold text-white mb-1">{service.name}</p>
+                          <p className="text-sm font-semibold text-gray-900 mb-1">{service.name}</p>
                           <p className="text-xs text-gray-400">{service.description}</p>
                         </div>
                         <div className="flex gap-2 shrink-0">
@@ -1723,7 +1723,7 @@ export default function Dashboard() {
                           data-testid={`product-card-${product.id}`}
                         >
                           <div className="flex items-start justify-between mb-2">
-                            <p className="text-sm font-semibold text-white">{product.name}</p>
+                            <p className="text-sm font-semibold text-gray-900">{product.name}</p>
                             <span className="text-[10px] font-bold text-blue-600">{product.matched}</span>
                           </div>
                           <p className="text-xs text-gray-500">{product.description}</p>
@@ -1749,7 +1749,7 @@ export default function Dashboard() {
                         data-testid={`feature-module-${idx}`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <h4 className="text-xs font-semibold text-white group-hover:text-primary transition-colors">{item.module}</h4>
+                          <h4 className="text-xs font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.module}</h4>
                           <div className="flex items-center gap-2">
                             <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                               item.status === "High" ? "bg-emerald-500/20 text-emerald-600" :
@@ -1790,12 +1790,12 @@ export default function Dashboard() {
               <CardContent className="p-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-primary/50 transition-colors">
-                    <h4 className="font-semibold text-white mb-2">Onboarding</h4>
+                    <h4 className="font-semibold text-gray-900 mb-2">Onboarding</h4>
                     <p className="text-sm text-gray-500 mb-3">Complete user onboarding and initial training</p>
                     <Button className="w-full h-9 text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 font-semibold">Learn More</Button>
                   </div>
                   <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-primary/50 transition-colors">
-                    <h4 className="font-semibold text-white mb-2">Training & Academy</h4>
+                    <h4 className="font-semibold text-gray-900 mb-2">Training & Academy</h4>
                     <p className="text-sm text-gray-500 mb-3">Access advanced training materials and courses</p>
                     <div className="flex gap-2">
                       <Button className="flex-1 h-9 text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 font-semibold" data-testid="button-access-academy">Access Academy</Button>
@@ -1803,7 +1803,7 @@ export default function Dashboard() {
                     </div>
                   </div>
                   <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-primary/50 transition-colors">
-                    <h4 className="font-semibold text-white mb-2">Insights Studio</h4>
+                    <h4 className="font-semibold text-gray-900 mb-2">Insights Studio</h4>
                     <p className="text-sm text-gray-500 mb-3">Analyze performance metrics and insights</p>
                     <Button className="w-full h-9 text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-700 hover:to-fuchsia-700 font-semibold">View Dashboard</Button>
                   </div>
@@ -1824,7 +1824,7 @@ export default function Dashboard() {
                       <Sparkles className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-white">Ask Intelligence</p>
+                      <p className="text-sm font-semibold text-gray-900">Ask Intelligence</p>
                       <p className="text-xs text-gray-400">Powered by AI — ask anything about your solution, data, or business challenges</p>
                     </div>
                   </div>
@@ -1933,7 +1933,7 @@ export default function Dashboard() {
               </Card>
 
               <div>
-                <h3 className="text-lg font-semibold text-white mb-1">AI Agents & Tools</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">AI Agents & Tools</h3>
                 <p className="text-xs text-gray-400 mb-4">Select an agent or tool to get started — each is specialised for a different part of your business.</p>
               </div>
 
@@ -1964,7 +1964,7 @@ export default function Dashboard() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-0.5">
-                            <h4 className="text-sm font-semibold text-white truncate">{agent.name}</h4>
+                            <h4 className="text-sm font-semibold text-gray-900 truncate">{agent.name}</h4>
                             <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 shrink-0">{agent.tag}</span>
                           </div>
                           <p className="text-xs text-gray-400 leading-relaxed">{agent.description}</p>
@@ -2095,7 +2095,7 @@ export default function Dashboard() {
                 <>
                   <DialogHeader>
                     <div className="flex items-center gap-3">
-                      <DialogTitle className="text-white text-lg">{detail.name}</DialogTitle>
+                      <DialogTitle className="text-gray-900 text-lg">{detail.name}</DialogTitle>
                       <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">{detail.tag}</span>
                     </div>
                     <DialogDescription className="text-gray-500 text-sm leading-relaxed">
@@ -2104,7 +2104,7 @@ export default function Dashboard() {
                   </DialogHeader>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                     <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
-                      <p className="text-xs font-bold text-white uppercase tracking-wider">What's Included</p>
+                      <p className="text-xs font-bold text-gray-900 uppercase tracking-wider">What's Included</p>
                       <p className="text-[10px] text-gray-400">Available to you as part of your current plan</p>
                       <ul className="space-y-2">
                         {detail.included.map((item, i) => (
@@ -2182,7 +2182,7 @@ export default function Dashboard() {
       <Dialog open={challengeAnalysisOpen} onOpenChange={(open) => { setChallengeAnalysisOpen(open); if (!open) setChallengeThinking(false); }}>
         <DialogContent className="bg-card border-gray-200 max-w-3xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-white">Challenge Analysis</DialogTitle>
+            <DialogTitle className="text-gray-900">Challenge Analysis</DialogTitle>
             <DialogDescription className="text-gray-500">
               {challengeThinking ? "Processing your challenge across multiple domains..." : challengeText ? (
                 <span>Analysing: <em className="text-blue-600">"{challengeText.length > 120 ? challengeText.slice(0, 120) + '...' : challengeText}"</em></span>
@@ -2203,7 +2203,7 @@ export default function Dashboard() {
                 <div className="absolute inset-0 rounded-full border-2 border-primary/30 animate-spin" style={{ borderTopColor: 'transparent', borderRightColor: 'transparent' }}></div>
               </div>
               <div className="text-center space-y-2">
-                <p className="text-lg font-semibold text-white">Thinking...</p>
+                <p className="text-lg font-semibold text-gray-900">Thinking...</p>
                 <p className="text-sm text-gray-400">Analysing your challenge across operations, finance, technology and risk domains</p>
               </div>
               <div className="w-full max-w-sm space-y-2">
@@ -2239,7 +2239,7 @@ export default function Dashboard() {
 
                 {analysis.crossDomainInsights.length > 0 && (
                   <div>
-                    <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                    <h4 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-purple-500"></div>
                       Cross-Domain Synergies Detected
                     </h4>
@@ -2254,7 +2254,7 @@ export default function Dashboard() {
                 )}
 
                 <div>
-                  <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                  <h4 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-blue-500"></div>
                     Relevant Metrics From Your System
                   </h4>
@@ -2271,7 +2271,7 @@ export default function Dashboard() {
                             {m.severity}
                           </span>
                         </div>
-                        <p className="text-lg font-bold text-white mb-2">{m.current}</p>
+                        <p className="text-lg font-bold text-gray-900 mb-2">{m.current}</p>
                         <div className="space-y-1">
                           <div className="flex items-center gap-1.5">
                             <div className="w-1.5 h-1.5 rounded-full bg-white/30"></div>
@@ -2288,7 +2288,7 @@ export default function Dashboard() {
                 </div>
 
                 <div>
-                  <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                  <h4 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
                     Hypotheses Based on Industry Best Practice
                   </h4>
@@ -2296,7 +2296,7 @@ export default function Dashboard() {
                     {analysis.hypotheses.map((h, idx) => (
                       <div key={idx} className="p-4 rounded-lg bg-emerald-500/5 border border-emerald-500/20 hover:border-emerald-500/40 transition-colors">
                         <div className="flex items-start justify-between mb-2">
-                          <p className="text-sm font-semibold text-white flex-1">{h.title}</p>
+                          <p className="text-sm font-semibold text-gray-900 flex-1">{h.title}</p>
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ml-2 whitespace-nowrap ${
                             h.confidence === 'High' ? 'bg-emerald-500/20 text-emerald-600' : h.confidence === 'Medium' ? 'bg-amber-500/20 text-amber-600' : 'bg-gray-100 text-gray-400'
                           }`}>
@@ -2314,7 +2314,7 @@ export default function Dashboard() {
                 </div>
 
                 <div>
-                  <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                  <h4 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-blue-500"></div>
                     Prioritised Recommendations
                   </h4>
@@ -2327,11 +2327,11 @@ export default function Dashboard() {
                           <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
                             step.priority === 'P1' ? 'bg-gradient-to-r from-pink-600 to-fuchsia-600' : 'bg-gray-100'
                           }`}>
-                            <span className="text-[10px] font-bold text-white">{idx + 1}</span>
+                            <span className={`text-[10px] font-bold ${step.priority === 'P1' ? 'text-white' : 'text-gray-600'}`}>{idx + 1}</span>
                           </div>
                           <div className="flex-1">
                             <div className="flex items-start justify-between mb-1">
-                              <p className="text-sm font-semibold text-white flex-1">{step.action}</p>
+                              <p className="text-sm font-semibold text-gray-900 flex-1">{step.action}</p>
                               <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full ml-2 whitespace-nowrap ${
                                 step.priority === 'P1' ? 'bg-blue-500/20 text-blue-600' : step.priority === 'P2' ? 'bg-gray-100 text-gray-400' : 'bg-gray-50 text-gray-500'
                               }`}>
@@ -2416,7 +2416,7 @@ export default function Dashboard() {
             return (
               <>
                 <DialogHeader>
-                  <DialogTitle className="text-white flex items-center gap-3">
+                  <DialogTitle className="text-gray-900 flex items-center gap-3">
                     {selectedKpi}
                     <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${info.trendUp ? 'bg-emerald-500/20 text-emerald-600' : 'bg-amber-500/20 text-amber-600'}`}>
                       {info.trend}
@@ -2430,7 +2430,7 @@ export default function Dashboard() {
                 <div className="grid grid-cols-3 gap-3 mt-4">
                   <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
                     <p className="text-[10px] font-bold text-gray-400 uppercase">Current</p>
-                    <p className="text-lg font-bold text-white mt-1">{info.value}</p>
+                    <p className="text-lg font-bold text-gray-900 mt-1">{info.value}</p>
                   </div>
                   <div className="p-3 rounded-lg bg-gray-50 border border-gray-200">
                     <p className="text-[10px] font-bold text-gray-400 uppercase">Month Change</p>
@@ -2503,7 +2503,7 @@ export default function Dashboard() {
       <Dialog open={sixBoxOpen} onOpenChange={setSixBoxOpen}>
         <DialogContent className="bg-card border-gray-200 max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-white">Six Box Assessment</DialogTitle>
+            <DialogTitle className="text-gray-900">Six Box Assessment</DialogTitle>
             <DialogDescription className="text-gray-500">
               Structured analysis across six strategic dimensions to evaluate your current position, target state, and path forward
             </DialogDescription>
@@ -2607,7 +2607,7 @@ export default function Dashboard() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
-                          <p className="text-xs font-bold text-white">{box.title}</p>
+                          <p className="text-xs font-bold text-gray-900">{box.title}</p>
                           <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full ${c.bg} ${c.text} border ${c.border} shrink-0`}>
                             {box.status}
                           </span>
@@ -2630,7 +2630,7 @@ export default function Dashboard() {
             </div>
 
             <div className="p-4 rounded-lg bg-gradient-to-r from-blue-500/10 to-primary/10 border border-blue-500/20">
-              <p className="text-xs font-bold text-white mb-2">Assessment Summary</p>
+              <p className="text-xs font-bold text-gray-900 mb-2">Assessment Summary</p>
               <p className="text-xs text-gray-600 leading-relaxed">
                 Your organisation has strong executive sponsorship and a clear business case with projected 180% ROI. 
                 The primary gap is in the As-Is Landscape — siloed data and low feature adoption are constraining progress. 
@@ -2662,7 +2662,7 @@ export default function Dashboard() {
       <Dialog open={newInitiativeOpen} onOpenChange={setNewInitiativeOpen}>
         <DialogContent className="bg-card border-gray-200 max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-white">Add New Initiative</DialogTitle>
+            <DialogTitle className="text-gray-900">Add New Initiative</DialogTitle>
             <DialogDescription className="text-gray-500">
               Define a new initiative to add to your roadmap timeline
             </DialogDescription>
@@ -2764,7 +2764,7 @@ export default function Dashboard() {
                   newInit.status === 'Completed' ? 'bg-emerald-500' : newInit.status === 'In Progress' ? 'bg-blue-500' : 'bg-white/30'
                 }`}></div>
                 <div>
-                  <p className="text-xs font-semibold text-white">{newInit.name || "Untitled Initiative"}</p>
+                  <p className="text-xs font-semibold text-gray-900">{newInit.name || "Untitled Initiative"}</p>
                   <p className="text-[10px] text-gray-400">
                     {newInit.status} · Size {newInit.size} · Starts Q{newInit.startQ + 1} 2026 · {newInit.duration} quarter{newInit.duration > 1 ? 's' : ''}
                   </p>
@@ -2796,7 +2796,7 @@ export default function Dashboard() {
       <Dialog open={exploreOpportunitiesOpen} onOpenChange={setExploreOpportunitiesOpen}>
         <DialogContent className="bg-card border-gray-200 max-w-3xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-white">Opportunities Identified From Your Data</DialogTitle>
+            <DialogTitle className="text-gray-900">Opportunities Identified From Your Data</DialogTitle>
             <DialogDescription className="text-gray-500">
               Based on your current system performance, usage patterns, and available features, we've identified these specific opportunities to drive value
             </DialogDescription>
@@ -2889,7 +2889,7 @@ export default function Dashboard() {
                     group.categoryColor === 'emerald' ? 'bg-emerald-500' :
                     group.categoryColor === 'blue' ? 'bg-blue-500' : 'bg-amber-500'
                   }`}></div>
-                  <h4 className="text-sm font-semibold text-white">{group.category}</h4>
+                  <h4 className="text-sm font-semibold text-gray-900">{group.category}</h4>
                 </div>
                 <div className="space-y-3">
                   {group.items.map((item, iIdx) => (
@@ -2898,7 +2898,7 @@ export default function Dashboard() {
                       group.categoryColor === 'blue' ? 'bg-blue-500/5 border-blue-500/20 hover:border-blue-500/40' :
                       'bg-amber-500/5 border-amber-500/20 hover:border-amber-500/40'
                     }`}>
-                      <p className="text-sm font-semibold text-white mb-2">{item.title}</p>
+                      <p className="text-sm font-semibold text-gray-900 mb-2">{item.title}</p>
                       <div className="mb-3 p-2.5 rounded bg-gray-50 border border-gray-100">
                         <p className="text-[10px] font-bold text-gray-400 uppercase mb-1">Data Insight</p>
                         <p className="text-xs text-gray-600">{item.source}</p>
@@ -2982,9 +2982,9 @@ export default function Dashboard() {
 
       {/* ========== OPPORTUNITIES REPORT PREVIEW DIALOG ========== */}
       <Dialog open={opportunitiesReportOpen} onOpenChange={(open) => { setOpportunitiesReportOpen(open); if (!open) { setOpportunitiesReportShareEmail(""); setOpportunitiesReportShareSuccess(false); } }}>
-        <DialogContent className="bg-card border-gray-200 text-white max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+        <DialogContent className="bg-card border-gray-200 max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
           <DialogHeader>
-            <DialogTitle className="text-white">Opportunities Report</DialogTitle>
+            <DialogTitle className="text-gray-900">Opportunities Report</DialogTitle>
             <DialogDescription className="text-gray-500">
               Meridian Technologies · {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
             </DialogDescription>
@@ -2994,7 +2994,7 @@ export default function Dashboard() {
             <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 space-y-5 text-sm">
               <div>
                 <p className="text-[10px] uppercase tracking-widest text-gray-500 mb-1">Opportunities Report</p>
-                <p className="text-base font-bold text-white">Value Realisation Opportunities — IFS Solution Review</p>
+                <p className="text-base font-bold text-gray-900">Value Realisation Opportunities — IFS Solution Review</p>
                 <p className="text-[11px] text-gray-400 mt-0.5">Prepared for: Meridian Technologies · Confidential</p>
               </div>
               <hr className="border-gray-200" />
@@ -3011,7 +3011,7 @@ export default function Dashboard() {
                     { title: "Deploy Mobile Approval Workflows", benefit: "Reduce approval cycle to under 1 day with mobile push notifications" },
                   ].map((item, idx) => (
                     <div key={idx} className="p-3 rounded-lg bg-emerald-500/5 border border-emerald-500/20">
-                      <p className="text-xs font-semibold text-white mb-1">{item.title}</p>
+                      <p className="text-xs font-semibold text-gray-900 mb-1">{item.title}</p>
                       <p className="text-[11px] text-emerald-600 leading-relaxed">{item.benefit}</p>
                     </div>
                   ))}
@@ -3029,7 +3029,7 @@ export default function Dashboard() {
                     { title: "Consolidate Multi-Site Reporting", benefit: "Eliminate 12+ hours per week of manual data consolidation across your 4 operating sites" },
                   ].map((item, idx) => (
                     <div key={idx} className="p-3 rounded-lg bg-blue-500/5 border border-blue-500/20">
-                      <p className="text-xs font-semibold text-white mb-1">{item.title}</p>
+                      <p className="text-xs font-semibold text-gray-900 mb-1">{item.title}</p>
                       <p className="text-[11px] text-blue-600 leading-relaxed">{item.benefit}</p>
                     </div>
                   ))}
@@ -3047,7 +3047,7 @@ export default function Dashboard() {
                     { title: "Consolidate Duplicate Configuration Sets", benefit: "Reduce maintenance overhead by 35% and eliminate configuration drift across production and test environments" },
                   ].map((item, idx) => (
                     <div key={idx} className="p-3 rounded-lg bg-amber-500/5 border border-amber-500/20">
-                      <p className="text-xs font-semibold text-white mb-1">{item.title}</p>
+                      <p className="text-xs font-semibold text-gray-900 mb-1">{item.title}</p>
                       <p className="text-[11px] text-amber-600 leading-relaxed">{item.benefit}</p>
                     </div>
                   ))}
@@ -3060,7 +3060,7 @@ export default function Dashboard() {
             </div>
 
             <div className="rounded-xl border border-gray-200 bg-background/30 p-4 space-y-3">
-              <p className="text-xs font-semibold text-white">Share this report</p>
+              <p className="text-xs font-semibold text-gray-900">Share this report</p>
               {opportunitiesReportShareSuccess ? (
                 <div className="flex items-center gap-2 text-emerald-600 text-sm">
                   <CheckCircle2 className="w-4 h-4" />
@@ -3103,9 +3103,9 @@ export default function Dashboard() {
 
       {/* ========== PRODUCT INQUIRY DIALOG ========== */}
       <Dialog open={productInquiryOpen} onOpenChange={setProductInquiryOpen}>
-        <DialogContent className="bg-card border-gray-200 text-white max-w-lg max-h-[85vh] overflow-y-auto">
+        <DialogContent className="bg-card border-gray-200 max-w-lg max-h-[85vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-white">{selectedProduct}</DialogTitle>
+            <DialogTitle className="text-gray-900">{selectedProduct}</DialogTitle>
             <DialogDescription className="text-gray-500">
               Select the use cases most relevant to you and request more information or a call.
             </DialogDescription>
@@ -3135,11 +3135,11 @@ export default function Dashboard() {
                       data-testid={`usecase-${idx}`}
                     >
                       <div className={`w-4 h-4 rounded border-2 shrink-0 flex items-center justify-center ${
-                        selectedUseCases.includes(uc) ? "border-primary bg-primary" : "border-white/30"
+                        selectedUseCases.includes(uc) ? "border-primary bg-primary" : "border-gray-300"
                       }`}>
                         {selectedUseCases.includes(uc) && <span className="text-white text-[10px]">✓</span>}
                       </div>
-                      <span className="text-sm text-white">{uc}</span>
+                      <span className="text-sm text-gray-700">{uc}</span>
                     </button>
                   ))}
                 </div>
@@ -3217,9 +3217,9 @@ export default function Dashboard() {
 
       {/* ========== NEXT STEPS DIALOG ========== */}
       <Dialog open={implementOpen} onOpenChange={(open) => { setImplementOpen(open); if (!open) { setSowConfirmStep(false); setNextStepsPath("choose"); } }}>
-        <DialogContent className="bg-card border-gray-200 text-white max-w-lg">
+        <DialogContent className="bg-card border-gray-200 max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-white">
+            <DialogTitle className="text-gray-900">
               {nextStepsPath === "choose" ? "Next Steps" : nextStepsPath === "os" ? "Success Request" : "Consulting Engagement"}
             </DialogTitle>
             <DialogDescription className="text-gray-500">
@@ -3245,7 +3245,7 @@ export default function Dashboard() {
                       <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center mb-3">
                         <Zap className="w-5 h-5 text-primary" />
                       </div>
-                      <p className="text-sm font-semibold text-white mb-1">Success</p>
+                      <p className="text-sm font-semibold text-gray-900 mb-1">Success</p>
                       <p className="text-[10px] text-gray-400 leading-relaxed">Use your token balance for quick configuration and deployment</p>
                       {isSmall && <p className="text-[10px] text-primary font-semibold mt-2">Recommended for this size</p>}
                       {consultingRecommended && <p className="text-[10px] text-gray-500 mt-2">Not available — Consulting recommended</p>}
@@ -3258,7 +3258,7 @@ export default function Dashboard() {
                       <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center mb-3">
                         <Users className="w-5 h-5 text-blue-600" />
                       </div>
-                      <p className="text-sm font-semibold text-white mb-1">Consulting</p>
+                      <p className="text-sm font-semibold text-gray-900 mb-1">Consulting</p>
                       <p className="text-[10px] text-gray-400 leading-relaxed">Engage a consulting team for a managed Statement of Work delivery</p>
                       {consultingRecommended && <p className="text-[10px] text-primary font-semibold mt-2">Recommended for this size</p>}
                     </button>
@@ -3278,7 +3278,7 @@ export default function Dashboard() {
                         <Zap className="w-6 h-6 text-primary" />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-white">Success Delivery</p>
+                        <p className="text-sm font-semibold text-gray-900">Success Delivery</p>
                         <p className="text-[10px] text-gray-400">Token-based implementation via your Success balance</p>
                       </div>
                     </div>
@@ -3296,7 +3296,7 @@ export default function Dashboard() {
                   </div>
 
                   <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
-                    <p className="text-xs font-semibold text-white mb-2">What's Included</p>
+                    <p className="text-xs font-semibold text-gray-900 mb-2">What's Included</p>
                     <div className="space-y-2">
                       {["Configuration & setup by IFS delivery team", "Testing & validation", "Knowledge transfer & documentation", "2-week post-delivery support"].map((item, idx) => (
                         <div key={idx} className="flex items-center gap-2">
@@ -3321,7 +3321,7 @@ export default function Dashboard() {
               ) : (
                 <div className="space-y-4">
                   <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
-                    <p className="text-sm font-semibold text-white mb-2">Confirm OS Request</p>
+                    <p className="text-sm font-semibold text-gray-900 mb-2">Confirm OS Request</p>
                     <p className="text-xs text-gray-600 leading-relaxed mb-3">
                       You are requesting <span className="text-primary font-semibold">{tokens.toLocaleString()} tokens</span> for: <span className="text-blue-600 font-semibold">{implementRec}</span>
                     </p>
@@ -3361,7 +3361,7 @@ export default function Dashboard() {
                         <Users className="w-6 h-6 text-blue-600" />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-white">Consulting Engagement</p>
+                        <p className="text-sm font-semibold text-gray-900">Consulting Engagement</p>
                         <p className="text-[10px] text-gray-400">Managed delivery via Statement of Work</p>
                       </div>
                     </div>
@@ -3379,14 +3379,14 @@ export default function Dashboard() {
                   </div>
 
                   <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
-                    <p className="text-xs font-semibold text-white mb-2">Delivery Phases</p>
+                    <p className="text-xs font-semibold text-gray-900 mb-2">Delivery Phases</p>
                     <div className="space-y-2">
                       {phases.map((item, idx) => (
                         <div key={idx} className="flex items-start gap-3">
                           <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0" />
                           <div className="flex-1">
                             <div className="flex justify-between items-center">
-                              <p className="text-xs font-medium text-white">{item.phase}</p>
+                              <p className="text-xs font-medium text-gray-700">{item.phase}</p>
                               <span className="text-[10px] text-gray-400">{item.duration}</span>
                             </div>
                             <p className="text-[10px] text-gray-400">{item.detail}</p>
@@ -3410,7 +3410,7 @@ export default function Dashboard() {
               ) : (
                 <div className="space-y-4">
                   <div className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
-                    <p className="text-sm font-semibold text-white mb-2">Confirm SoW Request</p>
+                    <p className="text-sm font-semibold text-gray-900 mb-2">Confirm SoW Request</p>
                     <p className="text-xs text-gray-600 leading-relaxed mb-3">
                       You are about to request a Statement of Work for: <span className="text-blue-600 font-semibold">{implementRec}</span>
                     </p>
@@ -3444,9 +3444,9 @@ export default function Dashboard() {
 
       {/* ========== GET SUPPORT DIALOG ========== */}
       <Dialog open={supportDialogOpen} onOpenChange={setSupportDialogOpen}>
-        <DialogContent className="bg-card border-gray-200 text-white max-w-lg">
+        <DialogContent className="bg-card border-gray-200 max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-white">
+            <DialogTitle className="text-gray-900">
               {supportDialogType === "implementation" ? "Request Implementation Support" : supportDialogType === "expert" ? "Request Expert Review" : "Schedule a Discovery Call"}
             </DialogTitle>
             <DialogDescription className="text-gray-500">
@@ -3457,18 +3457,18 @@ export default function Dashboard() {
             {supportDialogType === "implementation" && (
               <>
                 <div className="p-4 rounded-lg bg-primary/5 border border-primary/20">
-                  <p className="text-xs font-semibold text-white mb-3">How would you like to proceed?</p>
+                  <p className="text-xs font-semibold text-gray-900 mb-3">How would you like to proceed?</p>
                   <div className="space-y-2">
                     <button onClick={() => { setSupportDialogOpen(false); handleSectionChange('solutions'); }} className="w-full p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/40 transition-all text-left group" data-testid="button-support-recommendations">
-                      <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">Review Recommendations</p>
+                      <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">Review Recommendations</p>
                       <p className="text-[10px] text-gray-400">Browse your current recommendations and select Next Steps to request Success or Consulting delivery.</p>
                     </button>
                     <button onClick={() => { setSupportDialogOpen(false); setImplementRec(null); setNextStepsPath("choose"); setImplementOpen(true); }} className="w-full p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/40 transition-all text-left group" data-testid="button-support-new-request">
-                      <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">New Implementation Request</p>
+                      <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">New Implementation Request</p>
                       <p className="text-[10px] text-gray-400">Start a new request — choose between Success tokens or a Consulting Statement of Work.</p>
                     </button>
                     <button onClick={() => { setSupportDialogOpen(false); toast({ title: "Message sent", description: "Your CSM Sarah Mitchell has been notified. She'll reach out within 1 business day." }); }} className="w-full p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/40 transition-all text-left group" data-testid="button-support-contact-csm">
-                      <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">Contact Your CSM</p>
+                      <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">Contact Your CSM</p>
                       <p className="text-[10px] text-gray-400">Send a message to Sarah Mitchell (Customer Success Manager) to discuss your support needs.</p>
                     </button>
                   </div>
@@ -3478,7 +3478,7 @@ export default function Dashboard() {
             {supportDialogType === "expert" && (
               <>
                 <div className="p-4 rounded-lg bg-emerald-500/5 border border-emerald-500/20">
-                  <p className="text-xs font-semibold text-white mb-3">Select the type of expert you need:</p>
+                  <p className="text-xs font-semibold text-gray-900 mb-3">Select the type of expert you need:</p>
                   <div className="space-y-2">
                     {[
                       { title: "Technical Architect", desc: "Deep-dive into solution design, integrations, and technical architecture", icon: "🏗️", summary: "A Technical Architect will conduct a comprehensive review of your IFS solution design, integration patterns, and technical architecture, providing a detailed improvement and modernisation plan." },
@@ -3504,7 +3504,7 @@ export default function Dashboard() {
                       }} className="w-full p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-emerald-500/40 transition-all text-left flex items-start gap-3 group" data-testid={`button-expert-${expert.title.toLowerCase().replace(/\s+/g, '-')}`}>
                         <span className="text-lg mt-0.5">{expert.icon}</span>
                         <div>
-                          <p className="text-sm font-semibold text-white group-hover:text-emerald-600 transition-colors">{expert.title}</p>
+                          <p className="text-sm font-semibold text-gray-900 group-hover:text-emerald-600 transition-colors">{expert.title}</p>
                           <p className="text-[10px] text-gray-400">{expert.desc}</p>
                         </div>
                       </button>
@@ -3516,7 +3516,7 @@ export default function Dashboard() {
             {supportDialogType === "discovery" && (
               <>
                 <div className="p-4 rounded-lg bg-purple-500/5 border border-purple-500/20">
-                  <p className="text-xs font-semibold text-white mb-3">What would you like to explore?</p>
+                  <p className="text-xs font-semibold text-gray-900 mb-3">What would you like to explore?</p>
                   <div className="space-y-2">
                     {[
                       { title: "New Module Discovery", desc: "Explore additional IFS modules and capabilities relevant to your business", action: "Schedule Module Walkthrough", summary: "A structured walkthrough of IFS modules relevant to your industry and business stage, helping you identify untapped capabilities that can deliver immediate operational value." },
@@ -3555,9 +3555,9 @@ export default function Dashboard() {
 
       {/* ========== LAUNCH AGENT DIALOG ========== */}
       <Dialog open={agentDialogOpen} onOpenChange={setAgentDialogOpen}>
-        <DialogContent className="bg-card border-gray-200 text-white max-w-md">
+        <DialogContent className="bg-card border-gray-200 max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-white flex items-center gap-2">
+            <DialogTitle className="text-gray-900 flex items-center gap-2">
               <Bot className="w-5 h-5 text-primary" />
               Launch Agent
             </DialogTitle>
@@ -3606,9 +3606,9 @@ export default function Dashboard() {
 
       {/* ========== DELETE CONFIRMATION DIALOG ========== */}
       <Dialog open={!!deleteRecId || deleteImplIdx !== null} onOpenChange={(open) => { if (!open) { setDeleteRecId(null); setDeleteImplIdx(null); } }}>
-        <DialogContent className="bg-card border-gray-200 text-white max-w-sm" data-testid="dialog-delete-confirm">
+        <DialogContent className="bg-card border-gray-200 max-w-sm" data-testid="dialog-delete-confirm">
           <DialogHeader>
-            <DialogTitle className="text-white flex items-center gap-2">
+            <DialogTitle className="text-gray-900 flex items-center gap-2">
               <Trash2 className="w-4 h-4 text-red-500" />
               {deleteRecId ? "Remove Recommendation" : "Remove Implementation"}
             </DialogTitle>
@@ -3726,9 +3726,9 @@ export default function Dashboard() {
 
         return (
           <Dialog open={!!initiativePanelId} onOpenChange={(open) => { if (!open) setInitiativePanelId(null); }}>
-            <DialogContent className="bg-card border-gray-200 text-white max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="dialog-initiative-detail">
+            <DialogContent className="bg-card border-gray-200 max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="dialog-initiative-detail">
               <DialogHeader>
-                <DialogTitle className="text-white flex items-center gap-2 flex-wrap">
+                <DialogTitle className="text-gray-900 flex items-center gap-2 flex-wrap">
                   <span className="font-bold text-lg leading-tight">{init.name}</span>
                   <span className={`text-[11px] font-semibold px-2 py-0.5 rounded border ${statusBadgeClass}`}>{init.status}</span>
                   <span className="text-[11px] font-bold text-gray-500 bg-gray-100 px-2 py-0.5 rounded border border-gray-200">{init.size}</span>
@@ -3742,11 +3742,11 @@ export default function Dashboard() {
                   <div className="grid grid-cols-2 gap-x-6 gap-y-3">
                     <div>
                       <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1">Timeline</p>
-                      <p className="text-sm font-semibold text-white">{timelineLabel}</p>
+                      <p className="text-sm font-semibold text-gray-900">{timelineLabel}</p>
                     </div>
                     <div>
                       <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1">Duration</p>
-                      <p className="text-sm font-semibold text-white">{init.duration} Quarter{init.duration > 1 ? "s" : ""}</p>
+                      <p className="text-sm font-semibold text-gray-900">{init.duration} Quarter{init.duration > 1 ? "s" : ""}</p>
                     </div>
                     <div>
                       <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1">Owner</p>
@@ -3754,12 +3754,12 @@ export default function Dashboard() {
                         <div className="w-6 h-6 rounded-full bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center shrink-0">
                           <span className="text-[9px] font-bold text-white">{owner.split(" ").map((n: string) => n[0]).join("")}</span>
                         </div>
-                        <p className="text-sm font-semibold text-white">{owner}</p>
+                        <p className="text-sm font-semibold text-gray-900">{owner}</p>
                       </div>
                     </div>
                     <div>
                       <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1">Size</p>
-                      <p className="text-sm font-semibold text-white">{sizeLabel[init.size] ?? init.size}</p>
+                      <p className="text-sm font-semibold text-gray-900">{sizeLabel[init.size] ?? init.size}</p>
                     </div>
                   </div>
                   {init.description && (
@@ -3788,7 +3788,7 @@ export default function Dashboard() {
                         <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${agent.color} flex items-center justify-center shrink-0 shadow-lg`}>
                           <agent.icon className="w-4 h-4 text-white" />
                         </div>
-                        <p className="text-sm font-semibold text-white flex-1 min-w-0">{agent.name}</p>
+                        <p className="text-sm font-semibold text-gray-900 flex-1 min-w-0">{agent.name}</p>
                         <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-primary/15 text-primary border border-primary/25 shrink-0">{agent.tag}</span>
                       </div>
                     ))}
@@ -3804,7 +3804,7 @@ export default function Dashboard() {
                         <div key={rec.id} className="flex items-start gap-3 p-3 rounded-lg bg-gray-50 border border-gray-200" data-testid={`initiative-rec-${rec.id}`}>
                           <CheckCircle2 className={`w-4 h-4 mt-0.5 shrink-0 ${rec.status === "Accepted" ? "text-emerald-600" : rec.status === "Rejected" ? "text-red-500" : "text-amber-600"}`} />
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm font-semibold text-white leading-tight">{rec.title}</p>
+                            <p className="text-sm font-semibold text-gray-900 leading-tight">{rec.title}</p>
                             <p className="text-[10px] text-gray-400 mt-0.5">{rec.impact} · {rec.timeline}</p>
                           </div>
                           <span className={`text-[10px] font-semibold px-2 py-0.5 rounded shrink-0 ${
@@ -3816,7 +3816,7 @@ export default function Dashboard() {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm text-white/35 italic px-1">No linked recommendations for this initiative yet.</p>
+                    <p className="text-sm text-gray-400 italic px-1">No linked recommendations for this initiative yet.</p>
                   )}
                 </div>
 
@@ -3826,8 +3826,8 @@ export default function Dashboard() {
                     <Zap className="w-5 h-5 text-white" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-[10px] text-white/45 uppercase tracking-wide mb-0.5">Tokens Consumed</p>
-                    <p className="text-2xl font-bold text-white">{tokens.toLocaleString()}</p>
+                    <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-0.5">Tokens Consumed</p>
+                    <p className="text-2xl font-bold text-gray-900">{tokens.toLocaleString()}</p>
                   </div>
                   <div className="text-right shrink-0">
                     <p className="text-[10px] text-gray-400 mb-0.5">Allocation</p>
@@ -3843,9 +3843,9 @@ export default function Dashboard() {
 
       {/* ========== REQUEST EXPERT DIALOG ========== */}
       <Dialog open={expertDialogOpen} onOpenChange={(open) => { setExpertDialogOpen(open); if (!open) { setExpertConfirmed(false); setExpertInitiativeMode("choose"); setExpertTokenEstimate(200); } }}>
-        <DialogContent className="bg-card border-gray-200 text-white max-w-md">
+        <DialogContent className="bg-card border-gray-200 max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-white flex items-center gap-2">
+            <DialogTitle className="text-gray-900 flex items-center gap-2">
               <UserCircle className="w-5 h-5 text-primary" />
               Request Expert
             </DialogTitle>
@@ -3865,7 +3865,7 @@ export default function Dashboard() {
                   <p className="text-xs font-semibold text-gray-500 uppercase">Token Estimate</p>
                   <div className="flex items-center gap-1.5">
                     <Zap className="w-3.5 h-3.5 text-primary" />
-                    <span className="text-lg font-bold text-white">{expertTokenEstimate}</span>
+                    <span className="text-lg font-bold text-gray-900">{expertTokenEstimate}</span>
                     <span className="text-xs text-gray-400">tokens</span>
                   </div>
                 </div>
@@ -3996,8 +3996,8 @@ export default function Dashboard() {
                 <div className="w-16 h-16 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 className="w-8 h-8 text-emerald-600" />
                 </div>
-                <h4 className="text-lg font-bold text-white mb-2">Request Submitted</h4>
-                <p className="text-sm text-gray-500">Your expert request for <span className="text-white font-semibold">{selectedCrimsService.name}</span> has been submitted.</p>
+                <h4 className="text-lg font-bold text-gray-900 mb-2">Request Submitted</h4>
+                <p className="text-sm text-gray-500">Your expert request for <span className="text-gray-900 font-semibold">{selectedCrimsService.name}</span> has been submitted.</p>
                 {(expertInitiativeMode === "existing" && expertSelectedInitiative) && (
                   <p className="text-xs text-gray-400 mt-2">Linked to initiative: <span className="text-primary">{expertSelectedInitiative}</span></p>
                 )}
@@ -4022,7 +4022,7 @@ export default function Dashboard() {
       <Dialog open={execSummaryOpen} onOpenChange={(open) => { setExecSummaryOpen(open); if (!open) { setSummaryStep("form"); setShareEmail(""); setShareSuccess(false); } }}>
         <DialogContent className="bg-card border-gray-200 max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
           <DialogHeader>
-            <DialogTitle className="text-white">
+            <DialogTitle className="text-gray-900">
               {summaryStep === "form" ? "Executive Summary Generator" : "Summary Preview"}
             </DialogTitle>
             <DialogDescription className="text-gray-500">
@@ -4035,7 +4035,7 @@ export default function Dashboard() {
           {summaryStep === "form" ? (
             <div className="space-y-6 overflow-y-auto flex-1 pr-1">
               <div>
-                <label className="block text-sm font-semibold text-white mb-3">Timeframe</label>
+                <label className="block text-sm font-semibold text-gray-900 mb-3">Timeframe</label>
                 <div className="space-y-2">
                   {[
                     { value: "last-month", label: "Last Month" },
@@ -4045,14 +4045,14 @@ export default function Dashboard() {
                   ].map((opt) => (
                     <label key={opt.value} className="flex items-center gap-3 p-2 rounded hover:bg-gray-50 cursor-pointer transition-colors">
                       <input type="radio" name="timeframe" value={opt.value} checked={timeframe === opt.value} onChange={(e) => setTimeframe(e.target.value)} className="w-4 h-4" />
-                      <span className="text-sm text-white">{opt.label}</span>
+                      <span className="text-sm text-gray-700">{opt.label}</span>
                     </label>
                   ))}
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-white mb-3">Focus Areas</label>
+                <label className="block text-sm font-semibold text-gray-900 mb-3">Focus Areas</label>
                 <div className="space-y-2">
                   {[
                     { id: "adoption", label: "Adoption Metrics" },
@@ -4072,14 +4072,14 @@ export default function Dashboard() {
                         className="w-4 h-4"
                         data-testid={`checkbox-focus-${area.id}`}
                       />
-                      <span className="text-sm text-white">{area.label}</span>
+                      <span className="text-sm text-gray-700">{area.label}</span>
                     </label>
                   ))}
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-white mb-3">Output Type</label>
+                <label className="block text-sm font-semibold text-gray-900 mb-3">Output Type</label>
                 <div className="space-y-2">
                   {[
                     { value: "memo", label: "Memo" },
@@ -4087,7 +4087,7 @@ export default function Dashboard() {
                   ].map((opt) => (
                     <label key={opt.value} className="flex items-center gap-3 p-2 rounded hover:bg-gray-50 cursor-pointer transition-colors">
                       <input type="radio" name="outputType" value={opt.value} checked={outputType === opt.value} onChange={(e) => setOutputType(e.target.value)} className="w-4 h-4" />
-                      <span className="text-sm text-white">{opt.label}</span>
+                      <span className="text-sm text-gray-700">{opt.label}</span>
                     </label>
                   ))}
                 </div>
@@ -4112,7 +4112,7 @@ export default function Dashboard() {
               <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 space-y-4 text-sm">
                 <div>
                   <p className="text-[10px] uppercase tracking-widest text-gray-500 mb-1">Executive Summary</p>
-                  <p className="text-base font-bold text-white">Customer Value Portal — {timeframe === "last-month" ? "Last Month" : timeframe === "last-quarter" ? "Last Quarter" : timeframe === "last-year" ? "Last Year" : "Custom Range"} Review</p>
+                  <p className="text-base font-bold text-gray-900">Customer Value Portal — {timeframe === "last-month" ? "Last Month" : timeframe === "last-quarter" ? "Last Quarter" : timeframe === "last-year" ? "Last Year" : "Custom Range"} Review</p>
                   <p className="text-[11px] text-gray-400 mt-0.5">Prepared for: Meridian Technologies · {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
                 </div>
                 <hr className="border-gray-200" />
@@ -4154,7 +4154,7 @@ export default function Dashboard() {
               </div>
 
               <div className="rounded-xl border border-gray-200 bg-background/30 p-4 space-y-3">
-                <p className="text-xs font-semibold text-white">Share this summary</p>
+                <p className="text-xs font-semibold text-gray-900">Share this summary</p>
                 {shareSuccess ? (
                   <div className="flex items-center gap-2 text-emerald-600 text-sm">
                     <CheckCircle2 className="w-4 h-4" />
@@ -4197,7 +4197,7 @@ export default function Dashboard() {
       </Dialog>
 
       <Dialog open={!!selectedFeature} onOpenChange={(open) => { if (!open) setSelectedFeature(null); }}>
-        <DialogContent className="bg-card border-gray-200 text-white max-w-2xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="bg-card border-gray-200 max-w-2xl max-h-[85vh] overflow-y-auto">
           {selectedFeature && (() => {
             const featureDeepDive: Record<string, { metrics: Array<{ label: string; value: string; trend: string }>; insights: string[]; recommendations: string[] }> = {
               "Core Reporting": {
@@ -4367,7 +4367,7 @@ export default function Dashboard() {
             return (
               <>
                 <DialogHeader>
-                  <DialogTitle className="text-white flex items-center gap-3">
+                  <DialogTitle className="text-gray-900 flex items-center gap-3">
                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-lg ${
                       selectedFeature.status === "High" ? "bg-emerald-500/20" :
                       selectedFeature.status === "Medium" ? "bg-amber-500/20" : "bg-red-500/20"
@@ -4411,7 +4411,7 @@ export default function Dashboard() {
                       {data.metrics.map((m, i) => (
                         <div key={i} className="p-3 rounded-lg bg-gray-50 border border-gray-200">
                           <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">{m.label}</p>
-                          <p className="text-sm font-semibold text-white">{m.value}</p>
+                          <p className="text-sm font-semibold text-gray-900">{m.value}</p>
                           <p className="text-[10px] text-gray-400 mt-0.5">{m.trend}</p>
                         </div>
                       ))}
