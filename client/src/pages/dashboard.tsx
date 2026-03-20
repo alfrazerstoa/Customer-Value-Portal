@@ -585,7 +585,6 @@ export default function Dashboard() {
                       Welcome to your<br />
                       <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-fuchsia-400">Customer Value Portal</span>
                     </h2>
-                    <p className="text-purple-200/70 text-sm md:text-base mt-3">What would you like to do?</p>
                   </div>
                 </div>
               </div>
