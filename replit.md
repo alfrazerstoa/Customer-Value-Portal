@@ -1,7 +1,7 @@
 # Customer Value Portal
 
 ## Overview
-A data-driven enterprise dashboard with a "Dark Future" deep purple aesthetic. Built as a full-stack application with Express backend and PostgreSQL database.
+A data-driven enterprise dashboard styled after IFS LXC with dual-pane sidebar, full light mode main content, hot pink/magenta CTAs, and IFS deep purple accents. Built as a full-stack application with Express backend and PostgreSQL database.
 
 ## Architecture
 - **Frontend**: React + TypeScript, Tailwind CSS v4, Shadcn UI components, TanStack Query
@@ -9,12 +9,20 @@ A data-driven enterprise dashboard with a "Dark Future" deep purple aesthetic. B
 - **Routing**: wouter (frontend), Express routes prefixed with `/api` (backend)
 - **Fonts**: Plus Jakarta Sans (UI), Orbitron (display) via Google Fonts
 
-## Design System
-- Primary accent: deep purple (270 85% 55%) — used for subtle accents, active states, decorative elements
-- Action color: muted purple-blue gradient (from-violet-600 to-indigo-600) — used on all action buttons and CTAs; blends with the purple theme
-- Background: dark (260 50% 6%)
-- Card: (260 50% 12%)
-- CSS variables in H S% L% format (no hsl() wrapper in @theme)
+## Design System (IFS LXC Theme)
+- **Sidebar**: Dual-pane — 48px dark icon strip (`bg-[#0F0D1A]`) + 208px white text panel (`bg-sidebar`)
+  - Icon strip icons: `text-white/30 hover:text-white/70 hover:bg-white/10`
+  - Active nav item: `bg-primary` solid background
+  - IFS logo badge: `bg-primary` with white "IFS" text
+- **Primary accent**: IFS purple (`--primary: 262 68% 48%`) — active states, card headers
+- **CTA color**: Hot pink/magenta gradient (`from-pink-600 to-fuchsia-600`) — `--pink-cta: 328 84% 52%`
+- **Card headers**: `from-violet-900 to-purple-800` gradient with `text-white`
+- **Overview hero banner**: dark purple with dot grid overlay
+- **Main content area**: Full light mode via `data-theme="light"` on `<main>`
+  - `[data-theme="light"]` block in `index.css` restores light backgrounds/text
+  - `text-white` classes inside `data-theme="light"]` overridden to dark foreground via CSS
+  - Exception: inside gradient containers (from-violet-9*, from-pink-6*, bg-primary) text-white stays white
+- **CSS variables**: `--sidebar-background`, `--sidebar-foreground`, `--sidebar-border`, `--pink-cta`
 
 ## Database Schema (shared/schema.ts)
 - `users` - Basic auth (id, username, password)

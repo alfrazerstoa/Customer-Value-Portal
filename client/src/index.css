@@ -37,7 +37,7 @@
 }
 
 :root {
-  /* ── Main content area: stays dark (IFS deep-purple dark background) ── */
+  /* ── Base (dark) — used by dialogs and elements outside main content ── */
   --background: 258 55% 5%;
   --foreground: 210 40% 98%;
   --card: 258 52% 10%;
@@ -45,7 +45,7 @@
   --popover: 258 52% 10%;
   --popover-foreground: 210 40% 98%;
 
-  /* ── IFS brand purple (primary action / active state colour) ── */
+  /* ── IFS brand purple ── */
   --primary: 262 68% 48%;
   --primary-foreground: 0 0% 100%;
 
@@ -69,6 +69,75 @@
 
   /* ── IFS hot pink/magenta CTA accent (~#E91E8C) ── */
   --pink-cta: 328 84% 52%;
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Light content area — scoped to the <main data-theme="light"> element.
+   Dialogs (portaled to <body>) are NOT affected and keep dark root vars.
+   ──────────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --background: 220 20% 97%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --border: 220 13% 91%;
+  --muted: 220 14% 96%;
+  --muted-foreground: 220 9% 46%;
+  --secondary: 260 20% 96%;
+  --secondary-foreground: 262 68% 40%;
+  --accent: 260 20% 96%;
+  --accent-foreground: 262 68% 40%;
+  --input: 220 13% 91%;
+  background-color: hsl(220, 20%, 97%);
+}
+
+/* Convert white text to dark foreground in the light content area */
+[data-theme="light"] .text-white {
+  color: hsl(var(--foreground));
+}
+
+/* ── Restore white text inside explicitly dark gradient containers ──
+   Covers: card header strips, CTA buttons, amber/action buttons,
+   hero banner, section header strip, icon containers, badges.       */
+[data-theme="light"] [class*="from-violet-9"] .text-white,
+[data-theme="light"] [class*="from-violet-9"].text-white,
+[data-theme="light"] [class*="from-violet-8"] .text-white,
+[data-theme="light"] [class*="from-violet-8"].text-white,
+[data-theme="light"] [class*="from-purple-9"] .text-white,
+[data-theme="light"] [class*="from-purple-9"].text-white,
+[data-theme="light"] [class*="from-indigo-9"] .text-white,
+[data-theme="light"] [class*="from-indigo-9"].text-white,
+[data-theme="light"] [class*="from-pink-6"] .text-white,
+[data-theme="light"] [class*="from-pink-6"].text-white,
+[data-theme="light"] [class*="from-fuchsia-6"] .text-white,
+[data-theme="light"] [class*="from-fuchsia-6"].text-white,
+[data-theme="light"] [class*="from-amber-5"] .text-white,
+[data-theme="light"] [class*="from-amber-5"].text-white,
+[data-theme="light"] [class*="from-amber-6"] .text-white,
+[data-theme="light"] [class*="from-amber-6"].text-white,
+[data-theme="light"] [class*="from-red-5"] .text-white,
+[data-theme="light"] [class*="from-red-5"].text-white,
+[data-theme="light"] [class*="from-green-5"] .text-white,
+[data-theme="light"] [class*="from-green-5"].text-white,
+[data-theme="light"] [class*="from-primary"] .text-white,
+[data-theme="light"] [class*="from-primary"].text-white,
+[data-theme="light"] [class*="bg-primary"] .text-white,
+[data-theme="light"] [class*="bg-primary"].text-white,
+[data-theme="light"] [class*="bg-red-"] .text-white,
+[data-theme="light"] [class*="bg-red-"].text-white,
+[data-theme="light"] [class*="bg-green-"] .text-white,
+[data-theme="light"] [class*="bg-green-"].text-white,
+[data-theme="light"] [class*="bg-blue-"] .text-white,
+[data-theme="light"] [class*="bg-blue-"].text-white,
+[data-theme="light"] [class*="bg-violet-"] .text-white,
+[data-theme="light"] [class*="bg-violet-"].text-white,
+[data-theme="light"] [class*="bg-fuchsia-"] .text-white,
+[data-theme="light"] [class*="bg-fuchsia-"].text-white,
+[data-theme="light"] [class*="bg-pink-"] .text-white,
+[data-theme="light"] [class*="bg-pink-"].text-white,
+[data-theme="light"] [class*="bg-amber-"] .text-white,
+[data-theme="light"] [class*="bg-amber-"].text-white {
+  color: white;
 }
 
 @layer base {
