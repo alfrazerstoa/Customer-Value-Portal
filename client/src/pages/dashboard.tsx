@@ -552,7 +552,7 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <Card className="bg-gradient-to-r from-primary/30 to-blue-500/30 backdrop-blur-sm border border-primary/30 shadow-lg overflow-hidden">
+              <Card className="bg-gradient-to-r from-primary/30 to-violet-800/30 backdrop-blur-sm border border-primary/30 shadow-lg overflow-hidden">
                 <CardContent className="p-0">
                   <div className="px-6 py-4">
                     <div className="flex items-center gap-3 mb-3">
@@ -608,7 +608,7 @@ export default function Dashboard() {
                           }
                         }}
                         disabled={!intelligenceQuery.trim() || intelligenceLoading}
-                        className="absolute right-3 bottom-3 p-2 rounded-lg bg-gradient-to-r from-primary to-blue-500 text-white hover:from-primary/80 hover:to-blue-500/80 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg"
+                        className="absolute right-3 bottom-3 p-2 rounded-lg bg-gradient-to-r from-pink-600 to-fuchsia-600 text-white hover:from-pink-700 hover:to-fuchsia-700 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg"
                         data-testid="button-send-overview-intelligence"
                       >
                         <Send className="w-4 h-4" />
@@ -1108,7 +1108,7 @@ export default function Dashboard() {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-r from-primary/20 to-blue-500/20 backdrop-blur-sm border border-primary/30 shadow-lg">
+                <Card className="bg-gradient-to-r from-primary/20 to-violet-800/20 backdrop-blur-sm border border-primary/30 shadow-lg">
                   <CardContent className="p-4">
                     <p className="text-sm font-semibold text-white mb-2">What business challenge are you facing?</p>
                     <textarea
@@ -1779,7 +1779,7 @@ export default function Dashboard() {
           {/* ========== INTELLIGENCE SECTION ========== */}
           {activeSection === 'intelligence' && (
             <div className="space-y-6">
-              <Card className="bg-gradient-to-r from-primary/20 to-blue-500/20 backdrop-blur-sm border border-primary/30 shadow-lg">
+              <Card className="bg-gradient-to-r from-primary/20 to-violet-800/20 backdrop-blur-sm border border-primary/30 shadow-lg">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center shadow-lg">
@@ -1865,7 +1865,7 @@ export default function Dashboard() {
                         }
                       }}
                       disabled={!intelligenceQuery.trim() || intelligenceLoading}
-                      className="absolute right-3 bottom-3 p-2 rounded-lg bg-gradient-to-r from-primary to-blue-500 text-white hover:from-primary/80 hover:to-blue-500/80 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg"
+                      className="absolute right-3 bottom-3 p-2 rounded-lg bg-gradient-to-r from-pink-600 to-fuchsia-600 text-white hover:from-pink-700 hover:to-fuchsia-700 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg"
                       data-testid="button-send-intelligence"
                     >
                       <Send className="w-4 h-4" />
@@ -2077,7 +2077,7 @@ export default function Dashboard() {
                         ))}
                       </ul>
                     </div>
-                    <div className="p-4 rounded-xl bg-gradient-to-br from-primary/10 to-blue-500/10 border border-primary/30 space-y-3">
+                    <div className="p-4 rounded-xl bg-gradient-to-br from-primary/10 to-violet-800/10 border border-primary/30 space-y-3">
                       <div className="flex items-center justify-between">
                         <p className="text-xs font-bold text-white uppercase tracking-wider">Premium Offering</p>
                         <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-gradient-to-r from-pink-600 to-fuchsia-600 text-white uppercase tracking-wider shadow-lg">{detail.premiumLabel}</span>
@@ -3783,7 +3783,7 @@ export default function Dashboard() {
                 </div>
 
                 {/* Tokens Consumed */}
-                <div className="bg-gradient-to-r from-primary/15 to-blue-500/15 rounded-xl border border-primary/25 p-4 flex items-center gap-4">
+                <div className="bg-gradient-to-r from-primary/15 to-violet-800/15 rounded-xl border border-primary/25 p-4 flex items-center gap-4">
                   <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center shrink-0 shadow-lg">
                     <Zap className="w-5 h-5 text-white" />
                   </div>
