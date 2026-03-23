@@ -457,8 +457,8 @@ export default function BusinessDetail() {
         <div className="space-y-6">
           {page.sections.map((section, idx) => (
             <Card key={idx} className="bg-card border border-gray-200 shadow-md">
-              <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)] flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-white tracking-wide">{section.heading}</h3>
+              <div className="px-5 py-3 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-gray-900 tracking-wide">{section.heading}</h3>
               </div>
               <CardContent className="p-6">
                 {section.content}
@@ -467,8 +467,8 @@ export default function BusinessDetail() {
           ))}
 
           <Card className="bg-card border border-gray-200 shadow-md">
-            <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-              <h3 className="text-sm font-semibold text-white tracking-wide">Documents & Attachments</h3>
+            <div className="px-5 py-3 border-b border-gray-200 bg-gray-50">
+              <h3 className="text-sm font-semibold text-gray-900 tracking-wide">Documents & Attachments</h3>
             </div>
             <CardContent className="p-6">
               <div className="border-2 border-dashed border-gray-200 rounded-lg p-8 text-center hover:border-primary/30 transition-colors">
@@ -484,8 +484,8 @@ export default function BusinessDetail() {
           </Card>
 
           <Card className="bg-card border border-gray-200 shadow-md">
-            <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-              <h3 className="text-sm font-semibold text-white tracking-wide">Notes</h3>
+            <div className="px-5 py-3 border-b border-gray-200 bg-gray-50">
+              <h3 className="text-sm font-semibold text-gray-900 tracking-wide">Notes</h3>
             </div>
             <CardContent className="p-6">
               <textarea
