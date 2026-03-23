@@ -2108,73 +2108,76 @@ export default function Dashboard() {
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div className="space-y-2">
                           {bucket.agents.map((agent) => (
-                            <Card
+                            <div
                               key={agent.id}
-                              className={`border shadow-md transition-all duration-200 relative overflow-hidden ${
+                              className={`relative border rounded-xl transition-all duration-200 overflow-hidden ${
                                 agent.premium
                                   ? "bg-gray-50 border-gray-200 cursor-not-allowed opacity-70"
-                                  : `bg-card border-gray-200 cursor-pointer hover:shadow-xl hover:scale-[1.02] ${selectedAgent === agent.id ? 'ring-2 ring-primary border-primary/50' : 'hover:border-primary/30'}`
+                                  : `bg-card border-gray-200 cursor-pointer hover:shadow-md ${selectedAgent === agent.id ? 'ring-2 ring-primary border-primary/50 shadow-md' : 'hover:border-primary/30'}`
                               }`}
                               onClick={() => !agent.premium && setSelectedAgent(selectedAgent === agent.id ? null : agent.id)}
                               data-testid={`card-agent-${agent.id}`}
                             >
+                              <div className="flex items-center gap-4 px-4 py-3">
+                                <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${agent.color} flex items-center justify-center shadow-md shrink-0 ${agent.premium ? "grayscale" : ""}`}>
+                                  <agent.icon className="w-4.5 h-4.5 text-white" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center gap-2 flex-wrap">
+                                    <h4 className={`text-sm font-semibold ${agent.premium ? "text-gray-400" : "text-gray-900"}`}>{agent.name}</h4>
+                                    <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 shrink-0">{agent.tag}</span>
+                                    {agent.premium && (
+                                      <span className="flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-100 text-violet-600 border border-violet-200 shrink-0">
+                                        <Lock className="w-2.5 h-2.5" />Premium
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="text-xs text-gray-400 leading-relaxed mt-0.5 truncate">{agent.description}</p>
+                                </div>
+                                {!agent.premium && (
+                                  <ChevronRight className={`w-4 h-4 shrink-0 transition-transform ${selectedAgent === agent.id ? "rotate-90 text-primary" : "text-gray-300"}`} />
+                                )}
+                              </div>
+
                               {agent.premium && (
-                                <div className="absolute top-3 right-3 flex items-center gap-1 bg-violet-100 text-violet-700 border border-violet-200 px-2 py-0.5 rounded-full">
-                                  <Lock className="w-2.5 h-2.5" />
-                                  <span className="text-[9px] font-bold uppercase tracking-wider">Premium</span>
+                                <div className="px-4 pb-3 -mt-1">
+                                  <p className="text-[11px] text-violet-500 font-medium">Available in Premium — contact your CSM to upgrade.</p>
                                 </div>
                               )}
-                              <CardContent className="p-5">
-                                <div className="flex items-start gap-3 mb-3">
-                                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${agent.color} flex items-center justify-center shadow-lg shrink-0 ${agent.premium ? "grayscale" : ""}`}>
-                                    <agent.icon className="w-5 h-5 text-white" />
+
+                              {!agent.premium && selectedAgent === agent.id && (
+                                <div className="px-4 pb-4 border-t border-gray-100 pt-3 space-y-3 bg-gray-50/50">
+                                  <p className="text-xs text-gray-500 leading-relaxed">{agent.description}</p>
+                                  <div className="flex items-center gap-2">
+                                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                                    <span className="text-xs text-emerald-600 font-medium">Available</span>
                                   </div>
-                                  <div className="flex-1 min-w-0">
-                                    <div className="flex items-center gap-2 mb-0.5 flex-wrap">
-                                      <h4 className={`text-sm font-semibold truncate ${agent.premium ? "text-gray-400" : "text-gray-900"}`}>{agent.name}</h4>
-                                      <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 shrink-0">{agent.tag}</span>
-                                    </div>
-                                    <p className="text-xs text-gray-400 leading-relaxed">{agent.description}</p>
+                                  <div className="flex gap-2">
+                                    <Button
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setIntelligenceQuery(`Run ${agent.name}: `);
+                                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                                        toast({ title: `${agent.name} selected`, description: "Type your query in the box above to get started." });
+                                      }}
+                                      className="flex-1 h-9 text-xs bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-lg"
+                                      data-testid={`button-launch-${agent.id}`}
+                                    >
+                                      Launch Agent
+                                    </Button>
+                                    <Button
+                                      onClick={(e) => { e.stopPropagation(); setAgentLearnMoreId(agent.id); }}
+                                      className="flex-1 h-9 text-xs bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 font-semibold"
+                                      data-testid={`button-info-${agent.id}`}
+                                    >
+                                      Learn More
+                                    </Button>
                                   </div>
                                 </div>
-
-                                {agent.premium ? (
-                                  <div className="pt-3 border-t border-gray-200">
-                                    <p className="text-[11px] text-violet-500 font-medium">Available in Premium — contact your CSM to upgrade.</p>
-                                  </div>
-                                ) : selectedAgent === agent.id && (
-                                  <div className="pt-3 border-t border-gray-200 space-y-3">
-                                    <div className="flex items-center gap-2">
-                                      <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-                                      <span className="text-xs text-emerald-600 font-medium">Available</span>
-                                    </div>
-                                    <div className="flex gap-2">
-                                      <Button
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          setIntelligenceQuery(`Run ${agent.name}: `);
-                                          window.scrollTo({ top: 0, behavior: 'smooth' });
-                                          toast({ title: `${agent.name} selected`, description: "Type your query in the box above to get started." });
-                                        }}
-                                        className="flex-1 h-9 text-xs bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-lg"
-                                        data-testid={`button-launch-${agent.id}`}
-                                      >
-                                        Launch Agent
-                                      </Button>
-                                      <Button
-                                        onClick={(e) => { e.stopPropagation(); setAgentLearnMoreId(agent.id); }}
-                                        className="flex-1 h-9 text-xs bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 font-semibold"
-                                        data-testid={`button-info-${agent.id}`}
-                                      >
-                                        Learn More
-                                      </Button>
-                                    </div>
-                                  </div>
-                                )}
-                              </CardContent>
-                            </Card>
+                              )}
+                            </div>
                           ))}
                         </div>
                       </div>
