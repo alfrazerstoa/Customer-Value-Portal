@@ -2142,7 +2142,7 @@ export default function Dashboard() {
                               </div>
 
                               {agent.premium ? (
-                                <p className="text-[10px] text-violet-500 font-medium mt-2 pt-2 border-t border-gray-100">Available in Premium — contact your CSM to upgrade.</p>
+                                <p className="text-[10px] text-violet-500 font-medium mt-2 pt-2 border-t border-gray-100">Available in Premium — contact your Account Exec to upgrade.</p>
                               ) : selectedAgent === agent.id && (
                                 <div className="mt-2 pt-3 border-t border-gray-100 space-y-2">
                                   <div className="flex items-center gap-1.5">
