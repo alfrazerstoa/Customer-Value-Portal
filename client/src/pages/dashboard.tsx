@@ -2048,76 +2048,140 @@ export default function Dashboard() {
 
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-1">AI Agents & Tools</h3>
-                <p className="text-xs text-gray-400 mb-4">Select an agent or tool to get started — each is specialised for a different part of your business.</p>
+                <p className="text-xs text-gray-400 mb-5">Select an agent or tool to get started — each is specialised for a different part of your business.</p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {[
-                  { id: "challenge-analyst", name: "Challenge Analyst", description: "Analyse business challenges across operations, finance, technology, and more. Get evidence-based hypotheses and prioritised recommendations.", icon: Lightbulb, color: "from-amber-500 to-orange-500", tag: "Analysis" },
-                  { id: "value-tracker", name: "Value Tracker", description: "Monitor KPI trends, ROI achievement, and cost savings in real-time. Identify deviations before they become problems.", icon: TrendingUp, color: "from-emerald-500 to-green-500", tag: "Monitoring" },
-                  { id: "adoption-coach", name: "Adoption Coach", description: "Improve user adoption by identifying underutilised features, recommending training, and tracking engagement patterns.", icon: Users, color: "from-blue-500 to-cyan-500", tag: "Enablement" },
-                  { id: "risk-sentinel", name: "Risk Sentinel", description: "Continuously scan your implementation for risks across timeline, budget, scope, and quality. Get proactive alerts.", icon: Shield, color: "from-red-500 to-rose-500", tag: "Risk" },
-                  { id: "process-optimizer", name: "Process Optimiser", description: "Discover automation opportunities, workflow bottlenecks, and efficiency gains across your solution landscape.", icon: Workflow, color: "from-purple-500 to-violet-500", tag: "Optimisation" },
-                  { id: "data-insights", name: "Data Insights Engine", description: "Run advanced analytics on your operational data. Uncover patterns, anomalies, and predictive insights.", icon: Database, color: "from-indigo-500 to-blue-500", tag: "Analytics" },
-                  { id: "report-builder", name: "Report Builder", description: "Generate executive summaries, board reports, and stakeholder updates from your live data — ready to share.", icon: FileText, color: "from-teal-500 to-emerald-500", tag: "Reporting" },
-                  { id: "solution-scout", name: "Solution Scout", description: "Explore new products, modules, and capabilities matched to your business needs and current solution gaps.", icon: Search, color: "from-pink-500 to-rose-500", tag: "Discovery" },
-                  { id: "implementation-agent", name: "Implementation Agent", description: "Get hands-on guidance for configuration, integration setup, data migration, and go-live readiness checks.", icon: Bot, color: "from-sky-500 to-blue-500", tag: "Implementation" },
-                ].map((agent) => (
-                  <Card
-                    key={agent.id}
-                    className={`bg-card border border-gray-200 shadow-md cursor-pointer transition-all duration-200 hover:shadow-xl hover:scale-[1.02] ${
-                      selectedAgent === agent.id ? 'ring-2 ring-primary border-primary/50' : 'hover:border-primary/30'
-                    }`}
-                    onClick={() => setSelectedAgent(selectedAgent === agent.id ? null : agent.id)}
-                    data-testid={`card-agent-${agent.id}`}
-                  >
-                    <CardContent className="p-5">
-                      <div className="flex items-start gap-3 mb-3">
-                        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${agent.color} flex items-center justify-center shadow-lg shrink-0`}>
-                          <agent.icon className="w-5 h-5 text-white" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-0.5">
-                            <h4 className="text-sm font-semibold text-gray-900 truncate">{agent.name}</h4>
-                            <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 shrink-0">{agent.tag}</span>
+              {(() => {
+                const agentBuckets: Array<{
+                  id: string;
+                  label: string;
+                  description: string;
+                  icon: React.ElementType;
+                  agents: Array<{ id: string; name: string; description: string; icon: React.ElementType; color: string; tag: string; premium?: boolean }>;
+                }> = [
+                  {
+                    id: "discovery",
+                    label: "Discovery",
+                    description: "Uncover opportunities, analyse challenges, and explore your solution landscape",
+                    icon: Search,
+                    agents: [
+                      { id: "challenge-analyst", name: "Challenge Analyst", description: "Analyse business challenges across operations, finance, technology, and more. Get evidence-based hypotheses and prioritised recommendations.", icon: Lightbulb, color: "from-amber-500 to-orange-500", tag: "Analysis" },
+                      { id: "solution-scout", name: "Solution Scout", description: "Explore new products, modules, and capabilities matched to your business needs and current solution gaps.", icon: Search, color: "from-pink-500 to-rose-500", tag: "Discovery" },
+                      { id: "data-insights", name: "Data Insights Engine", description: "Run advanced analytics on your operational data. Uncover patterns, anomalies, and predictive insights.", icon: Database, color: "from-indigo-500 to-blue-500", tag: "Analytics", premium: true },
+                    ],
+                  },
+                  {
+                    id: "evergreen",
+                    label: "Keeping Evergreen",
+                    description: "Continuously monitor value, manage risk, and keep your solution aligned with business goals",
+                    icon: Shield,
+                    agents: [
+                      { id: "value-tracker", name: "Value Tracker", description: "Monitor KPI trends, ROI achievement, and cost savings in real-time. Identify deviations before they become problems.", icon: TrendingUp, color: "from-emerald-500 to-green-500", tag: "Monitoring" },
+                      { id: "risk-sentinel", name: "Risk Sentinel", description: "Continuously scan your implementation for risks across timeline, budget, scope, and quality. Get proactive alerts.", icon: Shield, color: "from-red-500 to-rose-500", tag: "Risk" },
+                      { id: "report-builder", name: "Report Builder", description: "Generate executive summaries, board reports, and stakeholder updates from your live data — ready to share.", icon: FileText, color: "from-teal-500 to-emerald-500", tag: "Reporting", premium: true },
+                    ],
+                  },
+                  {
+                    id: "adoption",
+                    label: "Adoption & Optimisation",
+                    description: "Drive user adoption, surface optimisation opportunities, and accelerate time-to-value",
+                    icon: Users,
+                    agents: [
+                      { id: "adoption-coach", name: "Adoption Coach", description: "Improve user adoption by identifying underutilised features, recommending training, and tracking engagement patterns.", icon: Users, color: "from-blue-500 to-cyan-500", tag: "Enablement" },
+                      { id: "process-optimizer", name: "Process Optimiser", description: "Discover automation opportunities, workflow bottlenecks, and efficiency gains across your solution landscape.", icon: Workflow, color: "from-purple-500 to-violet-500", tag: "Optimisation" },
+                      { id: "implementation-agent", name: "Implementation Agent", description: "Get hands-on guidance for configuration, integration setup, data migration, and go-live readiness checks.", icon: Bot, color: "from-sky-500 to-blue-500", tag: "Implementation", premium: true },
+                    ],
+                  },
+                ];
+
+                return (
+                  <div className="space-y-8">
+                    {agentBuckets.map((bucket) => (
+                      <div key={bucket.id}>
+                        <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-200">
+                          <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                            <bucket.icon className="w-4 h-4 text-primary" />
                           </div>
-                          <p className="text-xs text-gray-400 leading-relaxed">{agent.description}</p>
+                          <div>
+                            <h4 className="text-sm font-bold text-gray-900">{bucket.label}</h4>
+                            <p className="text-[11px] text-gray-400">{bucket.description}</p>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                          {bucket.agents.map((agent) => (
+                            <Card
+                              key={agent.id}
+                              className={`border shadow-md transition-all duration-200 relative overflow-hidden ${
+                                agent.premium
+                                  ? "bg-gray-50 border-gray-200 cursor-not-allowed opacity-70"
+                                  : `bg-card border-gray-200 cursor-pointer hover:shadow-xl hover:scale-[1.02] ${selectedAgent === agent.id ? 'ring-2 ring-primary border-primary/50' : 'hover:border-primary/30'}`
+                              }`}
+                              onClick={() => !agent.premium && setSelectedAgent(selectedAgent === agent.id ? null : agent.id)}
+                              data-testid={`card-agent-${agent.id}`}
+                            >
+                              {agent.premium && (
+                                <div className="absolute top-3 right-3 flex items-center gap-1 bg-violet-100 text-violet-700 border border-violet-200 px-2 py-0.5 rounded-full">
+                                  <Lock className="w-2.5 h-2.5" />
+                                  <span className="text-[9px] font-bold uppercase tracking-wider">Premium</span>
+                                </div>
+                              )}
+                              <CardContent className="p-5">
+                                <div className="flex items-start gap-3 mb-3">
+                                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${agent.color} flex items-center justify-center shadow-lg shrink-0 ${agent.premium ? "grayscale" : ""}`}>
+                                    <agent.icon className="w-5 h-5 text-white" />
+                                  </div>
+                                  <div className="flex-1 min-w-0">
+                                    <div className="flex items-center gap-2 mb-0.5 flex-wrap">
+                                      <h4 className={`text-sm font-semibold truncate ${agent.premium ? "text-gray-400" : "text-gray-900"}`}>{agent.name}</h4>
+                                      <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 shrink-0">{agent.tag}</span>
+                                    </div>
+                                    <p className="text-xs text-gray-400 leading-relaxed">{agent.description}</p>
+                                  </div>
+                                </div>
+
+                                {agent.premium ? (
+                                  <div className="pt-3 border-t border-gray-200">
+                                    <p className="text-[11px] text-violet-500 font-medium">Available in Premium — contact your CSM to upgrade.</p>
+                                  </div>
+                                ) : selectedAgent === agent.id && (
+                                  <div className="pt-3 border-t border-gray-200 space-y-3">
+                                    <div className="flex items-center gap-2">
+                                      <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                                      <span className="text-xs text-emerald-600 font-medium">Available</span>
+                                    </div>
+                                    <div className="flex gap-2">
+                                      <Button
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          setIntelligenceQuery(`Run ${agent.name}: `);
+                                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                                          toast({ title: `${agent.name} selected`, description: "Type your query in the box above to get started." });
+                                        }}
+                                        className="flex-1 h-9 text-xs bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-lg"
+                                        data-testid={`button-launch-${agent.id}`}
+                                      >
+                                        Launch Agent
+                                      </Button>
+                                      <Button
+                                        onClick={(e) => { e.stopPropagation(); setAgentLearnMoreId(agent.id); }}
+                                        className="flex-1 h-9 text-xs bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 font-semibold"
+                                        data-testid={`button-info-${agent.id}`}
+                                      >
+                                        Learn More
+                                      </Button>
+                                    </div>
+                                  </div>
+                                )}
+                              </CardContent>
+                            </Card>
+                          ))}
                         </div>
                       </div>
-
-                      {selectedAgent === agent.id && (
-                        <div className="pt-3 border-t border-gray-200 space-y-3">
-                          <div className="flex items-center gap-2">
-                            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-                            <span className="text-xs text-emerald-600 font-medium">Available</span>
-                          </div>
-                          <div className="flex gap-2">
-                            <Button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setIntelligenceQuery(`Run ${agent.name}: `);
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                                toast({ title: `${agent.name} selected`, description: "Type your query in the box above to get started." });
-                              }}
-                              className="flex-1 h-9 text-xs bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-lg"
-                              data-testid={`button-launch-${agent.id}`}
-                            >
-                              Launch Agent
-                            </Button>
-                            <Button
-                              onClick={(e) => { e.stopPropagation(); setAgentLearnMoreId(agent.id); }}
-                              className="flex-1 h-9 text-xs bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 font-semibold"
-                              data-testid={`button-info-${agent.id}`}
-                            >
-                              Learn More
-                            </Button>
-                          </div>
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
           )}
 
