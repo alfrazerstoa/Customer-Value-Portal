@@ -35,23 +35,23 @@ const pages: Record<string, {
         content: (
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 rounded-lg bg-background/40 border border-white/10">
-                <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Industry</p>
-                <p className="text-sm font-semibold text-white">Manufacturing & Engineering</p>
+              <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
+                <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Industry</p>
+                <p className="text-sm font-semibold text-gray-900">Manufacturing & Engineering</p>
               </div>
-              <div className="p-4 rounded-lg bg-background/40 border border-white/10">
-                <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Employees</p>
-                <p className="text-sm font-semibold text-white">4,200+</p>
+              <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
+                <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Employees</p>
+                <p className="text-sm font-semibold text-gray-900">4,200+</p>
               </div>
-              <div className="p-4 rounded-lg bg-background/40 border border-white/10">
-                <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Revenue</p>
-                <p className="text-sm font-semibold text-white">$850M Annual</p>
+              <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
+                <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Revenue</p>
+                <p className="text-sm font-semibold text-gray-900">$850M Annual</p>
               </div>
             </div>
-            <div className="p-4 rounded-lg bg-background/40 border border-white/10">
-              <p className="text-[10px] text-white/50 uppercase tracking-wider mb-2">Overview</p>
-              <p className="text-sm text-white/70 leading-relaxed">
-                A leading manufacturer with operations across Europe and North America, specialising in precision engineering and industrial automation. 
+            <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
+              <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-2">Overview</p>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                A leading manufacturer with operations across Europe and North America, specialising in precision engineering and industrial automation.
                 The company is undergoing a digital transformation programme to modernise operations, improve supply chain visibility, and drive cost efficiency across its 12 production facilities.
               </p>
             </div>
@@ -68,16 +68,16 @@ const pages: Record<string, {
               { priority: "Customer Experience", status: "Planned", detail: "Launch self-service portal and improve response times for service requests" },
               { priority: "Sustainability", status: "Planned", detail: "Achieve carbon neutrality targets and implement ESG reporting framework" },
             ].map((item, idx) => (
-              <div key={idx} className="flex items-start gap-4 p-4 rounded-lg bg-background/40 border border-white/10">
+              <div key={idx} className="flex items-start gap-4 p-4 rounded-lg bg-gray-50 border border-gray-200">
                 <Target className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <p className="text-sm font-semibold text-white">{item.priority}</p>
-                    <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${item.status === 'In Progress' ? 'bg-blue-500/20 text-blue-400' : 'bg-amber-500/20 text-amber-400'}`}>
+                    <p className="text-sm font-semibold text-gray-900">{item.priority}</p>
+                    <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${item.status === 'In Progress' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>
                       {item.status}
                     </span>
                   </div>
-                  <p className="text-xs text-white/50">{item.detail}</p>
+                  <p className="text-xs text-gray-500">{item.detail}</p>
                 </div>
               </div>
             ))}
@@ -94,10 +94,10 @@ const pages: Record<string, {
               { dept: "Finance", head: "David Chen", headcount: 280, focus: "FP&A, treasury, procurement" },
               { dept: "Commercial", head: "Emma Williams", headcount: 450, focus: "Sales, marketing, customer success" },
             ].map((item, idx) => (
-              <div key={idx} className="p-4 rounded-lg bg-background/40 border border-white/10">
-                <p className="text-sm font-semibold text-white mb-1">{item.dept}</p>
-                <p className="text-xs text-white/50">Led by {item.head} · {item.headcount} people</p>
-                <p className="text-[10px] text-white/40 mt-1">{item.focus}</p>
+              <div key={idx} className="p-4 rounded-lg bg-gray-50 border border-gray-200">
+                <p className="text-sm font-semibold text-gray-900 mb-1">{item.dept}</p>
+                <p className="text-xs text-gray-500">Led by {item.head} · {item.headcount} people</p>
+                <p className="text-[10px] text-gray-400 mt-1">{item.focus}</p>
               </div>
             ))}
           </div>
@@ -122,17 +122,17 @@ const pages: Record<string, {
               { module: "Analytics Suite", version: "v3.4", status: "Rollout", users: 180, deployed: "Nov 2025" },
               { module: "Mobile Platform", version: "v2.1", status: "Pilot", users: 45, deployed: "Feb 2026" },
             ].map((item, idx) => (
-              <div key={idx} className="flex items-center justify-between p-4 rounded-lg bg-background/40 border border-white/10">
+              <div key={idx} className="flex items-center justify-between p-4 rounded-lg bg-gray-50 border border-gray-200">
                 <div className="flex items-center gap-3">
-                  <Layers className="w-4 h-4 text-purple-400 shrink-0" />
+                  <Layers className="w-4 h-4 text-purple-500 shrink-0" />
                   <div>
-                    <p className="text-sm font-semibold text-white">{item.module} <span className="text-[10px] text-white/40 font-normal">{item.version}</span></p>
-                    <p className="text-[10px] text-white/50">Deployed {item.deployed} · {item.users} users</p>
+                    <p className="text-sm font-semibold text-gray-900">{item.module} <span className="text-[10px] text-gray-400 font-normal">{item.version}</span></p>
+                    <p className="text-[10px] text-gray-500">Deployed {item.deployed} · {item.users} users</p>
                   </div>
                 </div>
                 <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
-                  item.status === 'Live' ? 'bg-emerald-500/20 text-emerald-400' :
-                  item.status === 'Rollout' ? 'bg-blue-500/20 text-blue-400' : 'bg-amber-500/20 text-amber-400'
+                  item.status === 'Live' ? 'bg-emerald-100 text-emerald-700' :
+                  item.status === 'Rollout' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'
                 }`}>{item.status}</span>
               </div>
             ))}
@@ -149,12 +149,12 @@ const pages: Record<string, {
               { system: "Power BI", type: "Reporting", direction: "Outbound", status: "Active" },
               { system: "IoT Gateway", type: "Sensors", direction: "Inbound", status: "In Setup" },
             ].map((item, idx) => (
-              <div key={idx} className="p-4 rounded-lg bg-background/40 border border-white/10">
+              <div key={idx} className="p-4 rounded-lg bg-gray-50 border border-gray-200">
                 <div className="flex items-center justify-between mb-1">
-                  <p className="text-sm font-semibold text-white">{item.system}</p>
-                  <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${item.status === 'Active' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}`}>{item.status}</span>
+                  <p className="text-sm font-semibold text-gray-900">{item.system}</p>
+                  <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${item.status === 'Active' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>{item.status}</span>
                 </div>
-                <p className="text-[10px] text-white/50">{item.type} · {item.direction}</p>
+                <p className="text-[10px] text-gray-500">{item.type} · {item.direction}</p>
               </div>
             ))}
           </div>
@@ -164,17 +164,17 @@ const pages: Record<string, {
         heading: "Environment Details",
         content: (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-lg bg-background/40 border border-white/10 text-center">
-              <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Hosting</p>
-              <p className="text-sm font-semibold text-white">Cloud (Azure)</p>
+            <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-center">
+              <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Hosting</p>
+              <p className="text-sm font-semibold text-gray-900">Cloud (Azure)</p>
             </div>
-            <div className="p-4 rounded-lg bg-background/40 border border-white/10 text-center">
-              <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Environments</p>
-              <p className="text-sm font-semibold text-white">Prod · UAT · Dev</p>
+            <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-center">
+              <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Environments</p>
+              <p className="text-sm font-semibold text-gray-900">Prod · UAT · Dev</p>
             </div>
-            <div className="p-4 rounded-lg bg-background/40 border border-white/10 text-center">
-              <p className="text-[10px] text-white/50 uppercase tracking-wider mb-1">Last Upgrade</p>
-              <p className="text-sm font-semibold text-white">Nov 2025</p>
+            <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-center">
+              <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Last Upgrade</p>
+              <p className="text-sm font-semibold text-gray-900">Nov 2025</p>
             </div>
           </div>
         ),
@@ -197,18 +197,18 @@ const pages: Record<string, {
               { title: "Mobile Workforce Enablement", status: "Approved", date: "5 Jan 2026", owner: "Emma Williams", impact: "20% field efficiency gain" },
               { title: "Supply Chain Control Tower", status: "Under Review", date: "1 Mar 2026", owner: "David Chen", impact: "15% logistics cost saving" },
             ].map((item, idx) => (
-              <div key={idx} className="p-4 rounded-lg bg-background/40 border border-white/10">
+              <div key={idx} className="p-4 rounded-lg bg-gray-50 border border-gray-200">
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className={`w-4 h-4 shrink-0 ${item.status === 'Approved' ? 'text-emerald-400' : item.status === 'Pending' ? 'text-amber-400' : 'text-blue-400'}`} />
-                    <p className="text-sm font-semibold text-white">{item.title}</p>
+                    <CheckCircle2 className={`w-4 h-4 shrink-0 ${item.status === 'Approved' ? 'text-emerald-500' : item.status === 'Pending' ? 'text-amber-500' : 'text-blue-500'}`} />
+                    <p className="text-sm font-semibold text-gray-900">{item.title}</p>
                   </div>
                   <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
-                    item.status === 'Approved' ? 'bg-emerald-500/20 text-emerald-400' :
-                    item.status === 'Pending' ? 'bg-amber-500/20 text-amber-400' : 'bg-blue-500/20 text-blue-400'
+                    item.status === 'Approved' ? 'bg-emerald-100 text-emerald-700' :
+                    item.status === 'Pending' ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700'
                   }`}>{item.status}</span>
                 </div>
-                <div className="flex items-center gap-4 text-[10px] text-white/50">
+                <div className="flex items-center gap-4 text-[10px] text-gray-500">
                   <span>Owner: {item.owner}</span>
                   <span>Date: {item.date}</span>
                   <span>Impact: {item.impact}</span>
@@ -227,12 +227,12 @@ const pages: Record<string, {
               { decision: "Deferred customer portal redesign", date: "20 Dec 2025", decidedBy: "Steering Committee", rationale: "Prioritising internal operations first" },
               { decision: "Approved IFS Field Service deployment", date: "8 Jan 2026", decidedBy: "CTO", rationale: "Critical for field team productivity targets" },
             ].map((item, idx) => (
-              <div key={idx} className="flex items-start gap-3 p-4 rounded-lg bg-background/40 border border-white/10">
-                <Clock className="w-4 h-4 text-white/30 shrink-0 mt-0.5" />
+              <div key={idx} className="flex items-start gap-3 p-4 rounded-lg bg-gray-50 border border-gray-200">
+                <Clock className="w-4 h-4 text-gray-400 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm font-semibold text-white mb-1">{item.decision}</p>
-                  <p className="text-[10px] text-white/50">{item.date} · Decided by {item.decidedBy}</p>
-                  <p className="text-[10px] text-white/40 mt-1 italic">{item.rationale}</p>
+                  <p className="text-sm font-semibold text-gray-900 mb-1">{item.decision}</p>
+                  <p className="text-[10px] text-gray-500">{item.date} · Decided by {item.decidedBy}</p>
+                  <p className="text-[10px] text-gray-400 mt-1 italic">{item.rationale}</p>
                 </div>
               </div>
             ))}
@@ -259,17 +259,17 @@ const pages: Record<string, {
               { name: "Emma Williams", role: "VP Commercial", department: "Sales", engagement: "Bi-weekly", influence: "Key Influencer" },
               { name: "Laura Bennett", role: "Programme Manager", department: "PMO", engagement: "Weekly", influence: "Day-to-day Lead" },
             ].map((person, idx) => (
-              <div key={idx} className="p-4 rounded-lg bg-background/40 border border-white/10">
+              <div key={idx} className="p-4 rounded-lg bg-gray-50 border border-gray-200">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center shrink-0">
                     <span className="text-white font-bold text-sm">{person.name.split(' ').map(n => n[0]).join('')}</span>
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm font-semibold text-white">{person.name}</p>
-                    <p className="text-xs text-white/50">{person.role} · {person.department}</p>
+                    <p className="text-sm font-semibold text-gray-900">{person.name}</p>
+                    <p className="text-xs text-gray-500">{person.role} · {person.department}</p>
                     <div className="flex items-center gap-3 mt-2">
-                      <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400">{person.influence}</span>
-                      <span className="text-[10px] text-white/40">{person.engagement}</span>
+                      <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">{person.influence}</span>
+                      <span className="text-[10px] text-gray-400">{person.engagement}</span>
                     </div>
                   </div>
                 </div>
@@ -288,13 +288,13 @@ const pages: Record<string, {
               { event: "Steering Committee", date: "5 Feb 2026", attendees: "All stakeholders", outcome: "Confirmed go-live timeline for Q3" },
               { event: "Executive Briefing", date: "20 Jan 2026", attendees: "Richard Thompson, David Chen", outcome: "Budget reallocation approved" },
             ].map((item, idx) => (
-              <div key={idx} className="p-4 rounded-lg bg-background/40 border border-white/10">
+              <div key={idx} className="p-4 rounded-lg bg-gray-50 border border-gray-200">
                 <div className="flex items-start justify-between mb-1">
-                  <p className="text-sm font-semibold text-white">{item.event}</p>
-                  <span className="text-[10px] text-white/40 shrink-0">{item.date}</span>
+                  <p className="text-sm font-semibold text-gray-900">{item.event}</p>
+                  <span className="text-[10px] text-gray-400 shrink-0">{item.date}</span>
                 </div>
-                <p className="text-[10px] text-white/50 mb-1">{item.attendees}</p>
-                <p className="text-[10px] text-emerald-400/80 font-medium">Outcome: {item.outcome}</p>
+                <p className="text-[10px] text-gray-500 mb-1">{item.attendees}</p>
+                <p className="text-[10px] text-emerald-600 font-medium">Outcome: {item.outcome}</p>
               </div>
             ))}
           </div>
@@ -315,12 +315,12 @@ const pages: Record<string, {
                 {annualData.map((d) => {
                   const consumedPct = Math.round((d.consumed / d.contracted) * 100);
                   return (
-                    <div key={d.year} className="p-4 rounded-lg bg-background/40 border border-white/10 text-center">
-                      <p className="text-lg font-bold text-white mb-1">{d.year}</p>
-                      <p className={`text-2xl font-bold ${consumedPct >= 80 ? 'text-emerald-400' : consumedPct >= 50 ? 'text-amber-400' : 'text-blue-400'}`}>
+                    <div key={d.year} className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-center">
+                      <p className="text-lg font-bold text-gray-900 mb-1">{d.year}</p>
+                      <p className={`text-2xl font-bold ${consumedPct >= 80 ? 'text-emerald-600' : consumedPct >= 50 ? 'text-amber-600' : 'text-blue-600'}`}>
                         {consumedPct}%
                       </p>
-                      <p className="text-[10px] text-white/40 mt-1">consumed vs contracted</p>
+                      <p className="text-[10px] text-gray-400 mt-1">consumed vs contracted</p>
                     </div>
                   );
                 })}
@@ -330,29 +330,29 @@ const pages: Record<string, {
                 {annualData.map((d) => (
                   <div key={d.year}>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-semibold text-white">{d.year}</span>
-                      <span className="text-[10px] text-white/50">{d.consumed.toLocaleString()} / {d.contracted.toLocaleString()} days</span>
+                      <span className="text-sm font-semibold text-gray-900">{d.year}</span>
+                      <span className="text-[10px] text-gray-500">{d.consumed.toLocaleString()} / {d.contracted.toLocaleString()} days</span>
                     </div>
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-3">
-                        <span className="text-[10px] text-white/50 w-20 text-right shrink-0">Planned</span>
-                        <div className="flex-1 h-7 bg-white/5 rounded-md overflow-hidden relative">
-                          <div className="h-full bg-primary/80 rounded-md transition-all" style={{ width: `${(d.planned / maxVal) * 100}%` }} />
-                          <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white/70">{d.planned.toLocaleString()}</span>
+                        <span className="text-[10px] text-gray-500 w-20 text-right shrink-0">Planned</span>
+                        <div className="flex-1 h-7 bg-gray-100 rounded-md overflow-hidden relative">
+                          <div className="h-full bg-primary/70 rounded-md transition-all" style={{ width: `${(d.planned / maxVal) * 100}%` }} />
+                          <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-gray-700">{d.planned.toLocaleString()}</span>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-[10px] text-white/50 w-20 text-right shrink-0">Consumed</span>
-                        <div className="flex-1 h-7 bg-white/5 rounded-md overflow-hidden relative">
-                          <div className="h-full bg-emerald-500/80 rounded-md transition-all" style={{ width: `${(d.consumed / maxVal) * 100}%` }} />
-                          <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white/70">{d.consumed.toLocaleString()}</span>
+                        <span className="text-[10px] text-gray-500 w-20 text-right shrink-0">Consumed</span>
+                        <div className="flex-1 h-7 bg-gray-100 rounded-md overflow-hidden relative">
+                          <div className="h-full bg-emerald-500/70 rounded-md transition-all" style={{ width: `${(d.consumed / maxVal) * 100}%` }} />
+                          <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-gray-700">{d.consumed.toLocaleString()}</span>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-[10px] text-white/50 w-20 text-right shrink-0">Contracted</span>
-                        <div className="flex-1 h-7 bg-white/5 rounded-md overflow-hidden relative">
-                          <div className="h-full bg-amber-500/80 rounded-md transition-all" style={{ width: `${(d.contracted / maxVal) * 100}%` }} />
-                          <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white/70">{d.contracted.toLocaleString()}</span>
+                        <span className="text-[10px] text-gray-500 w-20 text-right shrink-0">Contracted</span>
+                        <div className="flex-1 h-7 bg-gray-100 rounded-md overflow-hidden relative">
+                          <div className="h-full bg-amber-500/70 rounded-md transition-all" style={{ width: `${(d.contracted / maxVal) * 100}%` }} />
+                          <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-gray-700">{d.contracted.toLocaleString()}</span>
                         </div>
                       </div>
                     </div>
@@ -360,18 +360,18 @@ const pages: Record<string, {
                 ))}
               </div>
 
-              <div className="flex items-center justify-center gap-6 pt-3 border-t border-white/10">
+              <div className="flex items-center justify-center gap-6 pt-3 border-t border-gray-200">
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded bg-primary/80" />
-                  <span className="text-[10px] text-white/60">Planned</span>
+                  <div className="w-3 h-3 rounded bg-primary/70" />
+                  <span className="text-[10px] text-gray-500">Planned</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded bg-emerald-500/80" />
-                  <span className="text-[10px] text-white/60">Consumed</span>
+                  <div className="w-3 h-3 rounded bg-emerald-500/70" />
+                  <span className="text-[10px] text-gray-500">Consumed</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded bg-amber-500/80" />
-                  <span className="text-[10px] text-white/60">Contracted</span>
+                  <div className="w-3 h-3 rounded bg-amber-500/70" />
+                  <span className="text-[10px] text-gray-500">Contracted</span>
                 </div>
               </div>
             </div>
@@ -390,10 +390,10 @@ export default function BusinessDetail() {
 
   if (!page) {
     return (
-      <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <p className="text-white/50 mb-4">Page not found</p>
-          <Button onClick={() => navigate("/")} className="bg-violet-600 hover:bg-violet-700 text-white" data-testid="button-back-fallback">
+          <p className="text-gray-400 mb-4">Page not found</p>
+          <Button onClick={() => navigate("/")} className="bg-pink-600 hover:bg-pink-700 text-white" data-testid="button-back-fallback">
             Back to Dashboard
           </Button>
         </div>
@@ -411,11 +411,11 @@ export default function BusinessDetail() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-gray-50">
       <div className="max-w-5xl mx-auto px-6 py-8">
         <button
           onClick={() => navigate("/")}
-          className="flex items-center gap-2 text-white/50 hover:text-white transition-colors mb-6 group"
+          className="flex items-center gap-2 text-gray-400 hover:text-gray-700 transition-colors mb-6 group"
           data-testid="button-back-dashboard"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
@@ -432,8 +432,8 @@ export default function BusinessDetail() {
                 onClick={() => navigate(`/business/${item.slug}`)}
                 className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
                   isActive
-                    ? 'bg-primary/20 border border-primary/40 text-white'
-                    : 'bg-background/40 border border-white/10 text-white/50 hover:text-white hover:border-white/20'
+                    ? 'bg-primary/10 border border-primary/30 text-primary'
+                    : 'bg-white border border-gray-200 text-gray-500 hover:text-gray-900 hover:border-gray-300'
                 }`}
                 data-testid={`nav-business-${item.slug}`}
               >
@@ -449,15 +449,15 @@ export default function BusinessDetail() {
             <IconComponent className="w-7 h-7 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-white">{page.title}</h1>
-            <p className="text-sm text-white/50">{page.subtitle}</p>
+            <h1 className="text-2xl font-bold text-gray-900">{page.title}</h1>
+            <p className="text-sm text-gray-500">{page.subtitle}</p>
           </div>
         </div>
 
         <div className="space-y-6">
           {page.sections.map((section, idx) => (
-            <Card key={idx} className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-              <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)] flex items-center justify-between">
+            <Card key={idx} className="bg-card border border-gray-200 shadow-md">
+              <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)] flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-white tracking-wide">{section.heading}</h3>
               </div>
               <CardContent className="p-6">
@@ -466,16 +466,16 @@ export default function BusinessDetail() {
             </Card>
           ))}
 
-          <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-            <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+          <Card className="bg-card border border-gray-200 shadow-md">
+            <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
               <h3 className="text-sm font-semibold text-white tracking-wide">Documents & Attachments</h3>
             </div>
             <CardContent className="p-6">
-              <div className="border-2 border-dashed border-white/10 rounded-lg p-8 text-center hover:border-primary/30 transition-colors">
-                <Upload className="w-8 h-8 text-white/20 mx-auto mb-3" />
-                <p className="text-sm text-white/50 mb-1">Drag and drop files here, or click to browse</p>
-                <p className="text-[10px] text-white/30">Supports PDF, DOCX, XLSX, PPTX up to 25MB</p>
-                <Button className="mt-4 h-9 text-xs bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg" data-testid="button-upload-document">
+              <div className="border-2 border-dashed border-gray-200 rounded-lg p-8 text-center hover:border-primary/30 transition-colors">
+                <Upload className="w-8 h-8 text-gray-300 mx-auto mb-3" />
+                <p className="text-sm text-gray-500 mb-1">Drag and drop files here, or click to browse</p>
+                <p className="text-[10px] text-gray-400">Supports PDF, DOCX, XLSX, PPTX up to 25MB</p>
+                <Button className="mt-4 h-9 text-xs bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-md" data-testid="button-upload-document">
                   <Plus className="w-3.5 h-3.5 mr-1.5" />
                   Upload Document
                 </Button>
@@ -483,14 +483,14 @@ export default function BusinessDetail() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card/60 backdrop-blur-sm border-white/10 shadow-lg">
-            <div className="bg-gradient-to-r from-primary/60 to-blue-500/40 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+          <Card className="bg-card border border-gray-200 shadow-md">
+            <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
               <h3 className="text-sm font-semibold text-white tracking-wide">Notes</h3>
             </div>
             <CardContent className="p-6">
               <textarea
                 placeholder="Add notes, context, or observations..."
-                className="w-full px-4 py-3 bg-background/60 border border-white/20 rounded-lg text-white placeholder-white/40 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
                 rows={4}
                 data-testid="textarea-notes"
               />
