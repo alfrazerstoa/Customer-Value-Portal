@@ -411,7 +411,7 @@ export default function BusinessDetail() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50" data-theme="light">
       <div className="max-w-5xl mx-auto px-6 py-8">
         <button
           onClick={() => navigate("/")}
