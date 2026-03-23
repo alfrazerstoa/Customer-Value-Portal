@@ -1897,34 +1897,6 @@ export default function Dashboard() {
               </Card>
             </div>
 
-            <Card className="bg-card border border-gray-200 shadow-md">
-              <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                <h3 className="text-sm font-semibold text-white tracking-wide">Enablement Programs</h3>
-              </div>
-              <CardContent className="p-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-primary/50 transition-colors">
-                    <h4 className="font-semibold text-gray-900 mb-2">Onboarding</h4>
-                    <p className="text-sm text-gray-500 mb-3">Complete user onboarding and initial training</p>
-                    <Button className="w-full h-9 text-xs bg-pink-600 hover:bg-pink-700 font-semibold">Learn More</Button>
-                  </div>
-                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-primary/50 transition-colors">
-                    <h4 className="font-semibold text-gray-900 mb-2">Training & Academy</h4>
-                    <p className="text-sm text-gray-500 mb-3">Access advanced training materials and courses</p>
-                    <div className="flex gap-2">
-                      <Button className="flex-1 h-9 text-xs bg-pink-600 hover:bg-pink-700 font-semibold" data-testid="button-access-academy">Access Academy</Button>
-                      <Button className="flex-1 h-9 text-xs bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 font-semibold" data-testid="button-bespoke-training">Bespoke Training</Button>
-                    </div>
-                  </div>
-                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-primary/50 transition-colors">
-                    <h4 className="font-semibold text-gray-900 mb-2">Insights Studio</h4>
-                    <p className="text-sm text-gray-500 mb-3">Analyze performance metrics and insights</p>
-                    <Button className="w-full h-9 text-xs bg-pink-600 hover:bg-pink-700 font-semibold">View Dashboard</Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
             </div>
           )}
 
@@ -2180,6 +2152,34 @@ export default function Dashboard() {
                   </div>
                 );
               })()}
+
+              <Card className="bg-card border border-gray-200 shadow-md">
+                <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Enablement Programs</h3>
+                </div>
+                <CardContent className="p-6">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-primary/50 transition-colors">
+                      <h4 className="font-semibold text-gray-900 mb-2">Onboarding</h4>
+                      <p className="text-sm text-gray-500 mb-3">Complete user onboarding and initial training</p>
+                      <Button className="w-full h-9 text-xs bg-pink-600 hover:bg-pink-700 font-semibold">Learn More</Button>
+                    </div>
+                    <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-primary/50 transition-colors">
+                      <h4 className="font-semibold text-gray-900 mb-2">Training & Academy</h4>
+                      <p className="text-sm text-gray-500 mb-3">Access advanced training materials and courses</p>
+                      <div className="flex gap-2">
+                        <Button className="flex-1 h-9 text-xs bg-pink-600 hover:bg-pink-700 font-semibold" data-testid="button-access-academy">Access Academy</Button>
+                        <Button className="flex-1 h-9 text-xs bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 font-semibold" data-testid="button-bespoke-training">Bespoke Training</Button>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-primary/50 transition-colors">
+                      <h4 className="font-semibold text-gray-900 mb-2">Insights Studio</h4>
+                      <p className="text-sm text-gray-500 mb-3">Analyze performance metrics and insights</p>
+                      <Button className="w-full h-9 text-xs bg-pink-600 hover:bg-pink-700 font-semibold">View Dashboard</Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           )}
 
