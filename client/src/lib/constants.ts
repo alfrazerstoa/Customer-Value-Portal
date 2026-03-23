@@ -518,3 +518,214 @@ export const crimsServices: CrimsService[] = [
     expertSummary: "A CRIMS specialist will perform a comprehensive audit of your customisations, interfaces, and modifications. Deliverables include a CRIMS register, risk heatmap, upgrade impact assessment, and a prioritised remediation roadmap.",
   },
 ];
+
+export interface KpiLibraryItem {
+  id: string;
+  name: string;
+  unit?: string;
+  description: string;
+}
+
+export interface KpiSubIndustry {
+  id: string;
+  name: string;
+  kpis: KpiLibraryItem[];
+}
+
+export interface KpiIndustry {
+  id: string;
+  name: string;
+  icon: string;
+  subIndustries: KpiSubIndustry[];
+}
+
+export const kpiLibrary: KpiIndustry[] = [
+  {
+    id: "aerospace",
+    name: "Aerospace & Defense",
+    icon: "✈️",
+    subIndustries: [
+      {
+        id: "aerospace-mro",
+        name: "MRO & Maintenance",
+        kpis: [
+          { id: "a1", name: "Improve Machining Accuracy", unit: "%", description: "Percentage of machined parts meeting specification tolerances" },
+          { id: "a2", name: "Improve Asset Availability", unit: "%", description: "Percentage of time critical assets are available and operational" },
+          { id: "a3", name: "Reduce Total Part Turn-Around Time (TAT)", unit: "days", description: "Average days from part induction to return to service" },
+          { id: "a4", name: "Reduce Cost of Poor Quality (COPQ)", unit: "$", description: "Total cost attributed to quality failures, rework and scrap" },
+          { id: "a5", name: "Improve Standard Task Times", unit: "%", description: "Adherence to standard time estimates across maintenance tasks" },
+          { id: "a6", name: "Reduce Backlog of Unprocessed Work Orders", unit: "count", description: "Number of work orders awaiting processing or assignment" },
+        ],
+      },
+      {
+        id: "aerospace-supply",
+        name: "Supply Chain & Production",
+        kpis: [
+          { id: "a7", name: "Reduce Scrap Rate", unit: "%", description: "Percentage of produced parts rejected as non-conforming" },
+          { id: "a8", name: "Reduce Task Cycle Time", unit: "hours", description: "Average time to complete a defined production or maintenance task" },
+          { id: "a9", name: "Improve On-Time Delivery", unit: "%", description: "Percentage of orders or deliveries completed on or before scheduled date" },
+          { id: "a10", name: "Reduce Cost of Part Inventory", unit: "$", description: "Total cost of holding and managing spare parts inventory" },
+        ],
+      },
+      {
+        id: "aerospace-compliance",
+        name: "Compliance & Quality",
+        kpis: [
+          { id: "a11", name: "Reduce Audit Non-Conformances", unit: "count", description: "Number of non-conformances identified during quality audits" },
+          { id: "a12", name: "Improve First Time Fix Rate", unit: "%", description: "Percentage of tasks completed correctly without rework" },
+          { id: "a13", name: "Reduce Regulatory Compliance Incidents", unit: "count", description: "Number of regulatory or airworthiness compliance incidents per period" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "construction",
+    name: "Construction & Engineering",
+    icon: "🏗️",
+    subIndustries: [
+      {
+        id: "construction-project",
+        name: "Project Management",
+        kpis: [
+          { id: "c1", name: "Eliminate/Reduce Project Control Effort", unit: "hours", description: "Staff hours spent on project control administration per period" },
+          { id: "c2", name: "Improve Project Baseline Management", unit: "%", description: "Percentage of projects with an approved, up-to-date baseline plan" },
+          { id: "c3", name: "Reduce Project Support & Approval Time", unit: "days", description: "Average days from request to management approval on project changes" },
+          { id: "c4", name: "Improve Reporting to Client Timeliness", unit: "%", description: "Percentage of client reports delivered on time and without revision" },
+          { id: "c5", name: "Construction of Project Production Management", unit: "%", description: "Percentage of production milestones met against project plan" },
+        ],
+      },
+      {
+        id: "construction-site",
+        name: "Site Operations",
+        kpis: [
+          { id: "c6", name: "Improve Site Data Office Productivity", unit: "%", description: "Reduction in administrative effort required for site data management" },
+          { id: "c7", name: "Reduce Backlog of Unprocessed Orders", unit: "count", description: "Number of purchase or work orders awaiting processing on site" },
+          { id: "c8", name: "Reduce Customer-Related Maintenance Cost", unit: "$", description: "Total cost of maintenance activities attributable to customer scope changes" },
+          { id: "c9", name: "Improve Equipment Utilisation Rate", unit: "%", description: "Percentage of scheduled time that site equipment is productively used" },
+        ],
+      },
+      {
+        id: "construction-safety",
+        name: "Safety & Compliance",
+        kpis: [
+          { id: "c10", name: "Reduce Safety Incidents on Site", unit: "count", description: "Total recordable safety incidents per 100,000 hours worked" },
+          { id: "c11", name: "Improve Environmental Compliance Rate", unit: "%", description: "Percentage of environmental checks passed without corrective action" },
+          { id: "c12", name: "Reduce Rework Cost", unit: "$", description: "Total cost attributed to construction rework and defect rectification" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "energy",
+    name: "Energy, Utilities & Resources",
+    icon: "⚡",
+    subIndustries: [
+      {
+        id: "energy-utilities",
+        name: "Utilities & Grid",
+        kpis: [
+          { id: "e1", name: "Decrease Time to Connect Customer (CX)", unit: "days", description: "Average days from customer application to live connection" },
+          { id: "e2", name: "Decrease Work Order to Production Cycle", unit: "days", description: "Average days from work order creation to work completion" },
+          { id: "e3", name: "Improve Environmental Compliance Rate", unit: "%", description: "Percentage of environmental reporting periods with zero violations" },
+          { id: "e4", name: "Improve Emergency Response Effectiveness", unit: "minutes", description: "Average response time to emergency incidents on the network" },
+          { id: "e5", name: "Decrease Unplanned Downtime", unit: "hours", description: "Total unplanned outage hours per asset per period" },
+        ],
+      },
+      {
+        id: "energy-oil-gas",
+        name: "Oil & Gas",
+        kpis: [
+          { id: "e6", name: "Decrease EG Production Cost", unit: "$/unit", description: "Cost per unit of energy or gas produced" },
+          { id: "e7", name: "Improve Pipeline Gas Inventory Management", unit: "%", description: "Accuracy of gas inventory reconciliation versus metered volumes" },
+          { id: "e8", name: "Improve Timely Completion of Projects", unit: "%", description: "Percentage of capital projects completed on or before planned date" },
+          { id: "e9", name: "Reduce Inventory Value (Physical Tracking)", unit: "$", description: "Reduction in inventory holding value through improved tracking" },
+          { id: "e10", name: "Optimization of Plant Risk Management", unit: "score", description: "Risk score improvement across plant operations assessment" },
+        ],
+      },
+      {
+        id: "energy-mining",
+        name: "Mining & Resources",
+        kpis: [
+          { id: "e11", name: "Reduce Safety Incidents on Job Site", unit: "count", description: "Total recordable safety incidents per 200,000 hours worked" },
+          { id: "e12", name: "Optimize Use of Maintenance Activities", unit: "%", description: "Percentage of maintenance activities completed as planned (preventive vs reactive)" },
+          { id: "e13", name: "Increase Use of Safety Notes in System", unit: "%", description: "Percentage of work orders with safety notes attached" },
+          { id: "e14", name: "Reduce Unscheduled Equipment Downtime", unit: "hours", description: "Unscheduled downtime hours per asset class per month" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "manufacturing",
+    name: "Manufacturing",
+    icon: "🏭",
+    subIndustries: [
+      {
+        id: "mfg-discrete",
+        name: "Discrete Manufacturing",
+        kpis: [
+          { id: "m1", name: "Reduction in Scrap", unit: "%", description: "Percentage reduction in scrapped or non-conforming parts per production run" },
+          { id: "m2", name: "Reduce Inventory Value via Physical Tracking", unit: "$", description: "Reduction in excess inventory value through improved tracking accuracy" },
+          { id: "m3", name: "Optimize Use of Maintenance Activities", unit: "%", description: "Ratio of planned to unplanned maintenance activities" },
+          { id: "m4", name: "Reduce Unscheduled Downtime", unit: "hours", description: "Hours of unplanned production downtime per period" },
+          { id: "m5", name: "Improve On-Time Delivery Rate", unit: "%", description: "Percentage of customer orders shipped on or before committed date" },
+        ],
+      },
+      {
+        id: "mfg-process",
+        name: "Process Manufacturing",
+        kpis: [
+          { id: "m6", name: "Optimization of Plant Risk Management Process", unit: "score", description: "Composite risk score across safety, quality, and environmental dimensions" },
+          { id: "m7", name: "Reduce Safety Incidents on Job Site", unit: "count", description: "Total recordable safety incidents per 100,000 hours worked" },
+          { id: "m8", name: "Increase Efficiency Implementing Changes", unit: "days", description: "Average lead time to implement approved process changes" },
+          { id: "m9", name: "Reduce Batch Cycle Time", unit: "hours", description: "Average time to complete one production batch" },
+        ],
+      },
+      {
+        id: "mfg-food",
+        name: "Food & Beverage",
+        kpis: [
+          { id: "m10", name: "Improve Food Safety Compliance Rate", unit: "%", description: "Percentage of production batches passing all food safety checks" },
+          { id: "m11", name: "Reduce Waste & Yield Loss", unit: "%", description: "Percentage of raw material input converted to sellable product" },
+          { id: "m12", name: "Improve Traceability Response Time", unit: "hours", description: "Average time to complete a full batch traceability report" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "services",
+    name: "Services & Telco",
+    icon: "📡",
+    subIndustries: [
+      {
+        id: "services-field",
+        name: "Field Service",
+        kpis: [
+          { id: "s1", name: "Improve Travel Time Efficiency", unit: "%", description: "Reduction in average technician travel time per job" },
+          { id: "s2", name: "Reduce Average Cycle Time per Work Order", unit: "hours", description: "Average time from work order creation to closure" },
+          { id: "s3", name: "Improve Resource Utilisation Rate", unit: "%", description: "Percentage of scheduled working hours spent on billable or productive work" },
+          { id: "s4", name: "Improve First Time Fix Rate", unit: "%", description: "Percentage of service calls resolved without a return visit" },
+          { id: "s5", name: "Optimize Maintenance Configuration", unit: "%", description: "Percentage of assets on an optimised preventive maintenance schedule" },
+        ],
+      },
+      {
+        id: "services-telco",
+        name: "Telecommunications",
+        kpis: [
+          { id: "s6", name: "Sync Main Optimizations (Message Services)", unit: "%", description: "Percentage of messaging service configurations correctly optimised" },
+          { id: "s7", name: "Explore Potential Time (Decrease Scheduled Downtime)", unit: "hours", description: "Reduction in planned maintenance window duration per period" },
+          { id: "s8", name: "Improve Mean Time to Restore (MTTR)", unit: "hours", description: "Average time to restore service following a fault or outage" },
+          { id: "s9", name: "Reduce Cost per Fault Resolution", unit: "$", description: "Average total cost to diagnose and resolve a network fault" },
+        ],
+      },
+      {
+        id: "services-professional",
+        name: "Professional Services",
+        kpis: [
+          { id: "s10", name: "Improve Project Margin", unit: "%", description: "Average gross margin achieved across delivered projects" },
+          { id: "s11", name: "Improve Consultant Utilisation Rate", unit: "%", description: "Percentage of consultant hours billed to client engagements" },
+          { id: "s12", name: "Reduce Time to Invoice", unit: "days", description: "Average days from project milestone completion to invoice raised" },
+        ],
+      },
+    ],
+  },
+];

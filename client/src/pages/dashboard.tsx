@@ -46,12 +46,13 @@ import {
   ClipboardCheck,
   UserCircle,
   Lock,
-  Settings
+  Settings,
+  Plus
 } from "lucide-react";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/queryClient";
 import type { KpiMetric, Recommendation, Initiative, Product, QuarterlyMetric } from "@shared/schema";
-import { productUseCases, kpiHistoricalData, featureAnalysisData, implementationStages, ongoingActivities, implementationEstimate, solutionInstances, instanceFeatureData, instanceHeatmapData, instanceProgressData, recommendationDetails, seededImplementations, implementationStageOrder, instanceRecommendationMap, crimsServices } from "@/lib/constants";
-import type { ImplementationItem, CrimsService } from "@/lib/constants";
+import { productUseCases, kpiHistoricalData, featureAnalysisData, implementationStages, ongoingActivities, implementationEstimate, solutionInstances, instanceFeatureData, instanceHeatmapData, instanceProgressData, recommendationDetails, seededImplementations, implementationStageOrder, instanceRecommendationMap, crimsServices, kpiLibrary } from "@/lib/constants";
+import type { ImplementationItem, CrimsService, KpiLibraryItem } from "@/lib/constants";
 import { getChallengeAnalysis } from "@/lib/challengeAnalysis";
 
 const sections = [
@@ -269,6 +270,13 @@ export default function Dashboard() {
   const [selectedUseCases, setSelectedUseCases] = useState<string[]>([]);
   const [inquiryType, setInquiryType] = useState<"info" | "call">("info");
   const [inquiryMessage, setInquiryMessage] = useState("");
+
+  const [trackedKpis, setTrackedKpis] = useState<Array<{ kpiId: string; industryName: string; subIndustryName: string; kpi: KpiLibraryItem; value: string; target: string }>>([]);
+  const [exploreKpiOpen, setExploreKpiOpen] = useState(false);
+  const [kpiWizardStep, setKpiWizardStep] = useState<"industry" | "subIndustry" | "kpis">("industry");
+  const [wizardIndustry, setWizardIndustry] = useState("");
+  const [wizardSubIndustry, setWizardSubIndustry] = useState("");
+  const [wizardSelectedKpis, setWizardSelectedKpis] = useState<string[]>([]);
 
   const [currentMode, setCurrentMode] = useState("Implementation");
   const [activeStage, setActiveStage] = useState("Confirm Prototype");
@@ -1008,6 +1016,91 @@ export default function Dashboard() {
                     </Card>
                   ))}
                 </div>
+              </div>
+
+              {/* ===== TRACKING SECTION ===== */}
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900">Tracking</h3>
+                    <p className="text-xs text-gray-500 mt-0.5">Business process KPIs specific to your industry and operations</p>
+                  </div>
+                  <Button
+                    onClick={() => { setKpiWizardStep("industry"); setWizardIndustry(""); setWizardSubIndustry(""); setWizardSelectedKpis([]); setExploreKpiOpen(true); }}
+                    className="bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold h-9 px-4 shadow-md"
+                    data-testid="button-explore-kpis"
+                  >
+                    <Plus className="w-3.5 h-3.5 mr-1.5" />
+                    Explore KPI's
+                  </Button>
+                </div>
+
+                {trackedKpis.length === 0 ? (
+                  <div className="border-2 border-dashed border-gray-200 rounded-xl p-10 text-center bg-gray-50/50">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-3">
+                      <TrendingUp className="w-6 h-6 text-primary" />
+                    </div>
+                    <p className="text-sm font-semibold text-gray-700 mb-1">No KPIs tracked yet</p>
+                    <p className="text-xs text-gray-400 mb-4">Explore industry-specific KPIs to track against your business objectives</p>
+                    <Button
+                      onClick={() => { setKpiWizardStep("industry"); setWizardIndustry(""); setWizardSubIndustry(""); setWizardSelectedKpis([]); setExploreKpiOpen(true); }}
+                      className="bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold h-8 px-4"
+                      data-testid="button-explore-kpis-empty"
+                    >
+                      Explore KPI's
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {trackedKpis.map((tk) => (
+                      <Card key={tk.kpiId} className="bg-card border border-gray-200 shadow-sm hover:shadow-md transition-all group" data-testid={`tracked-kpi-${tk.kpiId}`}>
+                        <CardContent className="p-4">
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="flex-1 min-w-0">
+                              <p className="text-xs font-semibold text-primary uppercase tracking-wider mb-0.5 truncate">{tk.industryName}</p>
+                              <p className="text-[10px] text-gray-400 truncate">{tk.subIndustryName}</p>
+                            </div>
+                            <button
+                              onClick={() => setTrackedKpis(prev => prev.filter(t => t.kpiId !== tk.kpiId))}
+                              className="w-6 h-6 rounded-md flex items-center justify-center text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all opacity-0 group-hover:opacity-100 shrink-0 ml-2"
+                              data-testid={`button-remove-kpi-${tk.kpiId}`}
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                          <p className="text-sm font-semibold text-gray-900 leading-snug mb-3">{tk.kpi.name}</p>
+                          <div className="grid grid-cols-2 gap-2 mb-3">
+                            <div className="bg-gray-50 rounded-lg p-2 border border-gray-100">
+                              <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1">Current</p>
+                              <input
+                                type="text"
+                                value={tk.value}
+                                onChange={(e) => setTrackedKpis(prev => prev.map(t => t.kpiId === tk.kpiId ? { ...t, value: e.target.value } : t))}
+                                placeholder="—"
+                                className="w-full text-sm font-bold text-gray-900 bg-transparent border-none outline-none placeholder-gray-300"
+                                data-testid={`input-kpi-value-${tk.kpiId}`}
+                              />
+                            </div>
+                            <div className="bg-primary/5 rounded-lg p-2 border border-primary/15">
+                              <p className="text-[10px] text-primary/70 uppercase tracking-wide mb-1">Target</p>
+                              <input
+                                type="text"
+                                value={tk.target}
+                                onChange={(e) => setTrackedKpis(prev => prev.map(t => t.kpiId === tk.kpiId ? { ...t, target: e.target.value } : t))}
+                                placeholder="—"
+                                className="w-full text-sm font-bold text-primary bg-transparent border-none outline-none placeholder-primary/20"
+                                data-testid={`input-kpi-target-${tk.kpiId}`}
+                              />
+                            </div>
+                          </div>
+                          {tk.kpi.unit && (
+                            <p className="text-[10px] text-gray-400">Unit: <span className="text-gray-600 font-medium">{tk.kpi.unit}</span></p>
+                          )}
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div>
@@ -4480,6 +4573,164 @@ export default function Dashboard() {
               </>
             );
           })()}
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== EXPLORE KPI's DIALOG ========== */}
+      <Dialog open={exploreKpiOpen} onOpenChange={(open) => { if (!open) { setExploreKpiOpen(false); setWizardSelectedKpis([]); } }}>
+        <DialogContent className="bg-card border-gray-200 max-w-lg max-h-[85vh] flex flex-col" data-testid="dialog-explore-kpis">
+          <DialogHeader>
+            <DialogTitle className="text-gray-900 flex items-center gap-2">
+              <TrendingUp className="w-5 h-5 text-primary" />
+              Explore KPI's
+            </DialogTitle>
+            <DialogDescription className="text-gray-500">
+              {kpiWizardStep === "industry" && "Step 1 of 3 — Select your industry"}
+              {kpiWizardStep === "subIndustry" && "Step 2 of 3 — Select your sub-industry"}
+              {kpiWizardStep === "kpis" && "Step 3 of 3 — Select the KPIs you want to track"}
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step indicators */}
+          <div className="flex items-center gap-2 pb-2 border-b border-gray-100">
+            {(["industry", "subIndustry", "kpis"] as const).map((step, idx) => (
+              <div key={step} className="flex items-center gap-2">
+                <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold ${
+                  kpiWizardStep === step ? "bg-primary text-white" :
+                  (idx < ["industry", "subIndustry", "kpis"].indexOf(kpiWizardStep)) ? "bg-emerald-500 text-white" :
+                  "bg-gray-100 text-gray-400"
+                }`}>{idx < ["industry", "subIndustry", "kpis"].indexOf(kpiWizardStep) ? "✓" : idx + 1}</div>
+                <span className={`text-xs ${kpiWizardStep === step ? "text-gray-900 font-semibold" : "text-gray-400"}`}>
+                  {step === "industry" ? "Industry" : step === "subIndustry" ? "Sub-Industry" : "KPIs"}
+                </span>
+                {idx < 2 && <div className="w-6 h-px bg-gray-200" />}
+              </div>
+            ))}
+          </div>
+
+          <div className="flex-1 overflow-y-auto space-y-2 py-1">
+            {/* Step 1: Industry */}
+            {kpiWizardStep === "industry" && kpiLibrary.map((ind) => (
+              <button
+                key={ind.id}
+                onClick={() => { setWizardIndustry(ind.id); setKpiWizardStep("subIndustry"); }}
+                className="w-full flex items-center gap-3 p-3 rounded-lg border border-gray-200 bg-gray-50 hover:border-primary/40 hover:bg-primary/5 transition-all text-left group"
+                data-testid={`kpi-industry-${ind.id}`}
+              >
+                <span className="text-2xl">{ind.icon}</span>
+                <div className="flex-1">
+                  <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{ind.name}</p>
+                  <p className="text-[10px] text-gray-400">{ind.subIndustries.length} sub-industries · {ind.subIndustries.reduce((a, s) => a + s.kpis.length, 0)} KPIs available</p>
+                </div>
+                <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-primary transition-colors" />
+              </button>
+            ))}
+
+            {/* Step 2: Sub-industry */}
+            {kpiWizardStep === "subIndustry" && (() => {
+              const industry = kpiLibrary.find(i => i.id === wizardIndustry);
+              if (!industry) return null;
+              return industry.subIndustries.map((sub) => (
+                <button
+                  key={sub.id}
+                  onClick={() => { setWizardSubIndustry(sub.id); setKpiWizardStep("kpis"); }}
+                  className="w-full flex items-center gap-3 p-3 rounded-lg border border-gray-200 bg-gray-50 hover:border-primary/40 hover:bg-primary/5 transition-all text-left group"
+                  data-testid={`kpi-subindustry-${sub.id}`}
+                >
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                    <BarChart3 className="w-4 h-4 text-primary" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{sub.name}</p>
+                    <p className="text-[10px] text-gray-400">{sub.kpis.length} KPIs available</p>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-primary transition-colors" />
+                </button>
+              ));
+            })()}
+
+            {/* Step 3: KPI selection */}
+            {kpiWizardStep === "kpis" && (() => {
+              const industry = kpiLibrary.find(i => i.id === wizardIndustry);
+              const sub = industry?.subIndustries.find(s => s.id === wizardSubIndustry);
+              if (!sub) return null;
+              const alreadyTracked = new Set(trackedKpis.map(t => t.kpiId));
+              return sub.kpis.map((kpi) => {
+                const isTracked = alreadyTracked.has(kpi.id);
+                const isSelected = wizardSelectedKpis.includes(kpi.id);
+                return (
+                  <button
+                    key={kpi.id}
+                    onClick={() => {
+                      if (isTracked) return;
+                      setWizardSelectedKpis(prev => isSelected ? prev.filter(id => id !== kpi.id) : [...prev, kpi.id]);
+                    }}
+                    disabled={isTracked}
+                    className={`w-full flex items-start gap-3 p-3 rounded-lg border transition-all text-left ${
+                      isTracked ? "border-emerald-200 bg-emerald-50 opacity-60 cursor-not-allowed" :
+                      isSelected ? "border-primary bg-primary/5 shadow-sm" :
+                      "border-gray-200 bg-gray-50 hover:border-primary/40 hover:bg-primary/5"
+                    }`}
+                    data-testid={`kpi-select-${kpi.id}`}
+                  >
+                    <div className={`w-5 h-5 rounded border-2 shrink-0 flex items-center justify-center mt-0.5 ${
+                      isTracked ? "border-emerald-500 bg-emerald-500" :
+                      isSelected ? "border-primary bg-primary" : "border-gray-300"
+                    }`}>
+                      {(isTracked || isSelected) && <span className="text-white text-[10px]">✓</span>}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold text-gray-900 leading-snug">{kpi.name}</p>
+                      <p className="text-[11px] text-gray-500 mt-0.5 leading-relaxed">{kpi.description}</p>
+                      {kpi.unit && <span className="inline-block mt-1 text-[10px] font-semibold text-primary bg-primary/10 px-1.5 py-0.5 rounded">{kpi.unit}</span>}
+                      {isTracked && <span className="inline-block mt-1 ml-1 text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Already tracking</span>}
+                    </div>
+                  </button>
+                );
+              });
+            })()}
+          </div>
+
+          <div className="flex gap-3 pt-3 border-t border-gray-100">
+            {kpiWizardStep === "industry" ? (
+              <Button onClick={() => setExploreKpiOpen(false)} className="flex-1 bg-gray-100 hover:bg-gray-100 text-gray-700 border border-gray-300">Cancel</Button>
+            ) : (
+              <Button
+                onClick={() => setKpiWizardStep(kpiWizardStep === "subIndustry" ? "industry" : "subIndustry")}
+                className="flex-1 bg-gray-100 hover:bg-gray-100 text-gray-700 border border-gray-300"
+              >
+                Back
+              </Button>
+            )}
+            {kpiWizardStep === "kpis" && (
+              <Button
+                disabled={wizardSelectedKpis.length === 0}
+                onClick={() => {
+                  const industry = kpiLibrary.find(i => i.id === wizardIndustry);
+                  const sub = industry?.subIndustries.find(s => s.id === wizardSubIndustry);
+                  if (!industry || !sub) return;
+                  const newKpis = wizardSelectedKpis
+                    .map(id => sub.kpis.find(k => k.id === id))
+                    .filter(Boolean)
+                    .map(kpi => ({
+                      kpiId: kpi!.id,
+                      industryName: industry.name,
+                      subIndustryName: sub.name,
+                      kpi: kpi!,
+                      value: "",
+                      target: "",
+                    }));
+                  setTrackedKpis(prev => [...prev, ...newKpis]);
+                  setExploreKpiOpen(false);
+                  setWizardSelectedKpis([]);
+                }}
+                className="flex-1 bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-md disabled:opacity-40"
+                data-testid="button-add-kpis"
+              >
+                Add {wizardSelectedKpis.length > 0 ? `${wizardSelectedKpis.length} ` : ""}KPI{wizardSelectedKpis.length !== 1 ? "s" : ""}
+              </Button>
+            )}
+          </div>
         </DialogContent>
       </Dialog>
     </div>
