@@ -1737,60 +1737,11 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <Card className="bg-card border border-gray-200 shadow-md">
-              <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                <h3 className="text-sm font-semibold text-white tracking-wide">Feature Analysis</h3>
-              </div>
-              <CardContent className="p-6">
-                <p className="text-xs text-gray-400 mb-4">Usage across solution modules — ordered from least to most adopted. Click a module to explore details.</p>
-                <div className="space-y-2">
-                  {[...(instanceFeatureData[selectedInstance] || featureAnalysisData)].sort((a, b) => a.usage - b.usage).map((item, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setSelectedFeature(item)}
-                      className="w-full text-left p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/30 hover:bg-primary/5 transition-all cursor-pointer group"
-                      data-testid={`feature-module-${idx}`}
-                    >
-                      <div className="flex items-center justify-between mb-1.5">
-                        <h4 className="text-xs font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.module}</h4>
-                        <div className="flex items-center gap-2">
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                            item.status === "High" ? "bg-emerald-500/20 text-emerald-600" :
-                            item.status === "Medium" ? "bg-amber-500/20 text-amber-600" :
-                            "bg-red-500/20 text-red-500"
-                          }`}>{item.status}</span>
-                          <ChevronRight className="w-3.5 h-3.5 text-gray-200 group-hover:text-primary/60 transition-colors" />
-                        </div>
-                      </div>
-                      <div className="mb-1.5">
-                        <div className="flex justify-between text-[10px] text-gray-400 mb-1">
-                          <span>{item.usage}%</span>
-                          <span>{item.users} users</span>
-                        </div>
-                        <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                          <div
-                            className={`h-full rounded-full transition-all ${
-                              item.status === "High" ? "bg-emerald-500" :
-                              item.status === "Medium" ? "bg-amber-500" :
-                              "bg-red-500"
-                            }`}
-                            style={{ width: `${item.usage}%` }}
-                          />
-                        </div>
-                      </div>
-                      <p className="text-[10px] text-gray-400 leading-relaxed">{item.detail}</p>
-                    </button>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="space-y-6">
-                <Card className="bg-card border border-gray-200 shadow-md">
-                  <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                    <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
-                  </div>
+              <Card className="bg-card border border-gray-200 shadow-md">
+                <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
+                </div>
                   <CardContent className="p-6">
                     <p className="text-xs text-gray-400 mb-4">Adoption rates by business unit and location — darker cells indicate higher adoption.</p>
                     {(() => {
@@ -1871,33 +1822,79 @@ export default function Dashboard() {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
-                  <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                    <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
-                  </div>
-                  <CardContent className="p-4">
-                    <p className="text-xs text-gray-500 mb-4">Based on your business needs and current system data, we recommend:</p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {products.map((product) => (
-                        <button
-                          key={product.id}
-                          onClick={() => { setSelectedProduct(product.name); setSelectedUseCases([]); setInquiryType("info"); setInquiryMessage(""); setProductInquiryOpen(true); }}
-                          className="p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-blue-400/50 transition-colors text-left cursor-pointer"
-                          data-testid={`product-card-${product.id}`}
-                        >
-                          <div className="flex items-start justify-between mb-2">
-                            <p className="text-sm font-semibold text-gray-900">{product.name}</p>
-                            <span className="text-[10px] font-bold text-blue-600">{product.matched}</span>
+              <Card className="bg-card border border-gray-200 shadow-md">
+                <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Feature Analysis</h3>
+                </div>
+                <CardContent className="p-6">
+                  <p className="text-xs text-gray-400 mb-4">Usage across solution modules — ordered from least to most adopted. Click a module to explore details.</p>
+                  <div className="space-y-2">
+                    {[...(instanceFeatureData[selectedInstance] || featureAnalysisData)].sort((a, b) => a.usage - b.usage).map((item, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => setSelectedFeature(item)}
+                        className="w-full text-left p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/30 hover:bg-primary/5 transition-all cursor-pointer group"
+                        data-testid={`feature-module-${idx}`}
+                      >
+                        <div className="flex items-center justify-between mb-1.5">
+                          <h4 className="text-xs font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.module}</h4>
+                          <div className="flex items-center gap-2">
+                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                              item.status === "High" ? "bg-emerald-500/20 text-emerald-600" :
+                              item.status === "Medium" ? "bg-amber-500/20 text-amber-600" :
+                              "bg-red-500/20 text-red-500"
+                            }`}>{item.status}</span>
+                            <ChevronRight className="w-3.5 h-3.5 text-gray-200 group-hover:text-primary/60 transition-colors" />
                           </div>
-                          <p className="text-xs text-gray-500">{product.description}</p>
-                        </button>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-
+                        </div>
+                        <div className="mb-1.5">
+                          <div className="flex justify-between text-[10px] text-gray-400 mb-1">
+                            <span>{item.usage}%</span>
+                            <span>{item.users} users</span>
+                          </div>
+                          <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                            <div
+                              className={`h-full rounded-full transition-all ${
+                                item.status === "High" ? "bg-emerald-500" :
+                                item.status === "Medium" ? "bg-amber-500" :
+                                "bg-red-500"
+                              }`}
+                              style={{ width: `${item.usage}%` }}
+                            />
+                          </div>
+                        </div>
+                        <p className="text-[10px] text-gray-400 leading-relaxed">{item.detail}</p>
+                      </button>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
             </div>
+
+            <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
+              <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
+              </div>
+              <CardContent className="p-4">
+                <p className="text-xs text-gray-500 mb-4">Based on your business needs and current system data, we recommend:</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+                  {products.map((product) => (
+                    <button
+                      key={product.id}
+                      onClick={() => { setSelectedProduct(product.name); setSelectedUseCases([]); setInquiryType("info"); setInquiryMessage(""); setProductInquiryOpen(true); }}
+                      className="p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-blue-400/50 transition-colors text-left cursor-pointer"
+                      data-testid={`product-card-${product.id}`}
+                    >
+                      <div className="flex items-start justify-between mb-2">
+                        <p className="text-sm font-semibold text-gray-900">{product.name}</p>
+                        <span className="text-[10px] font-bold text-blue-600">{product.matched}</span>
+                      </div>
+                      <p className="text-xs text-gray-500">{product.description}</p>
+                    </button>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
 
             </div>
           )}
