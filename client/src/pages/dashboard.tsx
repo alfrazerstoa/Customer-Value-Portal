@@ -1893,30 +1893,112 @@ export default function Dashboard() {
               </Card>
             </div>
 
-            <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
-              <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
-              </div>
-              <CardContent className="p-4">
-                <p className="text-xs text-gray-500 mb-4">Based on your business needs and current system data, we recommend:</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-                  {products.map((product) => (
-                    <button
-                      key={product.id}
-                      onClick={() => { setSelectedProduct(product.name); setSelectedUseCases([]); setInquiryType("info"); setInquiryMessage(""); setProductInquiryOpen(true); }}
-                      className="p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-blue-400/50 transition-colors text-left cursor-pointer"
-                      data-testid={`product-card-${product.id}`}
-                    >
-                      <div className="flex items-start justify-between mb-2">
-                        <p className="text-sm font-semibold text-gray-900">{product.name}</p>
-                        <span className="text-[10px] font-bold text-blue-600">{product.matched}</span>
-                      </div>
-                      <p className="text-xs text-gray-500">{product.description}</p>
-                    </button>
-                  ))}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
+                <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
                 </div>
-              </CardContent>
-            </Card>
+                <CardContent className="p-4">
+                  <p className="text-xs text-gray-500 mb-4">Based on your business needs and current system data, we recommend:</p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {products.map((product) => (
+                      <button
+                        key={product.id}
+                        onClick={() => { setSelectedProduct(product.name); setSelectedUseCases([]); setInquiryType("info"); setInquiryMessage(""); setProductInquiryOpen(true); }}
+                        className="p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-blue-400/50 transition-colors text-left cursor-pointer"
+                        data-testid={`product-card-${product.id}`}
+                      >
+                        <div className="flex items-start justify-between mb-2">
+                          <p className="text-sm font-semibold text-gray-900">{product.name}</p>
+                          <span className="text-[10px] font-bold text-blue-600">{product.matched}</span>
+                        </div>
+                        <p className="text-xs text-gray-500">{product.description}</p>
+                      </button>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-card border border-gray-200 shadow-md">
+                <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                  <h3 className="text-sm font-semibold text-white tracking-wide">Upcoming Releases</h3>
+                </div>
+                <CardContent className="p-4">
+                  <p className="text-xs text-gray-500 mb-4">Next-quarter IFS releases most relevant to your solution and business profile.</p>
+                  <div className="space-y-3">
+                    {[
+                      {
+                        version: "IFS Cloud 24R2",
+                        due: "Q2 2026",
+                        tag: "Field Service",
+                        tagColor: "bg-blue-500/10 text-blue-600",
+                        title: "AI-Powered Scheduling Optimiser",
+                        description: "Dynamic real-time dispatch using ML models trained on your historical service data — reduces travel time by up to 22%.",
+                        relevance: "High relevance: matches your Field Service adoption gap",
+                      },
+                      {
+                        version: "IFS Cloud 24R2",
+                        due: "Q2 2026",
+                        tag: "Finance",
+                        tagColor: "bg-emerald-500/10 text-emerald-600",
+                        title: "Automated Three-Way Invoice Matching",
+                        description: "Native AI exception handling for invoice discrepancies with configurable approval thresholds and audit trail.",
+                        relevance: "High relevance: aligns with Invoice Automation initiative",
+                      },
+                      {
+                        version: "IFS Cloud 24R3",
+                        due: "Q3 2026",
+                        tag: "Analytics",
+                        tagColor: "bg-violet-500/10 text-violet-600",
+                        title: "Embedded Sustainability Dashboards",
+                        description: "Pre-built CSRD and IFRS S2 dashboards with automated data collection from operational modules.",
+                        relevance: "Medium relevance: supports Sustainability Reporting objective",
+                      },
+                      {
+                        version: "IFS Cloud 24R3",
+                        due: "Q3 2026",
+                        tag: "Platform",
+                        tagColor: "bg-amber-500/10 text-amber-600",
+                        title: "Agentic Workflow Engine",
+                        description: "Configure autonomous AI agents to handle routine approvals, exception escalations, and cross-module workflows without custom code.",
+                        relevance: "Medium relevance: extends Process Automation capabilities",
+                      },
+                    ].map((release, idx) => (
+                      <div key={idx} className="p-3 rounded-lg bg-gray-50 border border-gray-200">
+                        <div className="flex items-start justify-between mb-1.5">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${release.tagColor}`}>{release.tag}</span>
+                            <span className="text-[10px] text-gray-400">{release.version} · {release.due}</span>
+                          </div>
+                        </div>
+                        <p className="text-xs font-semibold text-gray-900 mb-1">{release.title}</p>
+                        <p className="text-[10px] text-gray-500 leading-relaxed mb-2">{release.description}</p>
+                        <div className="flex items-center gap-1.5 mb-2.5">
+                          <div className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                          <p className="text-[10px] text-primary font-medium">{release.relevance}</p>
+                        </div>
+                        <div className="flex gap-2">
+                          <button
+                            onClick={() => { setSelectedProduct(release.title); setSelectedUseCases([]); setInquiryType("info"); setInquiryMessage(`I'd like to find out more about the upcoming ${release.title} feature in ${release.version}.`); setProductInquiryOpen(true); }}
+                            className="flex-1 px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-[10px] font-semibold border border-gray-200 transition-colors"
+                            data-testid={`button-release-learn-${idx}`}
+                          >
+                            Find out more
+                          </button>
+                          <button
+                            onClick={() => { setSupportDialogType("expert"); setSupportDialogOpen(true); }}
+                            className="flex-1 px-2.5 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white text-[10px] font-semibold transition-colors"
+                            data-testid={`button-release-expert-${idx}`}
+                          >
+                            Schedule expert session
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
 
             </div>
           )}
