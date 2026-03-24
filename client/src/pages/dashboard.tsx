@@ -47,7 +47,8 @@ import {
   UserCircle,
   Lock,
   Settings,
-  Plus
+  Plus,
+  Handshake
 } from "lucide-react";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/queryClient";
 import type { KpiMetric, Recommendation, Initiative, Product, QuarterlyMetric } from "@shared/schema";
@@ -260,7 +261,7 @@ export default function Dashboard() {
   const [newInit, setNewInit] = useState({ name: "", description: "", status: "Planned", size: "M", startQ: 0, duration: 1 });
   const [implementOpen, setImplementOpen] = useState(false);
   const [implementRec, setImplementRec] = useState<string | null>(null);
-  const [nextStepsPath, setNextStepsPath] = useState<"choose" | "os" | "consulting">("choose");
+  const [nextStepsPath, setNextStepsPath] = useState<"choose" | "os" | "consulting" | "partner">("choose");
   const [recDecision, setRecDecision] = useState<Record<string, "Accepted" | "Revised" | "Rejected">>({});
   const [implementationItems, setImplementationItems] = useState<ImplementationItem[]>(seededImplementations);
   const [supportDialogOpen, setSupportDialogOpen] = useState(false);
@@ -3396,7 +3397,7 @@ export default function Dashboard() {
         <DialogContent className="bg-card border-gray-200 max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-gray-900">
-              {nextStepsPath === "choose" ? "Next Steps" : nextStepsPath === "os" ? "Success Request" : "Consulting Engagement"}
+              {nextStepsPath === "choose" ? "Next Steps" : nextStepsPath === "os" ? "Success Request" : nextStepsPath === "partner" ? "Partner Engagement" : "Consulting Engagement"}
             </DialogTitle>
             <DialogDescription className="text-gray-500">
               {implementRec || "Select how you'd like to proceed with this recommendation."}
@@ -3411,32 +3412,46 @@ export default function Dashboard() {
               return (
                 <>
                   <p className="text-xs text-gray-500">Choose your implementation path:</p>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-3 gap-3">
                     <button
                       onClick={() => !consultingRecommended && setNextStepsPath("os")}
                       disabled={consultingRecommended}
-                      className={`p-5 rounded-xl border text-left transition-all ${consultingRecommended ? 'opacity-40 cursor-not-allowed border-gray-100 bg-background/30' : `hover:scale-[1.02] ${isSmall ? 'border-primary/40 bg-primary/10 hover:bg-primary/15' : 'border-gray-200 bg-gray-50 hover:bg-gray-100'}`}`}
+                      className={`p-4 rounded-xl border text-left transition-all ${consultingRecommended ? 'opacity-40 cursor-not-allowed border-gray-100 bg-background/30' : `hover:scale-[1.02] ${isSmall ? 'border-primary/40 bg-primary/10 hover:bg-primary/15' : 'border-gray-200 bg-gray-50 hover:bg-gray-100'}`}`}
                       data-testid="button-choose-os"
                     >
-                      <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center mb-3">
-                        <Zap className="w-5 h-5 text-primary" />
+                      <div className="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center mb-3">
+                        <Zap className="w-4 h-4 text-primary" />
                       </div>
-                      <p className="text-sm font-semibold text-gray-900 mb-1">Success</p>
-                      <p className="text-[10px] text-gray-400 leading-relaxed">Use your token balance for quick configuration and deployment</p>
-                      {isSmall && <p className="text-[10px] text-primary font-semibold mt-2">Recommended for this size</p>}
-                      {consultingRecommended && <p className="text-[10px] text-gray-500 mt-2">Not available — Consulting recommended</p>}
+                      <p className="text-xs font-semibold text-gray-900 mb-1">Success</p>
+                      <p className="text-[10px] text-gray-400 leading-relaxed">Token-based delivery for smaller scope items</p>
+                      {isSmall && <p className="text-[10px] text-primary font-semibold mt-2">Recommended</p>}
+                      {consultingRecommended && <p className="text-[10px] text-gray-500 mt-2">Not available</p>}
                     </button>
                     <button
                       onClick={() => setNextStepsPath("consulting")}
-                      className={`p-5 rounded-xl border text-left transition-all hover:scale-[1.02] ${consultingRecommended ? 'border-primary/40 bg-primary/10 hover:bg-primary/15' : 'border-gray-200 bg-gray-50 hover:bg-gray-100'}`}
+                      className={`p-4 rounded-xl border text-left transition-all hover:scale-[1.02] ${consultingRecommended ? 'border-primary/40 bg-primary/10 hover:bg-primary/15' : 'border-gray-200 bg-gray-50 hover:bg-gray-100'}`}
                       data-testid="button-choose-consulting"
                     >
-                      <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center mb-3">
-                        <Users className="w-5 h-5 text-blue-600" />
+                      <div className="w-9 h-9 rounded-lg bg-blue-500/20 flex items-center justify-center mb-3">
+                        <Users className="w-4 h-4 text-blue-600" />
                       </div>
-                      <p className="text-sm font-semibold text-gray-900 mb-1">Consulting</p>
-                      <p className="text-[10px] text-gray-400 leading-relaxed">Engage a consulting team for a managed Statement of Work delivery</p>
-                      {consultingRecommended && <p className="text-[10px] text-primary font-semibold mt-2">Recommended for this size</p>}
+                      <p className="text-xs font-semibold text-gray-900 mb-1">Consulting</p>
+                      <p className="text-[10px] text-gray-400 leading-relaxed">IFS-led managed Statement of Work delivery</p>
+                      {consultingRecommended && <p className="text-[10px] text-primary font-semibold mt-2">Recommended</p>}
+                    </button>
+                    <button
+                      onClick={() => consultingRecommended && setNextStepsPath("partner")}
+                      disabled={!consultingRecommended}
+                      className={`p-4 rounded-xl border text-left transition-all ${!consultingRecommended ? 'opacity-40 cursor-not-allowed border-gray-100 bg-background/30' : 'border-amber-200 bg-amber-50 hover:bg-amber-100 hover:border-amber-300 hover:scale-[1.02]'}`}
+                      data-testid="button-choose-partner"
+                    >
+                      <div className="w-9 h-9 rounded-lg bg-amber-500/20 flex items-center justify-center mb-3">
+                        <Handshake className="w-4 h-4 text-amber-600" />
+                      </div>
+                      <p className="text-xs font-semibold text-gray-900 mb-1">Partner</p>
+                      <p className="text-[10px] text-gray-400 leading-relaxed">Engage a certified IFS partner for delivery</p>
+                      {!consultingRecommended && <p className="text-[10px] text-gray-500 mt-2">Available for larger scope</p>}
+                      {consultingRecommended && <p className="text-[10px] text-amber-600 font-semibold mt-2">Available</p>}
                     </button>
                   </div>
                 </>
@@ -3517,6 +3532,112 @@ export default function Dashboard() {
                       data-testid="button-submit-os"
                     >
                       Submit Request
+                    </Button>
+                  </div>
+                </div>
+              );
+            })()}
+
+            {nextStepsPath === "partner" && (() => {
+              const detail = implementRec ? recommendationDetails[implementRec] : null;
+              const rawEstimate = detail?.consultingEstimate;
+              const timelineLabel = rawEstimate ? rawEstimate.timeline : "10–16 weeks";
+              const sizeLabel = detail?.size || "Medium";
+              const sizeToEffort: Record<string, string> = { Small: "2–4 weeks / 1–2 consultants", Medium: "6–12 weeks / 2–4 consultants", Large: "12–24 weeks / 4–8 consultants" };
+              const effortLabel = sizeToEffort[sizeLabel] || sizeToEffort["Medium"];
+              const phases = rawEstimate ? rawEstimate.phases : implementationEstimate.phases;
+              const requirementItems = [
+                `Scope: ${implementRec}`,
+                `Estimated size: ${sizeLabel}`,
+                `Indicative timeline: ${timelineLabel}`,
+                ...(phases.slice(0, 3).map(p => `${p.phase}: ${p.detail}`)),
+              ];
+              return !sowConfirmStep ? (
+                <>
+                  <div className="p-5 rounded-xl bg-amber-500/5 border border-amber-300/40">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center">
+                        <Handshake className="w-6 h-6 text-amber-600" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-gray-900">Partner Engagement</p>
+                        <p className="text-[10px] text-gray-400">Certified IFS partner-led delivery</p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 mb-4">
+                      <div className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-center">
+                        <p className="text-[10px] text-gray-400 uppercase mb-1">Indicative Size</p>
+                        <p className="text-xl font-bold text-amber-600">{sizeLabel}</p>
+                        <p className="text-[10px] text-gray-400 mt-0.5">{effortLabel}</p>
+                      </div>
+                      <div className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-center">
+                        <p className="text-[10px] text-gray-400 uppercase mb-1">Indicative Timeline</p>
+                        <p className="text-xl font-bold text-blue-600">{timelineLabel}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-2 p-3 rounded-lg bg-amber-50 border border-amber-200">
+                      <Info className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+                      <p className="text-[10px] text-amber-700 leading-relaxed">Estimate only — subject to detailed estimate from Partner</p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
+                    <p className="text-xs font-semibold text-gray-900 mb-2">Requirements Summary</p>
+                    <div className="space-y-2">
+                      {requirementItems.map((item, idx) => (
+                        <div key={idx} className="flex items-start gap-2">
+                          <div className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0" />
+                          <p className="text-[11px] text-gray-600 leading-relaxed">{item}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3">
+                    <Button onClick={() => setNextStepsPath("choose")} className="flex-1 bg-gray-100 hover:bg-gray-100 text-gray-700 border border-gray-300">Back</Button>
+                    <Button
+                      onClick={() => setSowConfirmStep(true)}
+                      className="flex-1 bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-lg"
+                      data-testid="button-request-partner"
+                    >
+                      Engage Partner
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <div className="space-y-4">
+                  <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-300/40">
+                    <p className="text-sm font-semibold text-gray-900 mb-2">Confirm Partner Engagement</p>
+                    <p className="text-xs text-gray-600 leading-relaxed mb-3">
+                      A notification will be sent to your assigned <span className="text-amber-600 font-semibold">IFS Partner</span> and the <span className="text-primary font-semibold">IFS account team</span> with the requirements summary for:
+                    </p>
+                    <p className="text-sm font-semibold text-blue-600 mb-3">{implementRec}</p>
+                    <div className="text-xs text-gray-500 space-y-1">
+                      <p>Indicative size: <span className="font-medium text-gray-700">{sizeLabel}</span></p>
+                      <p>Indicative timeline: <span className="font-medium text-gray-700">{timelineLabel}</span></p>
+                    </div>
+                    <div className="flex items-start gap-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 mt-3">
+                      <Info className="w-3 h-3 text-amber-500 shrink-0 mt-0.5" />
+                      <p className="text-[10px] text-amber-700">Estimate only — subject to detailed estimate from Partner</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-3">
+                    <Button onClick={() => setSowConfirmStep(false)} className="flex-1 bg-gray-100 hover:bg-gray-100 text-gray-700 border border-gray-300">Back</Button>
+                    <Button
+                      onClick={() => {
+                        if (implementRec && !implementationItems.find(i => i.recTitle === implementRec)) {
+                          const rec = recommendations?.find(r => r.title === implementRec);
+                          setImplementationItems(prev => [...prev, { recTitle: implementRec, route: "Partner", businessOwner: rec?.owner || "TBC", ifsOwner: "Partner + IFS Team", stage: "Requested", estimatedCompletion: "TBC" }]);
+                        }
+                        setImplementOpen(false); setSowConfirmStep(false); setNextStepsPath("choose");
+                        toast({ title: "Partner notified", description: `Notification sent to your IFS Partner and account team for: ${implementRec}. They will be in touch to confirm a detailed estimate.` });
+                      }}
+                      className="flex-1 bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-lg"
+                      data-testid="button-confirm-partner"
+                    >
+                      Confirm & Notify
                     </Button>
                   </div>
                 </div>
