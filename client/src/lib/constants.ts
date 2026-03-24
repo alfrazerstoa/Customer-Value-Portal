@@ -1,7 +1,39 @@
 export const productUseCases: Record<string, { useCases: string[]; contact: { name: string; email: string } }> = {
+  "IFS Cloud": {
+    useCases: ["Finance & Accounting Automation", "Project & Programme Management", "Multi-Entity Reporting & Consolidation", "Procurement & Sourcing", "HR & Payroll Management"],
+    contact: { name: "Sarah Whitfield", email: "s.whitfield@ifs.com" },
+  },
   "Field Service Management": {
     useCases: ["Scheduling & Dispatch Optimisation", "Mobile Workforce Enablement", "SLA Management & Compliance", "Parts & Inventory Management", "Customer Self-Service Portal"],
     contact: { name: "Laura Bennett", email: "l.bennett@ifs.com" },
+  },
+  "Enterprise Asset Management": {
+    useCases: ["Preventive & Predictive Maintenance", "Asset Lifecycle Tracking", "Work Order Management", "Regulatory Compliance & Audit Trails", "Spare Parts Optimisation"],
+    contact: { name: "James Holden", email: "j.holden@ifs.com" },
+  },
+  "Manufacturing": {
+    useCases: ["Production Order Management", "Quality Control & Inspection", "Shop Floor Scheduling", "Bill of Materials Management", "Manufacturing Execution System (MES)"],
+    contact: { name: "Claire Donovan", email: "c.donovan@ifs.com" },
+  },
+  "Human Capital Management": {
+    useCases: ["Workforce Planning & Headcount Forecasting", "Payroll & Benefits Administration", "Talent Acquisition & Onboarding", "Skills-Based Resource Matching", "Learning & Development Tracking"],
+    contact: { name: "Niamh O'Brien", email: "n.obrien@ifs.com" },
+  },
+  "Supply Chain Management": {
+    useCases: ["Demand Forecasting & Planning", "Supplier Collaboration & Performance", "Procurement Automation", "Inventory Optimisation", "Inbound & Outbound Logistics Management"],
+    contact: { name: "Ben Kalowski", email: "b.kalowski@ifs.com" },
+  },
+  "Customer Engagement": {
+    useCases: ["Case & Complaint Management", "Warranty Lifecycle Management", "Contract & Entitlement Management", "AI-Assisted Customer Communication", "Self-Service Customer Portal"],
+    contact: { name: "Tanya Mitchell", email: "t.mitchell@ifs.com" },
+  },
+  "Planning & Scheduling": {
+    useCases: ["Finite Capacity Scheduling", "Multi-Resource Constraint Optimisation", "What-If Scenario Planning", "Real-Time Schedule Adjustments", "Integration with ERP Work Orders"],
+    contact: { name: "Raj Patel", email: "r.patel@ifs.com" },
+  },
+  "Agentic Worker": {
+    useCases: ["Autonomous Task Execution", "Intelligent Decision Support", "Process Orchestration", "Exception Handling Automation", "Adaptive Workflow Management"],
+    contact: { name: "Tom Richards", email: "t.richards@ifs.com" },
   },
   "Digital Worker": {
     useCases: ["Autonomous Task Execution", "Intelligent Decision Support", "Process Orchestration", "Exception Handling Automation", "Adaptive Workflow Management"],
