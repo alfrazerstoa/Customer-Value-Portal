@@ -462,7 +462,7 @@ export const recommendationDetails: Record<string, RecommendationDetail> = {
 
 export type ImplementationItem = {
   recTitle: string;
-  route: "Success" | "Consulting";
+  route: "Success" | "Consulting" | "Partner";
   businessOwner: string;
   ifsOwner: string;
   stage: "Requested" | "Discovery" | "Planning" | "Configuration" | "Testing" | "Go-Live" | "Complete";

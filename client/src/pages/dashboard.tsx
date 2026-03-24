@@ -232,6 +232,129 @@ const sectionDescriptions: Record<string, string> = {
   intelligence: "AI-powered agents and tools to accelerate your outcomes",
 };
 
+const upcomingReleases = [
+  {
+    version: "IFS Cloud 24R2", due: "Q2 2026", tag: "Field Service", tagColor: "bg-blue-500/10 text-blue-600",
+    title: "AI-Powered Scheduling Optimiser",
+    description: "Dynamic real-time dispatch using ML models trained on your historical service data — reduces travel time by up to 22%.",
+    relevance: "High relevance: matches your Field Service adoption gap",
+    details: {
+      summary: "The AI-Powered Scheduling Optimiser introduces a next-generation dispatch engine built directly into IFS Field Service Management. Using machine learning models trained on work-order history, technician skill profiles, and live traffic data, it continuously optimises scheduling decisions in real time — reassigning jobs, grouping nearby calls, and predicting arrival windows with high accuracy.",
+      capabilities: [
+        "Real-time dynamic dispatch with continuous re-optimisation",
+        "ML-based travel-time prediction (up to 22% reduction in drive time)",
+        "Technician skill and certification matching per work order",
+        "SLA risk scoring with automated escalation triggers",
+        "Customer ETA notifications via configurable channels",
+        "Full audit trail and override controls for dispatchers",
+      ],
+      availability: "Generally available Q2 2026 — included in IFS Cloud 24R2 at no additional licence cost for FSM customers.",
+    },
+    expertSession: {
+      agenda: [
+        "Overview of the AI Scheduling Optimiser architecture and ML model approach",
+        "Live demonstration against your current FSM configuration and work-order data",
+        "Review of your current scheduling pain points and quantified improvement potential",
+        "Configuration options, constraint rules, and dispatcher override settings",
+        "Integration touchpoints with IoT device data and mobile app",
+        "Go-live planning and change management recommendations",
+      ],
+      tokens: 300,
+      duration: "90 min",
+    },
+  },
+  {
+    version: "IFS Cloud 24R2", due: "Q2 2026", tag: "Finance", tagColor: "bg-emerald-500/10 text-emerald-600",
+    title: "Automated Three-Way Invoice Matching",
+    description: "Native AI exception handling for invoice discrepancies with configurable approval thresholds and audit trail.",
+    relevance: "High relevance: aligns with Invoice Automation initiative",
+    details: {
+      summary: "Automated Three-Way Invoice Matching extends IFS Financials with a native engine that compares purchase orders, goods receipts, and supplier invoices automatically. AI-driven exception handling surfaces only genuine discrepancies for human review — eliminating routine manual matching and dramatically reducing processing time and error rates.",
+      capabilities: [
+        "Automated PO / GR / invoice three-way comparison at line level",
+        "AI exception classification: duplicate, price variance, quantity mismatch",
+        "Configurable tolerance thresholds by supplier, category, or amount",
+        "Straight-through processing for matched invoices (zero human touch)",
+        "Structured approval workflows for exceptions with delegation rules",
+        "Full audit trail compliant with SOX, GDPR, and local GAAP requirements",
+      ],
+      availability: "Generally available Q2 2026 with IFS Cloud 24R2. Requires IFS Financials module.",
+    },
+    expertSession: {
+      agenda: [
+        "Current state review: volume, error rate, and processing time baseline",
+        "Live walkthrough of the matching engine and exception handling UI",
+        "Threshold and rule configuration workshop for your supplier base",
+        "Integration with your existing PO and GR workflows",
+        "Approval workflow design and delegation matrix",
+        "ROI modelling based on your invoice volumes",
+      ],
+      tokens: 250,
+      duration: "75 min",
+    },
+  },
+  {
+    version: "IFS Cloud 24R3", due: "Q3 2026", tag: "Analytics", tagColor: "bg-violet-500/10 text-violet-600",
+    title: "Embedded Sustainability Dashboards",
+    description: "Pre-built CSRD and IFRS S2 dashboards with automated data collection from operational modules.",
+    relevance: "Medium relevance: supports Sustainability Reporting objective",
+    details: {
+      summary: "Embedded Sustainability Dashboards bring pre-configured ESG reporting directly into IFS Cloud, automatically aggregating operational data — energy consumption, fleet emissions, supply chain scope 3 — to populate CSRD and IFRS S2 frameworks without manual data wrangling. Disclosure-ready outputs can be exported directly to reporting tools.",
+      capabilities: [
+        "Pre-built CSRD (ESRS E1–E5) and IFRS S2 dashboard templates",
+        "Automated data ingestion from IFS ERP, FSM, and Asset Management modules",
+        "Scope 1, 2, and 3 emissions calculation with configurable emission factors",
+        "Data quality scoring and gap identification per disclosure requirement",
+        "Audit-ready evidence packs with source traceability",
+        "Export to Excel, PDF, and direct API feed to specialist ESG platforms",
+      ],
+      availability: "Generally available Q3 2026 with IFS Cloud 24R3. Preview access for design partners from Q2 2026.",
+    },
+    expertSession: {
+      agenda: [
+        "Your current ESG reporting obligations and gaps (CSRD / IFRS S2 scope)",
+        "Data readiness assessment: what IFS already captures vs what needs augmenting",
+        "Live preview of the pre-built dashboard templates",
+        "Emission factor configuration and Scope 3 data source planning",
+        "Disclosure export workflow and integration with your reporting calendar",
+        "Design partner programme overview if early access is of interest",
+      ],
+      tokens: 200,
+      duration: "60 min",
+    },
+  },
+  {
+    version: "IFS Cloud 24R3", due: "Q3 2026", tag: "Platform", tagColor: "bg-amber-500/10 text-amber-600",
+    title: "Agentic Workflow Engine",
+    description: "Configure autonomous AI agents to handle routine approvals, exception escalations, and cross-module workflows without custom code.",
+    relevance: "Medium relevance: extends Process Automation capabilities",
+    details: {
+      summary: "The Agentic Workflow Engine is a low-code platform for configuring autonomous AI agents that operate across IFS modules. Agents can monitor data, make rule-based or AI-assisted decisions, trigger actions, and escalate exceptions — all without requiring custom development. This extends your process automation footprint rapidly with minimal IT overhead.",
+      capabilities: [
+        "Visual agent builder: trigger → condition → action flow designer",
+        "Pre-built agent templates for approvals, alerts, and cross-module handoffs",
+        "AI-assisted decision nodes with explainability output",
+        "Cross-module orchestration: FSM, Finance, SCM, HR in a single agent",
+        "Human-in-the-loop escalation with context-rich notification payloads",
+        "Full observability: agent run history, decision logs, and performance metrics",
+      ],
+      availability: "Generally available Q3 2026. Beta programme open to selected customers from Q2 2026.",
+    },
+    expertSession: {
+      agenda: [
+        "Introduction to the Agentic Workflow Engine architecture and capabilities",
+        "Identification of highest-value automation candidates in your current processes",
+        "Live demonstration: building a multi-step agent in the visual designer",
+        "Integration points with your existing IFS module configuration",
+        "Governance and oversight controls for autonomous agent actions",
+        "Beta programme eligibility and enrolment discussion",
+      ],
+      tokens: 250,
+      duration: "90 min",
+    },
+  },
+];
+
 export default function Dashboard() {
   const { toast } = useToast();
   const [, navigate] = useLocation();
@@ -289,6 +412,8 @@ export default function Dashboard() {
   const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
   const [selectedFeature, setSelectedFeature] = useState<typeof featureAnalysisData[0] | null>(null);
   const [showAllFeatures, setShowAllFeatures] = useState(false);
+  const [selectedReleaseDetail, setSelectedReleaseDetail] = useState<null | typeof upcomingReleases[0]>(null);
+  const [selectedReleaseExpert, setSelectedReleaseExpert] = useState<null | typeof upcomingReleases[0]>(null);
   const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
   const [recommendationSearch, setRecommendationSearch] = useState("");
   const [supportSearch, setSupportSearch] = useState("");
@@ -1926,50 +2051,11 @@ export default function Dashboard() {
                 <CardContent className="p-4">
                   <p className="text-xs text-gray-500 mb-4">Next-quarter IFS releases most relevant to your solution and business profile.</p>
                   <div className="space-y-3">
-                    {[
-                      {
-                        version: "IFS Cloud 24R2",
-                        due: "Q2 2026",
-                        tag: "Field Service",
-                        tagColor: "bg-blue-500/10 text-blue-600",
-                        title: "AI-Powered Scheduling Optimiser",
-                        description: "Dynamic real-time dispatch using ML models trained on your historical service data — reduces travel time by up to 22%.",
-                        relevance: "High relevance: matches your Field Service adoption gap",
-                      },
-                      {
-                        version: "IFS Cloud 24R2",
-                        due: "Q2 2026",
-                        tag: "Finance",
-                        tagColor: "bg-emerald-500/10 text-emerald-600",
-                        title: "Automated Three-Way Invoice Matching",
-                        description: "Native AI exception handling for invoice discrepancies with configurable approval thresholds and audit trail.",
-                        relevance: "High relevance: aligns with Invoice Automation initiative",
-                      },
-                      {
-                        version: "IFS Cloud 24R3",
-                        due: "Q3 2026",
-                        tag: "Analytics",
-                        tagColor: "bg-violet-500/10 text-violet-600",
-                        title: "Embedded Sustainability Dashboards",
-                        description: "Pre-built CSRD and IFRS S2 dashboards with automated data collection from operational modules.",
-                        relevance: "Medium relevance: supports Sustainability Reporting objective",
-                      },
-                      {
-                        version: "IFS Cloud 24R3",
-                        due: "Q3 2026",
-                        tag: "Platform",
-                        tagColor: "bg-amber-500/10 text-amber-600",
-                        title: "Agentic Workflow Engine",
-                        description: "Configure autonomous AI agents to handle routine approvals, exception escalations, and cross-module workflows without custom code.",
-                        relevance: "Medium relevance: extends Process Automation capabilities",
-                      },
-                    ].map((release, idx) => (
+                    {upcomingReleases.map((release, idx) => (
                       <div key={idx} className="p-3 rounded-lg bg-gray-50 border border-gray-200">
-                        <div className="flex items-start justify-between mb-1.5">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${release.tagColor}`}>{release.tag}</span>
-                            <span className="text-[10px] text-gray-400">{release.version} · {release.due}</span>
-                          </div>
+                        <div className="flex items-center gap-2 flex-wrap mb-1.5">
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${release.tagColor}`}>{release.tag}</span>
+                          <span className="text-[10px] text-gray-400">{release.version} · {release.due}</span>
                         </div>
                         <p className="text-xs font-semibold text-gray-900 mb-1">{release.title}</p>
                         <p className="text-[10px] text-gray-500 leading-relaxed mb-2">{release.description}</p>
@@ -1979,14 +2065,14 @@ export default function Dashboard() {
                         </div>
                         <div className="flex gap-2">
                           <button
-                            onClick={() => { setSelectedProduct(release.title); setSelectedUseCases([]); setInquiryType("info"); setInquiryMessage(`I'd like to find out more about the upcoming ${release.title} feature in ${release.version}.`); setProductInquiryOpen(true); }}
+                            onClick={() => setSelectedReleaseDetail(release)}
                             className="flex-1 px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-[10px] font-semibold border border-gray-200 transition-colors"
                             data-testid={`button-release-learn-${idx}`}
                           >
                             Find out more
                           </button>
                           <button
-                            onClick={() => { setSupportDialogType("expert"); setSupportDialogOpen(true); }}
+                            onClick={() => setSelectedReleaseExpert(release)}
                             className="flex-1 px-2.5 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white text-[10px] font-semibold transition-colors"
                             data-testid={`button-release-expert-${idx}`}
                           >
@@ -5068,6 +5154,118 @@ export default function Dashboard() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* ========== RELEASE DETAIL DIALOG ========== */}
+      <Dialog open={!!selectedReleaseDetail} onOpenChange={(open) => { if (!open) setSelectedReleaseDetail(null); }}>
+        <DialogContent className="bg-card border-gray-200 max-w-xl">
+          {selectedReleaseDetail && (
+            <>
+              <DialogHeader>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${selectedReleaseDetail.tagColor}`}>{selectedReleaseDetail.tag}</span>
+                  <span className="text-[10px] text-gray-400">{selectedReleaseDetail.version} · {selectedReleaseDetail.due}</span>
+                </div>
+                <DialogTitle className="text-gray-900">{selectedReleaseDetail.title}</DialogTitle>
+                <DialogDescription className="text-gray-500">{selectedReleaseDetail.relevance}</DialogDescription>
+              </DialogHeader>
+              <div className="space-y-4 mt-2">
+                <div className="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                  <p className="text-xs text-gray-700 leading-relaxed">{selectedReleaseDetail.details.summary}</p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold text-gray-900 mb-2">Key Capabilities</p>
+                  <div className="space-y-1.5">
+                    {selectedReleaseDetail.details.capabilities.map((cap, i) => (
+                      <div key={i} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                        <p className="text-xs text-gray-600">{cap}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex items-start gap-2 p-3 rounded-lg bg-primary/5 border border-primary/20">
+                  <Info className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                  <p className="text-xs text-gray-600">{selectedReleaseDetail.details.availability}</p>
+                </div>
+                <div className="flex gap-3">
+                  <Button onClick={() => setSelectedReleaseDetail(null)} className="flex-1 bg-gray-100 hover:bg-gray-100 text-gray-700 border border-gray-300">Close</Button>
+                  <Button
+                    onClick={() => { setSelectedReleaseExpert(selectedReleaseDetail); setSelectedReleaseDetail(null); }}
+                    className="flex-1 bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-lg"
+                    data-testid="button-release-detail-to-expert"
+                  >
+                    Schedule expert session
+                  </Button>
+                </div>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== RELEASE EXPERT SESSION DIALOG ========== */}
+      <Dialog open={!!selectedReleaseExpert} onOpenChange={(open) => { if (!open) setSelectedReleaseExpert(null); }}>
+        <DialogContent className="bg-card border-gray-200 max-w-xl">
+          {selectedReleaseExpert && (
+            <>
+              <DialogHeader>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${selectedReleaseExpert.tagColor}`}>{selectedReleaseExpert.tag}</span>
+                  <span className="text-[10px] text-gray-400">{selectedReleaseExpert.version} · {selectedReleaseExpert.due}</span>
+                </div>
+                <DialogTitle className="text-gray-900">Expert Session: {selectedReleaseExpert.title}</DialogTitle>
+                <DialogDescription className="text-gray-500">A focused session with your IFS account team to explore this release in the context of your environment.</DialogDescription>
+              </DialogHeader>
+              <div className="space-y-4 mt-2">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="p-3 rounded-xl bg-primary/5 border border-primary/20 text-center">
+                    <p className="text-[10px] text-gray-400 uppercase mb-1">Estimated Tokens</p>
+                    <p className="text-2xl font-bold text-primary">{selectedReleaseExpert.expertSession.tokens}</p>
+                    <p className="text-[10px] text-gray-400 mt-0.5">from your Success balance</p>
+                  </div>
+                  <div className="p-3 rounded-xl bg-blue-500/5 border border-blue-200 text-center">
+                    <p className="text-[10px] text-gray-400 uppercase mb-1">Session Duration</p>
+                    <p className="text-2xl font-bold text-blue-600">{selectedReleaseExpert.expertSession.duration}</p>
+                    <p className="text-[10px] text-gray-400 mt-0.5">with a product specialist</p>
+                  </div>
+                </div>
+                <div className="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                  <p className="text-xs font-semibold text-gray-900 mb-3">Proposed Agenda</p>
+                  <div className="space-y-2">
+                    {selectedReleaseExpert.expertSession.agenda.map((item, i) => (
+                      <div key={i} className="flex items-start gap-2.5">
+                        <div className="w-5 h-5 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                          <span className="text-[9px] font-bold text-primary">{i + 1}</span>
+                        </div>
+                        <p className="text-xs text-gray-600 leading-relaxed">{item}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex items-start gap-2 p-3 rounded-lg bg-amber-50 border border-amber-200">
+                  <Info className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+                  <p className="text-[10px] text-amber-700 leading-relaxed">Token estimate covers session preparation and delivery. Tokens are deducted from your Success balance upon confirmation.</p>
+                </div>
+                <div className="flex gap-3">
+                  <Button onClick={() => setSelectedReleaseExpert(null)} className="flex-1 bg-gray-100 hover:bg-gray-100 text-gray-700 border border-gray-300">Cancel</Button>
+                  <Button
+                    onClick={() => {
+                      const title = selectedReleaseExpert.title;
+                      setSelectedReleaseExpert(null);
+                      toast({ title: "Expert session requested", description: `Your session request for "${title}" has been sent. Your account team will be in touch to confirm a time.` });
+                    }}
+                    className="flex-1 bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-lg"
+                    data-testid="button-confirm-release-expert"
+                  >
+                    Confirm & Request Session
+                  </Button>
+                </div>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+
     </div>
   );
 }
