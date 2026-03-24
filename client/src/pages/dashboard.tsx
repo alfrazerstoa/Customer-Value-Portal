@@ -2019,25 +2019,48 @@ export default function Dashboard() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-gradient-to-r from-blue-500/20 to-primary/20 backdrop-blur-sm border border-primary/30 shadow-lg">
+              <Card className="bg-card border border-gray-200 shadow-md">
                 <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                   <h3 className="text-sm font-semibold text-white tracking-wide">Explore Our Products</h3>
                 </div>
                 <CardContent className="p-4">
-                  <p className="text-xs text-gray-500 mb-4">Based on your business needs and current system data, we recommend:</p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {products.map((product) => (
+                  <p className="text-xs text-gray-500 mb-3">The full IFS product portfolio — products with a match score are recommended for your profile.</p>
+                  <div className="overflow-y-auto max-h-[520px] pr-1 space-y-2">
+                    {([
+                      { name: "IFS Cloud", category: "Core ERP", icon: Database, iconBg: "bg-violet-600", description: "Unified enterprise platform covering finance, project management, supply chain, HR, and operations.", match: null },
+                      { name: "Field Service Management", category: "Service", icon: Settings, iconBg: "bg-blue-600", description: "End-to-end field operations with AI scheduling, dispatch, and mobile workforce enablement.", match: "96%" },
+                      { name: "Enterprise Asset Management", category: "Assets", icon: Shield, iconBg: "bg-teal-600", description: "Full lifecycle asset management with work orders, maintenance planning, and predictive analytics.", match: null },
+                      { name: "Manufacturing", category: "Operations", icon: Workflow, iconBg: "bg-orange-600", description: "Discrete, process, and mixed-mode manufacturing with MES, quality management, and production planning.", match: null },
+                      { name: "Human Capital Management", category: "HR", icon: Users, iconBg: "bg-pink-600", description: "Workforce planning, payroll, talent acquisition, and skills-based resource management.", match: null },
+                      { name: "Supply Chain Management", category: "SCM", icon: Building2, iconBg: "bg-indigo-600", description: "Demand planning, procurement optimisation, supplier collaboration, and logistics management.", match: null },
+                      { name: "Customer Engagement", category: "CX", icon: Bot, iconBg: "bg-cyan-600", description: "AI-assisted customer service, case management, warranty, and contract lifecycle management.", match: null },
+                      { name: "Planning & Scheduling", category: "PSO", icon: Target, iconBg: "bg-red-600", description: "Constraint-based finite capacity scheduling for complex manufacturing and service operations.", match: null },
+                      { name: "Nexus Black", category: "Analytics", icon: Sparkles, iconBg: "bg-gray-900", description: "Enterprise intelligence platform with predictive insights, embedded analytics, and strategic planning.", match: "93%" },
+                      { name: "Copperleaf", category: "Investment Planning", icon: TrendingUp, iconBg: "bg-amber-600", description: "Asset investment planning and decision analytics for capital-intensive regulated industries.", match: "87%" },
+                      { name: "Agentic Worker", category: "AI", icon: Brain, iconBg: "bg-violet-700", description: "Autonomous AI agents that handle complex workflows and decision-making across IFS modules.", match: "91%" },
+                      { name: "Connected Worker", category: "Workforce", icon: Layers, iconBg: "bg-emerald-600", description: "Real-time collaboration and IoT connectivity for frontline and field teams.", match: "89%" },
+                      { name: "Embedded AI", category: "AI", icon: Lightbulb, iconBg: "bg-yellow-600", description: "Native AI capabilities embedded directly into IFS Cloud workflows and user interfaces.", match: "94%" },
+                      { name: "Softeon", category: "WMS", icon: ClipboardCheck, iconBg: "bg-blue-800", description: "Warehouse management and fulfilment optimisation with advanced 3PL and logistics capabilities.", match: "85%" },
+                    ] as { name: string; category: string; icon: React.ElementType; iconBg: string; description: string; match: string | null }[]).map((product, idx) => (
                       <button
-                        key={product.id}
+                        key={idx}
                         onClick={() => { setSelectedProduct(product.name); setSelectedUseCases([]); setInquiryType("info"); setInquiryMessage(""); setProductInquiryOpen(true); }}
-                        className="p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-blue-400/50 transition-colors text-left cursor-pointer"
-                        data-testid={`product-card-${product.id}`}
+                        className="w-full flex items-start gap-3 p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/30 hover:bg-primary/5 transition-all text-left cursor-pointer group"
+                        data-testid={`product-card-all-${idx}`}
                       >
-                        <div className="flex items-start justify-between mb-2">
-                          <p className="text-sm font-semibold text-gray-900">{product.name}</p>
-                          <span className="text-[10px] font-bold text-blue-600">{product.matched}</span>
+                        <div className={`w-9 h-9 rounded-lg ${product.iconBg} flex items-center justify-center shrink-0`}>
+                          <product.icon className="w-4 h-4 text-white" />
                         </div>
-                        <p className="text-xs text-gray-500">{product.description}</p>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-2 mb-0.5">
+                            <p className="text-xs font-semibold text-gray-900 group-hover:text-primary transition-colors truncate">{product.name}</p>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <span className="text-[10px] text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">{product.category}</span>
+                              {product.match && <span className="text-[10px] font-bold text-blue-600">{product.match}</span>}
+                            </div>
+                          </div>
+                          <p className="text-[10px] text-gray-500 leading-relaxed line-clamp-2">{product.description}</p>
+                        </div>
                       </button>
                     ))}
                   </div>
