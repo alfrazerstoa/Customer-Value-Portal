@@ -288,6 +288,7 @@ export default function Dashboard() {
   const [intelligenceLoading, setIntelligenceLoading] = useState(false);
   const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
   const [selectedFeature, setSelectedFeature] = useState<typeof featureAnalysisData[0] | null>(null);
+  const [showAllFeatures, setShowAllFeatures] = useState(false);
   const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
   const [recommendationSearch, setRecommendationSearch] = useState("");
   const [supportSearch, setSupportSearch] = useState("");
@@ -1827,46 +1828,67 @@ export default function Dashboard() {
                   <h3 className="text-sm font-semibold text-white tracking-wide">Feature Analysis</h3>
                 </div>
                 <CardContent className="p-6">
-                  <p className="text-xs text-gray-400 mb-4">Usage across solution modules — ordered from least to most adopted. Click a module to explore details.</p>
-                  <div className="space-y-2">
-                    {[...(instanceFeatureData[selectedInstance] || featureAnalysisData)].sort((a, b) => a.usage - b.usage).map((item, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => setSelectedFeature(item)}
-                        className="w-full text-left p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/30 hover:bg-primary/5 transition-all cursor-pointer group"
-                        data-testid={`feature-module-${idx}`}
-                      >
-                        <div className="flex items-center justify-between mb-1.5">
-                          <h4 className="text-xs font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.module}</h4>
-                          <div className="flex items-center gap-2">
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                              item.status === "High" ? "bg-emerald-500/20 text-emerald-600" :
-                              item.status === "Medium" ? "bg-amber-500/20 text-amber-600" :
-                              "bg-red-500/20 text-red-500"
-                            }`}>{item.status}</span>
-                            <ChevronRight className="w-3.5 h-3.5 text-gray-200 group-hover:text-primary/60 transition-colors" />
-                          </div>
+                  {(() => {
+                    const sorted = [...(instanceFeatureData[selectedInstance] || featureAnalysisData)].sort((a, b) => a.usage - b.usage);
+                    const visible = showAllFeatures ? sorted : sorted.slice(0, 5);
+                    const hidden = sorted.length - 5;
+                    return (
+                      <>
+                        <p className="text-xs text-gray-400 mb-4">
+                          {showAllFeatures ? "All modules — least to most adopted." : "Bottom 5 least-adopted modules. Click a module for details."}
+                        </p>
+                        <div className="space-y-2">
+                          {visible.map((item, idx) => (
+                            <button
+                              key={idx}
+                              onClick={() => setSelectedFeature(item)}
+                              className="w-full text-left p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/30 hover:bg-primary/5 transition-all cursor-pointer group"
+                              data-testid={`feature-module-${idx}`}
+                            >
+                              <div className="flex items-center justify-between mb-1.5">
+                                <h4 className="text-xs font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.module}</h4>
+                                <div className="flex items-center gap-2">
+                                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                                    item.status === "High" ? "bg-emerald-500/20 text-emerald-600" :
+                                    item.status === "Medium" ? "bg-amber-500/20 text-amber-600" :
+                                    "bg-red-500/20 text-red-500"
+                                  }`}>{item.status}</span>
+                                  <ChevronRight className="w-3.5 h-3.5 text-gray-200 group-hover:text-primary/60 transition-colors" />
+                                </div>
+                              </div>
+                              <div className="mb-1.5">
+                                <div className="flex justify-between text-[10px] text-gray-400 mb-1">
+                                  <span>{item.usage}%</span>
+                                  <span>{item.users} users</span>
+                                </div>
+                                <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                                  <div
+                                    className={`h-full rounded-full transition-all ${
+                                      item.status === "High" ? "bg-emerald-500" :
+                                      item.status === "Medium" ? "bg-amber-500" :
+                                      "bg-red-500"
+                                    }`}
+                                    style={{ width: `${item.usage}%` }}
+                                  />
+                                </div>
+                              </div>
+                              <p className="text-[10px] text-gray-400 leading-relaxed">{item.detail}</p>
+                            </button>
+                          ))}
                         </div>
-                        <div className="mb-1.5">
-                          <div className="flex justify-between text-[10px] text-gray-400 mb-1">
-                            <span>{item.usage}%</span>
-                            <span>{item.users} users</span>
-                          </div>
-                          <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                            <div
-                              className={`h-full rounded-full transition-all ${
-                                item.status === "High" ? "bg-emerald-500" :
-                                item.status === "Medium" ? "bg-amber-500" :
-                                "bg-red-500"
-                              }`}
-                              style={{ width: `${item.usage}%` }}
-                            />
-                          </div>
-                        </div>
-                        <p className="text-[10px] text-gray-400 leading-relaxed">{item.detail}</p>
-                      </button>
-                    ))}
-                  </div>
+                        {hidden > 0 && (
+                          <button
+                            onClick={() => setShowAllFeatures(v => !v)}
+                            className="mt-3 w-full flex items-center justify-center gap-1.5 py-2 rounded-lg border border-gray-200 bg-gray-50 hover:bg-gray-100 transition-colors text-xs text-gray-500 hover:text-gray-700"
+                            data-testid="button-toggle-all-features"
+                          >
+                            <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showAllFeatures ? "rotate-180" : ""}`} />
+                            {showAllFeatures ? "Show fewer" : `Show ${hidden} more module${hidden !== 1 ? "s" : ""}`}
+                          </button>
+                        )}
+                      </>
+                    );
+                  })()}
                 </CardContent>
               </Card>
             </div>
