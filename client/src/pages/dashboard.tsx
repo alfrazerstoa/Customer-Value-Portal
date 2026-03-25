@@ -409,6 +409,14 @@ export default function Dashboard() {
   const [intelligenceQuery, setIntelligenceQuery] = useState("");
   const [intelligenceMessages, setIntelligenceMessages] = useState<Array<{ role: "user" | "assistant"; content: string }>>([]);
   const [intelligenceLoading, setIntelligenceLoading] = useState(false);
+  const [supportTicketOpen, setSupportTicketOpen] = useState(false);
+  const [supportTicketType, setSupportTicketType] = useState<"incident" | "problem" | "change" | "question">("incident");
+  const [supportTicketTitle, setSupportTicketTitle] = useState("");
+  const [supportTicketDesc, setSupportTicketDesc] = useState("");
+  const [supportTicketPriority, setSupportTicketPriority] = useState<"low" | "medium" | "high" | "critical">("medium");
+  const [operationalRequestOpen, setOperationalRequestOpen] = useState(false);
+  const [operationalRequestType, setOperationalRequestType] = useState("");
+  const [operationalRequestDetail, setOperationalRequestDetail] = useState("");
   const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
   const [selectedFeature, setSelectedFeature] = useState<typeof featureAnalysisData[0] | null>(null);
   const [showAllFeatures, setShowAllFeatures] = useState(false);
@@ -2115,120 +2123,192 @@ export default function Dashboard() {
           {/* ========== INTELLIGENCE SECTION ========== */}
           {activeSection === 'intelligence' && (
             <div className="space-y-6">
-              <Card className="bg-gradient-to-r from-primary/20 to-violet-800/20 backdrop-blur-sm border border-primary/30 shadow-lg">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center shadow-lg">
-                      <Sparkles className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-gray-900">Ask Intelligence</p>
-                      <p className="text-xs text-gray-400">Powered by AI — ask anything about your solution, data, or business challenges</p>
-                    </div>
-                  </div>
 
-                  {intelligenceMessages.length > 0 && (
-                    <div className="mb-4 max-h-[300px] overflow-y-auto space-y-3 pr-1">
-                      {intelligenceMessages.map((msg, idx) => (
-                        <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                          <div className={`max-w-[80%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
-                            msg.role === 'user'
-                              ? 'bg-primary/10 border border-primary/30 text-primary rounded-br-md'
-                              : 'bg-gray-100 border border-gray-200 text-gray-700 rounded-bl-md'
-                          }`}>
-                            {msg.role === 'assistant' && (
-                              <div className="flex items-center gap-1.5 mb-1.5">
-                                <Bot className="w-3.5 h-3.5 text-blue-600" />
-                                <span className="text-[10px] font-semibold text-blue-600 uppercase tracking-wider">Intelligence</span>
-                              </div>
-                            )}
-                            <p className="text-sm">{msg.content}</p>
+              {/* ── Three top panels ── */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+                {/* 1. Ask Intelligence */}
+                <Card className="bg-card border border-gray-200 shadow-md flex flex-col">
+                  <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 rounded-t-lg flex items-center gap-2 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                    <Sparkles className="w-4 h-4 text-white" />
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Ask Intelligence</h3>
+                  </div>
+                  <CardContent className="p-4 flex flex-col flex-1">
+                    <p className="text-xs text-gray-400 mb-3">Powered by AI — ask anything about your solution, data, or business challenges.</p>
+
+                    {intelligenceMessages.length > 0 && (
+                      <div className="mb-3 max-h-[220px] overflow-y-auto space-y-2.5 pr-1">
+                        {intelligenceMessages.map((msg, idx) => (
+                          <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                            <div className={`max-w-[85%] px-3 py-2.5 rounded-xl text-xs leading-relaxed ${
+                              msg.role === 'user'
+                                ? 'bg-primary/10 border border-primary/30 text-primary rounded-br-sm'
+                                : 'bg-gray-100 border border-gray-200 text-gray-700 rounded-bl-sm'
+                            }`}>
+                              {msg.role === 'assistant' && (
+                                <div className="flex items-center gap-1 mb-1">
+                                  <Bot className="w-3 h-3 text-blue-600" />
+                                  <span className="text-[9px] font-semibold text-blue-600 uppercase tracking-wider">Intelligence</span>
+                                </div>
+                              )}
+                              <p>{msg.content}</p>
+                            </div>
+                          </div>
+                        ))}
+                        {intelligenceLoading && (
+                          <div className="flex justify-start">
+                            <div className="px-3 py-2.5 rounded-xl rounded-bl-sm bg-gray-100 border border-gray-200 flex items-center gap-2">
+                              <Loader2 className="w-3 h-3 text-blue-600 animate-spin" />
+                              <span className="text-xs text-gray-400">Thinking…</span>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {intelligenceMessages.length === 0 && (
+                      <div className="flex flex-wrap gap-1.5 mb-3">
+                        {["Top risks right now?", "How to improve adoption?", "Summarise implementation", "Underutilised modules?"].map((s, i) => (
+                          <button key={i} onClick={() => setIntelligenceQuery(s)}
+                            className="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/40 hover:bg-primary/10 text-[10px] text-gray-500 hover:text-gray-900 transition-all"
+                            data-testid={`button-intelligence-suggestion-${i}`}>{s}</button>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="relative mt-auto">
+                      <textarea
+                        placeholder="Ask anything about your IFS environment…"
+                        value={intelligenceQuery}
+                        onChange={(e) => setIntelligenceQuery(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && !e.shiftKey && intelligenceQuery.trim()) {
+                            e.preventDefault();
+                            const query = intelligenceQuery.trim();
+                            setIntelligenceMessages(prev => [...prev, { role: 'user', content: query }]);
+                            setIntelligenceQuery("");
+                            setIntelligenceLoading(true);
+                            setTimeout(() => {
+                              setIntelligenceMessages(prev => [...prev, { role: 'assistant', content: `Based on your data and current solution configuration, here's what I found regarding "${query}":\n\nYour implementation is progressing well with a Health Score of ${kpiMetrics.find(k => k.label === 'Health Score')?.value || '87%'} and ${kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'} adoption. I'd recommend focusing on the underutilised modules in Feature Analysis to drive further value. Would you like me to drill into a specific area?` }]);
+                              setIntelligenceLoading(false);
+                            }, 1500);
+                          }
+                        }}
+                        className="w-full px-3 py-2.5 pr-10 bg-gray-100 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-400 text-xs focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+                        rows={2}
+                        data-testid="textarea-intelligence-query"
+                      />
+                      <button
+                        onClick={() => {
+                          if (intelligenceQuery.trim()) {
+                            const query = intelligenceQuery.trim();
+                            setIntelligenceMessages(prev => [...prev, { role: 'user', content: query }]);
+                            setIntelligenceQuery("");
+                            setIntelligenceLoading(true);
+                            setTimeout(() => {
+                              setIntelligenceMessages(prev => [...prev, { role: 'assistant', content: `Based on your data and current solution configuration, here's what I found regarding "${query}":\n\nYour implementation is progressing well with a Health Score of ${kpiMetrics.find(k => k.label === 'Health Score')?.value || '87%'} and ${kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'} adoption. I'd recommend focusing on the underutilised modules in Feature Analysis to drive further value. Would you like me to drill into a specific area?` }]);
+                              setIntelligenceLoading(false);
+                            }, 1500);
+                          }
+                        }}
+                        disabled={!intelligenceQuery.trim() || intelligenceLoading}
+                        className="absolute right-2 bottom-2 p-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                        data-testid="button-send-intelligence"
+                      >
+                        <Send className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* 2. Access Support */}
+                <Card className="bg-card border border-gray-200 shadow-md flex flex-col">
+                  <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 rounded-t-lg flex items-center gap-2 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                    <HelpCircle className="w-4 h-4 text-white" />
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Access Support</h3>
+                  </div>
+                  <CardContent className="p-4 flex flex-col flex-1">
+                    <p className="text-xs text-gray-400 mb-3">Raise, track and escalate support tickets with your IFS support team.</p>
+
+                    <div className="space-y-2 mb-3 flex-1">
+                      {[
+                        { id: "INC-2847", title: "Mobile app sync failure for field engineers", priority: "high", status: "open", age: "2d ago" },
+                        { id: "INC-2831", title: "Scheduled report not delivering to SharePoint", priority: "medium", status: "in-progress", age: "4d ago" },
+                        { id: "INC-2819", title: "User access request — 3 new engineers", priority: "low", status: "resolved", age: "1w ago" },
+                      ].map((ticket) => (
+                        <div key={ticket.id} className="flex items-start gap-2.5 p-2.5 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/20 transition-colors cursor-pointer group">
+                          <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${ticket.priority === 'high' ? 'bg-red-500' : ticket.priority === 'medium' ? 'bg-amber-500' : 'bg-gray-400'}`} />
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between gap-1 mb-0.5">
+                              <span className="text-[10px] font-mono text-gray-400">{ticket.id}</span>
+                              <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${ticket.status === 'open' ? 'bg-blue-100 text-blue-700' : ticket.status === 'in-progress' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}`}>
+                                {ticket.status === 'in-progress' ? 'In Progress' : ticket.status.charAt(0).toUpperCase() + ticket.status.slice(1)}
+                              </span>
+                            </div>
+                            <p className="text-[10px] text-gray-700 line-clamp-1 leading-snug">{ticket.title}</p>
+                            <p className="text-[9px] text-gray-400 mt-0.5">{ticket.age}</p>
                           </div>
                         </div>
                       ))}
-                      {intelligenceLoading && (
-                        <div className="flex justify-start">
-                          <div className="px-4 py-3 rounded-2xl rounded-bl-md bg-gray-100 border border-gray-200">
-                            <div className="flex items-center gap-2">
-                              <Loader2 className="w-4 h-4 text-blue-600 animate-spin" />
-                              <span className="text-xs text-gray-400">Thinking...</span>
-                            </div>
-                          </div>
-                        </div>
-                      )}
                     </div>
-                  )}
 
-                  <div className="relative">
-                    <textarea
-                      placeholder="e.g., What are the top risks in my implementation? How can I improve adoption rates?"
-                      value={intelligenceQuery}
-                      onChange={(e) => setIntelligenceQuery(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' && !e.shiftKey && intelligenceQuery.trim()) {
-                          e.preventDefault();
-                          const query = intelligenceQuery.trim();
-                          setIntelligenceMessages(prev => [...prev, { role: 'user', content: query }]);
-                          setIntelligenceQuery("");
-                          setIntelligenceLoading(true);
-                          setTimeout(() => {
-                            setIntelligenceMessages(prev => [...prev, {
-                              role: 'assistant',
-                              content: `Based on your data and current solution configuration, here's what I found regarding "${query}":\n\nYour implementation is progressing well with a Health Score of ${kpiMetrics.find(k => k.label === 'Health Score')?.value || '87%'} and ${kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'} adoption. I'd recommend focusing on the underutilised modules in Feature Analysis to drive further value. Would you like me to drill into a specific area?`
-                            }]);
-                            setIntelligenceLoading(false);
-                          }, 1500);
-                        }
-                      }}
-                      className="w-full px-4 py-3 pr-12 bg-gray-100 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
-                      rows={2}
-                      data-testid="textarea-intelligence-query"
-                    />
-                    <button
-                      onClick={() => {
-                        if (intelligenceQuery.trim()) {
-                          const query = intelligenceQuery.trim();
-                          setIntelligenceMessages(prev => [...prev, { role: 'user', content: query }]);
-                          setIntelligenceQuery("");
-                          setIntelligenceLoading(true);
-                          setTimeout(() => {
-                            setIntelligenceMessages(prev => [...prev, {
-                              role: 'assistant',
-                              content: `Based on your data and current solution configuration, here's what I found regarding "${query}":\n\nYour implementation is progressing well with a Health Score of ${kpiMetrics.find(k => k.label === 'Health Score')?.value || '87%'} and ${kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'} adoption. I'd recommend focusing on the underutilised modules in Feature Analysis to drive further value. Would you like me to drill into a specific area?`
-                            }]);
-                            setIntelligenceLoading(false);
-                          }, 1500);
-                        }
-                      }}
-                      disabled={!intelligenceQuery.trim() || intelligenceLoading}
-                      className="absolute right-3 bottom-3 p-2 rounded-lg bg-pink-600 hover:bg-pink-700 text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg"
-                      data-testid="button-send-intelligence"
-                    >
-                      <Send className="w-4 h-4" />
-                    </button>
+                    <div className="flex gap-2 mt-auto">
+                      <button className="flex-1 text-[10px] text-primary border border-primary/30 rounded-lg py-1.5 hover:bg-primary/5 transition-colors" data-testid="button-view-all-tickets">
+                        View all tickets
+                      </button>
+                      <Button onClick={() => setSupportTicketOpen(true)}
+                        className="flex-1 bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold py-1.5 h-auto shadow-md"
+                        data-testid="button-raise-ticket">
+                        Raise ticket
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* 3. Operational Success */}
+                <Card className="bg-card border border-gray-200 shadow-md flex flex-col">
+                  <div className="bg-gradient-to-r from-violet-900 to-purple-800 px-4 py-3 rounded-t-lg flex items-center gap-2 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                    <ClipboardCheck className="w-4 h-4 text-white" />
+                    <h3 className="text-sm font-semibold text-white tracking-wide">Operational Success</h3>
                   </div>
+                  <CardContent className="p-4 flex flex-col flex-1">
+                    <p className="text-xs text-gray-400 mb-3">Request small changes managed by your IFS Operational Success team.</p>
 
-                  {intelligenceMessages.length === 0 && (
-                    <div className="flex flex-wrap gap-2 mt-3">
+                    <div className="space-y-2 mb-3 flex-1">
                       {[
-                        "What are my top risks right now?",
-                        "How can I improve adoption?",
-                        "Summarise implementation progress",
-                        "Which modules are underutilised?",
-                      ].map((suggestion, idx) => (
+                        { id: "report", label: "Report Configuration", icon: FileText, desc: "Modify, schedule or create reports", recent: "2 open" },
+                        { id: "sysadmin", label: "System Administration", icon: Settings, desc: "Config changes, integrations, environment", recent: null },
+                        { id: "access", label: "Access Administration", icon: Users, desc: "User access, roles and permissions", recent: "1 open" },
+                      ].map((type) => (
                         <button
-                          key={idx}
-                          onClick={() => setIntelligenceQuery(suggestion)}
-                          className="px-3 py-1.5 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/40 hover:bg-primary/10 text-xs text-gray-500 hover:text-gray-900 transition-all"
-                          data-testid={`button-intelligence-suggestion-${idx}`}
+                          key={type.id}
+                          onClick={() => { setOperationalRequestType(type.label); setOperationalRequestOpen(true); }}
+                          className="w-full flex items-center gap-3 p-2.5 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/30 hover:bg-primary/5 transition-all text-left group"
+                          data-testid={`button-op-type-${type.id}`}
                         >
-                          {suggestion}
+                          <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+                            <type.icon className="w-3.5 h-3.5 text-primary" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between gap-1">
+                              <p className="text-xs font-semibold text-gray-900 group-hover:text-primary transition-colors">{type.label}</p>
+                              {type.recent && <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700">{type.recent}</span>}
+                            </div>
+                            <p className="text-[10px] text-gray-400 mt-0.5 truncate">{type.desc}</p>
+                          </div>
+                          <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-primary shrink-0 transition-colors" />
                         </button>
                       ))}
                     </div>
-                  )}
-                </CardContent>
-              </Card>
+
+                    <Button onClick={() => { setOperationalRequestType(""); setOperationalRequestOpen(true); }}
+                      className="w-full bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold py-1.5 h-auto shadow-md mt-auto"
+                      data-testid="button-raise-op-request">
+                      Raise a request
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
 
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-1">AI Agents & Tools</h3>
@@ -5174,6 +5254,144 @@ export default function Dashboard() {
                 Add {wizardSelectedKpis.length > 0 ? `${wizardSelectedKpis.length} ` : ""}KPI{wizardSelectedKpis.length !== 1 ? "s" : ""}
               </Button>
             )}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== RAISE SUPPORT TICKET DIALOG ========== */}
+      <Dialog open={supportTicketOpen} onOpenChange={(open) => { if (!open) { setSupportTicketOpen(false); setSupportTicketTitle(""); setSupportTicketDesc(""); setSupportTicketType("incident"); setSupportTicketPriority("medium"); } }}>
+        <DialogContent className="bg-card border-gray-200 max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="text-gray-900">Raise a Support Ticket</DialogTitle>
+            <DialogDescription className="text-gray-500">Submit a ticket to your IFS support team. You'll receive updates by email.</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 mt-2">
+            <div>
+              <p className="text-xs font-semibold text-gray-700 mb-1.5">Ticket Type</p>
+              <div className="grid grid-cols-4 gap-2">
+                {(["incident", "problem", "change", "question"] as const).map((t) => (
+                  <button key={t} onClick={() => setSupportTicketType(t)}
+                    className={`py-2 rounded-lg border text-xs font-medium capitalize transition-all ${supportTicketType === t ? 'bg-primary/10 border-primary/50 text-primary' : 'bg-gray-50 border-gray-200 text-gray-500 hover:border-gray-300'}`}
+                    data-testid={`button-ticket-type-${t}`}>{t}</button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-gray-700 mb-1.5">Priority</p>
+              <div className="grid grid-cols-4 gap-2">
+                {([
+                  { v: "low", label: "Low", color: "text-gray-500 border-gray-200 bg-gray-50" },
+                  { v: "medium", label: "Medium", color: "text-amber-600 border-amber-200 bg-amber-50" },
+                  { v: "high", label: "High", color: "text-red-600 border-red-200 bg-red-50" },
+                  { v: "critical", label: "Critical", color: "text-red-800 border-red-300 bg-red-100" },
+                ] as const).map(({ v, label, color }) => (
+                  <button key={v} onClick={() => setSupportTicketPriority(v)}
+                    className={`py-2 rounded-lg border text-xs font-medium transition-all ${supportTicketPriority === v ? `${color} ring-2 ring-offset-1 ring-primary/40` : 'bg-gray-50 border-gray-200 text-gray-400 hover:border-gray-300'}`}
+                    data-testid={`button-ticket-priority-${v}`}>{label}</button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-gray-700 mb-1.5">Title</p>
+              <input value={supportTicketTitle} onChange={(e) => setSupportTicketTitle(e.target.value)}
+                placeholder="Brief description of the issue"
+                className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30"
+                data-testid="input-ticket-title" />
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-gray-700 mb-1.5">Description</p>
+              <textarea value={supportTicketDesc} onChange={(e) => setSupportTicketDesc(e.target.value)}
+                placeholder="Provide as much detail as possible — steps to reproduce, affected users, business impact…"
+                rows={4}
+                className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 resize-none"
+                data-testid="textarea-ticket-desc" />
+            </div>
+            {(supportTicketPriority === "critical" || supportTicketPriority === "high") && (
+              <div className="flex items-start gap-2 p-3 rounded-lg bg-red-50 border border-red-200">
+                <Info className="w-3.5 h-3.5 text-red-500 shrink-0 mt-0.5" />
+                <p className="text-[10px] text-red-700 leading-relaxed">
+                  {supportTicketPriority === "critical"
+                    ? "Critical tickets trigger an immediate page to your on-call IFS support engineer. Reserve for P1 production outages only."
+                    : "High priority tickets are reviewed within 2 business hours. Your account team will be notified."}
+                </p>
+              </div>
+            )}
+            <div className="flex gap-3">
+              <Button onClick={() => setSupportTicketOpen(false)} className="flex-1 bg-gray-100 hover:bg-gray-100 text-gray-700 border border-gray-300">Cancel</Button>
+              <Button
+                disabled={!supportTicketTitle.trim()}
+                onClick={() => {
+                  setSupportTicketOpen(false);
+                  setSupportTicketTitle(""); setSupportTicketDesc(""); setSupportTicketType("incident"); setSupportTicketPriority("medium");
+                  toast({ title: "Ticket raised", description: "Your support ticket has been submitted. You'll receive a confirmation email with your ticket reference shortly." });
+                }}
+                className="flex-1 bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-lg disabled:opacity-40"
+                data-testid="button-submit-ticket">
+                Submit ticket
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* ========== OPERATIONAL REQUEST DIALOG ========== */}
+      <Dialog open={operationalRequestOpen} onOpenChange={(open) => { if (!open) { setOperationalRequestOpen(false); setOperationalRequestType(""); setOperationalRequestDetail(""); } }}>
+        <DialogContent className="bg-card border-gray-200 max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="text-gray-900">Raise an Operational Request</DialogTitle>
+            <DialogDescription className="text-gray-500">Small changes handled by your IFS Operational Success team — typically completed within 5 business days.</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 mt-2">
+            <div>
+              <p className="text-xs font-semibold text-gray-700 mb-1.5">Request Type</p>
+              <div className="space-y-2">
+                {[
+                  { id: "Report Configuration", icon: FileText, desc: "Create, modify or schedule reports and dashboards" },
+                  { id: "System Administration", icon: Settings, desc: "Configuration changes, integrations, and environment management" },
+                  { id: "Access Administration", icon: Users, desc: "User access, role assignments, and permission changes" },
+                ].map((type) => (
+                  <button key={type.id} onClick={() => setOperationalRequestType(type.id)}
+                    className={`w-full flex items-center gap-3 p-3 rounded-lg border text-left transition-all ${operationalRequestType === type.id ? 'bg-primary/10 border-primary/50' : 'bg-gray-50 border-gray-200 hover:border-primary/30 hover:bg-primary/5'}`}
+                    data-testid={`button-op-request-type-${type.id.toLowerCase().replace(/ /g, '-')}`}>
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${operationalRequestType === type.id ? 'bg-primary/20 border border-primary/30' : 'bg-white border border-gray-200'}`}>
+                      <type.icon className={`w-3.5 h-3.5 ${operationalRequestType === type.id ? 'text-primary' : 'text-gray-500'}`} />
+                    </div>
+                    <div>
+                      <p className={`text-xs font-semibold ${operationalRequestType === type.id ? 'text-primary' : 'text-gray-900'}`}>{type.id}</p>
+                      <p className="text-[10px] text-gray-400 mt-0.5">{type.desc}</p>
+                    </div>
+                    {operationalRequestType === type.id && <CheckCircle2 className="w-4 h-4 text-primary ml-auto shrink-0" />}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-gray-700 mb-1.5">Request Detail</p>
+              <textarea value={operationalRequestDetail} onChange={(e) => setOperationalRequestDetail(e.target.value)}
+                placeholder="Describe the change you need — include any relevant module, report name, user names, or configuration detail…"
+                rows={4}
+                className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 resize-none"
+                data-testid="textarea-op-request-detail" />
+            </div>
+            <div className="flex items-start gap-2 p-3 rounded-lg bg-primary/5 border border-primary/20">
+              <Info className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+              <p className="text-[10px] text-gray-600 leading-relaxed">Operational requests are scoped to low-complexity changes. For larger changes, your account team will advise on a consulting engagement.</p>
+            </div>
+            <div className="flex gap-3">
+              <Button onClick={() => setOperationalRequestOpen(false)} className="flex-1 bg-gray-100 hover:bg-gray-100 text-gray-700 border border-gray-300">Cancel</Button>
+              <Button
+                disabled={!operationalRequestType || !operationalRequestDetail.trim()}
+                onClick={() => {
+                  const type = operationalRequestType;
+                  setOperationalRequestOpen(false);
+                  setOperationalRequestType(""); setOperationalRequestDetail("");
+                  toast({ title: "Request submitted", description: `Your ${type} request has been sent to your Operational Success team and will be reviewed within 1 business day.` });
+                }}
+                className="flex-1 bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-lg disabled:opacity-40"
+                data-testid="button-submit-op-request">
+                Submit request
+              </Button>
+            </div>
           </div>
         </DialogContent>
       </Dialog>
