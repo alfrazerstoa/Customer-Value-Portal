@@ -2279,13 +2279,13 @@ export default function Dashboard() {
 
                     <div className="space-y-2 mb-3 flex-1">
                       {[
-                        { id: "report", label: "Report Configuration", icon: FileText, desc: "Modify, schedule or create reports", recent: "2 open" },
-                        { id: "sysadmin", label: "System Administration", icon: Settings, desc: "Config changes, integrations, environment", recent: null },
-                        { id: "access", label: "Access Administration", icon: Users, desc: "User access, roles and permissions", recent: "1 open" },
+                        { id: "report", label: "Report Configuration", icon: FileText, desc: "Modify, schedule or create reports", recent: "2 open", filter: "operational" as const },
+                        { id: "sysadmin", label: "System Administration", icon: Settings, desc: "Config changes, integrations, environment", recent: null, filter: "operational" as const },
+                        { id: "access", label: "Access Administration", icon: Users, desc: "User access, roles and permissions", recent: "1 open", filter: "operational" as const },
                       ].map((type) => (
                         <button
                           key={type.id}
-                          onClick={() => { setOperationalRequestType(type.label); setOperationalRequestOpen(true); }}
+                          onClick={() => { setServicesCategoryFilter(type.filter); setServicesExplorerOpen(true); }}
                           className="w-full flex items-center gap-3 p-2.5 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/30 hover:bg-primary/5 transition-all text-left group"
                           data-testid={`button-op-type-${type.id}`}
                         >
@@ -2304,18 +2304,12 @@ export default function Dashboard() {
                       ))}
                     </div>
 
-                    <div className="flex gap-2 mt-auto">
-                      <button onClick={() => setServicesExplorerOpen(true)}
-                        className="flex-1 text-[10px] text-primary border border-primary/30 rounded-lg py-1.5 hover:bg-primary/5 transition-colors"
-                        data-testid="button-explore-services">
-                        Explore services
-                      </button>
-                      <Button onClick={() => { setOperationalRequestType(""); setOperationalRequestOpen(true); }}
-                        className="flex-1 bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold py-1.5 h-auto shadow-md"
-                        data-testid="button-raise-op-request">
-                        Raise a request
-                      </Button>
-                    </div>
+                    <Button
+                      onClick={() => { setServicesSearch(""); setServicesCategoryFilter("all"); setServicesExplorerOpen(true); }}
+                      className="w-full bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold py-1.5 h-auto shadow-md mt-auto"
+                      data-testid="button-raise-op-request">
+                      Raise a Request
+                    </Button>
                   </CardContent>
                 </Card>
               </div>
@@ -5317,8 +5311,8 @@ export default function Dashboard() {
           <Dialog open={servicesExplorerOpen} onOpenChange={(open) => { if (!open) { setServicesExplorerOpen(false); setServicesSearch(""); setServicesCategoryFilter("all"); } }}>
             <DialogContent className="bg-card border-gray-200 max-w-2xl max-h-[85vh] flex flex-col">
               <DialogHeader className="shrink-0">
-                <DialogTitle className="text-gray-900">Explore Operational Services</DialogTitle>
-                <DialogDescription className="text-gray-500">All services available through your IFS Competency Centre and Operational Services agreement. Token costs are deducted from your Success balance.</DialogDescription>
+                <DialogTitle className="text-gray-900">Raise a Request</DialogTitle>
+                <DialogDescription className="text-gray-500">Browse and select a service from your IFS Competency Centre or Operational Services agreement, then submit your request. Token costs are deducted from your Success balance.</DialogDescription>
               </DialogHeader>
 
               <div className="shrink-0 space-y-3 mt-2">
@@ -5376,7 +5370,7 @@ export default function Dashboard() {
                           setServicesExplorerOpen(false);
                           setOperationalRequestOpen(true);
                         }}
-                        className="text-[9px] text-primary border border-primary/30 rounded-lg px-2 py-1 hover:bg-primary/10 transition-colors whitespace-nowrap"
+                        className="text-[9px] font-semibold bg-pink-600 hover:bg-pink-700 text-white rounded-lg px-2.5 py-1 transition-colors whitespace-nowrap shadow-sm"
                         data-testid={`button-request-service-${idx}`}
                       >
                         Request
