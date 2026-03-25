@@ -417,6 +417,9 @@ export default function Dashboard() {
   const [operationalRequestOpen, setOperationalRequestOpen] = useState(false);
   const [operationalRequestType, setOperationalRequestType] = useState("");
   const [operationalRequestDetail, setOperationalRequestDetail] = useState("");
+  const [servicesExplorerOpen, setServicesExplorerOpen] = useState(false);
+  const [servicesSearch, setServicesSearch] = useState("");
+  const [servicesCategoryFilter, setServicesCategoryFilter] = useState<"all" | "competency" | "operational">("all");
   const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
   const [selectedFeature, setSelectedFeature] = useState<typeof featureAnalysisData[0] | null>(null);
   const [showAllFeatures, setShowAllFeatures] = useState(false);
@@ -2301,11 +2304,18 @@ export default function Dashboard() {
                       ))}
                     </div>
 
-                    <Button onClick={() => { setOperationalRequestType(""); setOperationalRequestOpen(true); }}
-                      className="w-full bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold py-1.5 h-auto shadow-md mt-auto"
-                      data-testid="button-raise-op-request">
-                      Raise a request
-                    </Button>
+                    <div className="flex gap-2 mt-auto">
+                      <button onClick={() => setServicesExplorerOpen(true)}
+                        className="flex-1 text-[10px] text-primary border border-primary/30 rounded-lg py-1.5 hover:bg-primary/5 transition-colors"
+                        data-testid="button-explore-services">
+                        Explore services
+                      </button>
+                      <Button onClick={() => { setOperationalRequestType(""); setOperationalRequestOpen(true); }}
+                        className="flex-1 bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold py-1.5 h-auto shadow-md"
+                        data-testid="button-raise-op-request">
+                        Raise a request
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
@@ -5257,6 +5267,134 @@ export default function Dashboard() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* ========== SERVICES EXPLORER DIALOG ========== */}
+      {(() => {
+        const allServices = [
+          { category: "competency" as const, categoryLabel: "IFS Competency Centre", name: "Triage & Ticket Management", tokens: 10, description: "Triage, manage and control open tickets; provide statistics to customer; dispatch cases to IFS Support or Operational Services; unified case management.", subcategory: "Ticket Management" },
+          { category: "competency" as const, categoryLabel: "IFS Competency Centre", name: "Standard Report Delivery", tokens: 15, description: "Access to standard reports provided as part of the service agreement.", subcategory: "Reporting" },
+          { category: "competency" as const, categoryLabel: "IFS Competency Centre", name: "Basic Functional Advisory", tokens: 20, description: "Resolution identification via documented processes or knowledge base articles. Read-only — cannot make direct changes to a customer's production environment.", subcategory: "Advisory" },
+          { category: "competency" as const, categoryLabel: "IFS Competency Centre", name: "Release Advice & Guidance", tokens: 15, description: "Information on IFS release or update plans for your products and solutions to support requirement planning.", subcategory: "Advisory" },
+          { category: "competency" as const, categoryLabel: "IFS Competency Centre", name: "Basic Task Execution", tokens: 25, description: "Simple task execution at IFS Competency Centre level where technically viable, subject to defined conditions.", subcategory: "Task Execution" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Issue Investigation", tokens: 20, description: "Investigation of issues across your IFS environment, providing a clear diagnosis and recommending the next appropriate action.", subcategory: "Investigation" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Delivery Installation Support", tokens: 25, description: "Support with delivery and installation activities, advice on system administrative tools and tasks.", subcategory: "System Administration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "User Administration", tokens: 20, description: "Create, modify or remove system users; manage roles and access permissions within the IFS environment.", subcategory: "System Administration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Database Copy & Restore", tokens: 45, description: "Database copying, restoring and backup operations across IFS environments.", subcategory: "System Administration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Configuration Synchronization", tokens: 35, description: "Configuration synchronization activity to align settings across environments.", subcategory: "System Administration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "System Parameter Updates", tokens: 25, description: "Update global or system parameters within your IFS Cloud environment.", subcategory: "System Configuration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Security Configuration", tokens: 30, description: "Update security configurations and access control settings across your IFS solution.", subcategory: "System Configuration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Profile Configuration", tokens: 25, description: "Update user profile configurations, preferences and workspace settings.", subcategory: "System Configuration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Lobby Configuration", tokens: 20, description: "Configure lobby layouts and workspace dashboards for your IFS environment.", subcategory: "System Configuration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Custom Object Configuration", tokens: 35, description: "Configuration of custom objects and related settings within IFS Cloud.", subcategory: "System Configuration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Report & Analysis Configuration", tokens: 25, description: "Configure reports and analysis outputs within your IFS solution.", subcategory: "System Configuration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "BI Report Configuration", tokens: 40, description: "Business intelligence configurations for BI reports and analytics dashboards.", subcategory: "System Configuration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Business Reporting Configuration", tokens: 35, description: "Configure business reporting outputs, templates and scheduled distribution.", subcategory: "System Configuration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Interface Configuration", tokens: 40, description: "Configure system interfaces and integration points between IFS and third-party systems.", subcategory: "System Configuration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Background Processing Configuration", tokens: 30, description: "Configure background processing jobs, batch runs and scheduled task settings.", subcategory: "System Configuration" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Data Repair Assistance", tokens: 45, description: "Assistance with identifying and correcting data quality issues within the IFS environment.", subcategory: "Data Management" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Data Migration Configuration", tokens: 50, description: "Configuration of data migration processes for external file imports into IFS.", subcategory: "Data Management" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Data Migration Assistance", tokens: 50, description: "Hands-on assistance with data migration activities and cutover planning.", subcategory: "Data Management" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Data Maintenance", tokens: 35, description: "Ongoing data maintenance tasks including archiving, cleansing and quality management.", subcategory: "Data Management" },
+          { category: "operational" as const, categoryLabel: "Operational Services", name: "Data Sync & Replication Config", tokens: 40, description: "Adjust existing data synchronization or replication configurations across IFS environments.", subcategory: "Data Management" },
+        ];
+        const q = servicesSearch.toLowerCase();
+        const filtered = allServices.filter(s =>
+          (servicesCategoryFilter === "all" || s.category === servicesCategoryFilter) &&
+          (q === "" || s.name.toLowerCase().includes(q) || s.description.toLowerCase().includes(q) || s.subcategory.toLowerCase().includes(q))
+        );
+        const subcategoryColors: Record<string, string> = {
+          "Ticket Management": "bg-blue-100 text-blue-700",
+          "Reporting": "bg-indigo-100 text-indigo-700",
+          "Advisory": "bg-violet-100 text-violet-700",
+          "Task Execution": "bg-purple-100 text-purple-700",
+          "Investigation": "bg-orange-100 text-orange-700",
+          "System Administration": "bg-teal-100 text-teal-700",
+          "System Configuration": "bg-cyan-100 text-cyan-700",
+          "Data Management": "bg-emerald-100 text-emerald-700",
+        };
+        const tokenColor = (t: number) => t <= 20 ? "text-emerald-600 bg-emerald-50 border-emerald-200" : t <= 35 ? "text-amber-600 bg-amber-50 border-amber-200" : "text-red-600 bg-red-50 border-red-200";
+        return (
+          <Dialog open={servicesExplorerOpen} onOpenChange={(open) => { if (!open) { setServicesExplorerOpen(false); setServicesSearch(""); setServicesCategoryFilter("all"); } }}>
+            <DialogContent className="bg-card border-gray-200 max-w-2xl max-h-[85vh] flex flex-col">
+              <DialogHeader className="shrink-0">
+                <DialogTitle className="text-gray-900">Explore Operational Services</DialogTitle>
+                <DialogDescription className="text-gray-500">All services available through your IFS Competency Centre and Operational Services agreement. Token costs are deducted from your Success balance.</DialogDescription>
+              </DialogHeader>
+
+              <div className="shrink-0 space-y-3 mt-2">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
+                  <input
+                    value={servicesSearch}
+                    onChange={(e) => setServicesSearch(e.target.value)}
+                    placeholder="Search services…"
+                    className="w-full pl-9 pr-4 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30"
+                    data-testid="input-services-search"
+                  />
+                </div>
+                <div className="flex gap-2">
+                  {([
+                    { v: "all", label: `All (${allServices.length})` },
+                    { v: "competency", label: `Competency Centre (${allServices.filter(s => s.category === "competency").length})` },
+                    { v: "operational", label: `Operational Services (${allServices.filter(s => s.category === "operational").length})` },
+                  ] as const).map(({ v, label }) => (
+                    <button key={v} onClick={() => setServicesCategoryFilter(v)}
+                      className={`px-3 py-1.5 rounded-full text-[10px] font-semibold border transition-all ${servicesCategoryFilter === v ? 'bg-primary text-white border-primary' : 'bg-gray-50 text-gray-500 border-gray-200 hover:border-primary/30'}`}
+                      data-testid={`button-services-filter-${v}`}>{label}</button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex-1 overflow-y-auto mt-3 space-y-2 pr-1 min-h-0">
+                {filtered.length === 0 && (
+                  <div className="flex flex-col items-center justify-center py-12 text-gray-400">
+                    <Search className="w-8 h-8 mb-2 opacity-30" />
+                    <p className="text-sm">No services match your search</p>
+                  </div>
+                )}
+                {filtered.map((service, idx) => (
+                  <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-200 hover:border-primary/20 hover:bg-primary/5 transition-all group">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap mb-1">
+                        <p className="text-xs font-semibold text-gray-900 group-hover:text-primary transition-colors">{service.name}</p>
+                        <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${subcategoryColors[service.subcategory] ?? "bg-gray-100 text-gray-600"}`}>{service.subcategory}</span>
+                        <span className={`text-[9px] font-semibold px-1.5 py-0.5 rounded-full border ${service.category === "competency" ? "bg-violet-50 text-violet-700 border-violet-200" : "bg-blue-50 text-blue-700 border-blue-200"}`}>
+                          {service.category === "competency" ? "Competency Centre" : "Operational"}
+                        </span>
+                      </div>
+                      <p className="text-[10px] text-gray-500 leading-relaxed">{service.description}</p>
+                    </div>
+                    <div className="shrink-0 flex flex-col items-end gap-2">
+                      <div className={`flex items-center gap-1 px-2 py-1 rounded-lg border text-xs font-bold ${tokenColor(service.tokens)}`}>
+                        <Zap className="w-3 h-3" />
+                        {service.tokens}
+                      </div>
+                      <button
+                        onClick={() => {
+                          setOperationalRequestType(service.subcategory === "Ticket Management" || service.subcategory === "Advisory" ? "System Administration" : service.subcategory === "Reporting" || service.subcategory === "BI Report Configuration" || service.subcategory === "Business Reporting Configuration" ? "Report Configuration" : service.subcategory === "Task Execution" || service.subcategory === "Investigation" || service.subcategory === "System Administration" || service.subcategory === "System Configuration" ? "System Administration" : "Report Configuration");
+                          setOperationalRequestDetail(`Service requested: ${service.name}\n\n`);
+                          setServicesExplorerOpen(false);
+                          setOperationalRequestOpen(true);
+                        }}
+                        className="text-[9px] text-primary border border-primary/30 rounded-lg px-2 py-1 hover:bg-primary/10 transition-colors whitespace-nowrap"
+                        data-testid={`button-request-service-${idx}`}
+                      >
+                        Request
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="shrink-0 mt-3 pt-3 border-t border-gray-200 flex items-center justify-between">
+                <p className="text-[10px] text-gray-400">Token costs deducted from your Success balance on confirmation. Showing {filtered.length} of {allServices.length} services.</p>
+                <button onClick={() => { setServicesExplorerOpen(false); setServicesSearch(""); setServicesCategoryFilter("all"); }}
+                  className="text-xs text-gray-500 border border-gray-200 rounded-lg px-3 py-1.5 hover:bg-gray-100 transition-colors">Close</button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        );
+      })()}
 
       {/* ========== RAISE SUPPORT TICKET DIALOG ========== */}
       <Dialog open={supportTicketOpen} onOpenChange={(open) => { if (!open) { setSupportTicketOpen(false); setSupportTicketTitle(""); setSupportTicketDesc(""); setSupportTicketType("incident"); setSupportTicketPriority("medium"); } }}>
