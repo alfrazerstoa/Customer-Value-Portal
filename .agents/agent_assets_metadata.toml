@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "S_kDLqxo1UAWqCZIVp7iW"
+uri = "file://Customer_Value_Portal_Requirements.docx"
+type = "word_document"
+title = "Customer Value Portal — Requirements Document"
