@@ -36,20 +36,20 @@ const pages: Record<string, {
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
-                <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Industry</p>
+                <p className="text-[10px] text-gray-600 uppercase tracking-wider mb-1">Industry</p>
                 <p className="text-sm font-semibold text-gray-900">Manufacturing & Engineering</p>
               </div>
               <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
-                <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Employees</p>
+                <p className="text-[10px] text-gray-600 uppercase tracking-wider mb-1">Employees</p>
                 <p className="text-sm font-semibold text-gray-900">4,200+</p>
               </div>
               <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
-                <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Revenue</p>
+                <p className="text-[10px] text-gray-600 uppercase tracking-wider mb-1">Revenue</p>
                 <p className="text-sm font-semibold text-gray-900">$850M Annual</p>
               </div>
             </div>
             <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
-              <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-2">Overview</p>
+              <p className="text-[10px] text-gray-600 uppercase tracking-wider mb-2">Overview</p>
               <p className="text-sm text-gray-600 leading-relaxed">
                 A leading manufacturer with operations across Europe and North America, specialising in precision engineering and industrial automation.
                 The company is undergoing a digital transformation programme to modernise operations, improve supply chain visibility, and drive cost efficiency across its 12 production facilities.
@@ -77,7 +77,7 @@ const pages: Record<string, {
                       {item.status}
                     </span>
                   </div>
-                  <p className="text-xs text-gray-500">{item.detail}</p>
+                  <p className="text-xs text-gray-600">{item.detail}</p>
                 </div>
               </div>
             ))}
@@ -96,8 +96,8 @@ const pages: Record<string, {
             ].map((item, idx) => (
               <div key={idx} className="p-4 rounded-lg bg-gray-50 border border-gray-200">
                 <p className="text-sm font-semibold text-gray-900 mb-1">{item.dept}</p>
-                <p className="text-xs text-gray-500">Led by {item.head} · {item.headcount} people</p>
-                <p className="text-[10px] text-gray-500 mt-1">{item.focus}</p>
+                <p className="text-xs text-gray-600">Led by {item.head} · {item.headcount} people</p>
+                <p className="text-[10px] text-gray-600 mt-1">{item.focus}</p>
               </div>
             ))}
           </div>
@@ -126,8 +126,8 @@ const pages: Record<string, {
                 <div className="flex items-center gap-3">
                   <Layers className="w-4 h-4 text-purple-500 shrink-0" />
                   <div>
-                    <p className="text-sm font-semibold text-gray-900">{item.module} <span className="text-[10px] text-gray-500 font-normal">{item.version}</span></p>
-                    <p className="text-[10px] text-gray-500">Deployed {item.deployed} · {item.users} users</p>
+                    <p className="text-sm font-semibold text-gray-900">{item.module} <span className="text-[10px] text-gray-600 font-normal">{item.version}</span></p>
+                    <p className="text-[10px] text-gray-600">Deployed {item.deployed} · {item.users} users</p>
                   </div>
                 </div>
                 <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
@@ -154,7 +154,7 @@ const pages: Record<string, {
                   <p className="text-sm font-semibold text-gray-900">{item.system}</p>
                   <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${item.status === 'Active' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>{item.status}</span>
                 </div>
-                <p className="text-[10px] text-gray-500">{item.type} · {item.direction}</p>
+                <p className="text-[10px] text-gray-600">{item.type} · {item.direction}</p>
               </div>
             ))}
           </div>
@@ -165,15 +165,15 @@ const pages: Record<string, {
         content: (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-center">
-              <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Hosting</p>
+              <p className="text-[10px] text-gray-600 uppercase tracking-wider mb-1">Hosting</p>
               <p className="text-sm font-semibold text-gray-900">Cloud (Azure)</p>
             </div>
             <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-center">
-              <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Environments</p>
+              <p className="text-[10px] text-gray-600 uppercase tracking-wider mb-1">Environments</p>
               <p className="text-sm font-semibold text-gray-900">Prod · UAT · Dev</p>
             </div>
             <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-center">
-              <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Last Upgrade</p>
+              <p className="text-[10px] text-gray-600 uppercase tracking-wider mb-1">Last Upgrade</p>
               <p className="text-sm font-semibold text-gray-900">Nov 2025</p>
             </div>
           </div>
@@ -208,7 +208,7 @@ const pages: Record<string, {
                     item.status === 'Pending' ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700'
                   }`}>{item.status}</span>
                 </div>
-                <div className="flex items-center gap-4 text-[10px] text-gray-500">
+                <div className="flex items-center gap-4 text-[10px] text-gray-600">
                   <span>Owner: {item.owner}</span>
                   <span>Date: {item.date}</span>
                   <span>Impact: {item.impact}</span>
@@ -228,11 +228,11 @@ const pages: Record<string, {
               { decision: "Approved IFS Field Service deployment", date: "8 Jan 2026", decidedBy: "CTO", rationale: "Critical for field team productivity targets" },
             ].map((item, idx) => (
               <div key={idx} className="flex items-start gap-3 p-4 rounded-lg bg-gray-50 border border-gray-200">
-                <Clock className="w-4 h-4 text-gray-500 shrink-0 mt-0.5" />
+                <Clock className="w-4 h-4 text-gray-600 shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm font-semibold text-gray-900 mb-1">{item.decision}</p>
-                  <p className="text-[10px] text-gray-500">{item.date} · Decided by {item.decidedBy}</p>
-                  <p className="text-[10px] text-gray-500 mt-1 italic">{item.rationale}</p>
+                  <p className="text-[10px] text-gray-600">{item.date} · Decided by {item.decidedBy}</p>
+                  <p className="text-[10px] text-gray-600 mt-1 italic">{item.rationale}</p>
                 </div>
               </div>
             ))}
@@ -266,10 +266,10 @@ const pages: Record<string, {
                   </div>
                   <div className="flex-1">
                     <p className="text-sm font-semibold text-gray-900">{person.name}</p>
-                    <p className="text-xs text-gray-500">{person.role} · {person.department}</p>
+                    <p className="text-xs text-gray-600">{person.role} · {person.department}</p>
                     <div className="flex items-center gap-3 mt-2">
                       <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">{person.influence}</span>
-                      <span className="text-[10px] text-gray-500">{person.engagement}</span>
+                      <span className="text-[10px] text-gray-600">{person.engagement}</span>
                     </div>
                   </div>
                 </div>
@@ -291,9 +291,9 @@ const pages: Record<string, {
               <div key={idx} className="p-4 rounded-lg bg-gray-50 border border-gray-200">
                 <div className="flex items-start justify-between mb-1">
                   <p className="text-sm font-semibold text-gray-900">{item.event}</p>
-                  <span className="text-[10px] text-gray-500 shrink-0">{item.date}</span>
+                  <span className="text-[10px] text-gray-600 shrink-0">{item.date}</span>
                 </div>
-                <p className="text-[10px] text-gray-500 mb-1">{item.attendees}</p>
+                <p className="text-[10px] text-gray-600 mb-1">{item.attendees}</p>
                 <p className="text-[10px] text-emerald-600 font-medium">Outcome: {item.outcome}</p>
               </div>
             ))}
@@ -320,7 +320,7 @@ const pages: Record<string, {
                       <p className={`text-2xl font-bold ${consumedPct >= 80 ? 'text-emerald-600' : consumedPct >= 50 ? 'text-amber-600' : 'text-blue-600'}`}>
                         {consumedPct}%
                       </p>
-                      <p className="text-[10px] text-gray-500 mt-1">consumed vs contracted</p>
+                      <p className="text-[10px] text-gray-600 mt-1">consumed vs contracted</p>
                     </div>
                   );
                 })}
@@ -331,25 +331,25 @@ const pages: Record<string, {
                   <div key={d.year}>
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-semibold text-gray-900">{d.year}</span>
-                      <span className="text-[10px] text-gray-500">{d.consumed.toLocaleString()} / {d.contracted.toLocaleString()} days</span>
+                      <span className="text-[10px] text-gray-600">{d.consumed.toLocaleString()} / {d.contracted.toLocaleString()} days</span>
                     </div>
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-3">
-                        <span className="text-[10px] text-gray-500 w-20 text-right shrink-0">Planned</span>
+                        <span className="text-[10px] text-gray-600 w-20 text-right shrink-0">Planned</span>
                         <div className="flex-1 h-7 bg-gray-100 rounded-md overflow-hidden relative">
                           <div className="h-full bg-primary/70 rounded-md transition-all" style={{ width: `${(d.planned / maxVal) * 100}%` }} />
                           <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-gray-700">{d.planned.toLocaleString()}</span>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-[10px] text-gray-500 w-20 text-right shrink-0">Consumed</span>
+                        <span className="text-[10px] text-gray-600 w-20 text-right shrink-0">Consumed</span>
                         <div className="flex-1 h-7 bg-gray-100 rounded-md overflow-hidden relative">
                           <div className="h-full bg-emerald-500/70 rounded-md transition-all" style={{ width: `${(d.consumed / maxVal) * 100}%` }} />
                           <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-gray-700">{d.consumed.toLocaleString()}</span>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-[10px] text-gray-500 w-20 text-right shrink-0">Contracted</span>
+                        <span className="text-[10px] text-gray-600 w-20 text-right shrink-0">Contracted</span>
                         <div className="flex-1 h-7 bg-gray-100 rounded-md overflow-hidden relative">
                           <div className="h-full bg-amber-500/70 rounded-md transition-all" style={{ width: `${(d.contracted / maxVal) * 100}%` }} />
                           <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-gray-700">{d.contracted.toLocaleString()}</span>
@@ -363,15 +363,15 @@ const pages: Record<string, {
               <div className="flex items-center justify-center gap-6 pt-3 border-t border-gray-200">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded bg-primary/70" />
-                  <span className="text-[10px] text-gray-500">Planned</span>
+                  <span className="text-[10px] text-gray-600">Planned</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded bg-emerald-500/70" />
-                  <span className="text-[10px] text-gray-500">Consumed</span>
+                  <span className="text-[10px] text-gray-600">Consumed</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded bg-amber-500/70" />
-                  <span className="text-[10px] text-gray-500">Contracted</span>
+                  <span className="text-[10px] text-gray-600">Contracted</span>
                 </div>
               </div>
             </div>
@@ -392,7 +392,7 @@ export default function BusinessDetail() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <p className="text-gray-500 mb-4">Page not found</p>
+          <p className="text-gray-600 mb-4">Page not found</p>
           <Button onClick={() => navigate("/")} className="bg-pink-600 hover:bg-pink-700 text-white" data-testid="button-back-fallback">
             Back to Dashboard
           </Button>
@@ -415,7 +415,7 @@ export default function BusinessDetail() {
       <div className="max-w-5xl mx-auto px-6 py-8">
         <button
           onClick={() => navigate("/")}
-          className="flex items-center gap-2 text-gray-500 hover:text-gray-700 transition-colors mb-6 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
+          className="flex items-center gap-2 text-gray-600 hover:text-gray-700 transition-colors mb-6 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
           data-testid="button-back-dashboard"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" aria-hidden="true" />
@@ -434,7 +434,7 @@ export default function BusinessDetail() {
                 className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${
                   isActive
                     ? 'bg-primary/10 border border-primary/30 text-primary'
-                    : 'bg-white border border-gray-200 text-gray-500 hover:text-gray-900 hover:border-gray-300'
+                    : 'bg-white border border-gray-200 text-gray-600 hover:text-gray-900 hover:border-gray-300'
                 }`}
                 data-testid={`nav-business-${item.slug}`}
               >
@@ -451,7 +451,7 @@ export default function BusinessDetail() {
           </div>
           <div>
             <h1 className="text-2xl font-bold text-gray-900">{page.title}</h1>
-            <p className="text-sm text-gray-500">{page.subtitle}</p>
+            <p className="text-sm text-gray-600">{page.subtitle}</p>
           </div>
         </div>
 
@@ -474,8 +474,8 @@ export default function BusinessDetail() {
             <CardContent className="p-6">
               <div className="border-2 border-dashed border-gray-200 rounded-lg p-8 text-center hover:border-primary/30 transition-colors">
                 <Upload className="w-8 h-8 text-gray-300 mx-auto mb-3" aria-hidden="true" />
-                <p className="text-sm text-gray-500 mb-1">Drag and drop files here, or click to browse</p>
-                <p className="text-[10px] text-gray-500">Supports PDF, DOCX, XLSX, PPTX up to 25MB</p>
+                <p className="text-sm text-gray-600 mb-1">Drag and drop files here, or click to browse</p>
+                <p className="text-[10px] text-gray-600">Supports PDF, DOCX, XLSX, PPTX up to 25MB</p>
                 <Button className="mt-4 h-9 text-xs bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-md focus-visible:ring-2 focus-visible:ring-pink-400" data-testid="button-upload-document">
                   <Plus className="w-3.5 h-3.5 mr-1.5" aria-hidden="true" />
                   Upload Document
