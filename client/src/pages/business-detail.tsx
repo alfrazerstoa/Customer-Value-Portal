@@ -36,20 +36,20 @@ const pages: Record<string, {
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
-                <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Industry</p>
+                <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Industry</p>
                 <p className="text-sm font-semibold text-gray-900">Manufacturing & Engineering</p>
               </div>
               <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
-                <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Employees</p>
+                <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Employees</p>
                 <p className="text-sm font-semibold text-gray-900">4,200+</p>
               </div>
               <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
-                <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Revenue</p>
+                <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Revenue</p>
                 <p className="text-sm font-semibold text-gray-900">$850M Annual</p>
               </div>
             </div>
             <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
-              <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-2">Overview</p>
+              <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-2">Overview</p>
               <p className="text-sm text-gray-600 leading-relaxed">
                 A leading manufacturer with operations across Europe and North America, specialising in precision engineering and industrial automation.
                 The company is undergoing a digital transformation programme to modernise operations, improve supply chain visibility, and drive cost efficiency across its 12 production facilities.
@@ -97,7 +97,7 @@ const pages: Record<string, {
               <div key={idx} className="p-4 rounded-lg bg-gray-50 border border-gray-200">
                 <p className="text-sm font-semibold text-gray-900 mb-1">{item.dept}</p>
                 <p className="text-xs text-gray-500">Led by {item.head} · {item.headcount} people</p>
-                <p className="text-[10px] text-gray-400 mt-1">{item.focus}</p>
+                <p className="text-[10px] text-gray-500 mt-1">{item.focus}</p>
               </div>
             ))}
           </div>
@@ -126,7 +126,7 @@ const pages: Record<string, {
                 <div className="flex items-center gap-3">
                   <Layers className="w-4 h-4 text-purple-500 shrink-0" />
                   <div>
-                    <p className="text-sm font-semibold text-gray-900">{item.module} <span className="text-[10px] text-gray-400 font-normal">{item.version}</span></p>
+                    <p className="text-sm font-semibold text-gray-900">{item.module} <span className="text-[10px] text-gray-500 font-normal">{item.version}</span></p>
                     <p className="text-[10px] text-gray-500">Deployed {item.deployed} · {item.users} users</p>
                   </div>
                 </div>
@@ -165,15 +165,15 @@ const pages: Record<string, {
         content: (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-center">
-              <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Hosting</p>
+              <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Hosting</p>
               <p className="text-sm font-semibold text-gray-900">Cloud (Azure)</p>
             </div>
             <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-center">
-              <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Environments</p>
+              <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Environments</p>
               <p className="text-sm font-semibold text-gray-900">Prod · UAT · Dev</p>
             </div>
             <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-center">
-              <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Last Upgrade</p>
+              <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Last Upgrade</p>
               <p className="text-sm font-semibold text-gray-900">Nov 2025</p>
             </div>
           </div>
@@ -228,11 +228,11 @@ const pages: Record<string, {
               { decision: "Approved IFS Field Service deployment", date: "8 Jan 2026", decidedBy: "CTO", rationale: "Critical for field team productivity targets" },
             ].map((item, idx) => (
               <div key={idx} className="flex items-start gap-3 p-4 rounded-lg bg-gray-50 border border-gray-200">
-                <Clock className="w-4 h-4 text-gray-400 shrink-0 mt-0.5" />
+                <Clock className="w-4 h-4 text-gray-500 shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm font-semibold text-gray-900 mb-1">{item.decision}</p>
                   <p className="text-[10px] text-gray-500">{item.date} · Decided by {item.decidedBy}</p>
-                  <p className="text-[10px] text-gray-400 mt-1 italic">{item.rationale}</p>
+                  <p className="text-[10px] text-gray-500 mt-1 italic">{item.rationale}</p>
                 </div>
               </div>
             ))}
@@ -269,7 +269,7 @@ const pages: Record<string, {
                     <p className="text-xs text-gray-500">{person.role} · {person.department}</p>
                     <div className="flex items-center gap-3 mt-2">
                       <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">{person.influence}</span>
-                      <span className="text-[10px] text-gray-400">{person.engagement}</span>
+                      <span className="text-[10px] text-gray-500">{person.engagement}</span>
                     </div>
                   </div>
                 </div>
@@ -291,7 +291,7 @@ const pages: Record<string, {
               <div key={idx} className="p-4 rounded-lg bg-gray-50 border border-gray-200">
                 <div className="flex items-start justify-between mb-1">
                   <p className="text-sm font-semibold text-gray-900">{item.event}</p>
-                  <span className="text-[10px] text-gray-400 shrink-0">{item.date}</span>
+                  <span className="text-[10px] text-gray-500 shrink-0">{item.date}</span>
                 </div>
                 <p className="text-[10px] text-gray-500 mb-1">{item.attendees}</p>
                 <p className="text-[10px] text-emerald-600 font-medium">Outcome: {item.outcome}</p>
@@ -320,7 +320,7 @@ const pages: Record<string, {
                       <p className={`text-2xl font-bold ${consumedPct >= 80 ? 'text-emerald-600' : consumedPct >= 50 ? 'text-amber-600' : 'text-blue-600'}`}>
                         {consumedPct}%
                       </p>
-                      <p className="text-[10px] text-gray-400 mt-1">consumed vs contracted</p>
+                      <p className="text-[10px] text-gray-500 mt-1">consumed vs contracted</p>
                     </div>
                   );
                 })}
@@ -392,7 +392,7 @@ export default function BusinessDetail() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <p className="text-gray-400 mb-4">Page not found</p>
+          <p className="text-gray-500 mb-4">Page not found</p>
           <Button onClick={() => navigate("/")} className="bg-pink-600 hover:bg-pink-700 text-white" data-testid="button-back-fallback">
             Back to Dashboard
           </Button>
@@ -415,14 +415,14 @@ export default function BusinessDetail() {
       <div className="max-w-5xl mx-auto px-6 py-8">
         <button
           onClick={() => navigate("/")}
-          className="flex items-center gap-2 text-gray-400 hover:text-gray-700 transition-colors mb-6 group"
+          className="flex items-center gap-2 text-gray-500 hover:text-gray-700 transition-colors mb-6 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
           data-testid="button-back-dashboard"
         >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" aria-hidden="true" />
           <span className="text-sm font-medium">Back to Dashboard</span>
         </button>
 
-        <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-1">
+        <nav className="flex items-center gap-2 mb-6 overflow-x-auto pb-1" aria-label="Business detail sections">
           {navItems.map((item) => {
             const NavIcon = item.icon;
             const isActive = item.slug === slug;
@@ -430,23 +430,24 @@ export default function BusinessDetail() {
               <button
                 key={item.slug}
                 onClick={() => navigate(`/business/${item.slug}`)}
-                className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
+                aria-current={isActive ? "page" : undefined}
+                className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${
                   isActive
                     ? 'bg-primary/10 border border-primary/30 text-primary'
                     : 'bg-white border border-gray-200 text-gray-500 hover:text-gray-900 hover:border-gray-300'
                 }`}
                 data-testid={`nav-business-${item.slug}`}
               >
-                <NavIcon className="w-3.5 h-3.5" />
+                <NavIcon className="w-3.5 h-3.5" aria-hidden="true" />
                 {item.label}
               </button>
             );
           })}
-        </div>
+        </nav>
 
         <div className="flex items-center gap-4 mb-8">
-          <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${page.color} flex items-center justify-center shadow-lg`}>
-            <IconComponent className="w-7 h-7 text-white" />
+          <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${page.color} flex items-center justify-center shadow-lg`} aria-hidden="true">
+            <IconComponent className="w-7 h-7 text-white" aria-hidden="true" />
           </div>
           <div>
             <h1 className="text-2xl font-bold text-gray-900">{page.title}</h1>
@@ -472,11 +473,11 @@ export default function BusinessDetail() {
             </div>
             <CardContent className="p-6">
               <div className="border-2 border-dashed border-gray-200 rounded-lg p-8 text-center hover:border-primary/30 transition-colors">
-                <Upload className="w-8 h-8 text-gray-300 mx-auto mb-3" />
+                <Upload className="w-8 h-8 text-gray-300 mx-auto mb-3" aria-hidden="true" />
                 <p className="text-sm text-gray-500 mb-1">Drag and drop files here, or click to browse</p>
-                <p className="text-[10px] text-gray-400">Supports PDF, DOCX, XLSX, PPTX up to 25MB</p>
-                <Button className="mt-4 h-9 text-xs bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-md" data-testid="button-upload-document">
-                  <Plus className="w-3.5 h-3.5 mr-1.5" />
+                <p className="text-[10px] text-gray-500">Supports PDF, DOCX, XLSX, PPTX up to 25MB</p>
+                <Button className="mt-4 h-9 text-xs bg-pink-600 hover:bg-pink-700 text-white font-semibold shadow-md focus-visible:ring-2 focus-visible:ring-pink-400" data-testid="button-upload-document">
+                  <Plus className="w-3.5 h-3.5 mr-1.5" aria-hidden="true" />
                   Upload Document
                 </Button>
               </div>
@@ -488,9 +489,11 @@ export default function BusinessDetail() {
               <h3 className="text-sm font-semibold text-gray-900 tracking-wide">Notes</h3>
             </div>
             <CardContent className="p-6">
+              <label htmlFor="bd-notes" className="sr-only">Notes and observations</label>
               <textarea
+                id="bd-notes"
                 placeholder="Add notes, context, or observations..."
-                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-500 text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 transition-all resize-none"
                 rows={4}
                 data-testid="textarea-notes"
               />

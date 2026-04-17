@@ -193,7 +193,7 @@ function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, o
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-semibold text-gray-900 truncate">{detail.reportAttachment.name}</p>
-                <p className="text-[10px] text-gray-400">{detail.reportAttachment.type} · {detail.reportAttachment.size}</p>
+                <p className="text-[10px] text-gray-500">{detail.reportAttachment.type} · {detail.reportAttachment.size}</p>
               </div>
               <button className="px-3 py-1.5 text-[10px] font-semibold text-primary hover:text-primary/80 border border-primary/30 rounded-md hover:bg-primary/10 transition-colors" data-testid="button-download-report">Download</button>
             </div>
@@ -215,7 +215,7 @@ function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, o
         ) : (
           <div className="pt-4 border-t border-gray-200">
             <div className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-center">
-              <p className="text-xs text-gray-400">Accept, Revise, Reject and Next Steps will be available once this recommendation is <span className="text-primary font-semibold">Complete</span>.</p>
+              <p className="text-xs text-gray-500">Accept, Revise, Reject and Next Steps will be available once this recommendation is <span className="text-primary font-semibold">Complete</span>.</p>
               <p className="text-[10px] text-gray-500 mt-1">Current stage: {rec.stage}</p>
             </div>
           </div>
@@ -784,7 +784,7 @@ export default function Dashboard() {
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-gray-900">Ask Intelligence</p>
-                        <p className="text-[10px] text-gray-400">Ask anything about your solution, data, or business challenges</p>
+                        <p className="text-[10px] text-gray-500">Ask anything about your solution, data, or business challenges</p>
                       </div>
                     </div>
                     <div className="relative">
@@ -873,7 +873,7 @@ export default function Dashboard() {
                 ) : kpiMetrics.length === 0 ? (
                   <div className="col-span-4 p-8 text-center">
                     <BarChart3 className="w-8 h-8 text-gray-200 mx-auto mb-2" />
-                    <p className="text-sm text-gray-400">No KPI data available yet</p>
+                    <p className="text-sm text-gray-500">No KPI data available yet</p>
                   </div>
                 ) : (
                   kpiMetrics.map((metric, idx) => (
@@ -914,7 +914,7 @@ export default function Dashboard() {
                     {recsLoading ? <SkeletonList rows={3} /> : recommendations.length === 0 ? (
                       <div className="p-4 text-center">
                         <CheckCircle2 className="w-6 h-6 text-gray-200 mx-auto mb-1" />
-                        <p className="text-xs text-gray-400">No recommendations yet</p>
+                        <p className="text-xs text-gray-500">No recommendations yet</p>
                       </div>
                     ) : recommendations.slice(0, 3).map((rec) => (
                       <div key={rec.id} className="p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors border border-gray-100 hover:border-primary/30">
@@ -924,7 +924,7 @@ export default function Dashboard() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-xs font-medium text-gray-900 truncate">{rec.title}</p>
-                            <p className="text-[10px] text-gray-400 mt-1 capitalize">{rec.stage}</p>
+                            <p className="text-[10px] text-gray-500 mt-1 capitalize">{rec.stage}</p>
                           </div>
                           <Button 
                             size="sm"
@@ -954,7 +954,7 @@ export default function Dashboard() {
                     {initsLoading ? <SkeletonList rows={3} /> : initiatives.length === 0 ? (
                       <div className="p-4 text-center">
                         <Target className="w-6 h-6 text-gray-200 mx-auto mb-1" />
-                        <p className="text-xs text-gray-400">No initiatives yet</p>
+                        <p className="text-xs text-gray-500">No initiatives yet</p>
                       </div>
                     ) : initiatives.slice(0, 3).map((init, idx) => {
                       const colors = [
@@ -1046,7 +1046,7 @@ export default function Dashboard() {
                             {person.initials}
                           </div>
                           <div className="min-w-0">
-                            <p className="text-[10px] text-gray-400 uppercase tracking-wider">{person.role}</p>
+                            <p className="text-[10px] text-gray-500 uppercase tracking-wider">{person.role}</p>
                             <p className="text-xs font-semibold text-gray-900 truncate">{person.name}</p>
                             <a href={`mailto:${person.email}`} className="text-[10px] text-blue-600 hover:text-blue-300 transition-colors truncate block" data-testid={`email-${idx}`}>{person.email}</a>
                           </div>
@@ -1105,9 +1105,9 @@ export default function Dashboard() {
                       {featureAnalysisData.map((item, idx) => (
                         <Tooltip key={idx}>
                           <TooltipTrigger asChild>
-                            <div className="flex items-center gap-2 cursor-default" data-testid={`overview-feature-${idx}`}>
+                            <div className="flex items-center gap-2 cursor-default" data-testid={`overview-feature-${idx}`} role="img" aria-label={`${item.module}: ${item.usage}% adoption — ${item.status} usage`}>
                               <span className="text-[10px] text-gray-600 w-[100px] truncate shrink-0">{item.module}</span>
-                              <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                              <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden" aria-hidden="true">
                                 <div
                                   className={`h-full rounded-full ${
                                     item.status === "High" ? "bg-emerald-500" :
@@ -1128,7 +1128,7 @@ export default function Dashboard() {
                           </TooltipContent>
                         </Tooltip>
                       ))}
-                      <p className="text-[10px] text-gray-400 pt-1">3 high · 3 medium · 3 underutilised</p>
+                      <p className="text-[10px] text-gray-500 pt-1">3 high · 3 medium · 3 underutilised</p>
                       <Button
                         onClick={() => handleSectionChange('health')}
                         className="w-full mt-2 text-xs bg-pink-600 hover:bg-pink-700 text-white h-8 font-semibold rounded-md shadow-lg"
@@ -1223,7 +1223,7 @@ export default function Dashboard() {
                       <TrendingUp className="w-6 h-6 text-primary" />
                     </div>
                     <p className="text-sm font-semibold text-gray-700 mb-1">No KPIs tracked yet</p>
-                    <p className="text-xs text-gray-400 mb-4">Explore industry-specific KPIs to track against your business objectives</p>
+                    <p className="text-xs text-gray-500 mb-4">Explore industry-specific KPIs to track against your business objectives</p>
                     <Button
                       onClick={() => { setKpiWizardStep("industry"); setWizardIndustry(""); setWizardSubIndustry(""); setWizardSelectedKpis([]); setWizardInitiativeId(""); setExploreKpiOpen(true); }}
                       className="bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold h-8 px-4"
@@ -1240,7 +1240,7 @@ export default function Dashboard() {
                           <div className="flex items-start justify-between mb-3">
                             <div className="flex-1 min-w-0">
                               <p className="text-xs font-semibold text-primary uppercase tracking-wider mb-0.5 truncate">{tk.industryName}</p>
-                              <p className="text-[10px] text-gray-400 truncate">{tk.subIndustryName}</p>
+                              <p className="text-[10px] text-gray-500 truncate">{tk.subIndustryName}</p>
                             </div>
                             <button
                               onClick={() => setTrackedKpis(prev => prev.filter(t => t.kpiId !== tk.kpiId))}
@@ -1254,7 +1254,7 @@ export default function Dashboard() {
                           <p className="text-sm font-semibold text-gray-900 leading-snug mb-3">{tk.kpi.name}</p>
                           <div className="grid grid-cols-2 gap-2 mb-3">
                             <div className="bg-gray-50 rounded-lg p-2 border border-gray-100">
-                              <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1">Current</p>
+                              <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-1">Current</p>
                               <input
                                 type="text"
                                 value={tk.value}
@@ -1277,10 +1277,10 @@ export default function Dashboard() {
                             </div>
                           </div>
                           {tk.kpi.unit && (
-                            <p className="text-[10px] text-gray-400">Unit: <span className="text-gray-600 font-medium">{tk.kpi.unit}</span></p>
+                            <p className="text-[10px] text-gray-500">Unit: <span className="text-gray-600 font-medium">{tk.kpi.unit}</span></p>
                           )}
                           <div className="mt-3 pt-3 border-t border-gray-100">
-                            <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1.5 flex items-center gap-1">
+                            <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-1.5 flex items-center gap-1">
                               <Layers className="w-3 h-3" /> Initiative
                             </p>
                             <select
@@ -1333,7 +1333,7 @@ export default function Dashboard() {
                           ].map((quarter, idx) => (
                             <div key={idx} className="flex-1 min-w-0">
                               <p className="text-xs font-bold text-gray-700 text-center">{quarter.label}</p>
-                              <p className="text-[10px] text-gray-400 text-center">{quarter.dates}</p>
+                              <p className="text-[10px] text-gray-500 text-center">{quarter.dates}</p>
                             </div>
                           ))}
                         </div>
@@ -1406,7 +1406,7 @@ export default function Dashboard() {
                     <h3 className="text-sm font-semibold text-white tracking-wide">Your Business</h3>
                   </div>
                   <CardContent className="p-4">
-                    <p className="text-xs text-gray-400 mb-4">Access customer-specific information and key decision context.</p>
+                    <p className="text-xs text-gray-500 mb-4">Access customer-specific information and key decision context.</p>
                     <div className="grid grid-cols-1 gap-3">
                       {[
                         { label: "Company Context", description: "Industry overview, strategic priorities, and organisational structure", icon: Building2, color: "from-blue-500 to-cyan-500" },
@@ -1432,7 +1432,7 @@ export default function Dashboard() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.label}</p>
-                            <p className="text-[10px] text-gray-400 leading-relaxed mt-0.5">{item.description}</p>
+                            <p className="text-[10px] text-gray-500 leading-relaxed mt-0.5">{item.description}</p>
                           </div>
                           <ChevronRight className="w-4 h-4 text-gray-200 group-hover:text-primary/60 transition-colors shrink-0" />
                         </button>
@@ -1475,15 +1475,15 @@ export default function Dashboard() {
                       <div className="grid grid-cols-3 gap-2 mb-3">
                         <div className="p-2.5 rounded-lg bg-gray-50 border border-emerald-500/20 text-center">
                           <p className="text-lg font-bold text-emerald-600">3</p>
-                          <p className="text-[10px] text-gray-400">Cost Savings</p>
+                          <p className="text-[10px] text-gray-500">Cost Savings</p>
                         </div>
                         <div className="p-2.5 rounded-lg bg-gray-50 border border-amber-500/20 text-center">
                           <p className="text-lg font-bold text-amber-600">2</p>
-                          <p className="text-[10px] text-gray-400">Efficiency Gaps</p>
+                          <p className="text-[10px] text-gray-500">Efficiency Gaps</p>
                         </div>
                         <div className="p-2.5 rounded-lg bg-gray-50 border border-blue-500/20 text-center">
                           <p className="text-lg font-bold text-blue-600">{kpiMetrics.find(k => k.label === 'Adoption Rate')?.value || '72%'}</p>
-                          <p className="text-[10px] text-gray-400">Adoption</p>
+                          <p className="text-[10px] text-gray-500">Adoption</p>
                         </div>
                       </div>
                       <Button
@@ -1535,7 +1535,7 @@ export default function Dashboard() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
               </div>
             </div>
 
@@ -1586,8 +1586,8 @@ export default function Dashboard() {
                                 <p className="text-sm font-semibold text-gray-900">{rec.title}</p>
                                 <div className="flex items-center gap-3 mt-1 flex-wrap">
                                   <p className="text-xs text-gray-500">{rec.stage}</p>
-                                  {rec.targetDate && <p className="text-xs text-gray-400">Target: <span className="text-gray-500">{rec.targetDate}</span></p>}
-                                  {rec.completedDate && <p className="text-xs text-gray-400">Completed: <span className="text-emerald-600">{rec.completedDate}</span></p>}
+                                  {rec.targetDate && <p className="text-xs text-gray-500">Target: <span className="text-gray-500">{rec.targetDate}</span></p>}
+                                  {rec.completedDate && <p className="text-xs text-gray-500">Completed: <span className="text-emerald-600">{rec.completedDate}</span></p>}
                                 </div>
                               </div>
                               <div className={`px-2 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap ml-2 ${
@@ -1636,7 +1636,7 @@ export default function Dashboard() {
                   {implementationItems.length === 0 ? (
                     <div className="text-center py-10">
                       <Settings className="w-8 h-8 text-gray-200 mx-auto mb-3" />
-                      <p className="text-sm text-gray-400">No implementations in progress</p>
+                      <p className="text-sm text-gray-500">No implementations in progress</p>
                       <p className="text-xs text-gray-500 mt-1">Submit a recommendation through Next Steps to begin tracking</p>
                     </div>
                   ) : (
@@ -1664,30 +1664,30 @@ export default function Dashboard() {
                             </div>
                             <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 mt-2 text-xs">
                               <div>
-                                <span className="text-gray-400">Business Owner</span>
+                                <span className="text-gray-500">Business Owner</span>
                                 <p className="text-gray-700 font-medium">{item.businessOwner}</p>
                               </div>
                               <div>
-                                <span className="text-gray-400">IFS Owner</span>
+                                <span className="text-gray-500">IFS Owner</span>
                                 <p className="text-gray-700 font-medium">{item.ifsOwner}</p>
                               </div>
                               <div>
-                                <span className="text-gray-400">Stage</span>
+                                <span className="text-gray-500">Stage</span>
                                 <p className={`font-semibold ${
                                   item.stage === "Complete" ? "text-emerald-600" :
                                   item.stage === "Go-Live" ? "text-blue-600" :
-                                  item.stage === "Requested" ? "text-gray-400" :
+                                  item.stage === "Requested" ? "text-gray-500" :
                                   "text-amber-600"
                                 }`}>{item.stage}</p>
                               </div>
                               <div>
-                                <span className="text-gray-400">Est. Completion</span>
+                                <span className="text-gray-500">Est. Completion</span>
                                 <p className="text-gray-700 font-medium">{item.estimatedCompletion}</p>
                               </div>
                             </div>
                             <div className="mt-2.5">
                               <div className="flex justify-between items-center mb-1">
-                                <span className="text-[10px] text-gray-400">Progress</span>
+                                <span className="text-[10px] text-gray-500">Progress</span>
                                 <span className="text-[10px] text-primary font-semibold">{stageProgress}%</span>
                               </div>
                               <div className="h-1.5 bg-background rounded-full overflow-hidden">
@@ -1752,7 +1752,7 @@ export default function Dashboard() {
                   </div>
                   {ifsCloudOpen && currentMode === "Implementation" && (
                     <div className="rounded-xl border border-primary/20 bg-gray-100 overflow-hidden">
-                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider px-4 pt-3 pb-2">IFS Cloud Products</p>
+                      <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider px-4 pt-3 pb-2">IFS Cloud Products</p>
                       <div className="divide-y divide-white/5">
                         {solutionInstances.map((inst) => (
                           <button
@@ -1805,7 +1805,7 @@ export default function Dashboard() {
                             <option key={stage} value={stage} className="bg-white text-gray-900">{stage}</option>
                           ))}
                         </select>
-                        <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                        <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
                       </div>
                     </div>
                   )}
@@ -1851,7 +1851,7 @@ export default function Dashboard() {
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-semibold text-gray-900 mb-1">{service.name}</p>
-                          <p className="text-xs text-gray-400">{service.description}</p>
+                          <p className="text-xs text-gray-500">{service.description}</p>
                         </div>
                         <div className="flex gap-2 shrink-0">
                           <button
@@ -1884,7 +1884,7 @@ export default function Dashboard() {
                 <CardContent className="p-4">
                   <div className="text-center py-6">
                     <Settings className="w-8 h-8 text-gray-200 mx-auto mb-3" />
-                    <p className="text-sm text-gray-400">Services for this activity coming soon</p>
+                    <p className="text-sm text-gray-500">Services for this activity coming soon</p>
                   </div>
                 </CardContent>
               </Card>
@@ -1914,7 +1914,7 @@ export default function Dashboard() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
               </div>
             </div>
 
@@ -1924,7 +1924,7 @@ export default function Dashboard() {
                   <h3 className="text-sm font-semibold text-white tracking-wide">Adoption Heatmap</h3>
                 </div>
                   <CardContent className="p-6">
-                    <p className="text-xs text-gray-400 mb-4">Adoption rates by business unit and location — darker cells indicate higher adoption.</p>
+                    <p className="text-xs text-gray-500 mb-4">Adoption rates by business unit and location — darker cells indicate higher adoption.</p>
                     {(() => {
                       const heatData = instanceHeatmapData[selectedInstance] || instanceHeatmapData["ifs-cloud-erp"];
                       const locations = heatData.locations;
@@ -1973,7 +1973,7 @@ export default function Dashboard() {
                                       <TooltipContent side="top" className="bg-gray-900 border-gray-700 text-white px-3 py-2">
                                         <p className="text-xs font-semibold">{unit.name} — {locations[ci]}</p>
                                         <p className="text-[10px] text-gray-500 mt-0.5">{val}% adoption · {Math.round(val * unit.data.reduce((a, b) => a + b, 0) / 500)} active users</p>
-                                        <p className="text-[10px] text-gray-400 mt-0.5">{val >= 80 ? "On track" : val >= 60 ? "Needs attention" : "Requires intervention"}</p>
+                                        <p className="text-[10px] text-gray-500 mt-0.5">{val >= 80 ? "On track" : val >= 60 ? "Needs attention" : "Requires intervention"}</p>
                                       </TooltipContent>
                                     </Tooltip>
                                   ))}
@@ -1983,16 +1983,16 @@ export default function Dashboard() {
 
                             <div className="flex items-center justify-between mt-5 pt-4 border-t border-gray-200">
                               <div className="flex items-center gap-1">
-                                <span className="text-[10px] text-gray-400 mr-1">Low</span>
+                                <span className="text-[10px] text-gray-500 mr-1">Low</span>
                                 <div className="w-6 h-3 rounded-sm bg-red-500/60" />
                                 <div className="w-6 h-3 rounded-sm bg-orange-500/60" />
                                 <div className="w-6 h-3 rounded-sm bg-amber-500/50" />
                                 <div className="w-6 h-3 rounded-sm bg-amber-500/80" />
                                 <div className="w-6 h-3 rounded-sm bg-emerald-500/70" />
                                 <div className="w-6 h-3 rounded-sm bg-emerald-500" />
-                                <span className="text-[10px] text-gray-400 ml-1">High</span>
+                                <span className="text-[10px] text-gray-500 ml-1">High</span>
                               </div>
-                              <div className="flex items-center gap-3 text-[10px] text-gray-400">
+                              <div className="flex items-center gap-3 text-[10px] text-gray-500">
                                 <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" /> 80%+</span>
                                 <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-amber-500 inline-block" /> 60–79%</span>
                                 <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-red-500/60 inline-block" /> &lt;60%</span>
@@ -2016,7 +2016,7 @@ export default function Dashboard() {
                     const hidden = sorted.length - 5;
                     return (
                       <>
-                        <p className="text-xs text-gray-400 mb-4">
+                        <p className="text-xs text-gray-500 mb-4">
                           {showAllFeatures ? "All modules — least to most adopted." : "Bottom 5 least-adopted modules. Click a module for details."}
                         </p>
                         <div className="space-y-2">
@@ -2024,7 +2024,8 @@ export default function Dashboard() {
                             <button
                               key={idx}
                               onClick={() => setSelectedFeature(item)}
-                              className="w-full text-left p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/30 hover:bg-primary/5 transition-all cursor-pointer group"
+                              aria-label={`${item.module}: ${item.usage}% adoption, ${item.users} users — ${item.status} usage. Click for details.`}
+                              className="w-full text-left p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/30 hover:bg-primary/5 transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
                               data-testid={`feature-module-${idx}`}
                             >
                               <div className="flex items-center justify-between mb-1.5">
@@ -2039,7 +2040,7 @@ export default function Dashboard() {
                                 </div>
                               </div>
                               <div className="mb-1.5">
-                                <div className="flex justify-between text-[10px] text-gray-400 mb-1">
+                                <div className="flex justify-between text-[10px] text-gray-500 mb-1">
                                   <span>{item.usage}%</span>
                                   <span>{item.users} users</span>
                                 </div>
@@ -2054,7 +2055,7 @@ export default function Dashboard() {
                                   />
                                 </div>
                               </div>
-                              <p className="text-[10px] text-gray-400 leading-relaxed">{item.detail}</p>
+                              <p className="text-[10px] text-gray-500 leading-relaxed">{item.detail}</p>
                             </button>
                           ))}
                         </div>
@@ -2112,7 +2113,7 @@ export default function Dashboard() {
                           <div className="flex items-center justify-between gap-2 mb-0.5">
                             <p className="text-xs font-semibold text-gray-900 group-hover:text-primary transition-colors truncate">{product.name}</p>
                             <div className="flex items-center gap-1.5 shrink-0">
-                              <span className="text-[10px] text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">{product.category}</span>
+                              <span className="text-[10px] text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded">{product.category}</span>
                               {product.match && <span className="text-[10px] font-bold text-blue-600">{product.match}</span>}
                             </div>
                           </div>
@@ -2135,7 +2136,7 @@ export default function Dashboard() {
                       <div key={idx} className="p-3 rounded-lg bg-gray-50 border border-gray-200">
                         <div className="flex items-center gap-2 flex-wrap mb-1.5">
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${release.tagColor}`}>{release.tag}</span>
-                          <span className="text-[10px] text-gray-400">{release.version} · {release.due}</span>
+                          <span className="text-[10px] text-gray-500">{release.version} · {release.due}</span>
                         </div>
                         <p className="text-xs font-semibold text-gray-900 mb-1">{release.title}</p>
                         <p className="text-[10px] text-gray-500 leading-relaxed mb-2">{release.description}</p>
@@ -2183,7 +2184,7 @@ export default function Dashboard() {
                     <h3 className="text-sm font-semibold text-white tracking-wide">Ask Intelligence</h3>
                   </div>
                   <CardContent className="p-4 flex flex-col flex-1">
-                    <p className="text-xs text-gray-400 mb-3">Powered by AI — ask anything about your solution, data, or business challenges.</p>
+                    <p className="text-xs text-gray-500 mb-3">Powered by AI — ask anything about your solution, data, or business challenges.</p>
 
                     {intelligenceMessages.length > 0 && (
                       <div className="mb-3 max-h-[220px] overflow-y-auto space-y-2.5 pr-1" aria-live="polite" aria-relevant="additions" aria-label="Conversation thread" aria-busy={intelligenceLoading}>
@@ -2208,7 +2209,7 @@ export default function Dashboard() {
                           <div className="flex justify-start">
                             <div className="px-3 py-2.5 rounded-xl rounded-bl-sm bg-gray-100 border border-gray-200 flex items-center gap-2">
                               <Loader2 className="w-3 h-3 text-blue-600 animate-spin" />
-                              <span className="text-xs text-gray-400">Thinking…</span>
+                              <span className="text-xs text-gray-500">Thinking…</span>
                             </div>
                           </div>
                         )}
@@ -2280,7 +2281,7 @@ export default function Dashboard() {
                     <h3 className="text-sm font-semibold text-white tracking-wide">Access Support</h3>
                   </div>
                   <CardContent className="p-4 flex flex-col flex-1">
-                    <p className="text-xs text-gray-400 mb-3">Raise, track and escalate support tickets with your IFS support team.</p>
+                    <p className="text-xs text-gray-500 mb-3">Raise, track and escalate support tickets with your IFS support team.</p>
 
                     <div className="space-y-2 mb-3 flex-1">
                       {[
@@ -2293,13 +2294,13 @@ export default function Dashboard() {
                           <span className="sr-only">Priority: {ticket.priority}</span>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-1 mb-0.5">
-                              <span className="text-[10px] font-mono text-gray-400">{ticket.id}</span>
+                              <span className="text-[10px] font-mono text-gray-500">{ticket.id}</span>
                               <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${ticket.status === 'open' ? 'bg-blue-100 text-blue-700' : ticket.status === 'in-progress' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}`}>
                                 {ticket.status === 'in-progress' ? 'In Progress' : ticket.status.charAt(0).toUpperCase() + ticket.status.slice(1)}
                               </span>
                             </div>
                             <p className="text-[10px] text-gray-700 line-clamp-1 leading-snug">{ticket.title}</p>
-                            <p className="text-[9px] text-gray-400 mt-0.5">{ticket.age}</p>
+                            <p className="text-[9px] text-gray-500 mt-0.5">{ticket.age}</p>
                           </div>
                         </div>
                       ))}
@@ -2325,7 +2326,7 @@ export default function Dashboard() {
                     <h3 className="text-sm font-semibold text-white tracking-wide">Operational Success</h3>
                   </div>
                   <CardContent className="p-4 flex flex-col flex-1">
-                    <p className="text-xs text-gray-400 mb-3">Request small changes managed by your IFS Operational Success team.</p>
+                    <p className="text-xs text-gray-500 mb-3">Request small changes managed by your IFS Operational Success team.</p>
 
                     <div className="space-y-2 mb-3 flex-1">
                       {[
@@ -2347,7 +2348,7 @@ export default function Dashboard() {
                               <p className="text-xs font-semibold text-gray-900 group-hover:text-primary transition-colors">{type.label}</p>
                               {type.recent && <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700">{type.recent}</span>}
                             </div>
-                            <p className="text-[10px] text-gray-400 mt-0.5 truncate">{type.desc}</p>
+                            <p className="text-[10px] text-gray-500 mt-0.5 truncate">{type.desc}</p>
                           </div>
                           <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-primary shrink-0 transition-colors" />
                         </button>
@@ -2366,7 +2367,7 @@ export default function Dashboard() {
 
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-1">AI Agents & Tools</h3>
-                <p className="text-xs text-gray-400 mb-5">Select an agent or tool to get started — each is specialised for a different part of your business.</p>
+                <p className="text-xs text-gray-500 mb-5">Select an agent or tool to get started — each is specialised for a different part of your business.</p>
               </div>
 
               {(() => {
@@ -2423,7 +2424,7 @@ export default function Dashboard() {
                           </div>
                           <div>
                             <h4 className="text-sm font-bold text-gray-900">{bucket.label}</h4>
-                            <p className="text-[10px] text-gray-400 leading-tight">{bucket.description}</p>
+                            <p className="text-[10px] text-gray-500 leading-tight">{bucket.description}</p>
                           </div>
                         </div>
 
@@ -2446,7 +2447,7 @@ export default function Dashboard() {
                                 </div>
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
-                                    <h4 className={`text-xs font-semibold ${agent.premium ? "text-gray-400" : "text-gray-900"}`}>{agent.name}</h4>
+                                    <h4 className={`text-xs font-semibold ${agent.premium ? "text-gray-500" : "text-gray-900"}`}>{agent.name}</h4>
                                     {agent.premium ? (
                                       <span className="flex items-center gap-1 text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-violet-100 text-violet-600 border border-violet-200 shrink-0">
                                         <Lock className="w-2 h-2" />Premium
@@ -2455,7 +2456,7 @@ export default function Dashboard() {
                                       <span className="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-500 shrink-0">{agent.tag}</span>
                                     )}
                                   </div>
-                                  <p className="text-[11px] text-gray-400 leading-relaxed">{agent.description}</p>
+                                  <p className="text-[11px] text-gray-500 leading-relaxed">{agent.description}</p>
                                 </div>
                               </div>
 
@@ -2627,7 +2628,7 @@ export default function Dashboard() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                     <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
                       <p className="text-xs font-bold text-gray-900 uppercase tracking-wider">What's Included</p>
-                      <p className="text-[10px] text-gray-400">Available to you as part of your current plan</p>
+                      <p className="text-[10px] text-gray-500">Available to you as part of your current plan</p>
                       <ul className="space-y-2">
                         {detail.included.map((item, i) => (
                           <li key={i} className="flex items-start gap-2">
@@ -2642,7 +2643,7 @@ export default function Dashboard() {
                         <p className="text-xs font-bold text-white uppercase tracking-wider">Premium Offering</p>
                         <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-pink-600 text-white uppercase tracking-wider shadow-lg">{detail.premiumLabel}</span>
                       </div>
-                      <p className="text-[10px] text-gray-400">Upgrade to unlock advanced capabilities</p>
+                      <p className="text-[10px] text-gray-500">Upgrade to unlock advanced capabilities</p>
                       <ul className="space-y-2">
                         {detail.premium.map((item, i) => (
                           <li key={i} className="flex items-start gap-2">
@@ -2667,7 +2668,7 @@ export default function Dashboard() {
                     </div>
                   </div>
                   <div className="mt-5 p-4 rounded-xl bg-gray-50 border border-gray-200">
-                    <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-2">Interested in the premium offering?</p>
+                    <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-2">Interested in the premium offering?</p>
                     <p className="text-xs text-gray-500 mb-4">Speak with your Account Executive to discuss pricing, use cases, and a tailored demo of the {detail.premiumLabel} tier.</p>
                     <div className="flex gap-3">
                       <Button
@@ -2726,7 +2727,7 @@ export default function Dashboard() {
               </div>
               <div className="text-center space-y-2">
                 <p className="text-lg font-semibold text-gray-900">Thinking...</p>
-                <p className="text-sm text-gray-400">Analysing your challenge across operations, finance, technology and risk domains</p>
+                <p className="text-sm text-gray-500">Analysing your challenge across operations, finance, technology and risk domains</p>
               </div>
               <div className="w-full max-w-sm space-y-2">
                 {[
@@ -2737,7 +2738,7 @@ export default function Dashboard() {
                 ].map((step, idx) => (
                   <div key={idx} className="flex items-center gap-3">
                     <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shrink-0" style={{ animationDelay: `${idx * 0.3}s` }}></div>
-                    <p className="text-xs text-gray-400">{step}</p>
+                    <p className="text-xs text-gray-500">{step}</p>
                   </div>
                 ))}
               </div>
@@ -2786,7 +2787,7 @@ export default function Dashboard() {
                         m.severity === 'critical' ? 'bg-red-500/5 border-red-500/20' : m.severity === 'warning' ? 'bg-amber-500/5 border-amber-500/20' : 'bg-blue-500/5 border-blue-500/20'
                       }`}>
                         <div className="flex items-start justify-between mb-1">
-                          <p className="text-[10px] font-bold text-gray-400 uppercase">{m.metric}</p>
+                          <p className="text-[10px] font-bold text-gray-500 uppercase">{m.metric}</p>
                           <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full uppercase ${
                             m.severity === 'critical' ? 'bg-red-500/20 text-red-700' : m.severity === 'warning' ? 'bg-amber-500/20 text-amber-700' : 'bg-blue-500/20 text-blue-700'
                           }`}>
@@ -2797,7 +2798,7 @@ export default function Dashboard() {
                         <div className="space-y-1">
                           <div className="flex items-center gap-1.5">
                             <div className="w-1.5 h-1.5 rounded-full bg-white/30"></div>
-                            <p className="text-[10px] text-gray-400">Benchmark: {m.benchmark}</p>
+                            <p className="text-[10px] text-gray-500">Benchmark: {m.benchmark}</p>
                           </div>
                           <div className="flex items-center gap-1.5">
                             <div className={`w-1.5 h-1.5 rounded-full ${m.severity === 'critical' ? 'bg-red-500' : 'bg-amber-500'}`} aria-hidden="true"></div>
@@ -2820,14 +2821,14 @@ export default function Dashboard() {
                         <div className="flex items-start justify-between mb-2">
                           <p className="text-sm font-semibold text-gray-900 flex-1">{h.title}</p>
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ml-2 whitespace-nowrap ${
-                            h.confidence === 'High' ? 'bg-emerald-500/20 text-emerald-700' : h.confidence === 'Medium' ? 'bg-amber-500/20 text-amber-700' : 'bg-gray-100 text-gray-400'
+                            h.confidence === 'High' ? 'bg-emerald-500/20 text-emerald-700' : h.confidence === 'Medium' ? 'bg-amber-500/20 text-amber-700' : 'bg-gray-100 text-gray-500'
                           }`}>
                             {h.confidence} confidence
                           </span>
                         </div>
                         <p className="text-xs text-gray-600 leading-relaxed mb-2">{h.description}</p>
                         <div className="flex items-center gap-1.5 pt-2 border-t border-emerald-500/10">
-                          <span className="text-[10px] text-gray-400 font-bold">SAVINGS POTENTIAL:</span>
+                          <span className="text-[10px] text-gray-500 font-bold">SAVINGS POTENTIAL:</span>
                           <span className="text-[10px] text-emerald-600 font-bold">{h.savingsPotential}</span>
                         </div>
                       </div>
@@ -2855,22 +2856,22 @@ export default function Dashboard() {
                             <div className="flex items-start justify-between mb-1">
                               <p className="text-sm font-semibold text-gray-900 flex-1">{step.action}</p>
                               <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full ml-2 whitespace-nowrap ${
-                                step.priority === 'P1' ? 'bg-blue-500/20 text-blue-700' : step.priority === 'P2' ? 'bg-gray-100 text-gray-400' : 'bg-gray-50 text-gray-500'
+                                step.priority === 'P1' ? 'bg-blue-500/20 text-blue-700' : step.priority === 'P2' ? 'bg-gray-100 text-gray-500' : 'bg-gray-50 text-gray-500'
                               }`}>
                                 {step.priority}
                               </span>
                             </div>
                             <div className="flex flex-wrap gap-x-4 gap-y-1">
                               <div>
-                                <span className="text-[10px] text-gray-400 font-bold">OWNER: </span>
+                                <span className="text-[10px] text-gray-500 font-bold">OWNER: </span>
                                 <span className="text-[10px] text-gray-600">{step.owner}</span>
                               </div>
                               <div>
-                                <span className="text-[10px] text-gray-400 font-bold">TIMELINE: </span>
+                                <span className="text-[10px] text-gray-500 font-bold">TIMELINE: </span>
                                 <span className="text-[10px] text-gray-600">{step.timeline}</span>
                               </div>
                               <div>
-                                <span className="text-[10px] text-gray-400 font-bold">IMPACT: </span>
+                                <span className="text-[10px] text-gray-500 font-bold">IMPACT: </span>
                                 <span className="text-[10px] text-emerald-600 font-semibold">{step.impact}</span>
                               </div>
                             </div>
@@ -2951,17 +2952,17 @@ export default function Dashboard() {
 
                 <div className="grid grid-cols-3 gap-3 mt-4">
                   <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
-                    <p className="text-[10px] font-bold text-gray-400 uppercase">Current</p>
+                    <p className="text-[10px] font-bold text-gray-500 uppercase">Current</p>
                     <p className="text-lg font-bold text-gray-900 mt-1">{info.value}</p>
                   </div>
                   <div className="p-3 rounded-lg bg-gray-50 border border-gray-200">
-                    <p className="text-[10px] font-bold text-gray-400 uppercase">Month Change</p>
+                    <p className="text-[10px] font-bold text-gray-500 uppercase">Month Change</p>
                     <p className={`text-lg font-bold mt-1 ${monthChange >= 0 ? 'text-emerald-600' : 'text-amber-600'}`}>
                       {monthChange >= 0 ? '+' : ''}{monthChange}{info.unit === '$K' ? 'K' : info.unit === '%' ? 'pp' : ''}
                     </p>
                   </div>
                   <div className="p-3 rounded-lg bg-gray-50 border border-gray-200">
-                    <p className="text-[10px] font-bold text-gray-400 uppercase">vs Target</p>
+                    <p className="text-[10px] font-bold text-gray-500 uppercase">vs Target</p>
                     <p className={`text-lg font-bold mt-1 ${gapToTarget >= 0 ? 'text-emerald-600' : 'text-amber-600'}`}>
                       {gapToTarget >= 0 ? '+' : ''}{gapToTarget}{info.unit === '$K' ? 'K' : info.unit === '%' || info.unit === '% on-time' ? 'pp' : ''}
                     </p>
@@ -2998,11 +2999,11 @@ export default function Dashboard() {
                   <div className="flex items-center gap-6 mt-3 justify-center">
                     <div className="flex items-center gap-2">
                       <div className="w-3 h-0.5 bg-blue-500 rounded"></div>
-                      <span className="text-[10px] text-gray-400">Actual</span>
+                      <span className="text-[10px] text-gray-500">Actual</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <div className="w-3 h-0.5 bg-gray-500 rounded" style={{ borderTop: '1.5px dashed #6b7280' }}></div>
-                      <span className="text-[10px] text-gray-400">Target</span>
+                      <span className="text-[10px] text-gray-500">Target</span>
                     </div>
                   </div>
                 </div>
@@ -3134,7 +3135,7 @@ export default function Dashboard() {
                             {box.status}
                           </span>
                         </div>
-                        <p className="text-[10px] text-gray-400 mt-0.5">{box.description}</p>
+                        <p className="text-[10px] text-gray-500 mt-0.5">{box.description}</p>
                       </div>
                     </div>
 
@@ -3192,23 +3193,27 @@ export default function Dashboard() {
 
           <div className="space-y-4 mt-4">
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1.5">Initiative Name <span className="text-red-500">*</span></label>
+              <label htmlFor="init-name" className="block text-xs font-semibold text-gray-600 mb-1.5">Initiative Name <span className="text-red-500" aria-hidden="true">*</span><span className="sr-only">(required)</span></label>
               <input
+                id="init-name"
                 type="text"
                 value={newInit.name}
                 onChange={(e) => { setNewInit({ ...newInit, name: e.target.value }); setInitFormTouched(true); }}
                 placeholder="e.g., Predictive Maintenance Rollout"
+                aria-required="true"
+                aria-describedby={initFormTouched && !newInit.name.trim() ? "init-name-error" : undefined}
                 className={`w-full px-3 py-2 bg-gray-100 border rounded-lg text-gray-900 placeholder-gray-500 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/70 transition-all ${initFormTouched && !newInit.name.trim() ? 'border-red-500/50' : 'border-gray-300'}`}
                 data-testid="input-init-name"
               />
               {initFormTouched && !newInit.name.trim() && (
-                <p className="text-[10px] text-red-500 mt-1">Initiative name is required</p>
+                <p id="init-name-error" role="alert" className="text-[10px] text-red-500 mt-1">Initiative name is required</p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1.5">Description</label>
+              <label htmlFor="init-description" className="block text-xs font-semibold text-gray-600 mb-1.5">Description</label>
               <textarea
+                id="init-description"
                 value={newInit.description}
                 onChange={(e) => setNewInit({ ...newInit, description: e.target.value })}
                 placeholder="Describe the initiative's goals, scope, and expected outcomes..."
@@ -3220,8 +3225,9 @@ export default function Dashboard() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1.5">Status</label>
+                <label htmlFor="init-status" className="block text-xs font-semibold text-gray-600 mb-1.5">Status</label>
                 <select
+                  id="init-status"
                   value={newInit.status}
                   onChange={(e) => setNewInit({ ...newInit, status: e.target.value })}
                   className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/70 transition-all"
@@ -3233,8 +3239,9 @@ export default function Dashboard() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1.5">Size</label>
+                <label htmlFor="init-size" className="block text-xs font-semibold text-gray-600 mb-1.5">Size</label>
                 <select
+                  id="init-size"
                   value={newInit.size}
                   onChange={(e) => setNewInit({ ...newInit, size: e.target.value })}
                   className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/70 transition-all"
@@ -3250,8 +3257,9 @@ export default function Dashboard() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1.5">Start Quarter</label>
+                <label htmlFor="init-start" className="block text-xs font-semibold text-gray-600 mb-1.5">Start Quarter</label>
                 <select
+                  id="init-start"
                   value={newInit.startQ}
                   onChange={(e) => setNewInit({ ...newInit, startQ: parseInt(e.target.value) })}
                   className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/70 transition-all"
@@ -3264,8 +3272,9 @@ export default function Dashboard() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1.5">Duration (Quarters)</label>
+                <label htmlFor="init-duration" className="block text-xs font-semibold text-gray-600 mb-1.5">Duration (Quarters)</label>
                 <select
+                  id="init-duration"
                   value={newInit.duration}
                   onChange={(e) => setNewInit({ ...newInit, duration: parseInt(e.target.value) })}
                   className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/70 transition-all"
@@ -3280,14 +3289,14 @@ export default function Dashboard() {
             </div>
 
             <div className="p-3 rounded-lg bg-gray-50 border border-gray-200">
-              <p className="text-[10px] font-bold text-gray-400 uppercase mb-2">Preview</p>
+              <p className="text-[10px] font-bold text-gray-500 uppercase mb-2">Preview</p>
               <div className="flex items-center gap-3">
                 <div className={`w-3 h-3 rounded-full ${
                   newInit.status === 'Completed' ? 'bg-emerald-500' : newInit.status === 'In Progress' ? 'bg-blue-500' : 'bg-white/30'
                 }`}></div>
                 <div>
                   <p className="text-xs font-semibold text-gray-900">{newInit.name || "Untitled Initiative"}</p>
-                  <p className="text-[10px] text-gray-400">
+                  <p className="text-[10px] text-gray-500">
                     {newInit.status} · Size {newInit.size} · Starts Q{newInit.startQ + 1} 2026 · {newInit.duration} quarter{newInit.duration > 1 ? 's' : ''}
                   </p>
                 </div>
@@ -3422,18 +3431,18 @@ export default function Dashboard() {
                     }`}>
                       <p className="text-sm font-semibold text-gray-900 mb-2">{item.title}</p>
                       <div className="mb-3 p-2.5 rounded bg-gray-50 border border-gray-100">
-                        <p className="text-[10px] font-bold text-gray-400 uppercase mb-1">Data Insight</p>
+                        <p className="text-[10px] font-bold text-gray-500 uppercase mb-1">Data Insight</p>
                         <p className="text-xs text-gray-600">{item.source}</p>
                       </div>
                       <div className="mb-3">
-                        <p className="text-[10px] font-bold text-gray-400 uppercase mb-1">Expected Benefit</p>
+                        <p className="text-[10px] font-bold text-gray-500 uppercase mb-1">Expected Benefit</p>
                         <p className={`text-xs font-semibold ${
                           group.categoryColor === 'emerald' ? 'text-emerald-600' :
                           group.categoryColor === 'blue' ? 'text-blue-600' : 'text-amber-600'
                         }`}>{item.benefit}</p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-bold text-gray-400 uppercase mb-2">Next Steps to Realise</p>
+                        <p className="text-[10px] font-bold text-gray-500 uppercase mb-2">Next Steps to Realise</p>
                         <div className="space-y-1.5">
                           {item.nextSteps.map((step, sIdx) => (
                             <div key={sIdx} className="flex items-start gap-2">
@@ -3517,7 +3526,7 @@ export default function Dashboard() {
               <div>
                 <p className="text-[10px] uppercase tracking-widest text-gray-500 mb-1">Opportunities Report</p>
                 <p className="text-base font-bold text-gray-900">Value Realisation Opportunities — IFS Solution Review</p>
-                <p className="text-[11px] text-gray-400 mt-0.5">Prepared for: Meridian Technologies · Confidential</p>
+                <p className="text-[11px] text-gray-500 mt-0.5">Prepared for: Meridian Technologies · Confidential</p>
               </div>
               <hr className="border-gray-200" />
 
@@ -3577,7 +3586,7 @@ export default function Dashboard() {
               </div>
 
               <div className="pt-2 border-t border-gray-200">
-                <p className="text-[11px] text-gray-400 leading-relaxed">This report was generated from live platform usage data and configuration analysis. Benefit estimates are indicative and subject to detailed scoping. Contact your Customer Success Manager to discuss next steps.</p>
+                <p className="text-[11px] text-gray-500 leading-relaxed">This report was generated from live platform usage data and configuration analysis. Benefit estimates are indicative and subject to detailed scoping. Contact your Customer Success Manager to discuss next steps.</p>
               </div>
             </div>
 
@@ -3595,7 +3604,7 @@ export default function Dashboard() {
                     placeholder="Enter email address"
                     value={opportunitiesReportShareEmail}
                     onChange={(e) => setOpportunitiesReportShareEmail(e.target.value)}
-                    className="flex-1 bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-primary/50 transition-colors"
+                    className="flex-1 bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 outline-none focus:border-primary/50 transition-colors"
                     data-testid="input-opportunities-report-share-email"
                   />
                   <Button
@@ -3704,7 +3713,7 @@ export default function Dashboard() {
               </div>
 
               <div className="p-3 rounded-lg bg-gray-50 border border-gray-200">
-                <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-2">This request will be sent to</p>
+                <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-2">This request will be sent to</p>
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
                     <div className="w-5 h-5 rounded-full bg-blue-500/30 flex items-center justify-center text-[8px] text-blue-600 font-bold">AE</div>
@@ -3768,7 +3777,7 @@ export default function Dashboard() {
                         <Zap className="w-4 h-4 text-primary" />
                       </div>
                       <p className="text-xs font-semibold text-gray-900 mb-1">Success</p>
-                      <p className="text-[10px] text-gray-400 leading-relaxed">Token-based delivery for smaller scope items</p>
+                      <p className="text-[10px] text-gray-500 leading-relaxed">Token-based delivery for smaller scope items</p>
                       {isSmall && <p className="text-[10px] text-primary font-semibold mt-2">Recommended</p>}
                       {consultingRecommended && <p className="text-[10px] text-gray-500 mt-2">Not available</p>}
                     </button>
@@ -3781,7 +3790,7 @@ export default function Dashboard() {
                         <Users className="w-4 h-4 text-blue-600" />
                       </div>
                       <p className="text-xs font-semibold text-gray-900 mb-1">Consulting</p>
-                      <p className="text-[10px] text-gray-400 leading-relaxed">IFS-led managed Statement of Work delivery</p>
+                      <p className="text-[10px] text-gray-500 leading-relaxed">IFS-led managed Statement of Work delivery</p>
                       {consultingRecommended && <p className="text-[10px] text-primary font-semibold mt-2">Recommended</p>}
                     </button>
                     <button
@@ -3794,7 +3803,7 @@ export default function Dashboard() {
                         <Handshake className="w-4 h-4 text-amber-600" />
                       </div>
                       <p className="text-xs font-semibold text-gray-900 mb-1">Partner</p>
-                      <p className="text-[10px] text-gray-400 leading-relaxed">Engage a certified IFS partner for delivery</p>
+                      <p className="text-[10px] text-gray-500 leading-relaxed">Engage a certified IFS partner for delivery</p>
                       {!consultingRecommended && <p className="text-[10px] text-gray-500 mt-2">Available for larger scope</p>}
                       {consultingRecommended && <p className="text-[10px] text-amber-600 font-semibold mt-2">Available</p>}
                     </button>
@@ -3815,17 +3824,17 @@ export default function Dashboard() {
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-gray-900">Success Delivery</p>
-                        <p className="text-[10px] text-gray-400">Token-based implementation via your Success balance</p>
+                        <p className="text-[10px] text-gray-500">Token-based implementation via your Success balance</p>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-center">
-                        <p className="text-[10px] text-gray-400 uppercase mb-1">Estimated Tokens</p>
+                        <p className="text-[10px] text-gray-500 uppercase mb-1">Estimated Tokens</p>
                         <p className="text-2xl font-bold text-primary">{tokens.toLocaleString()}</p>
                       </div>
                       <div className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-center">
-                        <p className="text-[10px] text-gray-400 uppercase mb-1">Delivery Time</p>
+                        <p className="text-[10px] text-gray-500 uppercase mb-1">Delivery Time</p>
                         <p className="text-2xl font-bold text-blue-600">2–4 wks</p>
                       </div>
                     </div>
@@ -3861,7 +3870,7 @@ export default function Dashboard() {
                     <p className="text-xs text-gray-600 leading-relaxed mb-3">
                       You are requesting <span className="text-primary font-semibold">{tokens.toLocaleString()} tokens</span> for: <span className="text-blue-600 font-semibold">{implementRec}</span>
                     </p>
-                    <p className="text-[10px] text-gray-400">This will be deducted from your Success token balance upon completion.</p>
+                    <p className="text-[10px] text-gray-500">This will be deducted from your Success token balance upon completion.</p>
                   </div>
                   <div className="flex gap-3">
                     <Button onClick={() => setSowConfirmStep(false)} className="flex-1 bg-gray-100 hover:bg-gray-100 text-gray-700 border border-gray-300">Back</Button>
@@ -3906,18 +3915,18 @@ export default function Dashboard() {
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-gray-900">Partner Engagement</p>
-                        <p className="text-[10px] text-gray-400">Certified IFS partner-led delivery</p>
+                        <p className="text-[10px] text-gray-500">Certified IFS partner-led delivery</p>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3 mb-4">
                       <div className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-center">
-                        <p className="text-[10px] text-gray-400 uppercase mb-1">Indicative Size</p>
+                        <p className="text-[10px] text-gray-500 uppercase mb-1">Indicative Size</p>
                         <p className="text-xl font-bold text-amber-600">{sizeLabel}</p>
-                        <p className="text-[10px] text-gray-400 mt-0.5">{effortLabel}</p>
+                        <p className="text-[10px] text-gray-500 mt-0.5">{effortLabel}</p>
                       </div>
                       <div className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-center">
-                        <p className="text-[10px] text-gray-400 uppercase mb-1">Indicative Timeline</p>
+                        <p className="text-[10px] text-gray-500 uppercase mb-1">Indicative Timeline</p>
                         <p className="text-xl font-bold text-blue-600">{timelineLabel}</p>
                       </div>
                     </div>
@@ -4004,17 +4013,17 @@ export default function Dashboard() {
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-gray-900">Consulting Engagement</p>
-                        <p className="text-[10px] text-gray-400">Managed delivery via Statement of Work</p>
+                        <p className="text-[10px] text-gray-500">Managed delivery via Statement of Work</p>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-center">
-                        <p className="text-[10px] text-gray-400 uppercase mb-1">Estimated Cost</p>
+                        <p className="text-[10px] text-gray-500 uppercase mb-1">Estimated Cost</p>
                         <p className="text-xl font-bold text-emerald-600">{costLabel}</p>
                       </div>
                       <div className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-center">
-                        <p className="text-[10px] text-gray-400 uppercase mb-1">Timeline</p>
+                        <p className="text-[10px] text-gray-500 uppercase mb-1">Timeline</p>
                         <p className="text-xl font-bold text-blue-600">{timelineLabel}</p>
                       </div>
                     </div>
@@ -4029,9 +4038,9 @@ export default function Dashboard() {
                           <div className="flex-1">
                             <div className="flex justify-between items-center">
                               <p className="text-xs font-medium text-gray-700">{item.phase}</p>
-                              <span className="text-[10px] text-gray-400">{item.duration}</span>
+                              <span className="text-[10px] text-gray-500">{item.duration}</span>
                             </div>
-                            <p className="text-[10px] text-gray-400">{item.detail}</p>
+                            <p className="text-[10px] text-gray-500">{item.detail}</p>
                           </div>
                         </div>
                       ))}
@@ -4056,7 +4065,7 @@ export default function Dashboard() {
                     <p className="text-xs text-gray-600 leading-relaxed mb-3">
                       You are about to request a Statement of Work for: <span className="text-blue-600 font-semibold">{implementRec}</span>
                     </p>
-                    <div className="text-xs text-gray-400 space-y-1">
+                    <div className="text-xs text-gray-500 space-y-1">
                       <p>Estimated cost: {costLabel}</p>
                       <p>Timeline: {timelineLabel}</p>
                     </div>
@@ -4103,15 +4112,15 @@ export default function Dashboard() {
                   <div className="space-y-2">
                     <button onClick={() => { setSupportDialogOpen(false); handleSectionChange('solutions'); }} className="w-full p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/40 transition-all text-left group" data-testid="button-support-recommendations">
                       <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">Review Recommendations</p>
-                      <p className="text-[10px] text-gray-400">Browse your current recommendations and select Next Steps to request Success or Consulting delivery.</p>
+                      <p className="text-[10px] text-gray-500">Browse your current recommendations and select Next Steps to request Success or Consulting delivery.</p>
                     </button>
                     <button onClick={() => { setSupportDialogOpen(false); setImplementRec(null); setNextStepsPath("choose"); setImplementOpen(true); }} className="w-full p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/40 transition-all text-left group" data-testid="button-support-new-request">
                       <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">New Implementation Request</p>
-                      <p className="text-[10px] text-gray-400">Start a new request — choose between Success tokens or a Consulting Statement of Work.</p>
+                      <p className="text-[10px] text-gray-500">Start a new request — choose between Success tokens or a Consulting Statement of Work.</p>
                     </button>
                     <button onClick={() => { setSupportDialogOpen(false); toast({ title: "Message sent", description: "Your CSM Sarah Mitchell has been notified. She'll reach out within 1 business day." }); }} className="w-full p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/40 transition-all text-left group" data-testid="button-support-contact-csm">
                       <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">Contact Your CSM</p>
-                      <p className="text-[10px] text-gray-400">Send a message to Sarah Mitchell (Customer Success Manager) to discuss your support needs.</p>
+                      <p className="text-[10px] text-gray-500">Send a message to Sarah Mitchell (Customer Success Manager) to discuss your support needs.</p>
                     </button>
                   </div>
                 </div>
@@ -4147,7 +4156,7 @@ export default function Dashboard() {
                         <span className="text-lg mt-0.5">{expert.icon}</span>
                         <div>
                           <p className="text-sm font-semibold text-gray-900 group-hover:text-emerald-600 transition-colors">{expert.title}</p>
-                          <p className="text-[10px] text-gray-400">{expert.desc}</p>
+                          <p className="text-[10px] text-gray-500">{expert.desc}</p>
                         </div>
                       </button>
                     ))}
@@ -4183,7 +4192,7 @@ export default function Dashboard() {
                         setExpertDialogOpen(true);
                       }} className="w-full p-3 rounded-lg bg-gray-50 border border-gray-200 hover:border-purple-500/40 transition-all text-left group" data-testid={`button-discovery-${session.title.toLowerCase().replace(/\s+/g, '-')}`}>
                         <p className="text-sm font-semibold text-gray-900 group-hover:text-purple-600 transition-colors">{session.title}</p>
-                        <p className="text-[10px] text-gray-400 mb-2">{session.desc}</p>
+                        <p className="text-[10px] text-gray-500 mb-2">{session.desc}</p>
                         <span className="text-[10px] font-semibold text-purple-600">{session.action} →</span>
                       </button>
                     ))}
@@ -4216,7 +4225,7 @@ export default function Dashboard() {
               <div className="p-4 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-between">
                 <div>
                   <p className="text-xs font-semibold text-gray-500 uppercase mb-1">Token Consumption</p>
-                  <p className="text-2xl font-bold text-primary">{selectedCrimsService.agentTokens} <span className="text-sm font-normal text-gray-400">tokens</span></p>
+                  <p className="text-2xl font-bold text-primary">{selectedCrimsService.agentTokens} <span className="text-sm font-normal text-gray-500">tokens</span></p>
                 </div>
                 <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
                   <Zap className="w-6 h-6 text-primary" />
@@ -4380,18 +4389,18 @@ export default function Dashboard() {
               <div className="space-y-5 pt-1">
                 {/* Overview */}
                 <div className="bg-gray-50 rounded-xl border border-gray-200 p-4 space-y-4">
-                  <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Overview</h4>
+                  <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Overview</h4>
                   <div className="grid grid-cols-2 gap-x-6 gap-y-3">
                     <div>
-                      <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1">Timeline</p>
+                      <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-1">Timeline</p>
                       <p className="text-sm font-semibold text-gray-900">{timelineLabel}</p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1">Duration</p>
+                      <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-1">Duration</p>
                       <p className="text-sm font-semibold text-gray-900">{init.duration} Quarter{init.duration > 1 ? "s" : ""}</p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1">Owner</p>
+                      <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-1">Owner</p>
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 rounded-full bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center shrink-0">
                           <span className="text-[9px] font-bold text-white">{owner.split(" ").map((n: string) => n[0]).join("")}</span>
@@ -4400,18 +4409,18 @@ export default function Dashboard() {
                       </div>
                     </div>
                     <div>
-                      <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1">Size</p>
+                      <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-1">Size</p>
                       <p className="text-sm font-semibold text-gray-900">{sizeLabel[init.size] ?? init.size}</p>
                     </div>
                   </div>
                   {init.description && (
                     <div>
-                      <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1">Description</p>
+                      <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-1">Description</p>
                       <p className="text-sm text-gray-600 leading-relaxed">{init.description}</p>
                     </div>
                   )}
                   <div>
-                    <div className="flex justify-between text-[10px] text-gray-400 mb-1.5">
+                    <div className="flex justify-between text-[10px] text-gray-500 mb-1.5">
                       <span>Progress</span>
                       <span className="font-semibold text-gray-500">{progress}%</span>
                     </div>
@@ -4423,7 +4432,7 @@ export default function Dashboard() {
 
                 {/* Agents & Activators */}
                 <div>
-                  <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-3">Agents & Activators</h4>
+                  <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-3">Agents & Activators</h4>
                   <div className="grid grid-cols-1 gap-2">
                     {agents.map((agent, idx) => (
                       <div key={idx} className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 border border-gray-200" data-testid={`initiative-agent-${idx}`}>
@@ -4439,7 +4448,7 @@ export default function Dashboard() {
 
                 {/* Linked Recommendations */}
                 <div>
-                  <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-3">Linked Recommendations</h4>
+                  <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-3">Linked Recommendations</h4>
                   {linkedRecs.length > 0 ? (
                     <div className="space-y-2">
                       {linkedRecs.map((rec: Recommendation) => (
@@ -4447,7 +4456,7 @@ export default function Dashboard() {
                           <CheckCircle2 className={`w-4 h-4 mt-0.5 shrink-0 ${rec.status === "Accepted" ? "text-emerald-600" : rec.status === "Rejected" ? "text-red-500" : "text-amber-600"}`} />
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold text-gray-900 leading-tight">{rec.title}</p>
-                            <p className="text-[10px] text-gray-400 mt-0.5">{rec.impact} · {rec.timeline}</p>
+                            <p className="text-[10px] text-gray-500 mt-0.5">{rec.impact} · {rec.timeline}</p>
                           </div>
                           <span className={`text-[10px] font-semibold px-2 py-0.5 rounded shrink-0 ${
                             rec.status === "Accepted" ? "bg-emerald-500/20 text-emerald-300" :
@@ -4458,7 +4467,7 @@ export default function Dashboard() {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm text-gray-400 italic px-1">No linked recommendations for this initiative yet.</p>
+                    <p className="text-sm text-gray-500 italic px-1">No linked recommendations for this initiative yet.</p>
                   )}
                 </div>
 
@@ -4472,7 +4481,7 @@ export default function Dashboard() {
                     <p className="text-2xl font-bold text-gray-900">{tokens.toLocaleString()}</p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-[10px] text-gray-400 mb-0.5">Allocation</p>
+                    <p className="text-[10px] text-gray-500 mb-0.5">Allocation</p>
                     <p className="text-sm font-bold text-primary">{Math.round(tokens * 1.2).toLocaleString()} total</p>
                     <p className="text-[10px] text-emerald-600 mt-0.5">{Math.round((tokens / (tokens * 1.2)) * 100)}% utilised</p>
                   </div>
@@ -4508,7 +4517,7 @@ export default function Dashboard() {
                   <div className="flex items-center gap-1.5">
                     <Zap className="w-3.5 h-3.5 text-primary" />
                     <span className="text-lg font-bold text-gray-900">{expertTokenEstimate}</span>
-                    <span className="text-xs text-gray-400">tokens</span>
+                    <span className="text-xs text-gray-500">tokens</span>
                   </div>
                 </div>
                 <input
@@ -4526,7 +4535,7 @@ export default function Dashboard() {
                   <span>500</span>
                   <span>1,000</span>
                 </div>
-                <p className="text-[10px] text-gray-400 leading-relaxed">Estimated tokens required for this expert engagement. Your CSM will confirm the final allocation before work begins.</p>
+                <p className="text-[10px] text-gray-500 leading-relaxed">Estimated tokens required for this expert engagement. Your CSM will confirm the final allocation before work begins.</p>
               </div>
 
               <div className="pt-2 border-t border-gray-200">
@@ -4641,12 +4650,12 @@ export default function Dashboard() {
                 <h4 className="text-lg font-bold text-gray-900 mb-2">Request Submitted</h4>
                 <p className="text-sm text-gray-500">Your expert request for <span className="text-gray-900 font-semibold">{selectedCrimsService.name}</span> has been submitted.</p>
                 {(expertInitiativeMode === "existing" && expertSelectedInitiative) && (
-                  <p className="text-xs text-gray-400 mt-2">Linked to initiative: <span className="text-primary">{expertSelectedInitiative}</span></p>
+                  <p className="text-xs text-gray-500 mt-2">Linked to initiative: <span className="text-primary">{expertSelectedInitiative}</span></p>
                 )}
                 {(expertInitiativeMode === "new" && expertNewInitName) && (
-                  <p className="text-xs text-gray-400 mt-2">New initiative created: <span className="text-primary">{expertNewInitName}</span></p>
+                  <p className="text-xs text-gray-500 mt-2">New initiative created: <span className="text-primary">{expertNewInitName}</span></p>
                 )}
-                <p className="text-xs text-gray-400 mt-2">This has been added to your Recommendations Tracker as "Requested".</p>
+                <p className="text-xs text-gray-500 mt-2">This has been added to your Recommendations Tracker as "Requested".</p>
               </div>
               <button
                 onClick={() => { setExpertDialogOpen(false); setExpertConfirmed(false); setExpertInitiativeMode("choose"); }}
@@ -4755,7 +4764,7 @@ export default function Dashboard() {
                 <div>
                   <p className="text-[10px] uppercase tracking-widest text-gray-500 mb-1">Executive Summary</p>
                   <p className="text-base font-bold text-gray-900">Customer Value Portal — {timeframe === "last-month" ? "Last Month" : timeframe === "last-quarter" ? "Last Quarter" : timeframe === "last-year" ? "Last Year" : "Custom Range"} Review</p>
-                  <p className="text-[11px] text-gray-400 mt-0.5">Prepared for: Meridian Technologies · {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
+                  <p className="text-[11px] text-gray-500 mt-0.5">Prepared for: Meridian Technologies · {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
                 </div>
                 <hr className="border-gray-200" />
 
@@ -4809,7 +4818,7 @@ export default function Dashboard() {
                       placeholder="Enter email address"
                       value={shareEmail}
                       onChange={(e) => setShareEmail(e.target.value)}
-                      className="flex-1 bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-primary/50 transition-colors"
+                      className="flex-1 bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 outline-none focus:border-primary/50 transition-colors"
                       data-testid="input-share-email"
                     />
                     <Button
@@ -5021,7 +5030,7 @@ export default function Dashboard() {
                     </div>
                     <div>
                       <span className="text-lg">{selectedFeature.module}</span>
-                      <p className="text-xs text-gray-400 font-normal mt-0.5">{selectedFeature.detail}</p>
+                      <p className="text-xs text-gray-500 font-normal mt-0.5">{selectedFeature.detail}</p>
                     </div>
                   </DialogTitle>
                 </DialogHeader>
@@ -5052,9 +5061,9 @@ export default function Dashboard() {
                     <div className="grid grid-cols-2 gap-3">
                       {data.metrics.map((m, i) => (
                         <div key={i} className="p-3 rounded-lg bg-gray-50 border border-gray-200">
-                          <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">{m.label}</p>
+                          <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">{m.label}</p>
                           <p className="text-sm font-semibold text-gray-900">{m.value}</p>
-                          <p className="text-[10px] text-gray-400 mt-0.5">{m.trend}</p>
+                          <p className="text-[10px] text-gray-500 mt-0.5">{m.trend}</p>
                         </div>
                       ))}
                     </div>
@@ -5148,9 +5157,9 @@ export default function Dashboard() {
                 <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold ${
                   kpiWizardStep === step ? "bg-primary text-white" :
                   (idx < ["industry", "subIndustry", "kpis"].indexOf(kpiWizardStep)) ? "bg-emerald-500 text-white" :
-                  "bg-gray-100 text-gray-400"
+                  "bg-gray-100 text-gray-500"
                 }`}>{idx < ["industry", "subIndustry", "kpis"].indexOf(kpiWizardStep) ? "✓" : idx + 1}</div>
-                <span className={`text-xs ${kpiWizardStep === step ? "text-gray-900 font-semibold" : "text-gray-400"}`}>
+                <span className={`text-xs ${kpiWizardStep === step ? "text-gray-900 font-semibold" : "text-gray-500"}`}>
                   {step === "industry" ? "Industry" : step === "subIndustry" ? "Sub-Industry" : "KPIs"}
                 </span>
                 {idx < 2 && <div className="w-6 h-px bg-gray-200" />}
@@ -5170,7 +5179,7 @@ export default function Dashboard() {
                 <span className="text-2xl">{ind.icon}</span>
                 <div className="flex-1">
                   <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{ind.name}</p>
-                  <p className="text-[10px] text-gray-400">{ind.subIndustries.length} sub-industries · {ind.subIndustries.reduce((a, s) => a + s.kpis.length, 0)} KPIs available</p>
+                  <p className="text-[10px] text-gray-500">{ind.subIndustries.length} sub-industries · {ind.subIndustries.reduce((a, s) => a + s.kpis.length, 0)} KPIs available</p>
                 </div>
                 <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-primary transition-colors" />
               </button>
@@ -5192,7 +5201,7 @@ export default function Dashboard() {
                   </div>
                   <div className="flex-1">
                     <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{sub.name}</p>
-                    <p className="text-[10px] text-gray-400">{sub.kpis.length} KPIs available</p>
+                    <p className="text-[10px] text-gray-500">{sub.kpis.length} KPIs available</p>
                   </div>
                   <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-primary transition-colors" />
                 </button>
@@ -5245,7 +5254,7 @@ export default function Dashboard() {
                     <div className="mt-1 p-3 rounded-lg border border-violet-200 bg-violet-50">
                       <p className="text-xs font-semibold text-gray-700 mb-2 flex items-center gap-1.5">
                         <Layers className="w-3.5 h-3.5 text-primary" />
-                        Link to Initiative <span className="font-normal text-gray-400">(optional)</span>
+                        Link to Initiative <span className="font-normal text-gray-500">(optional)</span>
                       </p>
                       <select
                         value={wizardInitiativeId}
@@ -5367,7 +5376,7 @@ export default function Dashboard() {
 
               <div className="shrink-0 space-y-3 mt-2">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-500" />
                   <label htmlFor="services-search" className="sr-only">Search services</label>
                   <input
                     id="services-search"
@@ -5393,7 +5402,7 @@ export default function Dashboard() {
 
               <div className="flex-1 overflow-y-auto mt-3 space-y-2 pr-1 min-h-0">
                 {filtered.length === 0 && (
-                  <div className="flex flex-col items-center justify-center py-12 text-gray-400">
+                  <div className="flex flex-col items-center justify-center py-12 text-gray-500">
                     <Search className="w-8 h-8 mb-2 opacity-30" />
                     <p className="text-sm">No services match your search</p>
                   </div>
@@ -5433,7 +5442,7 @@ export default function Dashboard() {
               </div>
 
               <div className="shrink-0 mt-3 pt-3 border-t border-gray-200 flex items-center justify-between">
-                <p className="text-[10px] text-gray-400">Token costs deducted from your Success balance on confirmation. Showing {filtered.length} of {allServices.length} services.</p>
+                <p className="text-[10px] text-gray-500">Token costs deducted from your Success balance on confirmation. Showing {filtered.length} of {allServices.length} services.</p>
                 <button onClick={() => { setServicesExplorerOpen(false); setServicesSearch(""); setServicesCategoryFilter("all"); }}
                   className="text-xs text-gray-500 border border-gray-200 rounded-lg px-3 py-1.5 hover:bg-gray-100 transition-colors">Close</button>
               </div>
@@ -5472,7 +5481,7 @@ export default function Dashboard() {
                 ] as const).map(({ v, label, color }) => (
                   <button key={v} onClick={() => setSupportTicketPriority(v)}
                     aria-pressed={supportTicketPriority === v}
-                    className={`py-2 rounded-lg border text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${supportTicketPriority === v ? `${color} ring-2 ring-offset-1 ring-primary/40` : 'bg-gray-50 border-gray-200 text-gray-400 hover:border-gray-300'}`}
+                    className={`py-2 rounded-lg border text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${supportTicketPriority === v ? `${color} ring-2 ring-offset-1 ring-primary/40` : 'bg-gray-50 border-gray-200 text-gray-500 hover:border-gray-300'}`}
                     data-testid={`button-ticket-priority-${v}`}>{label}</button>
                 ))}
               </div>
@@ -5545,7 +5554,7 @@ export default function Dashboard() {
                     </div>
                     <div>
                       <p className={`text-xs font-semibold ${operationalRequestType === type.id ? 'text-primary' : 'text-gray-900'}`}>{type.id}</p>
-                      <p className="text-[10px] text-gray-400 mt-0.5">{type.desc}</p>
+                      <p className="text-[10px] text-gray-500 mt-0.5">{type.desc}</p>
                     </div>
                     {operationalRequestType === type.id && <CheckCircle2 className="w-4 h-4 text-primary ml-auto shrink-0" />}
                   </button>
@@ -5591,7 +5600,7 @@ export default function Dashboard() {
               <DialogHeader>
                 <div className="flex items-center gap-2 mb-1">
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${selectedReleaseDetail.tagColor}`}>{selectedReleaseDetail.tag}</span>
-                  <span className="text-[10px] text-gray-400">{selectedReleaseDetail.version} · {selectedReleaseDetail.due}</span>
+                  <span className="text-[10px] text-gray-500">{selectedReleaseDetail.version} · {selectedReleaseDetail.due}</span>
                 </div>
                 <DialogTitle className="text-gray-900">{selectedReleaseDetail.title}</DialogTitle>
                 <DialogDescription className="text-gray-500">{selectedReleaseDetail.relevance}</DialogDescription>
@@ -5639,7 +5648,7 @@ export default function Dashboard() {
               <DialogHeader>
                 <div className="flex items-center gap-2 mb-1">
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${selectedReleaseExpert.tagColor}`}>{selectedReleaseExpert.tag}</span>
-                  <span className="text-[10px] text-gray-400">{selectedReleaseExpert.version} · {selectedReleaseExpert.due}</span>
+                  <span className="text-[10px] text-gray-500">{selectedReleaseExpert.version} · {selectedReleaseExpert.due}</span>
                 </div>
                 <DialogTitle className="text-gray-900">Expert Session: {selectedReleaseExpert.title}</DialogTitle>
                 <DialogDescription className="text-gray-500">A focused session with your IFS account team to explore this release in the context of your environment.</DialogDescription>
@@ -5647,14 +5656,14 @@ export default function Dashboard() {
               <div className="space-y-4 mt-2">
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-3 rounded-xl bg-primary/5 border border-primary/20 text-center">
-                    <p className="text-[10px] text-gray-400 uppercase mb-1">Estimated Tokens</p>
+                    <p className="text-[10px] text-gray-500 uppercase mb-1">Estimated Tokens</p>
                     <p className="text-2xl font-bold text-primary">{selectedReleaseExpert.expertSession.tokens}</p>
-                    <p className="text-[10px] text-gray-400 mt-0.5">from your Success balance</p>
+                    <p className="text-[10px] text-gray-500 mt-0.5">from your Success balance</p>
                   </div>
                   <div className="p-3 rounded-xl bg-blue-500/5 border border-blue-200 text-center">
-                    <p className="text-[10px] text-gray-400 uppercase mb-1">Session Duration</p>
+                    <p className="text-[10px] text-gray-500 uppercase mb-1">Session Duration</p>
                     <p className="text-2xl font-bold text-blue-600">{selectedReleaseExpert.expertSession.duration}</p>
-                    <p className="text-[10px] text-gray-400 mt-0.5">with a product specialist</p>
+                    <p className="text-[10px] text-gray-500 mt-0.5">with a product specialist</p>
                   </div>
                 </div>
                 <div className="p-4 rounded-xl bg-gray-50 border border-gray-200">
