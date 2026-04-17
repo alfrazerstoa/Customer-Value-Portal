@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
+import { ToastAction } from "@/components/ui/toast";
 import { 
   CheckCircle2,
   Trash2,
@@ -545,18 +546,19 @@ export default function Dashboard() {
         description: "You will be signed out in 10 minutes. Click Stay signed in to continue.",
         duration: 60000,
         action: (
-          <button
+          <ToastAction
+            altText="Stay signed in"
             onClick={async () => {
               const token = localStorage.getItem("portal_auth");
               if (token) {
                 await fetch("/api/auth/extend", { method: "POST", headers: { Authorization: `Bearer ${token}` } });
               }
             }}
-            className="px-3 py-1.5 bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold rounded-md transition-colors"
+            className="px-3 py-1.5 bg-pink-600 hover:bg-pink-700 border-0 text-white text-xs font-semibold rounded-md transition-colors"
           >
             Stay signed in
-          </button>
-        ) as any,
+          </ToastAction>
+        ),
       });
     }, SESSION_MS - WARN_BEFORE_MS);
     return () => clearTimeout(timer);
@@ -2184,7 +2186,7 @@ export default function Dashboard() {
                     <p className="text-xs text-gray-400 mb-3">Powered by AI — ask anything about your solution, data, or business challenges.</p>
 
                     {intelligenceMessages.length > 0 && (
-                      <div className="mb-3 max-h-[220px] overflow-y-auto space-y-2.5 pr-1" aria-live="polite" aria-relevant="additions" aria-label="Conversation thread">
+                      <div className="mb-3 max-h-[220px] overflow-y-auto space-y-2.5 pr-1" aria-live="polite" aria-relevant="additions" aria-label="Conversation thread" aria-busy={intelligenceLoading}>
                         {intelligenceMessages.map((msg, idx) => (
                           <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                             <div className={`max-w-[85%] px-3 py-2.5 rounded-xl text-xs leading-relaxed ${
@@ -5449,18 +5451,19 @@ export default function Dashboard() {
           </DialogHeader>
           <div className="space-y-4 mt-2">
             <div>
-              <p className="text-xs font-semibold text-gray-700 mb-1.5">Ticket Type</p>
-              <div className="grid grid-cols-4 gap-2">
+              <p id="ticket-type-label" className="text-xs font-semibold text-gray-700 mb-1.5">Ticket Type</p>
+              <div className="grid grid-cols-4 gap-2" role="group" aria-labelledby="ticket-type-label">
                 {(["incident", "problem", "change", "question"] as const).map((t) => (
                   <button key={t} onClick={() => setSupportTicketType(t)}
-                    className={`py-2 rounded-lg border text-xs font-medium capitalize transition-all ${supportTicketType === t ? 'bg-primary/10 border-primary/50 text-primary' : 'bg-gray-50 border-gray-200 text-gray-500 hover:border-gray-300'}`}
+                    aria-pressed={supportTicketType === t}
+                    className={`py-2 rounded-lg border text-xs font-medium capitalize transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${supportTicketType === t ? 'bg-primary/10 border-primary/50 text-primary' : 'bg-gray-50 border-gray-200 text-gray-500 hover:border-gray-300'}`}
                     data-testid={`button-ticket-type-${t}`}>{t}</button>
                 ))}
               </div>
             </div>
             <div>
-              <p className="text-xs font-semibold text-gray-700 mb-1.5">Priority</p>
-              <div className="grid grid-cols-4 gap-2">
+              <p id="ticket-priority-label" className="text-xs font-semibold text-gray-700 mb-1.5">Priority</p>
+              <div className="grid grid-cols-4 gap-2" role="group" aria-labelledby="ticket-priority-label">
                 {([
                   { v: "low", label: "Low", color: "text-gray-500 border-gray-200 bg-gray-50" },
                   { v: "medium", label: "Medium", color: "text-amber-600 border-amber-200 bg-amber-50" },
@@ -5468,21 +5471,22 @@ export default function Dashboard() {
                   { v: "critical", label: "Critical", color: "text-red-800 border-red-300 bg-red-100" },
                 ] as const).map(({ v, label, color }) => (
                   <button key={v} onClick={() => setSupportTicketPriority(v)}
-                    className={`py-2 rounded-lg border text-xs font-medium transition-all ${supportTicketPriority === v ? `${color} ring-2 ring-offset-1 ring-primary/40` : 'bg-gray-50 border-gray-200 text-gray-400 hover:border-gray-300'}`}
+                    aria-pressed={supportTicketPriority === v}
+                    className={`py-2 rounded-lg border text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${supportTicketPriority === v ? `${color} ring-2 ring-offset-1 ring-primary/40` : 'bg-gray-50 border-gray-200 text-gray-400 hover:border-gray-300'}`}
                     data-testid={`button-ticket-priority-${v}`}>{label}</button>
                 ))}
               </div>
             </div>
             <div>
-              <p className="text-xs font-semibold text-gray-700 mb-1.5">Title</p>
-              <input value={supportTicketTitle} onChange={(e) => setSupportTicketTitle(e.target.value)}
+              <label htmlFor="ticket-title" className="block text-xs font-semibold text-gray-700 mb-1.5">Title</label>
+              <input id="ticket-title" value={supportTicketTitle} onChange={(e) => setSupportTicketTitle(e.target.value)}
                 placeholder="Brief description of the issue"
                 className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70"
                 data-testid="input-ticket-title" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-gray-700 mb-1.5">Description</p>
-              <textarea value={supportTicketDesc} onChange={(e) => setSupportTicketDesc(e.target.value)}
+              <label htmlFor="ticket-desc" className="block text-xs font-semibold text-gray-700 mb-1.5">Description</label>
+              <textarea id="ticket-desc" value={supportTicketDesc} onChange={(e) => setSupportTicketDesc(e.target.value)}
                 placeholder="Provide as much detail as possible — steps to reproduce, affected users, business impact…"
                 rows={4}
                 className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 resize-none"
@@ -5525,15 +5529,16 @@ export default function Dashboard() {
           </DialogHeader>
           <div className="space-y-4 mt-2">
             <div>
-              <p className="text-xs font-semibold text-gray-700 mb-1.5">Request Type</p>
-              <div className="space-y-2">
+              <p id="op-request-type-label" className="text-xs font-semibold text-gray-700 mb-1.5">Request Type</p>
+              <div className="space-y-2" role="group" aria-labelledby="op-request-type-label">
                 {[
                   { id: "Report Configuration", icon: FileText, desc: "Create, modify or schedule reports and dashboards" },
                   { id: "System Administration", icon: Settings, desc: "Configuration changes, integrations, and environment management" },
                   { id: "Access Administration", icon: Users, desc: "User access, role assignments, and permission changes" },
                 ].map((type) => (
                   <button key={type.id} onClick={() => setOperationalRequestType(type.id)}
-                    className={`w-full flex items-center gap-3 p-3 rounded-lg border text-left transition-all ${operationalRequestType === type.id ? 'bg-primary/10 border-primary/50' : 'bg-gray-50 border-gray-200 hover:border-primary/30 hover:bg-primary/5'}`}
+                    aria-pressed={operationalRequestType === type.id}
+                    className={`w-full flex items-center gap-3 p-3 rounded-lg border text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${operationalRequestType === type.id ? 'bg-primary/10 border-primary/50' : 'bg-gray-50 border-gray-200 hover:border-primary/30 hover:bg-primary/5'}`}
                     data-testid={`button-op-request-type-${type.id.toLowerCase().replace(/ /g, '-')}`}>
                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${operationalRequestType === type.id ? 'bg-primary/20 border border-primary/30' : 'bg-white border border-gray-200'}`}>
                       <type.icon className={`w-3.5 h-3.5 ${operationalRequestType === type.id ? 'text-primary' : 'text-gray-500'}`} />
@@ -5548,8 +5553,8 @@ export default function Dashboard() {
               </div>
             </div>
             <div>
-              <p className="text-xs font-semibold text-gray-700 mb-1.5">Request Detail</p>
-              <textarea value={operationalRequestDetail} onChange={(e) => setOperationalRequestDetail(e.target.value)}
+              <label htmlFor="op-request-detail" className="block text-xs font-semibold text-gray-700 mb-1.5">Request Detail</label>
+              <textarea id="op-request-detail" value={operationalRequestDetail} onChange={(e) => setOperationalRequestDetail(e.target.value)}
                 placeholder="Describe the change you need — include any relevant module, report name, user names, or configuration detail…"
                 rows={4}
                 className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 resize-none"

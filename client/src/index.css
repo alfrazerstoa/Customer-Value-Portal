@@ -146,6 +146,21 @@
   color: white !important;
 }
 
+/* ── WCAG 2.2 — Global focus-ring utility (WCAG 2.4.7 / 2.4.11) ──
+   Use focus-visible:ring-2 focus-visible:ring-[--focus-ring-color] in Tailwind,
+   or the .focus-ring utility class on elements that can't use Tailwind utilities. */
+:root {
+  --focus-ring-color: hsl(262 68% 48%);  /* IFS primary purple */
+  --focus-ring-offset: 2px;
+  --focus-ring-width: 2px;
+}
+
+.focus-ring:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: 4px;
+}
+
 /* ── WCAG 2.2 — Skip navigation link (WCAG 2.4.1) ── */
 .skip-nav {
   position: absolute;
