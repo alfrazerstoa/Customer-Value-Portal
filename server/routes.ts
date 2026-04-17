@@ -89,6 +89,20 @@ export async function registerRoutes(
     requireAuth(req, res, next);
   });
 
+  app.post("/api/auth/extend", (req, res) => {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({ error: "Authentication required" });
+    }
+    const token = authHeader.slice(7);
+    const session = activeSessions.get(token);
+    if (!session) {
+      return res.status(401).json({ error: "Session not found" });
+    }
+    session.createdAt = Date.now();
+    res.json({ success: true });
+  });
+
   app.get("/api/kpi-metrics", async (_req, res) => {
     const metrics = await storage.getKpiMetrics();
     res.json(metrics);

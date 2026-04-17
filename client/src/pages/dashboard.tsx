@@ -66,11 +66,11 @@ const sections = [
 
 function SkeletonCard() {
   return (
-    <Card className="bg-card border border-gray-200 shadow-sm overflow-hidden">
+    <Card className="bg-card border border-gray-200 shadow-sm overflow-hidden" role="status" aria-label="Loading content">
       <CardContent className="p-4">
-        <div className="h-3 w-24 bg-gray-100 rounded animate-pulse mb-3" />
-        <div className="h-8 w-20 bg-gray-100 rounded animate-pulse mb-3" />
-        <div className="h-1.5 bg-gray-100 rounded-full animate-pulse" />
+        <div className="h-3 w-24 bg-gray-100 rounded animate-pulse mb-3" aria-hidden="true" />
+        <div className="h-8 w-20 bg-gray-100 rounded animate-pulse mb-3" aria-hidden="true" />
+        <div className="h-1.5 bg-gray-100 rounded-full animate-pulse" aria-hidden="true" />
       </CardContent>
     </Card>
   );
@@ -78,9 +78,9 @@ function SkeletonCard() {
 
 function SkeletonList({ rows = 3 }: { rows?: number }) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-3" role="status" aria-label="Loading content">
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="p-3 rounded-lg bg-gray-50 border border-gray-200 animate-pulse">
+        <div key={i} className="p-3 rounded-lg bg-gray-50 border border-gray-200 animate-pulse" aria-hidden="true">
           <div className="h-3 w-3/4 bg-gray-100 rounded mb-2" />
           <div className="h-2 w-1/2 bg-gray-100 rounded" />
         </div>
@@ -106,9 +106,9 @@ function RecommendationDetailView({ rec, detail, decision, onBack, onDecision, o
         <div>
           <h4 className="text-lg font-semibold text-gray-900 mb-2">{rec.title}</h4>
           <div className="flex items-center gap-2 mb-4">
-            <div className={`px-3 py-1 rounded-full text-xs font-semibold ${rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-600' : rec.status === 'In review' ? 'bg-amber-500/20 text-amber-600' : rec.status === 'Requested' ? 'bg-blue-500/20 text-blue-600' : 'bg-red-500/20 text-red-500'}`}>{rec.status}</div>
+            <div className={`px-3 py-1 rounded-full text-xs font-semibold ${rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-700' : rec.status === 'In review' ? 'bg-amber-500/20 text-amber-700' : rec.status === 'Requested' ? 'bg-blue-500/20 text-blue-700' : 'bg-red-500/20 text-red-700'}`}>{rec.status}</div>
             {detail && (
-              <div className={`px-3 py-1 rounded-full text-xs font-semibold ${detail.size === 'Small' ? 'bg-blue-500/20 text-blue-600' : detail.size === 'Medium' ? 'bg-amber-500/20 text-amber-600' : 'bg-red-500/20 text-red-500'}`}>{detail.size}</div>
+              <div className={`px-3 py-1 rounded-full text-xs font-semibold ${detail.size === 'Small' ? 'bg-blue-500/20 text-blue-700' : detail.size === 'Medium' ? 'bg-amber-500/20 text-amber-700' : 'bg-red-500/20 text-red-700'}`}>{detail.size}</div>
             )}
           </div>
         </div>
@@ -537,6 +537,32 @@ export default function Dashboard() {
   }, []);
 
   useEffect(() => {
+    const WARN_BEFORE_MS = 10 * 60 * 1000;
+    const SESSION_MS = 24 * 60 * 60 * 1000;
+    const timer = setTimeout(() => {
+      toast({
+        title: "Your session is about to expire",
+        description: "You will be signed out in 10 minutes. Click Stay signed in to continue.",
+        duration: 60000,
+        action: (
+          <button
+            onClick={async () => {
+              const token = localStorage.getItem("portal_auth");
+              if (token) {
+                await fetch("/api/auth/extend", { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+              }
+            }}
+            className="px-3 py-1.5 bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold rounded-md transition-colors"
+          >
+            Stay signed in
+          </button>
+        ) as any,
+      });
+    }, SESSION_MS - WARN_BEFORE_MS);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
     if (needsSeed && !seedMutation.isPending) {
       seedMutation.mutate();
     }
@@ -594,23 +620,31 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 flex">
-      
+      <a href="#main-content" className="skip-nav">Skip to main content</a>
+
       {/* ========== MOBILE MENU BUTTON ========== */}
       <button
         onClick={() => setSidebarOpen(!sidebarOpen)}
-        className="fixed top-4 left-4 z-50 md:hidden p-2 hover:bg-card rounded transition-colors"
+        aria-label={sidebarOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={sidebarOpen}
+        aria-controls="sidebar-nav"
+        className="fixed top-4 left-4 z-50 md:hidden p-2 hover:bg-card rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         data-testid="button-toggle-sidebar"
       >
-        {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        {sidebarOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
       </button>
 
       {/* ========== SIDEBAR NAVIGATION ========== */}
-      <aside className={`
-        fixed md:relative inset-0 md:inset-auto
-        w-[248px] md:w-[248px] flex flex-row pt-16 md:pt-0 z-40
-        transition-transform duration-300 ease-out
-        ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
-      `}>
+      <aside
+        id="sidebar-nav"
+        aria-label="Main navigation"
+        className={`
+          fixed md:relative inset-0 md:inset-auto
+          w-[248px] md:w-[248px] flex flex-row pt-16 md:pt-0 z-40
+          transition-transform duration-300 ease-out
+          ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+        `}
+      >
 
         {/* ── Icon strip (dark, narrow) ── */}
         <div className="w-12 flex-shrink-0 bg-[#0F0D1A] flex flex-col border-r border-white/5">
@@ -627,10 +661,11 @@ export default function Dashboard() {
                 <button
                   key={`icon-${section.id}`}
                   onClick={() => handleSectionChange(section.id)}
-                  className={`w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200 ${isActive ? 'bg-primary/20 text-white' : 'text-white/30 hover:text-white/70 hover:bg-white/10'}`}
-                  title={section.label}
+                  aria-label={section.label}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${isActive ? 'bg-primary/20 text-white' : 'text-white/30 hover:text-white/70 hover:bg-white/10'}`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-4 h-4" aria-hidden="true" />
                 </button>
               );
             })}
@@ -638,10 +673,10 @@ export default function Dashboard() {
           <div className="pb-4 flex flex-col items-center gap-1">
             <button
               onClick={() => { const token = localStorage.getItem("portal_auth"); if (token) fetch("/api/auth/logout", { method: "POST", headers: { Authorization: `Bearer ${token}` } }); localStorage.removeItem("portal_auth"); window.location.reload(); }}
-              className="w-9 h-9 rounded-lg flex items-center justify-center text-white/30 hover:text-white/70 hover:bg-white/10 transition-all"
-              title="Sign Out"
+              aria-label="Sign out"
+              className="w-9 h-9 rounded-lg flex items-center justify-center text-white/30 hover:text-white/70 hover:bg-white/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
-              <Lock className="w-4 h-4" />
+              <Lock className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -660,7 +695,7 @@ export default function Dashboard() {
             <p className="text-[10px] font-bold text-primary uppercase tracking-widest px-2 mb-1">Navigation</p>
           </div>
 
-          <nav className="flex-1 px-2 space-y-0.5">
+          <nav className="flex-1 px-2 space-y-0.5" aria-label="Portal sections">
             {sections.map((section) => {
               const Icon = section.icon;
               const isActive = activeSection === section.id;
@@ -668,9 +703,11 @@ export default function Dashboard() {
                 <button
                   key={section.id}
                   onClick={() => handleSectionChange(section.id)}
+                  aria-current={isActive ? "page" : undefined}
                   className={`
                     w-full px-3 py-2.5 rounded-md transition-all duration-200
                     flex items-center gap-3 text-sm font-medium
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1
                     ${isActive
                       ? 'bg-primary text-white shadow-md'
                       : 'text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-primary/5'
@@ -678,9 +715,9 @@ export default function Dashboard() {
                   `}
                   data-testid={`nav-${section.id}`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span className="flex-1 text-left">{section.label}</span>
-                  {isActive && <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-70" />}
+                  {isActive && <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-70" aria-hidden="true" />}
                 </button>
               );
             })}
@@ -696,7 +733,7 @@ export default function Dashboard() {
       </aside>
 
       {/* ========== MAIN CONTENT ========== */}
-      <main ref={mainRef} className="flex-1 overflow-auto bg-[hsl(220,20%,97%)]">
+      <main ref={mainRef} id="main-content" className="flex-1 overflow-auto bg-[hsl(220,20%,97%)] scroll-pl-64" tabIndex={-1}>
         <div className="p-4 md:p-8 max-w-[1600px]">
           
           {/* ========== BREADCRUMB / SECTION HEADER ========== */}
@@ -770,7 +807,8 @@ export default function Dashboard() {
                             }, 1500);
                           }
                         }}
-                        className="w-full px-4 py-3 pr-12 bg-gray-100 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+                        aria-label="Ask IFS Intelligence a question"
+                        className="w-full px-4 py-3 pr-12 bg-gray-100 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-500 text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 transition-all resize-none"
                         rows={2}
                         data-testid="textarea-overview-intelligence"
                       />
@@ -792,10 +830,11 @@ export default function Dashboard() {
                           }
                         }}
                         disabled={!intelligenceQuery.trim() || intelligenceLoading}
-                        className="absolute right-3 bottom-3 p-2 rounded-lg bg-pink-600 hover:bg-pink-700 text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg"
+                        aria-label="Send question to IFS Intelligence"
+                        className="absolute right-3 bottom-3 p-2 rounded-lg bg-pink-600 hover:bg-pink-700 text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
                         data-testid="button-send-overview-intelligence"
                       >
-                        <Send className="w-4 h-4" />
+                        <Send className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>
                     <div className="flex flex-wrap gap-2 mt-3">
@@ -844,7 +883,8 @@ export default function Dashboard() {
                             <div className="flex items-baseline justify-between gap-2 mb-2">
                               <div className="text-3xl font-bold text-gray-900">{metric.value}</div>
                               <span className={`text-xs font-semibold flex items-center gap-1 ${metric.trend === 'up' ? 'text-emerald-600' : 'text-red-500'}`}>
-                                {metric.trend === 'up' ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
+                                {metric.trend === 'up' ? <ArrowUp className="w-3 h-3" aria-hidden="true" /> : <ArrowDown className="w-3 h-3" aria-hidden="true" />}
+                                <span className="sr-only">{metric.trend === 'up' ? 'Increase' : 'Decrease'}:</span>
                                 {metric.change}
                               </span>
                             </div>
@@ -1143,7 +1183,8 @@ export default function Dashboard() {
                         <div className="flex items-baseline justify-between gap-2 mb-3">
                           <div className="text-2xl font-bold text-gray-900">{kpi.value}</div>
                           <span className={`text-xs font-semibold flex items-center gap-1 ${kpi.trendUp ? 'text-emerald-600' : 'text-amber-600'}`}>
-                            {kpi.trendUp ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
+                            {kpi.trendUp ? <ArrowUp className="w-3 h-3" aria-hidden="true" /> : <ArrowDown className="w-3 h-3" aria-hidden="true" />}
+                            <span className="sr-only">{kpi.trendUp ? 'Increase' : 'Decrease'}:</span>
                             {kpi.trend}
                           </span>
                         </div>
@@ -1201,10 +1242,11 @@ export default function Dashboard() {
                             </div>
                             <button
                               onClick={() => setTrackedKpis(prev => prev.filter(t => t.kpiId !== tk.kpiId))}
-                              className="w-6 h-6 rounded-md flex items-center justify-center text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all opacity-0 group-hover:opacity-100 shrink-0 ml-2"
+                              aria-label={`Remove ${tk.kpi.name} KPI`}
+                              className="w-7 h-7 rounded-md flex items-center justify-center text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all opacity-0 group-hover:opacity-100 shrink-0 ml-2 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                               data-testid={`button-remove-kpi-${tk.kpiId}`}
                             >
-                              <X className="w-3.5 h-3.5" />
+                              <X className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
                           </div>
                           <p className="text-sm font-semibold text-gray-900 leading-snug mb-3">{tk.kpi.name}</p>
@@ -1405,7 +1447,7 @@ export default function Dashboard() {
                       placeholder="e.g., I need to reduce the cost of my factory operations in Eastern Europe. Identify opportunities for me to look at..."
                       value={challengeText}
                       onChange={(e) => setChallengeText(e.target.value)}
-                      className="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+                      className="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 transition-all resize-none"
                       rows={3}
                       data-testid="textarea-value-question"
                     />
@@ -1482,7 +1524,7 @@ export default function Dashboard() {
                 <select
                   value={selectedInstance}
                   onChange={(e) => setSelectedInstance(e.target.value)}
-                  className="w-full appearance-none px-4 py-2.5 bg-gray-100 border border-gray-300 rounded-lg text-sm font-semibold text-gray-900 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all cursor-pointer"
+                  className="w-full appearance-none px-4 py-2.5 bg-gray-100 border border-gray-300 rounded-lg text-sm font-semibold text-gray-900 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 transition-all cursor-pointer"
                   data-testid="select-solution-instance"
                 >
                   {solutionInstances.map((inst) => (
@@ -1506,7 +1548,7 @@ export default function Dashboard() {
                     placeholder="Search recommendations..."
                     value={recommendationSearch}
                     onChange={(e) => setRecommendationSearch(e.target.value)}
-                    className="w-full px-4 py-2.5 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
+                    className="w-full px-4 py-2.5 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 transition-all"
                     data-testid="input-recommendation-search"
                   />
                   <div>
@@ -1547,10 +1589,10 @@ export default function Dashboard() {
                                 </div>
                               </div>
                               <div className={`px-2 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap ml-2 ${
-                                rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-600' :
-                                rec.status === 'In review' ? 'bg-amber-500/20 text-amber-600' :
-                                rec.status === 'Requested' ? 'bg-blue-500/20 text-blue-600' :
-                                'bg-red-500/20 text-red-500'
+                                rec.status === 'Accepted' ? 'bg-emerald-500/20 text-emerald-700' :
+                                rec.status === 'In review' ? 'bg-amber-500/20 text-amber-700' :
+                                rec.status === 'Requested' ? 'bg-blue-500/20 text-blue-700' :
+                                'bg-red-500/20 text-red-700'
                               }`}>
                                 {rec.status}
                               </div>
@@ -1606,7 +1648,7 @@ export default function Dashboard() {
                               <p className="text-sm font-semibold text-gray-900 flex-1 leading-tight">{item.recTitle}</p>
                               <div className="flex items-center gap-1.5 shrink-0">
                                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap ${
-                                  item.route === "Success" ? "bg-blue-500/20 text-blue-600" : "bg-violet-500/20 text-violet-400"
+                                  item.route === "Success" ? "bg-blue-500/20 text-blue-700" : "bg-violet-500/20 text-violet-400"
                                 }`}>{item.route}</span>
                                 <button
                                   onClick={() => setDeleteImplIdx(idx)}
@@ -1725,9 +1767,9 @@ export default function Dashboard() {
                               </div>
                             </div>
                             <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
-                              inst.env === "Production" ? "bg-emerald-500/20 text-emerald-600" :
-                              inst.env === "Rollout" ? "bg-amber-500/20 text-amber-600" :
-                              "bg-blue-500/20 text-blue-600"
+                              inst.env === "Production" ? "bg-emerald-500/20 text-emerald-700" :
+                              inst.env === "Rollout" ? "bg-amber-500/20 text-amber-700" :
+                              "bg-blue-500/20 text-blue-700"
                             }`}>{inst.env}</span>
                           </button>
                         ))}
@@ -1754,7 +1796,7 @@ export default function Dashboard() {
                         <select
                           value={activeStage}
                           onChange={(e) => { setActiveStage(e.target.value); setSelectedActivity(null); }}
-                          className="w-full appearance-none px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg text-sm font-medium text-gray-900 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all cursor-pointer"
+                          className="w-full appearance-none px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg text-sm font-medium text-gray-900 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 transition-all cursor-pointer"
                           data-testid="select-implementation-stage"
                         >
                           {implementationStages.map((stage) => (
@@ -1861,7 +1903,7 @@ export default function Dashboard() {
                 <select
                   value={selectedInstance}
                   onChange={(e) => setSelectedInstance(e.target.value)}
-                  className="w-full appearance-none px-4 py-2.5 bg-gray-100 border border-gray-300 rounded-lg text-sm font-semibold text-gray-900 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all cursor-pointer"
+                  className="w-full appearance-none px-4 py-2.5 bg-gray-100 border border-gray-300 rounded-lg text-sm font-semibold text-gray-900 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 transition-all cursor-pointer"
                   data-testid="select-health-instance"
                 >
                   {solutionInstances.map((inst) => (
@@ -1918,10 +1960,12 @@ export default function Dashboard() {
                                     <Tooltip key={ci}>
                                       <TooltipTrigger asChild>
                                         <div
+                                          role="cell"
+                                          aria-label={`${unit.name}, ${locations[ci]}: ${val}% adoption — ${val >= 80 ? 'On track' : val >= 60 ? 'Needs attention' : 'Requires intervention'}`}
                                           className={`${getColor(val)} rounded-md flex items-center justify-center py-3 cursor-pointer hover:ring-2 hover:ring-white/40 transition-all relative group`}
                                           data-testid={`heatmap-${unit.name.toLowerCase().replace(/\s+/g, '-')}-${locations[ci].toLowerCase().replace(/\s+/g, '-')}`}
                                         >
-                                          <span className={`text-sm font-bold ${getTextColor(val)}`}>{val}%</span>
+                                          <span className={`text-sm font-bold ${getTextColor(val)}`} aria-hidden="true">{val}%</span>
                                         </div>
                                       </TooltipTrigger>
                                       <TooltipContent side="top" className="bg-gray-900 border-gray-700 text-white px-3 py-2">
@@ -1985,9 +2029,9 @@ export default function Dashboard() {
                                 <h4 className="text-xs font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.module}</h4>
                                 <div className="flex items-center gap-2">
                                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                                    item.status === "High" ? "bg-emerald-500/20 text-emerald-600" :
-                                    item.status === "Medium" ? "bg-amber-500/20 text-amber-600" :
-                                    "bg-red-500/20 text-red-500"
+                                    item.status === "High" ? "bg-emerald-500/20 text-emerald-700" :
+                                    item.status === "Medium" ? "bg-amber-500/20 text-amber-700" :
+                                    "bg-red-500/20 text-red-700"
                                   }`}>{item.status}</span>
                                   <ChevronRight className="w-3.5 h-3.5 text-gray-200 group-hover:text-primary/60 transition-colors" />
                                 </div>
@@ -2140,7 +2184,7 @@ export default function Dashboard() {
                     <p className="text-xs text-gray-400 mb-3">Powered by AI — ask anything about your solution, data, or business challenges.</p>
 
                     {intelligenceMessages.length > 0 && (
-                      <div className="mb-3 max-h-[220px] overflow-y-auto space-y-2.5 pr-1">
+                      <div className="mb-3 max-h-[220px] overflow-y-auto space-y-2.5 pr-1" aria-live="polite" aria-relevant="additions" aria-label="Conversation thread">
                         {intelligenceMessages.map((msg, idx) => (
                           <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                             <div className={`max-w-[85%] px-3 py-2.5 rounded-xl text-xs leading-relaxed ${
@@ -2180,7 +2224,9 @@ export default function Dashboard() {
                     )}
 
                     <div className="relative mt-auto">
+                      <label htmlFor="intelligence-query-input" className="sr-only">Ask IFS Intelligence a question</label>
                       <textarea
+                        id="intelligence-query-input"
                         placeholder="Ask anything about your IFS environment…"
                         value={intelligenceQuery}
                         onChange={(e) => setIntelligenceQuery(e.target.value)}
@@ -2197,7 +2243,7 @@ export default function Dashboard() {
                             }, 1500);
                           }
                         }}
-                        className="w-full px-3 py-2.5 pr-10 bg-gray-100 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-400 text-xs focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+                        className="w-full px-3 py-2.5 pr-10 bg-gray-100 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-500 text-xs focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 transition-all resize-none"
                         rows={2}
                         data-testid="textarea-intelligence-query"
                       />
@@ -2215,10 +2261,11 @@ export default function Dashboard() {
                           }
                         }}
                         disabled={!intelligenceQuery.trim() || intelligenceLoading}
-                        className="absolute right-2 bottom-2 p-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                        aria-label="Send question to IFS Intelligence"
+                        className="absolute right-2 bottom-2 p-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
                         data-testid="button-send-intelligence"
                       >
-                        <Send className="w-3.5 h-3.5" />
+                        <Send className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     </div>
                   </CardContent>
@@ -2240,7 +2287,8 @@ export default function Dashboard() {
                         { id: "INC-2819", title: "User access request — 3 new engineers", priority: "low", status: "resolved", age: "1w ago" },
                       ].map((ticket) => (
                         <div key={ticket.id} className="flex items-start gap-2.5 p-2.5 rounded-lg bg-gray-50 border border-gray-200 hover:border-primary/20 transition-colors cursor-pointer group">
-                          <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${ticket.priority === 'high' ? 'bg-red-500' : ticket.priority === 'medium' ? 'bg-amber-500' : 'bg-gray-400'}`} />
+                          <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${ticket.priority === 'high' ? 'bg-red-500' : ticket.priority === 'medium' ? 'bg-amber-500' : 'bg-gray-400'}`} aria-hidden="true" />
+                          <span className="sr-only">Priority: {ticket.priority}</span>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-1 mb-0.5">
                               <span className="text-[10px] font-mono text-gray-400">{ticket.id}</span>
@@ -2701,7 +2749,7 @@ export default function Dashboard() {
                   {analysis.detectedTopics.length > 0 && (
                     <div className="flex flex-wrap gap-2 mt-3">
                       {analysis.detectedTopics.map((topic, idx) => (
-                        <span key={idx} className="text-[10px] font-bold px-2 py-1 rounded-full bg-blue-500/20 text-blue-600 border border-blue-500/30">
+                        <span key={idx} className="text-[10px] font-bold px-2 py-1 rounded-full bg-blue-500/20 text-blue-700 border border-blue-500/30">
                           {topic}
                         </span>
                       ))}
@@ -2738,7 +2786,7 @@ export default function Dashboard() {
                         <div className="flex items-start justify-between mb-1">
                           <p className="text-[10px] font-bold text-gray-400 uppercase">{m.metric}</p>
                           <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full uppercase ${
-                            m.severity === 'critical' ? 'bg-red-500/20 text-red-500' : m.severity === 'warning' ? 'bg-amber-500/20 text-amber-600' : 'bg-blue-500/20 text-blue-600'
+                            m.severity === 'critical' ? 'bg-red-500/20 text-red-700' : m.severity === 'warning' ? 'bg-amber-500/20 text-amber-700' : 'bg-blue-500/20 text-blue-700'
                           }`}>
                             {m.severity}
                           </span>
@@ -2750,8 +2798,8 @@ export default function Dashboard() {
                             <p className="text-[10px] text-gray-400">Benchmark: {m.benchmark}</p>
                           </div>
                           <div className="flex items-center gap-1.5">
-                            <div className={`w-1.5 h-1.5 rounded-full ${m.severity === 'critical' ? 'bg-red-500' : 'bg-amber-500'}`}></div>
-                            <p className={`text-[10px] font-semibold ${m.severity === 'critical' ? 'text-red-500' : 'text-amber-600'}`}>{m.gap}</p>
+                            <div className={`w-1.5 h-1.5 rounded-full ${m.severity === 'critical' ? 'bg-red-500' : 'bg-amber-500'}`} aria-hidden="true"></div>
+                            <p className={`text-[10px] font-semibold ${m.severity === 'critical' ? 'text-red-500' : 'text-amber-600'}`}><span className="sr-only">Severity: {m.severity} — </span>{m.gap}</p>
                           </div>
                         </div>
                       </div>
@@ -2770,7 +2818,7 @@ export default function Dashboard() {
                         <div className="flex items-start justify-between mb-2">
                           <p className="text-sm font-semibold text-gray-900 flex-1">{h.title}</p>
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ml-2 whitespace-nowrap ${
-                            h.confidence === 'High' ? 'bg-emerald-500/20 text-emerald-600' : h.confidence === 'Medium' ? 'bg-amber-500/20 text-amber-600' : 'bg-gray-100 text-gray-400'
+                            h.confidence === 'High' ? 'bg-emerald-500/20 text-emerald-700' : h.confidence === 'Medium' ? 'bg-amber-500/20 text-amber-700' : 'bg-gray-100 text-gray-400'
                           }`}>
                             {h.confidence} confidence
                           </span>
@@ -2805,7 +2853,7 @@ export default function Dashboard() {
                             <div className="flex items-start justify-between mb-1">
                               <p className="text-sm font-semibold text-gray-900 flex-1">{step.action}</p>
                               <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full ml-2 whitespace-nowrap ${
-                                step.priority === 'P1' ? 'bg-blue-500/20 text-blue-600' : step.priority === 'P2' ? 'bg-gray-100 text-gray-400' : 'bg-gray-50 text-gray-500'
+                                step.priority === 'P1' ? 'bg-blue-500/20 text-blue-700' : step.priority === 'P2' ? 'bg-gray-100 text-gray-400' : 'bg-gray-50 text-gray-500'
                               }`}>
                                 {step.priority}
                               </span>
@@ -2890,7 +2938,7 @@ export default function Dashboard() {
                 <DialogHeader>
                   <DialogTitle className="text-gray-900 flex items-center gap-3">
                     {selectedKpi}
-                    <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${info.trendUp ? 'bg-emerald-500/20 text-emerald-600' : 'bg-amber-500/20 text-amber-600'}`}>
+                    <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${info.trendUp ? 'bg-emerald-500/20 text-emerald-700' : 'bg-amber-500/20 text-amber-700'}`}>
                       {info.trend}
                     </span>
                   </DialogTitle>
@@ -2920,7 +2968,7 @@ export default function Dashboard() {
 
                 <div className="mt-4">
                   <p className="text-xs font-semibold text-gray-500 mb-3 uppercase tracking-wider">9-Month Historical Trend</p>
-                  <div className="bg-background/30 rounded-lg p-4 border border-gray-200">
+                  <div className="bg-background/30 rounded-lg p-4 border border-gray-200" role="img" aria-label="9-month historical trend chart for selected KPI">
                     <ResponsiveContainer width="100%" height={260}>
                       <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                         <defs>
@@ -3148,7 +3196,7 @@ export default function Dashboard() {
                 value={newInit.name}
                 onChange={(e) => { setNewInit({ ...newInit, name: e.target.value }); setInitFormTouched(true); }}
                 placeholder="e.g., Predictive Maintenance Rollout"
-                className={`w-full px-3 py-2 bg-gray-100 border rounded-lg text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all ${initFormTouched && !newInit.name.trim() ? 'border-red-500/50' : 'border-gray-300'}`}
+                className={`w-full px-3 py-2 bg-gray-100 border rounded-lg text-gray-900 placeholder-gray-500 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/70 transition-all ${initFormTouched && !newInit.name.trim() ? 'border-red-500/50' : 'border-gray-300'}`}
                 data-testid="input-init-name"
               />
               {initFormTouched && !newInit.name.trim() && (
@@ -3163,7 +3211,7 @@ export default function Dashboard() {
                 onChange={(e) => setNewInit({ ...newInit, description: e.target.value })}
                 placeholder="Describe the initiative's goals, scope, and expected outcomes..."
                 rows={3}
-                className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all resize-none"
+                className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/70 transition-all resize-none"
                 data-testid="input-init-description"
               />
             </div>
@@ -3174,7 +3222,7 @@ export default function Dashboard() {
                 <select
                   value={newInit.status}
                   onChange={(e) => setNewInit({ ...newInit, status: e.target.value })}
-                  className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all"
+                  className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/70 transition-all"
                   data-testid="select-init-status"
                 >
                   <option value="Planned">Planned</option>
@@ -3187,7 +3235,7 @@ export default function Dashboard() {
                 <select
                   value={newInit.size}
                   onChange={(e) => setNewInit({ ...newInit, size: e.target.value })}
-                  className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all"
+                  className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/70 transition-all"
                   data-testid="select-init-size"
                 >
                   <option value="S">Small (S)</option>
@@ -3204,7 +3252,7 @@ export default function Dashboard() {
                 <select
                   value={newInit.startQ}
                   onChange={(e) => setNewInit({ ...newInit, startQ: parseInt(e.target.value) })}
-                  className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all"
+                  className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/70 transition-all"
                   data-testid="select-init-start"
                 >
                   <option value={0}>Q1 2026</option>
@@ -3218,7 +3266,7 @@ export default function Dashboard() {
                 <select
                   value={newInit.duration}
                   onChange={(e) => setNewInit({ ...newInit, duration: parseInt(e.target.value) })}
-                  className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all"
+                  className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/70 transition-all"
                   data-testid="select-init-duration"
                 >
                   <option value={1}>1 Quarter</option>
@@ -3648,7 +3696,7 @@ export default function Dashboard() {
                   onChange={(e) => setInquiryMessage(e.target.value)}
                   placeholder="Add any specific questions or context..."
                   rows={3}
-                  className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+                  className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 transition-all resize-none"
                   data-testid="inquiry-message"
                 />
               </div>
@@ -4504,7 +4552,7 @@ export default function Dashboard() {
                     <select
                       value={expertSelectedInitiative}
                       onChange={(e) => setExpertSelectedInitiative(e.target.value)}
-                      className="w-full appearance-none px-4 py-2.5 bg-gray-100 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all cursor-pointer"
+                      className="w-full appearance-none px-4 py-2.5 bg-gray-100 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 transition-all cursor-pointer"
                       data-testid="select-expert-initiative"
                     >
                       <option value="" className="bg-white text-gray-900">Select an initiative...</option>
@@ -4522,7 +4570,7 @@ export default function Dashboard() {
                       placeholder="New initiative name..."
                       value={expertNewInitName}
                       onChange={(e) => setExpertNewInitName(e.target.value)}
-                      className="w-full px-4 py-2.5 bg-gray-100 border border-gray-300 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
+                      className="w-full px-4 py-2.5 bg-gray-100 border border-gray-300 rounded-lg text-sm text-gray-900 placeholder-gray-500 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 transition-all"
                       data-testid="input-expert-new-initiative"
                     />
                     <button onClick={() => setExpertInitiativeMode("choose")} className="text-xs text-primary hover:text-primary/80 transition-colors">← Back</button>
@@ -4981,9 +5029,9 @@ export default function Dashboard() {
                     <div className="flex items-center justify-between mb-3">
                       <h4 className="text-xs font-semibold text-gray-600 uppercase tracking-wider">Usage Overview</h4>
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        selectedFeature.status === "High" ? "bg-emerald-500/20 text-emerald-600" :
-                        selectedFeature.status === "Medium" ? "bg-amber-500/20 text-amber-600" :
-                        "bg-red-500/20 text-red-500"
+                        selectedFeature.status === "High" ? "bg-emerald-500/20 text-emerald-700" :
+                        selectedFeature.status === "Medium" ? "bg-amber-500/20 text-amber-700" :
+                        "bg-red-500/20 text-red-700"
                       }`}>{selectedFeature.status} Usage — {selectedFeature.usage}%</span>
                     </div>
                     <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden mb-4">
@@ -5200,7 +5248,7 @@ export default function Dashboard() {
                       <select
                         value={wizardInitiativeId}
                         onChange={(e) => setWizardInitiativeId(e.target.value)}
-                        className="w-full text-sm text-gray-900 bg-white border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
+                        className="w-full text-sm text-gray-900 bg-white border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 transition-all"
                         data-testid="select-wizard-initiative"
                       >
                         <option value="">— No initiative —</option>
@@ -5318,11 +5366,13 @@ export default function Dashboard() {
               <div className="shrink-0 space-y-3 mt-2">
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
+                  <label htmlFor="services-search" className="sr-only">Search services</label>
                   <input
+                    id="services-search"
                     value={servicesSearch}
                     onChange={(e) => setServicesSearch(e.target.value)}
                     placeholder="Search services…"
-                    className="w-full pl-9 pr-4 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30"
+                    className="w-full pl-9 pr-4 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70"
                     data-testid="input-services-search"
                   />
                 </div>
@@ -5427,7 +5477,7 @@ export default function Dashboard() {
               <p className="text-xs font-semibold text-gray-700 mb-1.5">Title</p>
               <input value={supportTicketTitle} onChange={(e) => setSupportTicketTitle(e.target.value)}
                 placeholder="Brief description of the issue"
-                className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30"
+                className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70"
                 data-testid="input-ticket-title" />
             </div>
             <div>
@@ -5435,7 +5485,7 @@ export default function Dashboard() {
               <textarea value={supportTicketDesc} onChange={(e) => setSupportTicketDesc(e.target.value)}
                 placeholder="Provide as much detail as possible — steps to reproduce, affected users, business impact…"
                 rows={4}
-                className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 resize-none"
+                className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 resize-none"
                 data-testid="textarea-ticket-desc" />
             </div>
             {(supportTicketPriority === "critical" || supportTicketPriority === "high") && (
@@ -5502,7 +5552,7 @@ export default function Dashboard() {
               <textarea value={operationalRequestDetail} onChange={(e) => setOperationalRequestDetail(e.target.value)}
                 placeholder="Describe the change you need — include any relevant module, report name, user names, or configuration detail…"
                 rows={4}
-                className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 resize-none"
+                className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/70 resize-none"
                 data-testid="textarea-op-request-detail" />
             </div>
             <div className="flex items-start gap-2 p-3 rounded-lg bg-primary/5 border border-primary/20">

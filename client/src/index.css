@@ -146,6 +146,43 @@
   color: white !important;
 }
 
+/* ── WCAG 2.2 — Skip navigation link (WCAG 2.4.1) ── */
+.skip-nav {
+  position: absolute;
+  left: -9999px;
+  top: 1rem;
+  z-index: 9999;
+  padding: 0.5rem 1rem;
+  background: hsl(262 68% 48%);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0.375rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.skip-nav:focus {
+  left: 1rem;
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ── WCAG 2.2 — Contrast fix: text-gray-400 on light backgrounds (WCAG 1.4.3) ──
+   Scoped to #main-content so it does NOT affect dark-background dialogs/panels. */
+#main-content .text-gray-400 {
+  color: rgb(75 85 99);
+}
+
+/* ── WCAG 2.2 — Reduced motion (WCAG 2.3.3) ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
